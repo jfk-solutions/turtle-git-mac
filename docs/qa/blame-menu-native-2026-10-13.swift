@@ -349,7 +349,15 @@ private extension NSWindow {
         model.restorePaneLayout();root.contentView?.layoutSubtreeIfNeeded()
         try require(model.paneLayout==BlamePaneLayout() && model.selection==selection && model.lines.count==annotations.count && zip(model.lines,annotations).allSatisfy{$0.0.hash==$0.1.0 && $0.0.originalLine==$0.1.1},"Pane docking changed annotations or selected line")
         try require(owner.floatingPaneWindow(.log)==nil && owner.floatingPaneWindow(.properties)==nil,"Restore layout retained floating panes")
-        try await wait { root.contentView?.layoutSubtreeIfNeeded();return descendants(root.contentView!).compactMap{$0 as? BlameHistoryNativeTable}.contains{$0.frame.width>root.contentView!.bounds.width*0.8} }
+        try await wait(diagnostic:{
+            let split=sideSplit(root)
+            return "revision=\(model.paneLayoutRevision),layout=\(model.paneLayout),sameRoot=\(owner.window === root),visible=\(root.isVisible),bounds=\(String(reflecting:root.contentView?.bounds)),sideBounds=\(String(reflecting:split?.bounds)),sideFrames=\(split?.arrangedSubviews.map{String(reflecting:$0.frame)} ?? []),savedRightExtent=\(String(reflecting:prefs.object(forKey:"Blame.Pane.Dock.right.Extent"))),historyWidths=\(descendants(root.contentView!).compactMap{$0 as? BlameHistoryNativeTable}.map{$0.frame.width})"
+        }) {
+            root.contentView?.layoutSubtreeIfNeeded()
+            // The wide history pane may predate this model revision. Wait for
+            // the actual default divider frame in that same original budget.
+            return owner.window === root && descendants(root.contentView!).compactMap{$0 as? BlameHistoryNativeTable}.contains{$0.frame.width>root.contentView!.bounds.width*0.8} && sideSplit(root)?.arrangedSubviews.last.map{abs($0.frame.width-280)<1} == true
+        }
         try require(sideSplit(root)?.arrangedSubviews.last.map{abs($0.frame.width-280)<1} == true,"Restore layout did not reset native divider extent")
         if let directory=ProcessInfo.processInfo.environment["TURTLEGIT_BLAME_PANE_CAPTURES"],model.repository.executable.path=="/usr/bin/git" {
             let output=URL(fileURLWithPath:directory);try FileManager.default.createDirectory(at:output,withIntermediateDirectories:true)

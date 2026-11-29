@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "source_base": "b7ff8cc4a9513467a973f75f8cf9ee7eadb4c3ff",
+  "upstream_pin": "7338078f8ddd924b8cddee35f512f2286072136d",
+  "prior_run": {
+    "id": 46121029035,
+    "url": "https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46121029035",
+    "conclusion": "failure",
+    "successful_lanes": [
+      "core",
+      "settings-finder",
+      "images-documents",
+      "distribution"
+    ],
+    "failures": [
+      {
+        "family": "Commit staging layout",
+        "diagnostic": "Staging file/header geometry jumped at completed captured transfer Stage files",
+        "evidence": "Same976x628 outerbounds, samepaneidentities; left330->230, right645->745; verticalpaneheights unchanged",
+        "assessment": "Source-proven product SwiftUIHSplitView content-fitting reallocation; AppKit split owner correction in progress"
+      },
+      {
+        "family": "Add/Revert native table identity",
+        "diagnostic": "add-revert-identities-native-2026-10-17.swift:62 nil unwrap",
+        "assessment": "Actual native control publication readiness boundary under diagnosis; preserve physical control/identity oracle"
+      },
+      {
+        "family": "Blame layout restore",
+        "diagnostic": "Blame menus failed: Restore layout did not reset native divider extent",
+        "diagnostic_utc": "2026-11-28T11:41:41.157460Z",
+        "assessment": "Existing wait can pass on prior wide history table before asynchronous native pane revision is applied; retain original exact280physicalextent within same1000waitbudget and finalassertion"
+      },
+      {
+        "family": "Primary integration commands",
+        "diagnostic": "Native primary command launch family integration timeout at line63",
+        "assessment": "FirstStash after Abort; asynchronous workspace refresh admission under repair; hosted failure alone does not prove productbug"
+      },
+      {
+        "family": "Libgit2 prompt/export ownership",
+        "diagnostic": "Owned libgit2 native work survived; clone=0,fetch=0,SPRoundedWindow visible",
+        "assessment": "Exact exportSavePanel lifecycle cleanup and private env correction in progress; specific utilitywindow attribution not proven; global allwindows assertion retained"
+      }
+    ],
+    "terminal_logs": {
+      "editors": {
+        "path": "build/qa/ci-b7ff8cc4-editors-terminal-2026-11-29.log",
+        "sha256": "1b27758791c5666fad385b8d67ee89f3918e8988490f73b04ce3ccab5aae6dd7"
+      },
+      "history": {
+        "path": "build/qa/ci-b7ff8cc4-history-terminal-2026-11-29.log",
+        "sha256": "cda1d9cad661caf67cf7d418a1131799deff00a6102358145b40fee70b756476"
+      },
+      "commit": {
+        "path": "build/qa/ci-b7ff8cc4-commit-terminal-2026-11-29.log",
+        "sha256": "4fd4fb8aa00f24b79127b1bdcd1f25c6a4caa19a9dd196f99894705a6ea1975a"
+      },
+      "replay": {
+        "path": "build/qa/ci-b7ff8cc4-replay-terminal-2026-11-29.log",
+        "sha256": "5d600cf1d6fbf15f31d9b4acd499846761267723a5be5957799201ee364dd204"
+      }
+    },
+    "platform_incident": {
+      "job": 140923173379,
+      "step": 119,
+      "diagnostic": "ArtifactService/CreateArtifact request timeout after existing five retries",
+      "subsequent_middle_final_artifacts": "success",
+      "action": "No source change or weakened upload contract; record as transient hosted artifact service incident"
+    }
+  },
+  "implementation": {
+    "product": "CommitDialog GUI staging now owns its horizontal and vertical NSSplitView frames through two native split controllers. Same-bounds content publications retain accepted divider positions; native divider movement and legitimate resize remain supported. Existing environment, contents, dimensions, minimums and ordinary AppKit accessibility are preserved. No new preference or fixed failure-snapshot width introduced.",
+    "fixture_admission": [
+      "Add/Revert reacquires current exact-path native checkbox cells and waits for native/model state and selection before actual clicks; original raw alias, bulk/highlight, menu lifetime, focus, retirement and Git-state assertions remain.",
+      "Blame puts the original exact280-point native divider result into the same existing1000-iteration restore wait, then retains the independent final assertion; no expected-value or deadline change.",
+      "Primary integration dispatch waits for the actual workspace admission guards on the next event turn and exact Abort child retirement; Merge/Stash data, repeated-draft and concurrent-mutation assertions remain.",
+      "Libgit2 retains and retires the exact native certificate export panels with real completion callbacks after owned writing drains; global all-windows/no-sheet checks remain unchanged, with no utility-window whitelist."
+    ],
+    "ownership": "Affected private drivers strip inherited Git overrides, use private preferences/files where available, and keep native windows/offscreen sheets hidden. No user app was quit or installed.",
+    "scope_limits": "No WMF/EMF feature work, no unrelated workflow expansion, no full Core rerun. Native fixture waits retain their original bounds."
+  },
+  "validation": {
+    "debug_build": {
+      "source_base": "b7ff8cc4a9513467a973f75f8cf9ee7eadb4c3ff",
+      "source_files_equal": 1023,
+      "inputs": {
+        "Sources/TurtleGitMac/CommitWindow.swift": "7ba9f086bb35743f9459eb8055b2829e42745494fadea26e4a1e74241b9f19d3",
+        "docs/qa/add-revert-identities-native-2026-10-17.swift": "01e7a6e584b52d1e91962007bb9a3527bcd55821925821a8085cbc4ac9153be9",
+        "docs/qa/blame-menu-native-2026-10-13.swift": "fca25e834e3c659703cc6f79dbfbdedc560a1d63b9d4e1091050e32cd07c03ee",
+        "docs/qa/commit-gui-staging-native-2026-10-28.swift": "b825ec3462a44aeeb64e189fef1563d6f5c79907216cc6b8ae01e5370f480798",
+        "docs/qa/integration-commands-native-2026-10-18.swift": "8fe0a87a11578c3c85f42bdecb2a07b9c12b11f919d2c9093fae13280b4f60c6",
+        "docs/qa/libgit2-native-2026-10-19.swift": "fd3a1b538bd9c8c1a9063d345fda702cf5e2bf291859ada370cf74cc68f723a3",
+        "scripts/test-add-revert-identities.py": "3b0c194cf8df8d67a9fc291a1e760896d6becc98d7d74b1947718b6f17d88ca1",
+        "scripts/test-libgit2-native.py": "2c50424dcb7a441aba7deb818b8d4b23c577f079a2a888fdf341f3734226d3ea",
+        "scripts/test-primary-commands.py": "88418c0f1056092785a8ff2da5c1c6ad15b3f49e4a40817ef6a609af64e22ba3"
+      },
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "TurtleGitMac.xcodeproj",
+        "-scheme",
+        "TurtleGitMac",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "generic/platform=macOS",
+        "-derivedDataPath",
+        "build",
+        "-jobs",
+        "4",
+        "CODE_SIGNING_ALLOWED=NO",
+        "build"
+      ],
+      "cwd": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac",
+      "started_utc": "2026-11-29T22:18:53.712098+00:00",
+      "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-native-ui-debug-build-2026-11-29.log",
+      "pid": 54798,
+      "returncode": 0,
+      "elapsed_seconds": 213.51299118995667,
+      "log_sha256": "0bad1c670f9be8843814734e764bfff12abea03e15ac2c67c9ab6b4201400a19",
+      "inputs_unchanged": true,
+      "owned_registration_cleanup": [
+        {
+          "path": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app/Contents/Library/LaunchServices/TurtleGitCache.app",
+          "returncode": 0,
+          "message": ""
+        },
+        {
+          "path": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app/Contents/PlugIns/TurtleGitFinder.appex",
+          "returncode": 1,
+          "message": "failed to scan /Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app/Contents/PlugIns/TurtleGitFinder.appex: -10814\n from spotlight"
+        },
+        {
+          "path": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app",
+          "returncode": 0,
+          "message": ""
+        }
+      ],
+      "app_sha256": "a8ad1f2419ed4c97804406fea981248d035cc8e0f2041bb0300f9d897e9af639"
+    },
+    "native_cohort": {
+      "source_base": "b7ff8cc4a9513467a973f75f8cf9ee7eadb4c3ff",
+      "app_sha256": "a8ad1f2419ed4c97804406fea981248d035cc8e0f2041bb0300f9d897e9af639",
+      "inputs": {
+        "Sources/TurtleGitMac/CommitWindow.swift": "7ba9f086bb35743f9459eb8055b2829e42745494fadea26e4a1e74241b9f19d3",
+        "docs/qa/add-revert-identities-native-2026-10-17.swift": "01e7a6e584b52d1e91962007bb9a3527bcd55821925821a8085cbc4ac9153be9",
+        "docs/qa/blame-menu-native-2026-10-13.swift": "fca25e834e3c659703cc6f79dbfbdedc560a1d63b9d4e1091050e32cd07c03ee",
+        "docs/qa/commit-gui-staging-native-2026-10-28.swift": "b825ec3462a44aeeb64e189fef1563d6f5c79907216cc6b8ae01e5370f480798",
+        "docs/qa/integration-commands-native-2026-10-18.swift": "8fe0a87a11578c3c85f42bdecb2a07b9c12b11f919d2c9093fae13280b4f60c6",
+        "docs/qa/libgit2-native-2026-10-19.swift": "fd3a1b538bd9c8c1a9063d345fda702cf5e2bf291859ada370cf74cc68f723a3",
+        "scripts/test-add-revert-identities.py": "3b0c194cf8df8d67a9fc291a1e760896d6becc98d7d74b1947718b6f17d88ca1",
+        "scripts/test-libgit2-native.py": "2c50424dcb7a441aba7deb818b8d4b23c577f079a2a888fdf341f3734226d3ea",
+        "scripts/test-primary-commands.py": "88418c0f1056092785a8ff2da5c1c6ad15b3f49e4a40817ef6a609af64e22ba3"
+      },
+      "started_utc": "2026-11-29T22:23:06.415874+00:00",
+      "checks": [
+        {
+          "name": "commit-staging",
+          "argv": [
+            "python3",
+            "-u",
+            "scripts/test-commit-gui-staging.py",
+            "--git",
+            "/usr/bin/git",
+            "--git",
+            "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/git-runtime/Git/bin/git"
+          ],
+          "driver_pid": 60944,
+          "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-native-ui-commit-staging-2026-11-29.log",
+          "returncode": 0,
+          "elapsed_seconds": 25.40612292289734,
+          "owned_pids": [
+            60961,
+            60973,
+            61014,
+            61582
+          ],
+          "owned_pids_present": [],
+          "log_sha256": "25fef2e4a9e94eb81f6e47bff8aa1f62200f801d38a490d77e4ccf1fc6df3fb1"
+        },
+        {
+          "name": "add-revert-identities",
+          "argv": [
+            "python3",
+            "-u",
+            "scripts/test-add-revert-identities.py",
+            "--git",
+            "/usr/bin/git",
+            "--git",
+            "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/git-runtime/Git/bin/git"
+          ],
+          "driver_pid": 62075,
+          "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-native-ui-add-revert-identities-2026-11-29.log",
+          "returncode": 0,
+          "elapsed_seconds": 7.834874868392944,
+          "owned_pids": [
+            62090,
+            62119,
+            62229
+          ],
+          "owned_pids_present": [],
+          "log_sha256": "c8f16ccadf1b837011c8a249043b5dc6fb425f5e7e6a5702327133b6e0d19b80"
+        },
+        {
+          "name": "blame-layout",
+          "argv": [
+            "python3",
+            "-u",
+            "scripts/test-native-reference-batch.py",
+            "--only",
+            "blame-menus",
+            "--git",
+            "/usr/bin/git",
+            "--git",
+            "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/git-runtime/Git/bin/git"
+          ],
+          "driver_pid": 62324,
+          "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-native-ui-blame-layout-2026-11-29.log",
+          "returncode": 0,
+          "elapsed_seconds": 27.527997970581055,
+          "owned_pids": [
+            62338,
+            62411,
+            62942
+          ],
+          "owned_pids_present": [],
+          "log_sha256": "eafa74dc291d6b6c66079fa1c2f41ab6a7d5addec16a8da758cbc5e18b3d1d20"
+        },
+        {
+          "name": "primary-integration",
+          "argv": [
+            "python3",
+            "-u",
+            "scripts/test-primary-commands.py",
+            "--only",
+            "integration",
+            "--git",
+            "/usr/bin/git",
+            "--git",
+            "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/git-runtime/Git/bin/git"
+          ],
+          "driver_pid": 63439,
+          "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-native-ui-primary-integration-2026-11-29.log",
+          "returncode": 0,
+          "elapsed_seconds": 34.46410393714905,
+          "owned_pids": [
+            63462,
+            63719,
+            64397
+          ],
+          "owned_pids_present": [],
+          "log_sha256": "faf5cd8b6f8c193f388b9abde34de42933a27e8cc8e7785a1de48a5dbc32f121"
+        },
+        {
+          "name": "libgit2-panel",
+          "argv": [
+            "python3",
+            "-u",
+            "scripts/test-libgit2-native.py",
+            "--git",
+            "/usr/bin/git"
+          ],
+          "driver_pid": 65075,
+          "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-native-ui-libgit2-panel-2026-11-29.log",
+          "returncode": 0,
+          "elapsed_seconds": 6.821716070175171,
+          "owned_pids": [
+            65093,
+            65130
+          ],
+          "owned_pids_present": [],
+          "log_sha256": "6bf7c13fb7c7c0e91549c96be627fa8ea951ccf66a24f4ba7c32cd84192175e8"
+        }
+      ],
+      "elapsed_seconds": 102.08133387565613,
+      "app_unchanged": true,
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    "localization_check": {
+      "result": "pass",
+      "languages": 38,
+      "keys": 1392,
+      "scope": "Existing native label resources; no complete-translation claim"
+    },
+    "private_build_registration_cleanup": {
+      "extension": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app/Contents/PlugIns/TurtleGitFinder.appex",
+      "bundle_id": "org.turtlegit.macos.finder",
+      "query_returncode": 0,
+      "private_candidate_registered": false,
+      "private_unregister": null,
+      "private_candidate_registered_after": false,
+      "installed_candidate_lines": [
+        "+    org.turtlegit.macos.finder(0.1.0)\t575A3E63-0641-492A-B880-AED98EAC3C0E\t2026-11-27 14:48:43 +0000\t/Applications/TurtleGit for Mac.app/Contents/PlugIns/TurtleGitFinder.appex"
+      ]
+    },
+    "scope": "One universal Debug build, followed by one sequential five-family native cohort; first four families run with system and bundled Git, libgit2 panel family matches the failing system-Git hosted invocation. All listed compiler/receiver PIDs were reaped and independently absent.",
+    "limits": "Local results do not replace complete corrected-source hosted CI, a newly signed package, owner physical UI/Finder acceptance, VoiceOver or source/dialog-wide parity review. Offscreen bitmap captures render only part of the layer-backed UI and do not certify appearance; they are not website/manual replacements."
+  },
+  "source_files": {
+    "Sources/TurtleGitMac/CommitWindow.swift": "7ba9f086bb35743f9459eb8055b2829e42745494fadea26e4a1e74241b9f19d3",
+    "docs/qa/add-revert-identities-native-2026-10-17.swift": "01e7a6e584b52d1e91962007bb9a3527bcd55821925821a8085cbc4ac9153be9",
+    "docs/qa/blame-menu-native-2026-10-13.swift": "fca25e834e3c659703cc6f79dbfbdedc560a1d63b9d4e1091050e32cd07c03ee",
+    "docs/qa/commit-gui-staging-native-2026-10-28.swift": "b825ec3462a44aeeb64e189fef1563d6f5c79907216cc6b8ae01e5370f480798",
+    "docs/qa/integration-commands-native-2026-10-18.swift": "8fe0a87a11578c3c85f42bdecb2a07b9c12b11f919d2c9093fae13280b4f60c6",
+    "docs/qa/libgit2-native-2026-10-19.swift": "fd3a1b538bd9c8c1a9063d345fda702cf5e2bf291859ada370cf74cc68f723a3",
+    "scripts/test-add-revert-identities.py": "3b0c194cf8df8d67a9fc291a1e760896d6becc98d7d74b1947718b6f17d88ca1",
+    "scripts/test-libgit2-native.py": "2c50424dcb7a441aba7deb818b8d4b23c577f079a2a888fdf341f3734226d3ea",
+    "scripts/test-primary-commands.py": "88418c0f1056092785a8ff2da5c1c6ad15b3f49e4a40817ef6a609af64e22ba3"
+  },
+  "next_gate": "Commit complete batch, run corrected-source hosted CI, prepare an immutable matching signed local candidate; owner testing precedes Store submission."
+}

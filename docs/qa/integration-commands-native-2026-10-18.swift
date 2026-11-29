@@ -28,18 +28,35 @@ extension PrimaryCommandsVerification {
         let host=NSWindow(contentRect:.init(x:0,y:0,width:700,height:500),styleMask:[.titled,.closable],backing:.buffered,defer:false);host.isReleasedWhenClosed=false;workspace.workspaceWindow=host
         defer {workspace.stopMonitoringForTermination();for window in NSApp.windows {window.close()};host.close()}
         func windows<T>(_ type:T.Type)->[T] {NSApp.windows.filter(\.isVisible).compactMap {$0.delegate as? T}}
-        func invoke(_ arguments:[String]) {workspace.handleCommandLine(arguments:arguments,currentDirectory:root.path)}
+        var phase = "initial command"
+        func state() -> String {
+            let owners=NSApp.windows.map { "\(type(of:$0))#\($0.windowNumber){visible=\($0.isVisible),sheet=\($0.attachedSheet?.windowNumber ?? -1)}" }.joined(separator:";")
+            return "phase=\(phase),busy=\(workspace.busy),pending=\(workspace.hasPendingRepositoryWork),authority=\(workspace.finderActionAuthorityPending),fileOperations=\(RepositoryModel.activeCommandFileOperations),error=\(workspace.error ?? "none"),windows=[\(owners)]"
+        }
+        func wait(_ ready: () -> Bool, line: Int = #line) async throws {
+            do { try await PrimaryCommandsVerification.wait(ready,line:line) }
+            catch { throw Failure(description:"\(error); \(state())") }
+        }
+        func invoke(_ arguments:[String], line:Int = #line) async throws {
+            phase=arguments.joined(separator:" ")
+            // Real UI delivery occurs on a later event turn. Let accepted
+            // completion callbacks publish their workspace refresh before
+            // checking the same admission fences as the next command.
+            await Task.yield()
+            try await wait({!workspace.busy && !workspace.hasPendingRepositoryWork && !workspace.finderActionAuthorityPending && RepositoryModel.activeCommandFileOperations==0},line:line)
+            workspace.handleCommandLine(arguments:arguments,currentDirectory:root.path)
+        }
         func cleanup() async throws {
             workspace.stopMonitoringForTermination();for window in NSApp.windows {window.close()};host.close()
             try await wait {StashWindowModel.activePreparations == 0 && StashWindowController.activeChildReleases == 0 && StashRestoreWindowModel.activeOperations == 0 && LocalGitCommandProgress.activeOperations == 0 && SettingsSheetController.activeSheets == 0 && MergeWindowModel.activeReads == 0 && MergeProgressWindowModel.activeOperations == 0}
         }
         do {
-        invoke(["--command=merge"])
+        try await invoke(["--command=merge"])
         try await wait {!workspace.busy && windows(MergeWindowController.self).first?.model.busy==false}
         let merge=try requireOne(windows(MergeWindowController.self))
         try require(merge.model.presentationPreferences===prefs,"Merge lost command owner's preferences")
         merge.model.branchRevision="topic";merge.model.message="kept merge draft";merge.model.options.noCommit=true;merge.model.options.noFastForward=true
-        invoke(["/command:merge"]);try await wait {!workspace.busy}
+        try await invoke(["/command:merge"]);try await wait {!workspace.busy}
         try require(windows(MergeWindowController.self).count==1 && merge.model.message=="kept merge draft" && merge.model.branchRevision=="topic","Repeated Merge command replaced draft or opened a duplicate")
         let initialHead=try await repo.run(["rev-parse","HEAD"]).stdout
         try require(initialHead==baseline && Data(contentsOf:file)==Data("base\n".utf8),"Merge command ran before acceptance")
@@ -48,24 +65,25 @@ extension PrimaryCommandsVerification {
         let mergeProgress=merge.model.progress!
         try require(mergeProgress.success && FileManager.default.fileExists(atPath:root.appendingPathComponent(".git/MERGE_HEAD").path),"Accepted No Commit merge did not retain pending merge state")
         mergeProgress.close();try await wait {!workspace.busy}
-        invoke(["--command=merge","--abort"])
+        try await invoke(["--command=merge","--abort"])
         try await wait {!workspace.busy && !windows(MergeAbortWindowController.self).isEmpty}
         let abort=try requireOne(windows(MergeAbortWindowController.self))
         try require(abort.model.presentationPreferences===prefs && Data(contentsOf:file)==Data("topic\n".utf8),"Abort launch lost preferences or ran before acceptance")
-        invoke(["/command:merge","/abort"]);try await wait {!workspace.busy}
+        try await invoke(["/command:merge","/abort"]);try await wait {!workspace.busy}
         try require(windows(MergeAbortWindowController.self).count==1,"Repeated Abort command duplicated the review")
         abort.model.onResize={_ in};abort.model.abort();try await wait {!abort.model.busy && abort.model.success && !workspace.busy}
         let abortedHead=try await repo.run(["rev-parse","HEAD"]).stdout
         try require(abortedHead==baseline && Data(contentsOf:file)==Data("base\n".utf8) && !FileManager.default.fileExists(atPath:root.appendingPathComponent(".git/MERGE_HEAD").path),"Accepted Abort changed HEAD or failed to restore worktree")
         abort.close()
+        try await wait {abort.window?.isVisible==false && abort.window?.attachedSheet==nil && abort.progress==nil && !abort.model.busy && !workspace.hasPendingRepositoryWork}
         try Data("shelved 🐢\n".utf8).write(to:file)
         let message="command message 🐢\n`literal` $(literal)"
-        invoke(["--command=stashsave","--msg",message]);try await wait {!workspace.busy && !windows(StashWindowController.self).isEmpty}
+        try await invoke(["--command=stashsave","--msg",message]);try await wait {!workspace.busy && !windows(StashWindowController.self).isEmpty}
         let save=try requireOne(windows(StashWindowController.self))
         try await wait {save.model.prepared && !save.model.preparing && !save.model.busy}
         try require(save.model.options.message==message && save.model.progress==nil,"Stash message preset lost or launched without acceptance")
         save.model.options.message="kept stash draft 🐢"
-        invoke(["--command=stashsave","--msg=must not replace"]);try await wait {!workspace.busy}
+        try await invoke(["--command=stashsave","--msg=must not replace"]);try await wait {!workspace.busy}
         try require(windows(StashWindowController.self).count==1 && save.model.options.message=="kept stash draft 🐢","Repeated Stash command replaced draft")
         // A duplicate old response must not accept a later warning snapshot.
         var replies=[(Bool)->Void]();save.model.confirmUntracked={replies.append($0)};save.model.options.includeUntracked=true
@@ -87,23 +105,23 @@ extension PrimaryCommandsVerification {
             owner.model.onPresent={prompt,reply in resultReplies.append(reply)}
             return owner
         }
-        invoke(["--command=stashapply"])
+        try await invoke(["--command=stashapply"])
         try await wait {!workspace.busy && windows(StashRestoreWindowController.self).first?.model.result != nil && !resultReplies.isEmpty}
         let applied=try requireOne(windows(StashRestoreWindowController.self))
         let afterApply=try await repo.run(["rev-parse","refs/stash"]).stdout
         try require(!applied.pop && applied.model.success && applied.model.preferences===prefs && applied.model.prompt?.kind == .question && afterApply==stash && Data(contentsOf:file)==Data("shelved 🐢\n".utf8),"Stash Apply lost source result question, worktree bytes or retained stash")
         resultReplies.removeFirst()(false,false);try await wait {windows(StashRestoreWindowController.self).isEmpty}
-        invoke(["--command=stashlist"]);try await wait {!workspace.busy && windows(ReferenceLogWindowController.self).first?.model.busy==false}
+        try await invoke(["--command=stashlist"]);try await wait {!workspace.busy && windows(ReferenceLogWindowController.self).first?.model.busy==false}
         let list=try requireOne(windows(ReferenceLogWindowController.self));try require(list.model.reference=="refs/stash","Stash List did not open stash RefLog");list.close()
         _ = try await repo.run(["reset","--hard","HEAD"])
-        invoke(["--command=stashpop"])
+        try await invoke(["--command=stashpop"])
         try await wait {!workspace.busy && windows(StashRestoreWindowController.self).first?.model.result != nil && !resultReplies.isEmpty}
         let popped=try requireOne(windows(StashRestoreWindowController.self))
         let missing=try await repo.run(["rev-parse","--verify","refs/stash"],successfulExitCodes:0...128)
         try require(popped.pop && popped.model.success && missing.exitCode != 0 && Data(contentsOf:file)==Data("shelved 🐢\n".utf8),"Stash Pop failed to restore and remove stash")
         resultReplies.removeFirst()(false,false);try await wait {windows(StashRestoreWindowController.self).isEmpty}
         // A real pending receiver with injected cancellable backend exposes launch/acceptance races.
-        invoke(["--command=stashsave"]);try await wait {!workspace.busy && !windows(StashWindowController.self).isEmpty}
+        try await invoke(["--command=stashsave"]);try await wait {!workspace.busy && !windows(StashWindowController.self).isEmpty}
         let pendingSave=try requireOne(windows(StashWindowController.self))
         try await wait {pendingSave.model.prepared && !pendingSave.model.preparing && !pendingSave.model.busy}
         workspace.stashRestoreWindowFactory={repository,access,pop,reference,show in
@@ -112,9 +130,9 @@ extension PrimaryCommandsVerification {
             owner.model.restore={_,_,token in while !token.isCancelled {try await Task.sleep(nanoseconds:10_000_000)};throw OperationCancellationFailure.cancelled}
             return owner
         }
-        invoke(["--command=stashapply"]);try await wait {!workspace.busy && windows(StashRestoreWindowController.self).first?.model.busy==true}
+        try await invoke(["--command=stashapply"]);try await wait {!workspace.busy && windows(StashRestoreWindowController.self).first?.model.busy==true}
         let running=try requireOne(windows(StashRestoreWindowController.self)),beforeCalls=restoreCalls
-        invoke(["--command=stashpop"]);try await wait {!workspace.busy}
+        try await invoke(["--command=stashpop"]);try await wait {!workspace.busy}
         try require(restoreCalls==beforeCalls && windows(StashRestoreWindowController.self).count==1 && workspace.error?.contains("current stash operation")==true,"Concurrent stash launch started a second mutation")
         pendingSave.model.save();try await wait {!pendingSave.model.preparing};try require(!pendingSave.model.busy && pendingSave.model.progress==nil && pendingSave.model.error != nil,"Existing Save draft bypassed active stash operation")
         pendingSave.close();running.model.cancel();try await wait {!running.model.busy && StashRestoreWindowModel.activeOperations==0}
@@ -130,7 +148,7 @@ extension PrimaryCommandsVerification {
 
 private extension NSWindow {
     @objc func turtleGitIntegrationOrder(_ place:NSWindow.OrderingMode,relativeTo otherWindowNumber:Int) {
-        alphaValue=0
+        alphaValue=0;setFrameOrigin(NSPoint(x:-20000,y:-20000))
         turtleGitIntegrationOrder(place,relativeTo:otherWindowNumber)
     }
 }

@@ -105,6 +105,38 @@ messages buried between passing output. Application/configuration source is
 unchanged. These local results do not replace a complete corrected-source CI
 pass or signed/physical acceptance.
 
+### November 29 native UI recovery
+
+The preceding `b47832be` run subsequently passed Distribution, including all
+four Git-engine recovery receivers. Its only failed validation lane was the
+History fixture corrected by `b7ff8cc4`.
+
+[Run 46121029035](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46121029035)
+for `b7ff8cc4` passed Core, Settings/Finder, Images/documents and Distribution.
+The prior History reuse and creation-picker cases passed. Five other native
+cases failed: staging layout, Add/Revert checkbox publication, Blame divider
+restore, primary integration command admission and libgit2 export-panel cleanup.
+An early artifact upload also timed out after its existing five retries; later
+middle/final reports uploaded successfully. That service incident does not
+justify weakening the upload or validation gates.
+
+The [native UI recovery record](qa/hosted-native-ui-publication-recovery-2026-11-29.json)
+retains the complete failure evidence, implementation and local results. It
+includes a product correction: native split controllers now preserve the GUI
+staging divider positions across content updates while retaining native dragging
+and legitimate resizing. The other four corrections admit actual native state
+or retire exact owned panels; their original behavioral assertions and wait
+budgets remain.
+
+One universal Debug build and one sequential five-family native cohort passed.
+System and bundled Git were used for staging, Add/Revert, Blame and primary
+integration; the libgit2 panel check used the failing hosted system-Git invocation.
+The cohort took 102.081 seconds, with all listed compiler/receiver processes
+reaped and independently absent. Existing localization resources also checked
+successfully. Complete corrected-source hosted CI and a matching signed local
+candidate remain separate gates. Partially rendered offscreen bitmap captures
+are not a visual acceptance result or replacement manual screenshots.
+
 ## Signed local candidate 61
 
 The [candidate summary](qa/hosted-signed61-local-candidate-2026-11-28.json) binds

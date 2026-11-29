@@ -101,6 +101,15 @@ private actor RemoteExportGate{
     }
     @MainActor static func prompts(root:URL)async throws{
         var owned=[NSWindowController]()
+        var ownedPanels=[NSSavePanel]()
+        func retirePanels() {
+            for panel in ownedPanels {
+                panel.sheetParent?.endSheet(panel,returnCode:.abort)
+                panel.makeFirstResponder(nil);panel.endEditing(for:nil)
+                panel.cancelOperation(nil);panel.orderOut(nil);panel.close()
+            }
+        }
+        defer {retirePanels()}
         func own<T:NSWindowController>(_ value:T)->T {owned.append(value);return value}
         defer {for controller in owned.reversed(){controller.close()}}
         let credentials=GitSVNAuthenticationPrompt(kind:.credentials,realm:"https://fixture-user:private-secret@localhost:8443/private.git?token=private-query#private-fragment",username:"fixture-user",maySave:false)
@@ -179,7 +188,12 @@ private actor RemoteExportGate{
         let target=root.appendingPathComponent("certificate.pem"),gate=RemoteExportGate()
         var answer:((NSApplication.ModalResponse)->Void)?
         inspector.format.selectItem(at:1);inspector.exportDestination={_ in target}
-        inspector.presentExport={panel,parent,reply in answer=reply;panel.alphaValue=0;parent.beginSheet(panel,completionHandler:nil)}
+        inspector.presentExport={panel,parent,reply in
+            answer=reply;ownedPanels.append(panel)
+            panel.alphaValue=0;panel.setFrameOrigin(NSPoint(x:-20000,y:-20000))
+            parent.beginSheet(panel,completionHandler:reply)
+            print("Libgit2 owned certificate export panel presented: "+ownershipState());fflush(stdout)
+        }
         inspector.writeExport={bytes,url in await gate.pause();try bytes.write(to:url,options:.atomic)}
         do {
         inspector.exportButton.performClick(nil);try await wait("Native export sheet missing"){answer != nil && inspector.window!.attachedSheet != nil}
@@ -191,6 +205,11 @@ private actor RemoteExportGate{
         try require(trustReplies[0]?.decision == .reject && trustReplies[0]?.save==false && (try Data(contentsOf:target))==details.encoded(as:.pem),"Cancelled Git review accepted certificate or lost owned export")
         let cancel=own(GitSVNPromptWindowController(prompt:trust,icon:MenuIcon.originalImage(resource:"certcheck",size:32),transportName:"Git"){trustReplies.append($0)});cancel.window!.alphaValue=0;cancel.showWindow(nil);cancel.remoteCancelButton!.performClick(nil)
         try await wait("Actual default Cancel did not reject"){trustReplies.count==2 && !cancel.window!.isVisible};cancel.close()
+        // The injected presenter created a real AppKit panel; retire that
+        // exact panel and its transient UI after its accepted writer drains.
+        // Closing only our controllers leaves Save-panel utility windows live.
+        retirePanels()
+        print("Libgit2 owned certificate export panel retired: "+ownershipState());fflush(stdout)
         print("Libgit2 prompt teardown before explicit owned close: "+ownershipState());fflush(stdout)
         for controller in owned.reversed(){controller.close()}
         try await wait("Owned libgit2 prompt teardown did not drain") {
@@ -199,6 +218,7 @@ private actor RemoteExportGate{
         print("Libgit2 prompt teardown after paired drain: "+ownershipState());fflush(stdout)
         }catch {
             await gate.release()
+            retirePanels()
             for controller in owned.reversed(){controller.close()}
             do {try await wait("Failed certificate export owner cleanup") {!inspector.exporting && owned.allSatisfy{$0.window?.attachedSheet==nil && $0.window?.sheetParent==nil}}}
             catch {fputs("Libgit2 failure cleanup incomplete: \(ownershipState())\n",stderr)}

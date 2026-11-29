@@ -8,9 +8,15 @@ parser.add_argument('--git',type=Path,action='append');parser.add_argument('--ca
 args=parser.parse_args();root=Path(__file__).resolve().parent.parent
 with tempfile.TemporaryDirectory(prefix='tg-add-revert-identities-') as temporary:
     directory=Path(temporary);receiver=build_receiver(root,[root/'docs/qa/add-revert-identities-native-2026-10-17.swift'],directory)
-    env=os.environ.copy();env.update(DYLD_FRAMEWORK_PATH=str(root/'build/Build/Products/Debug'),GIT_CONFIG_GLOBAL=os.devnull,GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_COUNT='0')
     for index,git in enumerate(args.git or [Path('/usr/bin/git')]):
-        fixture=directory/str(index);fixture.mkdir();env.pop('TURTLEGIT_ADD_REVERT_IDENTITY_CAPTURE',None)
+        context=directory/str(index);context.mkdir()
+        fixture=context/'repository';fixture.mkdir()
+        preferences=context/'preferences';preferences.mkdir()
+        xdg=context/'xdg';xdg.mkdir();scratch=context/'temporary';scratch.mkdir()
+        config=context/'global.config';config.write_text('')
+        env={key:value for key,value in os.environ.items() if not key.startswith('GIT_')}
+        env.update(HOME=str(preferences),CFFIXED_USER_HOME=str(preferences),XDG_CONFIG_HOME=str(xdg),TMPDIR=str(scratch)+'/',DYLD_FRAMEWORK_PATH=str(root/'build/Build/Products/Debug'),GIT_CONFIG_GLOBAL=str(config),GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_COUNT='0')
+        env.pop('TURTLEGIT_ADD_REVERT_IDENTITY_CAPTURE',None)
         if args.captures and index==0:
             args.captures.mkdir(parents=True,exist_ok=True);env['TURTLEGIT_ADD_REVERT_IDENTITY_CAPTURE']=str(args.captures.resolve())
         print('Checking Add/Revert identities '+str(git),flush=True)

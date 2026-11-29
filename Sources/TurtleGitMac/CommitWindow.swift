@@ -3864,12 +3864,10 @@ struct CommitDialog: View {
     }
     private var guiWorkspace: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HSplitView {
-                VSplitView {
-                    guiFiles(staged: false)
-                    guiFiles(staged: true)
-                }.frame(minWidth: 230, idealWidth: 300)
-                VStack(alignment: .leading, spacing: 8) {
+            CommitStagingSplit(vertical:true,minimumLeading:230,minimumTrailing:450,initialLeading:300,
+                leading:AnyView(CommitStagingSplit(vertical:false,minimumLeading:245,minimumTrailing:245,
+                    leading:AnyView(guiFiles(staged:false)),trailing:AnyView(guiFiles(staged:true)))),
+                trailing:AnyView(VStack(alignment: .leading, spacing: 8) {
                     if let patch = model.guiPatch { GuiCommitPatch(model: patch) }
                     else { Text("Select a file to review its changes.").frame(maxWidth: .infinity, maxHeight: .infinity) }
                     GroupBox("Commit message") {
@@ -3880,8 +3878,8 @@ struct CommitDialog: View {
                         }.padding(4)
                     }.frame(minHeight:245,idealHeight:280)
                         .disabled(model.inputsBlocked)
-                }.frame(minWidth: 450, maxHeight: .infinity)
-            }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }.frame(minWidth: 450, maxHeight: .infinity)))
+                .frame(minWidth:681,maxWidth:.infinity,minHeight:491,maxHeight:.infinity)
         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
     private func guiFiles(staged: Bool) -> some View {
@@ -4343,6 +4341,73 @@ struct CommitDestinationLabel:NSViewRepresentable {
     func updateNSView(_ field:NSTextField,context:Context) {
         field.stringValue = branch; field.toolTip = branch; field.textColor = .linkColor
     }
+}
+
+/// Staging rows and their patch preview change fitting sizes while Git work is
+/// published. Keep both native split frames independent of those SwiftUI fits,
+/// while each hosted pane receives the complete current parent environment.
+private struct CommitStagingSplit:NSViewControllerRepresentable {
+    let vertical:Bool,minimumLeading:CGFloat,minimumTrailing:CGFloat
+    var initialLeading:CGFloat? = nil
+    let leading:AnyView,trailing:AnyView
+    private func panes(_ environment:EnvironmentValues)->[AnyView] {
+        [leading,trailing].map{AnyView($0.environment(\.self,environment))}
+    }
+    func makeNSViewController(context:Context)->CommitStagingSplitController {
+        CommitStagingSplitController(vertical:vertical,minimumLeading:minimumLeading,minimumTrailing:minimumTrailing,initialLeading:initialLeading,panes:panes(context.environment))
+    }
+    func updateNSViewController(_ controller:CommitStagingSplitController,context:Context) {
+        for (host,pane) in zip(controller.hosts,panes(context.environment)){host.rootView=pane}
+    }
+    static func dismantleNSViewController(_ controller:CommitStagingSplitController,coordinator:()) {controller.split.delegate=nil}
+}
+
+@MainActor private final class CommitStagingSplitController:NSViewController,NSSplitViewDelegate {
+    let split=NSSplitView(),hosts:[NSHostingController<AnyView>]
+    private let minimumLeading:CGFloat,minimumTrailing:CGFloat,initialLeading:CGFloat?
+    private var initialized=false
+    init(vertical:Bool,minimumLeading:CGFloat,minimumTrailing:CGFloat,initialLeading:CGFloat?,panes:[AnyView]) {
+        self.minimumLeading=minimumLeading;self.minimumTrailing=minimumTrailing;self.initialLeading=initialLeading
+        hosts=panes.map{NSHostingController(rootView:$0)}
+        super.init(nibName:nil,bundle:nil);split.isVertical=vertical
+    }
+    required init?(coder:NSCoder){fatalError("init(coder:) is not supported")}
+    override func loadView(){view=split}
+    override func viewDidLoad(){
+        super.viewDidLoad();split.dividerStyle = .thin
+        for host in hosts {host.sizingOptions=[];addChild(host);split.addArrangedSubview(host.view)}
+        split.delegate=self;split.adjustSubviews()
+    }
+    private var available:CGFloat {max(0,(split.isVertical ? split.bounds.width:split.bounds.height)-split.dividerThickness)}
+    private var minimums:(CGFloat,CGFloat) {
+        let scale=min(1,available/(minimumLeading+minimumTrailing))
+        return (minimumLeading*scale,minimumTrailing*scale)
+    }
+    func splitView(_ splitView:NSSplitView,resizeSubviewsWithOldSize oldSize:NSSize){
+        guard available>0,hosts.count==2 else{return}
+        let current=hosts.map{split.isVertical ? $0.view.frame.width:$0.view.frame.height}
+        let total=current.reduce(0,+),minimum=minimums
+        let leading:CGFloat
+        if initialized,abs(total-available)<0.01 {
+            // A selection, transfer, feedback or sheet publication at the same
+            // bounds must keep the accepted native divider position exactly.
+            leading=current[0]
+        }else{
+            let proposed=initialized && total>0 ? available*current[0]/total:(initialLeading ?? available/2)
+            leading=min(max(proposed,minimum.0),available-minimum.1)
+        }
+        if split.isVertical {
+            hosts[0].view.frame=NSRect(x:0,y:0,width:leading,height:split.bounds.height)
+            hosts[1].view.frame=NSRect(x:leading+split.dividerThickness,y:0,width:available-leading,height:split.bounds.height)
+        }else{
+            hosts[0].view.frame=NSRect(x:0,y:0,width:split.bounds.width,height:leading)
+            hosts[1].view.frame=NSRect(x:0,y:leading+split.dividerThickness,width:split.bounds.width,height:available-leading)
+        }
+        initialized=true
+    }
+    func splitView(_ splitView:NSSplitView,constrainMinCoordinate proposedMinimumPosition:CGFloat,ofSubviewAt dividerIndex:Int)->CGFloat {minimums.0}
+    func splitView(_ splitView:NSSplitView,constrainMaxCoordinate proposedMaximumPosition:CGFloat,ofSubviewAt dividerIndex:Int)->CGFloat {available-minimums.1}
+    func splitView(_ splitView:NSSplitView,canCollapseSubview subview:NSView)->Bool {false}
 }
 
 /// The divider uses the system cursor; SwiftUI handles dragging and accessibility.

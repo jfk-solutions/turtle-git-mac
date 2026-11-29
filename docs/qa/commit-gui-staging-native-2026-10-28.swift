@@ -165,6 +165,50 @@ private extension NSWindow {
             try require(abs(before.minX-after.minX)<=0.5 && abs(before.minY-after.minY)<=0.5 && abs(before.width-after.width)<=0.5 && abs(before.height-after.height)<=0.5,"Staging file/header geometry jumped at \(phase): before=\(expected.frames),after=\(actual.frames); beforeLayout=\(expected.diagnostic); afterLayout=\(actual.diagnostic)")
         }
     }
+    static func stagingSplits(_ owner:CommitWindowController)throws->(NSSplitView,NSSplitView) {
+        let candidates=views(owner.window?.contentView).compactMap{$0 as? NSSplitView}.filter{
+            $0.arrangedSubviews.count==2 && views($0).compactMap{$0 as? NSTableView}.filter{$0.headerView != nil && $0.tableColumns.count>=2}.count==2
+        }
+        return (try unwrap(candidates.first{$0.isVertical},"Missing native file/editor divider"),
+                try unwrap(candidates.first{!$0.isVertical},"Missing native staged/unstaged divider"))
+    }
+    static func adjustNativeDividers(_ owner:CommitWindowController)async throws {
+        _=try listGeometry(owner)
+        let (outer,inner)=try stagingSplits(owner)
+        let left=outer.arrangedSubviews[0].frame.width,upper=inner.arrangedSubviews[0].frame.height
+        outer.setPosition(left+23,ofDividerAt:0);inner.setPosition(upper+17,ofDividerAt:0)
+        owner.window?.contentView?.layoutSubtreeIfNeeded()
+        try require(abs(outer.arrangedSubviews[0].frame.width-(left+23))<=0.5 && abs(inner.arrangedSubviews[0].frame.height-(upper+17))<=0.5,"Native staging dividers refused independent user positions")
+        let accepted=try listGeometry(owner)
+        let old=owner.model.message;owner.model.message=old+"staging layout draft"
+        await Task.yield();owner.window?.contentView?.layoutSubtreeIfNeeded()
+        try stableGeometry(accepted,owner,"message draft publication after native divider adjustment")
+        owner.model.message=old;await Task.yield()
+        try stableGeometry(accepted,owner,"restored message draft")
+    }
+    static func resizeAndSheetGeometry(_ owner:CommitWindowController)async throws {
+        let window=try unwrap(owner.window,"Missing staging owner"),content=try unwrap(owner.window?.contentView,"Missing staging content")
+        let originalSize=content.bounds.size,(outer,inner)=try stagingSplits(owner)
+        let originalWidth=outer.bounds.width,originalHeight=inner.bounds.height
+        window.setContentSize(NSSize(width:originalSize.width+120,height:originalSize.height+80))
+        try await wait{window.contentView?.layoutSubtreeIfNeeded();return outer.bounds.width>originalWidth+100 && inner.bounds.height>originalHeight+60}
+        try require(outer.arrangedSubviews[0].frame.width>0 && outer.arrangedSubviews[1].frame.width>0 && inner.arrangedSubviews.allSatisfy{$0.frame.height>0},"Legitimate staging window resize collapsed a pane")
+        let resized=try listGeometry(owner)
+        owner.model.objectWillChange.send();await Task.yield()
+        try stableGeometry(resized,owner,"same-size publication after legitimate window resize")
+        window.setContentSize(originalSize)
+        try await wait{window.contentView?.layoutSubtreeIfNeeded();return abs(outer.bounds.width-originalWidth)<=0.5 && abs(inner.bounds.height-originalHeight)<=0.5}
+        let settled=try listGeometry(owner)
+        let sheet=NSWindow(contentRect:NSRect(x:-22000,y:-22000,width:260,height:100),styleMask:[.titled],backing:.buffered,defer:false)
+        sheet.isReleasedWhenClosed=false;sheet.alphaValue=0
+        defer{if sheet.sheetParent === window{window.endSheet(sheet,returnCode:.cancel)};sheet.close()}
+        window.beginSheet(sheet,completionHandler:nil)
+        try await wait{window.contentView?.layoutSubtreeIfNeeded();return sheet.sheetParent === window && window.attachedSheet === sheet}
+        try stableGeometry(settled,owner,"native owned sheet attachment")
+        window.endSheet(sheet,returnCode:.OK)
+        try await wait{window.contentView?.layoutSubtreeIfNeeded();return sheet.sheetParent==nil && window.attachedSheet==nil}
+        try stableGeometry(settled,owner,"native owned sheet detachment")
+    }
     static func transferByAdapter(_ owner:CommitWindowController,paths:[String],staged:Bool)async throws {
         _ = try await select(owner,paths:paths,staged:staged)
         try await ready(owner)
@@ -212,6 +256,7 @@ private extension NSWindow {
         let partialRow=try unwrap(model.entries.first{GitReferenceName.equal($0.path,partial)},"Missing partial row")
         try require(model.guiFileStatus(partialRow,staged:false)=="Partially staged" && model.guiFileStatus(partialRow,staged:true)=="Partially staged","Both native sides must retain partial-staged status")
         _ = try table(owner,staged:false);_ = try table(owner,staged:true)
+        try await adjustNativeDividers(owner)
         // Real NSTableView selection updates the patch owner without mutating
         // the index. The captured adapter then performs actual staged-path Git work.
         _ = try await select(owner,paths:[partial],staged:false)
@@ -248,8 +293,11 @@ private extension NSWindow {
         let firstHunkIndex=try await c.repository.run(["show",":"+partial]).stdout
         try require(patch.error==nil && firstHunkIndex==c.staged,"Real first-hunk staging failed to retain partial index bytes")
         _ = try await select(owner,paths:[partial],staged:false)
+        try await resizeAndSheetGeometry(owner)
+        let appearanceGeometry=try listGeometry(owner)
         for (name,appearance) in [("light",NSAppearance.Name.aqua),("dark",.darkAqua)] {
             owner.window?.appearance=NSAppearance(named:appearance);await Task.yield()
+            try stableGeometry(appearanceGeometry,owner,"native "+name+" appearance publication")
             try await capture(owner,to:c.artifacts.appendingPathComponent("commit-gui-files-"+name+".png"),repository:c.repository)
         }
         try await c.preserved()
