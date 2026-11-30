@@ -1,6 +1,38 @@
 # Local testing and release gates
 
-## Current hosted CI gate — November 27, 2026
+## Release checkpoint — November 30, 2026
+
+**Build64 is installed for owner testing.** It was built once from production
+source `ab2a333c` with Apple Development signing. The universal app, Finder
+extension and cache helper share version `0.1.0 (64)`. Static bundle checks,
+one signed local-tools phase and the app/source archive round trip passed.
+The owner app was already closed during the reversible installation. The updated
+app was left closed, and a verified build60 rollback is preserved. Package hashes and the
+exact validation scope are in the [current delivery record](qa/hosted-label-cell-fixture-adapters-2026-11-30.json).
+
+| Release item | Current evidence and next step |
+| --- | --- |
+| Local test package | Build64 includes the centered original status artwork and native file-list text. App, exact source, notices and checksums are in `build/local-testing/TurtleGit-for-Mac-0.1.0-build64-signed`. |
+| Hosted integration | [macOS run46431852994](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46431852994) is running for code/fixture source `7b9763bb`. This follow-up changes six UI fixtures and documentation; production sources remain the build64 sources. All six affected native cases passed together locally with system Git. A complete current hosted pass is still required. |
+| Owner acceptance | Check build64 using the [local checklist](LOCAL-TESTING-CHECKLIST.md), especially Commit/staging, Log selection, Finder cold launch, registration, permissions and the centered rows. The owner response is pending. |
+| Public binary channel | The available package uses Apple Development signing for local testing. After owner acceptance, prepare the chosen public distribution signing/export channel and its final accepted artifacts. Source and the documentation site are already public; a public binary release has not been published. |
+| Later App Store submission | The [submission draft](APP-STORE-SUBMISSION-DRAFT.md) retains the account/profile, listing, privacy, final export/upload and existing license/Store-terms gates. The owner requested local testing before Store work. |
+
+The previous `ab2a333c` CI run was cancelled after seven stale fixture lookups
+were identified. Its early artifact confirmed the Add progress and LFS field
+lookup failures. Their assertions, operations and deadlines are retained in the
+repaired fixtures; the six affected cases passed without another app build or
+Core run. The [follow-up record](qa/hosted-label-cell-fixture-adapters-2026-11-30.json)
+keeps those diagnostics separate from the pending full hosted result.
+
+This is the current release snapshot. The dated history below preserves earlier
+results and limits; an old “pending” statement is superseded only by later
+evidence of the same scope. The [dialog ledger](DIALOG-COVERAGE.md) remains a
+coverage record, rather than a count of missing dialogs or a whole-port
+completion certificate. Broader platform, accessibility, provider and unusual
+repository/path limits remain explicit in the remaining-gates table.
+
+## Historical hosted snapshot — November 27, 2026
 
 [Run 45995227210](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/45995227210)
 validates app/runtime source `da754caa` and is still running. Pages and SVN passed;
@@ -1534,25 +1566,25 @@ stage-1 Resolve and generic Log working-path descriptions are historical receipt
 not the current configured menu behavior. No installed application or immutable
 signed candidate was replaced by this source checkpoint.
 
-## Remaining gates
+## Remaining acceptance gates and support limits
 
 | Gate | Evidence and remaining work |
 | --- | --- |
 | Source behavior and layout | [Family records](PORTING.md#current-component-and-workflow-state--october-25-2026) describe connected implementations. The [resource ledger](DIALOG-COVERAGE.md) keeps partial controls and unmapped platform/example resources explicit. Complete dialog states, command eligibility, layout, keyboard and accessibility acceptance must be established from their actual consumers, rather than counting screens. |
-| Connected workflow defects | Commit cross-presentation workflows have a [grouped checkpoint](qa/commit-presentation-workflows-2026-10-29.json). Explicit working-file Compare/conflict intent, captured requesting-repository routing, and Browser read-to-panel/launch ownership now pass their [connected native checkpoint](qa/file-comparison-browser-ownership-2026-10-29.json) with both Git engines and affected regressions. Explicit unchanged-file, copy/rename, Amend first-parent and added/deleted gitlink comparisons pass their [content checkpoint](qa/working-file-content-selection-2026-10-29.json), including read-only index preservation. The later [Log file inspection checkpoint](qa/log-streamed-file-navigation-2026-10-29.json) covers historical navigation and delivery during streamed history; its shared list-control regression is recorded separately. Current Commit screenshots cover both layouts and appearances; signed workflow acceptance remains separate. |
-| Current hosted integration | Exact `36305169` reached runners after the prior abandoned producer, but all eight lanes stopped at workflow admission. The [SSH-step mapping repair](qa/ssh-ci-admission-repair-2026-11-25.json) passes 52 focused checker methods and immutable baseline verification; it changes no workflow or app source. Complete hosted app validation remains pending. |
-| Installed workflow acceptance | [Build58](qa/signed58-installed-2026-11-25.json) is installed and reopened with owner approval. Complete sealed inventories and rollback52 match; the initial workspace was observed ready. Owner testing of Commit/Log/Settings and physical Finder/repository grants remains separate. |
+| Connected workflow evidence | Commit cross-presentation workflows have a [grouped checkpoint](qa/commit-presentation-workflows-2026-10-29.json). Explicit working-file Compare/conflict intent, captured requesting-repository routing, and Browser read-to-panel/launch ownership now pass their [connected native checkpoint](qa/file-comparison-browser-ownership-2026-10-29.json) with both Git engines and affected regressions. Explicit unchanged-file, copy/rename, Amend first-parent and added/deleted gitlink comparisons pass their [content checkpoint](qa/working-file-content-selection-2026-10-29.json), including read-only index preservation. The later [Log file inspection checkpoint](qa/log-streamed-file-navigation-2026-10-29.json) covers historical navigation and delivery during streamed history; its shared list-control regression is recorded separately. Current Commit screenshots cover both layouts and appearances; signed workflow acceptance remains separate. |
+| Current hosted integration | [Run46431852994](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46431852994), source `7b9763bb`, is the current code/fixture gate. The [report-cell follow-up](qa/hosted-label-cell-fixture-adapters-2026-11-30.json) records seven fixture adapters, six passing local cases and the exact superseded-run failures. Earlier admission repairs are historical. Complete hosted app validation remains pending. |
+| Installed workflow acceptance | [Build64 delivery](qa/hosted-label-cell-fixture-adapters-2026-11-30.json) records the installed, unopened build64 and verified rollback60. Owner testing of Commit/Log/Settings and physical Finder/repository grants is pending for this candidate; earlier build58 observations retain their historical scope. |
 | Finder and permissions | [Build18 cold registration](qa/signed-consolidation-build18-2026-10-27.json) records badges and menus without an unwanted workspace. Current-version first-use grants, persisted watched folders, background refresh, multiple repositories, external file grants and the complete command set still need scoped physical acceptance. Finder Sync's native badge placement is the macOS integration. |
 | Startup and large repositories | The [connected readiness batch](qa/finder-readiness-publication-2026-11-03.json) separates usable workspace facts from optional Finder publication. Installed52 first shows usable commands at1.225s while publication continues, and correct Commit rows at the first successful5.569s observation. These include automation overhead and warm filesystem/cache state; cold Finder delivery and every-repository latency remain unproven. |
 | Image menu ownership | The [native image menu family](qa/image-main-menu-2026-10-31.json) connects comparison, standalone selection and repository conflict File/View commands, toolbar state and key ownership. Its record distinguishes hidden native checks from physical menu/keyboard/VoiceOver acceptance. Installed build48 contains this family. |
 | Editor Open ownership | The [text Open transaction checkpoint](qa/text-open-transaction-2026-10-31.json) records cumulative native source/Open/replacement/Scene passes and final patch permission transfer/retirement. Installed build48 contains this family. Complete physical/signed and full-source behavior acceptance remains separate. |
 | Blame navigation | The [caret/navigation checkpoint](qa/blame-caret-navigation-2026-10-31.json) covers actual caret starts, rapid repeated searches, manual interruption, Find rebinding/retirement and physical sheet-drain ownership with bounded Core/native evidence. The unsafe upstream terminal reverse loop is an explicit adaptation. Installed52 includes this family; complete physical, translated and signed workflow acceptance remains separate. |
-| Text, image and document compatibility | [Comparison](IMAGE-COMPARISON.md), [metafile compatibility](IMAGE-METAFILE-PARITY.md), [formatted text](METAFILE-TEXT-PARITY.md) and the document-tool records retain unsupported formats, encodings, font/locale differences and external application boundaries. Explicit refusals must remain visible; a passed corpus is not universal format support. |
+| Text, image and document compatibility | [Comparison](IMAGE-COMPARISON.md), [metafile compatibility](IMAGE-METAFILE-PARITY.md), [formatted text](METAFILE-TEXT-PARITY.md) and the document-tool records retain unsupported formats, encodings, font/locale differences and external application boundaries. These are documented support limits. The owner froze WMF/EMF capability work; further work is limited to reported errors. |
 | Historical filename boundaries | [Historical materialization/comparison](RAW-HISTORY-PARITY.md#materializationcomparison-checkpoint), [folder archives](BROWSER-ARCHIVE-PARITY.md) and [safe individual-file transfers](RAW-HISTORICAL-FILE-TRANSFER-PARITY.md) are implemented and separately checked. Raw original-path checkout, working-tree mutation/comparison, literal folder promises/exports with raw descendants and submodule checkout resolution retain the explicit [namespace boundaries](REPOSITORY-BROWSER-NAMESPACE-PARITY.md). A native-host filename probe does not establish every filesystem's capabilities. |
 | Provider and external transport acceptance | Native issue adapters, credentials, SSH, hooks, Git/LFS/SVN and Office adapters have their own bounded records. Authenticated public services, vendor-specific providers, receiving applications and real external permissions remain separate from private loopback/stub tests. |
 | Intel and minimum macOS | Universal binary and deployment-target checks establish structure. Execution on Intel and the minimum supported macOS, including UI, helper and Finder workflows, remains unverified by those checks. |
 | Localization and accessibility | The [history language checkpoint](qa/history-languages-2026-10-31.json) adds actual German/French native menu/header/filter consumers with literal metadata. The generated catalog retains English fallback where source translations cannot be used safely. Label counts do not establish every dialog's translation, VoiceOver reading order, IME behavior or keyboard usability. |
-| Distribution and store terms | The existing [GPL/App Store terms gate](DISTRIBUTION.md#gpl-and-app-store-terms--unresolved-release-gate) remains unresolved. Distribution rights, license/source delivery, release signing, archive/export and the proposed store arrangement require their recorded evidence. A development signature is not distribution clearance. |
+| Distribution and store terms | Build64 includes the exact source archive, notices and runtime reconstruction material. Public-channel signing/export and the existing [GPL/App Store terms gate](DISTRIBUTION.md#gpl-and-app-store-terms--unresolved-release-gate) remain separate from that local package evidence. The proposed Store arrangement still requires its recorded clearance. |
 | Publication | README, manual, offline Help and the screenshot site exist. Release downloads, store listing and any store submission must describe the actual accepted build. The owner will test locally before publication; no App Store upload or notarization has been performed by this checkpoint. |
 
 ## How checkpoints are interpreted
