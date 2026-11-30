@@ -10,6 +10,8 @@ import TurtleGitCore
         prefs.set(true,forKey:"TurtleGit.Comparison.CurvedInterface")
         MergeGeneralPreferences(firstDifference:false,firstConflict:false).save(to:prefs)
         DialogGeometry.install(preferences:prefs)
+        defer {DialogGeometry.install(preferences:.standard)}
+        try await verifyTwoFileEditor(folder: folder, preferences: prefs)
         let base=folder.appendingPathComponent("Base.swift"),theirs=folder.appendingPathComponent("Incoming.swift"),mine=folder.appendingPathComponent("Settings.swift"),output=folder.appendingPathComponent("Merged.swift")
         let a="struct Settings {\n    let title = \"Harbor\"\n    let refreshInterval = 30\n\n    func welcome() {\n        print(\"Welcome\")\n    }\n}\n"
         let b=a.replacingOccurrences(of:"refreshInterval = 30",with:"refreshInterval = 60\n    let retryCount = 3")
@@ -19,7 +21,6 @@ import TurtleGitCore
         let owner=TextConflictWindowController(repository:GitRepository(root:folder),access:nil,path:"Merged.swift",workingMerge:working,preferences:prefs,deferInitialLoad:true)
         let model=owner.model,window=owner.window!
         model.chooseStandaloneOutput={_,_ in output};model.saveFolderAccess.requireScope=false
-        defer {DialogGeometry.install(preferences:.standard)}
         do {
             window.alphaValue=0;window.setFrameOrigin(NSPoint(x:-20000,y:-20000));window.orderFront(nil);model.beginTransferredDocument()
             try await MergeConflictInspectionVerification.wait {model.document != nil && !model.busy && model.nativeEditorReady && model.p4Scroll(.base) != nil}
@@ -84,7 +85,7 @@ import TurtleGitCore
                     let expected=result.convert(NSPoint(x:0,y:line.midY+result.textContainerOrigin.y),to:nil).y
                     for control in controls where (control.accessibilityLabel() ?? "").hasSuffix(", chunk \(index+1)") {
                         let actual=control.convert(NSPoint(x:control.bounds.midX,y:control.bounds.midY),to:nil).y
-                        try MergeConflictInspectionVerification.require(abs(actual-expected)<0.75,"Source selector is not centered on its first result line")
+                        try MergeConflictInspectionVerification.require(abs(actual-expected)<0.75,"Source selector is not centered on its first result line: chunk \(index+1), actual \(actual), expected \(expected), line height \(line.height)")
                     }
                 }
             }
@@ -167,5 +168,82 @@ import TurtleGitCore
             try? await MergeConflictInspectionVerification.wait {!model.mergeToolHasPendingWork}
             throw error
         }
+    }
+
+    @MainActor private static func verifyTwoFileEditor(folder: URL, preferences: UserDefaults) async throws {
+        typealias Check = MergeConflictInspectionVerification
+        let left = folder.appendingPathComponent("Before.swift"), right = folder.appendingPathComponent("Working.swift")
+        let originalLeft = "let value = 1\n", originalRight = "let value = 2\n"
+        try Data(originalLeft.utf8).write(to: left)
+        try Data(originalRight.utf8).write(to: right)
+        let owner = FileComparisonWindowController(comparison: try WorkingFileComparison(base: left, destination: right), permissions: [], preferences: preferences)
+        let model = owner.model, window = owner.window!
+        model.saveFolderAccess.requireScope = false
+        window.setContentSize(NSSize(width: 1120, height: 760))
+        window.alphaValue = 0; window.setFrameOrigin(NSPoint(x: -20000, y: -20000)); window.orderFront(nil)
+        defer { owner.close() }
+        model.load()
+
+        func panes(base: Bool) async throws -> (NSScrollView, NSTextView) {
+            Check.diagnostics = {
+                let sources = model.comparisonSourceEditors(), editors = model.connectionEditors()
+                @MainActor func describe(_ pane: NSScrollView?) -> String {
+                    guard let pane else { return "missing" }
+                    return "\(pane.convert(pane.bounds, to: nil)), editable=\((pane.documentView as? NSTextView)?.isEditable == true)"
+                }
+                return "document=\(model.document != nil), busy=\(model.busy), error=\(model.error ?? "none"), selected=\(String(describing: model.separateEditorBase)), top=\(describe(sources.0)) / \(describe(sources.1)), editor=\(describe(base ? editors.0 : editors.1))"
+            }
+            defer { Check.diagnostics = { "" } }
+            try await Check.wait {
+                window.contentView?.layoutSubtreeIfNeeded()
+                let (left, right) = model.comparisonSourceEditors()
+                let registered = model.connectionEditors(), bottom = base ? registered.0 : registered.1
+                guard !model.busy, !model.filtering, model.error == nil, model.separateEditorBase == base,
+                      let left, let right, let bottom, let editor = bottom.documentView as? NSTextView,
+                      model.ownsEditor(bottom, base: base), bottom.window === window,
+                      left !== bottom, right !== bottom, left.bounds.height > 70, right.bounds.height > 70,
+                      bottom.bounds.height > 65 else { return false }
+                let position = bottom.convert(bottom.bounds, to: nil)
+                return position.maxY < left.convert(left.bounds, to: nil).minY &&
+                    position.maxY < right.convert(right.bounds, to: nil).minY && editor.isEditable
+            }
+            let (left, right) = model.connectionEditors()
+            let bottom = (base ? left : right)!
+            return (bottom, bottom.documentView as! NSTextView)
+        }
+
+        let (_, rightEditor) = try await panes(base: false)
+        let (leftSource, rightSource) = model.comparisonSourceEditors()
+        try Check.require([leftSource, rightSource].allSatisfy { ($0?.documentView as? NSTextView)?.isEditable == false }, "A top diff pane accepted editing")
+        try Check.require((rightSource?.documentView as? NSTextView)?.string.contains("value = 2") == true, "The top right pane lost the right file")
+        try Check.require(window.makeFirstResponder(rightEditor), "Bottom editor did not accept focus")
+        let insertion = "// draft\n"
+        rightEditor.insertText(insertion, replacementRange: NSRange(location: 0, length: 0))
+        try await Check.wait { model.draftText(base: false) == insertion + originalRight && model.canUndo }
+        model.undo()
+        try await Check.wait { model.draftText(base: false) == originalRight && model.canRedo }
+        model.redo()
+        try await Check.wait { model.draftText(base: false) == insertion + originalRight }
+        model.setSeparateEditor(nil)
+        try await Check.wait { model.separateEditorBase == nil && model.connectionEditors().1?.documentView !== rightEditor }
+        try Check.require(model.dirty && model.draftText(base: false) == insertion + originalRight, "Hide editor discarded the draft")
+        try Check.require(try Data(contentsOf: right) == Data(originalRight.utf8), "An unsaved draft wrote to disk")
+        model.setSeparateEditor(false)
+        _ = try await panes(base: false)
+        // A click in the upper, opposite source must not redirect Save.
+        model.activatePane(base: true)
+        model.save()
+        try await Check.wait { !model.busy && !model.dirty && model.error == nil }
+        try Check.require(try Data(contentsOf: left) == Data(originalLeft.utf8) && Data(contentsOf: right) == Data((insertion + originalRight).utf8), "Save wrote to the wrong side or lost the draft")
+
+        model.setSeparateEditor(true)
+        _ = try await panes(base: true)
+        model.configureMergeToolReadOnly(true)
+        try await Check.wait { model.separateEditorBase == nil && model.connectionEditors().0?.documentView != nil && model.connectionEditors().1?.documentView != nil }
+        model.setSeparateEditor(false)
+        try Check.require(model.separateEditorBase == nil, "Read-only comparison opened an editable pane")
+        owner.close()
+        try await Check.wait { !model.mergeToolHasPendingWork && !window.isVisible && window.attachedSheet == nil }
+        print("PASS P4Merge two-file comparison: editable pane below both sources, focus and side selection, undo and redo, hide and reopen, save target, read-only gate and cleanup")
     }
 }

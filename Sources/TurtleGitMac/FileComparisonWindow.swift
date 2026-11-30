@@ -1275,6 +1275,31 @@ private extension FileComparisonDocument {
     }
     @Published private var drafts: FileComparisonDrafts?
     @Published private(set) var activeBase = false {didSet{synchronizeNativeEditors()}}
+    @Published private var preferredSeparateEditorBase: Bool?
+    private var usesSeparateEditorLayout: Bool {
+        comparisonDefaults.bool(forKey: "TurtleGit.Comparison.CurvedInterface") &&
+            window?.delegate is FileComparisonWindowController && !singleFileMode && !onePaneActive
+    }
+    var separateEditorBase: Bool? {
+        guard usesSeparateEditorLayout, alignment != nil else { return nil }
+        return [preferredSeparateEditorBase ?? false, !(preferredSeparateEditorBase ?? false)].first { side in
+            canEdit(base: side) && drafts?.editingEnabled(base: side) == true
+        }
+    }
+    func setSeparateEditor(_ side: Bool?) {
+        guard contextCommandsAllowed, usesSeparateEditorLayout, alignment != nil else { return }
+        if let side {
+            guard canEdit(base: side) else { return }
+            preferredSeparateEditorBase = side
+            activatePane(base: side)
+            editingEnabled = true
+        } else {
+            drafts?.setEditing(false, base: true)
+            drafts?.setEditing(false, base: false)
+            preferredSeparateEditorBase = nil
+            synchronizeNativeEditors()
+        }
+    }
     var editingEnabled: Bool {
         get { mutablePane(activeBase) && !retired && drafts?.editingEnabled(base: activeBase) == true }
         set { guard mutablePane(activeBase), !retired, !busy, !hasPendingEditorChoice, !confirmingQuit else { return }; drafts?.setEditing(newValue, base: activeBase);synchronizeNativeEditors() }
@@ -1350,7 +1375,7 @@ private extension FileComparisonDocument {
         }
     }
     var canTransfer: Bool { canTransfer(toBase: activeBase) }
-    func canTransfer(toBase base: Bool) -> Bool { mutablePane(base) && drafts?.editingEnabled(base: base) == true && alignment != nil && !busy && !hasPendingEditorChoice && !confirmingQuit && !filtering && (!requiresNativeEditors || nativeCommandPaneAvailable(base:base)) }
+    func canTransfer(toBase base: Bool) -> Bool { mutablePane(base) && drafts?.editingEnabled(base: base) == true && (!usesSeparateEditorLayout || separateEditorBase == base) && alignment != nil && !busy && !hasPendingEditorChoice && !confirmingQuit && !filtering && (!requiresNativeEditors || nativeCommandPaneAvailable(base:base)) }
     var copyCommandsAllowed: Bool { !retired }
     var contextCommandsAllowed: Bool { !retired && !busy && !hasPendingEditorChoice && !confirmingQuit && window?.attachedSheet == nil }
     var oppositeViewCommandsAllowed: Bool { !onePaneActive && contextCommandsAllowed }
@@ -1638,7 +1663,8 @@ private extension FileComparisonDocument {
         return names.isEmpty ? editedFilePath : names.joined(separator: "”, “")
     }
     var dirty: Bool { document != nil && !mergeToolReadOnly && (drafts?.dirtySides.isEmpty == false || mergeToolSaveRequired) }
-    var activeDirty: Bool { !mergeToolReadOnly && (drafts?.isDirty(base: activeBase) == true || activeBase == mergeToolResultSide && (mergeToolSaveRequired || mergeToolNeedsOutput)) }
+    private var saveBase: Bool { separateEditorBase ?? activeBase }
+    var activeDirty: Bool { !mergeToolReadOnly && (drafts?.isDirty(base: saveBase) == true || saveBase == mergeToolResultSide && (mergeToolSaveRequired || mergeToolNeedsOutput)) }
     func annotations(base: Bool) -> FileComparisonEditing.Annotations { drafts?.annotations(base: base) ?? .init() }
     struct EditorActions {
         var replace: (String, Int, Range<Int>?) -> Void
@@ -1681,7 +1707,8 @@ private extension FileComparisonDocument {
         guard !retired,view.model === self,view.window != nil,view.window === window,
               !view.isHiddenOrHasHiddenAncestor,let scroll=view.enclosingScrollView,
               ownsEditor(scroll,base:view.baseSide),ownsViewport(scroll,base:view.baseSide) else{return false}
-        return singleFileMode || onePaneActive || view.curvedPresentation == comparisonDefaults.bool(forKey:"TurtleGit.Comparison.CurvedInterface")
+        guard singleFileMode || onePaneActive || view.curvedPresentation == comparisonDefaults.bool(forKey:"TurtleGit.Comparison.CurvedInterface") else { return false }
+        return !usesSeparateEditorLayout || view.separateEditor == (separateEditorBase == view.baseSide)
     }
     func synchronizeNativeEditors(installPresentation:Bool=false) {
         for scroll in Array(scrolls.values) {
@@ -1801,6 +1828,35 @@ private extension FileComparisonDocument {
     var selectionRequest: Int?
     private var scrolls: [Bool: NSScrollView] = [:]
     func connectionEditors() -> (NSScrollView?, NSScrollView?) { (scrolls[true], scrolls[false]) }
+    private weak var comparisonPreviewScroll: NSScrollView?
+    private var comparisonPreviewBase: Bool?
+    func comparisonSourceEditors() -> (NSScrollView?, NSScrollView?) {
+        guard let side = separateEditorBase else { return connectionEditors() }
+        let preview = comparisonPreviewScroll.flatMap { comparisonPreviewBase == side && $0.window === window ? $0 : nil }
+        return side ? (preview, scrolls[false]) : (scrolls[true], preview)
+    }
+    func registerComparisonPreview(_ scroll: NSScrollView, base: Bool) {
+        guard !retired, let window, scroll.window === window, separateEditorBase == base else { return }
+        comparisonPreviewScroll = scroll
+        comparisonPreviewBase = base
+        syncComparisonPreview()
+    }
+    func unregisterComparisonPreview(_ scroll: NSScrollView) {
+        if comparisonPreviewScroll === scroll { comparisonPreviewScroll = nil }
+    }
+    private func syncComparisonPreview() {
+        guard let side = separateEditorBase, let editor = scrolls[side], let preview = comparisonPreviewScroll,
+              comparisonPreviewBase == side, preview.window === window, editor.window === window else { return }
+        let clip = preview.contentView
+        let bounds = NSRect(origin: editor.contentView.bounds.origin, size: clip.bounds.size)
+        let origin = clip.constrainBoundsRect(bounds).origin
+        if origin != clip.bounds.origin { clip.scroll(to: origin); preview.reflectScrolledClipView(clip) }
+    }
+    func scrollComparisonPreview(_ event: NSEvent, from preview: NSScrollView) {
+        guard comparisonPreviewScroll === preview, let side = separateEditorBase, comparisonPreviewBase == side,
+              let editor = scrolls[side], ownsViewport(editor, base: side) else { return }
+        editor.scrollWheel(with: event)
+    }
     private var viewportNavigation: [Bool: () -> Void] = [:]
     func registerViewportNavigation(base: Bool, scroll: NSScrollView, action: @escaping () -> Void) {
         guard !retired, scrolls[base] === scroll else { return }
@@ -2277,7 +2333,8 @@ private extension FileComparisonDocument {
         retainPermissions(acquired);return true
     }
     func save(completion: ((Bool) -> Void)? = nil) {
-        guard let base = editableBase else { completion?(false); return }
+        let base = saveBase
+        guard canEdit(base: base) else { completion?(false); return }
         save(sides: [base], completion: completion)
     }
     func saveAll(completion: ((Bool) -> Void)? = nil) { save(sides: saveAllSides, completion: completion) }
@@ -2527,7 +2584,7 @@ private extension FileComparisonDocument {
             pointer.pointerIdentity={ [weak self,weak scroll] in guard let self,let scroll else{return nil};return self.pointerIdentity(for:scroll) }
             pointer.pointerWheel={ [weak self] event,source in self?.scrollPointer(event,from:source) }
         }
-        onRegisterScroll(scroll,base); refreshLocatorViewport()
+        onRegisterScroll(scroll,base); refreshLocatorViewport(); syncComparisonPreview()
     }
     var canScrollViewport:Bool {
         contextCommandsAllowed && !filtering && alignment != nil && !lineWrapping.isGeometryPending && !viewportScrolls.isEmpty
@@ -2561,6 +2618,7 @@ private extension FileComparisonDocument {
         synchronizing=true;lineWrapping.beginViewportInput()
         defer {
             synchronizing=false;lineWrapping.endViewportInput();refreshLocatorViewport()
+            syncComparisonPreview()
             let next=scrolls.mapValues{$0.contentView.bounds.minX}
             if next != previewHorizontalOffsets {previewHorizontalOffsets=next}
         }
@@ -2575,7 +2633,7 @@ private extension FileComparisonDocument {
         // unrelated selection or Undo caret requests.
         reloadIntentEpoch=UUID();reloadRestoration=nil
         synchronizing=true;lineWrapping.beginViewportInput()
-        defer {synchronizing=false;lineWrapping.endViewportInput();refreshLocatorViewport()}
+        defer {synchronizing=false;lineWrapping.endViewportInput();refreshLocatorViewport();syncComparisonPreview()}
         // Each pane advances from its own origin once. Disable ordinary linked
         // callbacks during the batch so the second pane cannot advance twice.
         for scroll in targets {MergeViewportScrolling.step(direction,in:scroll)}
@@ -2585,6 +2643,7 @@ private extension FileComparisonDocument {
     func scrolled(_ source: NSScrollView) {
         let changes=MergePointerScrolling.originChanges(in:source)
         defer {
+            syncComparisonPreview()
             refreshLocatorViewport()
             let next = scrolls.mapValues { $0.contentView.bounds.minX }
             if next != previewHorizontalOffsets { previewHorizontalOffsets = next }
@@ -2723,6 +2782,8 @@ private extension FileComparisonDocument {
 struct FileComparisonPane: View {
     @ObservedObject var model: FileComparisonWindowModel
     let base: Bool
+    var sourceOnly = false
+    var separateEditor = false
     var body: some View {
         let content = base ? model.document?.base : model.document?.destination
         let header: String
@@ -2731,39 +2792,43 @@ struct FileComparisonPane: View {
         } else { header = model.paneHeader(base:base) }
         return VStack(alignment: .leading, spacing: 5) {
             let title=model.onePaneActive ? model.paneTitle(base:true)+" – "+model.paneTitle(base:false):model.paneTitle(base:base)
-            let caption=title==header ? header:title+" — "+header
+            let fileCaption=title==header ? header:title+" — "+header
+            let caption=separateEditor ? String(localized: "Edit file") + " — " + fileCaption : fileCaption
             let activate=model.panePresentationAction(base:base)
             MergePaneHeader(title:caption,location:model.onePaneActive ? model.paneHelp(base:true)+"\n"+model.paneHelp(base:false):model.paneHelp(base:base),modified:model.onePaneActive ? model.paneModified(base:true) || model.paneModified(base:false):model.paneModified(base:base),active:model.focusedPresentationPane==base,kind:model.onePaneActive ? .removed:model.singleFileMode ? .neutral:base ? .removed:.added,font:model.generalPreferences.nativeFont,enabled:model.panePresentationAvailable,preferences:model.comparisonDefaults,activate:activate,actions:model.paneHeaderActions(base:base))
                 .frame(maxWidth:.infinity)
             if let alignment = model.alignment {
-                FileComparisonEditor(model: model, cells: model.displayCells(base: base), base: base)
+                FileComparisonEditor(model: model, cells: model.displayCells(base: base), base: base, separateEditor: separateEditor)
             } else if let content {
                 if let text = content.text { FileComparisonEditor(model: model, cells: FileComparisonAlignment(base: text, destination: text).rows.map(\.base), base: base) }
                 else if let image = NSImage(data: content.bytes) { Image(nsImage: image).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: .infinity) }
                 else { ScrollView { Text("Binary or unsupported text encoding · \(content.bytes.count) bytes\n\n" + content.bytes.prefix(4096).enumerated().map { ($0.offset % 16 == 0 ? "\n" : " ") + String(format: "%02X", $0.element) }.joined()).font(.system(.caption, design: .monospaced)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) } }
             } else { Color(nsColor: .textBackgroundColor) }
-            if let alignment=model.alignment {
+            if !sourceOnly, let alignment=model.alignment {
                 let states=model.onePaneActive ? model.combined?.rows.map { $0.cell.state } ?? []:alignment.rows.map {base ? $0.base.state:$0.destination.state}
                 let counts=MergeLineStatistics(states:states)
                 if !counts.isEmpty {MergeLineStatisticsView(statistics:counts,palette:model.palette)}
             }
-            HStack {
+            if !sourceOnly { HStack {
                 let inputReceipt=model.inputEncodingReceipt(base:base)
                 MergeFormatControls(label: base ? "Base" : "Mine", encoding: model.encoding(base: base) ?? content?.encoding, text: content?.text == nil ? nil : model.draftText(base: base), editable: model.canTransfer(toBase: base), changeEncoding: { value in if let inputReceipt,model.acceptsInputEncoding(inputReceipt) {model.changeEncoding(value,base:base)} }, changeEnding: { value in if let inputReceipt,model.acceptsInputEncoding(inputReceipt) {model.changeLineEnding(value,base:base)} }, legacyEncoding:model.legacyEncoding, showFormatDialog:{ if let inputReceipt,model.acceptsInputEncoding(inputReceipt) {model.showFormatDialog(base:base)} },reloadEncoding:{ value in if let inputReceipt {model.reloadInputEncoding(value,base:base,receipt:inputReceipt)} },reloadAvailable:inputReceipt != nil,inputEncoding:model.inputEncoding(base:base) ?? content?.encoding,preferences:model.comparisonDefaults)
                 Spacer()
                 let tabCommand = model.captureTabCommand(base:base)
                 MergeTabControls(label: base ? "Base" : "Mine", tabWidth: model.tabWidth(base: base), useSpaces: model.useSpaces(base: base), smartTab: model.smartTab(base: base), changeWidth: { model.applyTabCommand(tabCommand,base:base,action:.width($0)) }, changeSpaces: { model.applyTabCommand(tabCommand,base:base,action:.spaces($0)) }, changeSmart: { model.applyTabCommand(tabCommand,base:base,action:.smart($0)) }, writable: tabCommand.writable, editorConfigEnabled: model.editorConfigEnabled[base] == true, editorConfigLoaded: tabCommand.editorConfigLoaded, changeEditorConfig: { model.applyTabCommand(tabCommand,base:base,action:.editorConfig($0)) }).disabled(model.busy || model.confirmingQuit || model.editorConfigLoading.contains(base))
                 Text("\(content?.isDeleted == true ? "Deleted" : content?.mode ?? "Absent") · \(content?.bytes.count ?? 0) saved bytes").font(.caption).foregroundStyle(.secondary)
-            }
+            } }
         }.padding(8).frame(minWidth: 300, maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 private struct FileComparisonDialog: View {
     @ObservedObject var model: FileComparisonWindowModel
     @AppStorage("TurtleGit.Comparison.CurvedInterface") private var curvedInterface = false
+    @AppStorage("TurtleGit.Comparison.SourceFraction") private var sourceFraction = 0.58
+    @State private var dividerStart: Double?
     init(model: FileComparisonWindowModel) {
         self.model = model
         _curvedInterface = AppStorage(wrappedValue: false, "TurtleGit.Comparison.CurvedInterface", store: model.comparisonDefaults)
+        _sourceFraction = AppStorage(wrappedValue: 0.58, "TurtleGit.Comparison.SourceFraction", store: model.comparisonDefaults)
     }
     private func pane(base: Bool) -> some View { FileComparisonPane(model: model, base: base) }
     var body: some View {
@@ -2809,7 +2874,15 @@ private struct FileComparisonDialog: View {
             }.padding(10).disabled(model.busy || model.confirmingQuit)
             }
             HStack {
-                Toggle("Enable editing", isOn: $model.editingEnabled).disabled(model.editableBase == nil || model.busy || model.confirmingQuit)
+                if curvedInterface && !model.singleFileMode && !model.onePaneActive {
+                    Menu("Edit file") {
+                        if model.canEdit(base: true) { Button("Edit left file") { model.setSeparateEditor(true) } }
+                        if model.canEdit(base: false) { Button("Edit right file") { model.setSeparateEditor(false) } }
+                        if model.separateEditorBase != nil { Button("Hide editor") { model.setSeparateEditor(nil) } }
+                    }.fixedSize().disabled(!model.contextCommandsAllowed || model.alignment == nil || !(model.canEdit(base: true) || model.canEdit(base: false)))
+                } else {
+                    Toggle("Enable editing", isOn: $model.editingEnabled).disabled(model.editableBase == nil || model.busy || model.confirmingQuit)
+                }
                 Spacer()
                 MergeInlineControls(enabled: model.showInlineDiff, word: model.inlineWordDiff, applyEnabled: model.setInlineDiff, applyWord: model.setInlineWordDiff).disabled(model.singleFileMode || model.filtering || model.alignment == nil)
                 Menu("Inline navigation") {
@@ -2848,6 +2921,47 @@ private struct FileComparisonDialog: View {
                 Spacer()
             }.padding(.horizontal, 10).padding(.bottom, 8)
             Divider()
+            if curvedInterface, let editorBase = model.separateEditorBase {
+                comparisonWithEditor(base: editorBase)
+            } else {
+                comparisonSources(previewing: nil)
+            }
+            if model.showStatusBar {
+                Divider()
+                HStack {
+                    if model.busy { ProgressView().controlSize(.small) }
+                    Text(model.filtering ? "Comparing…" : model.alignment.map { "\($0.differences.count) difference(s)" } ?? "").font(.caption)
+                    MergePaneStatus(column:model.paneStatusColumn,marked:model.paneStatusMarked)
+                    Spacer()
+                    MergeTypingModeControl(overwrite:model.overwriteModes[model.activeBase] == true,enabled:model.canTransfer(toBase:model.activeBase),toggle:{ model.overwriteModes[model.activeBase] = !(model.overwriteModes[model.activeBase] ?? false) })
+                    Text(model.dirty ? "Modified · working file not saved" : model.separateEditorBase != nil || model.editingEnabled && model.editableBase != nil ? "Editing working file" : "Read-only comparison").font(.caption).foregroundStyle(.secondary)
+                }.padding(8)
+            }
+        }
+    }
+    private func comparisonWithEditor(base: Bool) -> some View {
+        GeometryReader { geometry in
+            let height = max(0, geometry.size.height - 7)
+            let fraction = min(0.7, max(0.3, sourceFraction))
+            VStack(spacing: 0) {
+                comparisonSources(previewing: base).frame(height: height * fraction)
+                Divider().frame(height: 7).background(Color(nsColor: .separatorColor).opacity(0.35))
+                    .contentShape(Rectangle())
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { value in
+                        if dividerStart == nil { dividerStart = fraction }
+                        sourceFraction = min(0.7, max(0.3, (dividerStart ?? fraction) + value.translation.height / max(1, height)))
+                    }.onEnded { _ in dividerStart = nil })
+                    .accessibilityElement(children: .ignore).accessibilityLabel("Comparison and editor divider")
+                    .accessibilityAdjustableAction { direction in
+                        sourceFraction = min(0.7, max(0.3, fraction + (direction == .increment ? 0.05 : -0.05)))
+                    }
+                FileComparisonPane(model: model, base: base, separateEditor: true)
+                    .id(base).frame(height: height * (1 - fraction))
+            }
+        }
+    }
+    private func comparisonSources(previewing side: Bool?) -> some View {
+        VStack(spacing: 0) {
             HStack(spacing: 0) {
                 if model.locatorPreferences.visible {
                     MergeLocatorBar(map: model.locatorMap, viewport: model.locatorViewport, highlights: model.locatorHighlights, fishEye: model.locatorPreferences.fishEye,
@@ -2857,9 +2971,9 @@ private struct FileComparisonDialog: View {
                 if !model.singleFileMode && !model.onePaneActive {
                     if curvedInterface {
                         HStack(spacing: 0) {
-                            pane(base: true)
-                            CurvedDiffConnections(editors: model.connectionEditors, blocks: model.alignment?.differences ?? []).frame(width: 52)
-                            pane(base: false)
+                            comparisonSource(base: true, previewing: side)
+                            CurvedDiffConnections(editors: model.comparisonSourceEditors, blocks: model.alignment?.differences ?? []).frame(width: 52)
+                            comparisonSource(base: false, previewing: side)
                         }
                     } else { MergeComparisonSplit(model: model) }
                 } else { pane(base:false) }
@@ -2868,28 +2982,113 @@ private struct FileComparisonDialog: View {
                 Divider()
                 MergeLineDiffBar(model: model).frame(height: MergeLineDiffPreview.lineHeight(model.generalPreferences.nativeFont) * 2)
             }
-            if model.showStatusBar {
-            Divider()
-            HStack {
-                if model.busy { ProgressView().controlSize(.small) }
-                Text(model.filtering ? "Comparing…" : model.alignment.map { "\($0.differences.count) difference(s)" } ?? "").font(.caption)
-                MergePaneStatus(column:model.paneStatusColumn,marked:model.paneStatusMarked)
-                Spacer()
-                MergeTypingModeControl(overwrite:model.overwriteModes[model.activeBase] == true,enabled:model.canTransfer(toBase:model.activeBase),toggle:{ model.overwriteModes[model.activeBase] = !(model.overwriteModes[model.activeBase] ?? false) })
-                Text(model.dirty ? "Modified · working file not saved" : model.editingEnabled && model.editableBase != nil ? "Editing working file" : "Read-only comparison").font(.caption).foregroundStyle(.secondary)
-            }.padding(8)
-            }
         }
+    }
+    @ViewBuilder private func comparisonSource(base: Bool, previewing side: Bool?) -> some View {
+        if side == base {
+            VStack(alignment: .leading, spacing: 5) {
+                let title = model.paneTitle(base: base), header = model.paneHeader(base: base)
+                MergePaneHeader(title: title == header ? header : title + " — " + header, location: model.paneHelp(base: base), modified: model.paneModified(base: base), active: false, kind: base ? .removed : .added, font: model.generalPreferences.nativeFont, enabled: false, preferences: model.comparisonDefaults, activate: { false }, actions: model.paneHeaderActions(base: base))
+                    .frame(maxWidth: .infinity)
+                FileComparisonSourcePreview(model: model, base: base).id(base)
+            }.padding(8).frame(minWidth: 300, maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            FileComparisonPane(model: model, base: base, sourceOnly: side != nil)
+        }
+    }
+}
+
+/// A read-only view of the edited side in the top comparison. The actual
+/// draft and all mutations stay with the native FileComparisonEditor below.
+private struct FileComparisonSourcePreview: NSViewRepresentable {
+    @ObservedObject var model: FileComparisonWindowModel
+    let base: Bool
+
+    final class ScrollView: NSScrollView {
+        weak var model: FileComparisonWindowModel?
+        var base = false
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            if window == nil { model?.unregisterComparisonPreview(self) }
+            else { model?.registerComparisonPreview(self, base: base) }
+        }
+        override func scrollWheel(with event: NSEvent) { model?.scrollComparisonPreview(event, from: self) }
+    }
+
+    final class TextView: NSTextView {
+        let cache = MergeEditorPresentationCache()
+        let folds = MergeFoldTextLayout()
+        let whitespace = MergeWhitespaceRenderer()
+        var missingOffsets: [Int] = []
+        override func draw(_ dirtyRect: NSRect) {
+            super.draw(dirtyRect)
+            whitespace.draw(in: self, dirtyRect: dirtyRect)
+            MergeInlineTicks.draw(in: self, offsets: missingOffsets, dirtyRect: dirtyRect)
+            folds.draw(in: self, dirtyRect: dirtyRect)
+        }
+    }
+
+    func makeNSView(context: Context) -> ScrollView {
+        let view = TextView()
+        view.isEditable = false; view.isRichText = false
+        view.textContainerInset = NSSize(width: 8, height: 8)
+        view.isVerticallyResizable = true; view.isHorizontallyResizable = true
+        view.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+        view.textContainer?.widthTracksTextView = false; view.textContainer?.containerSize = view.maxSize
+        view.setAccessibilityLabel(base ? "Base file" : "Destination file")
+        let scroll = ScrollView()
+        scroll.model = model; scroll.base = base; scroll.documentView = view
+        scroll.contentView.postsBoundsChangedNotifications = true
+        scroll.borderType = .bezelBorder
+        scroll.hasVerticalRuler = true; scroll.rulersVisible = true
+        scroll.verticalRulerView = MergeLineRuler(scrollView: scroll, orientation: .verticalRuler)
+        return scroll
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: ScrollView, context: Context) -> CGSize? {
+        guard let width = proposal.width, let height = proposal.height, width.isFinite, height.isFinite else { return nil }
+        return CGSize(width: max(0, width), height: max(0, height))
+    }
+
+    func updateNSView(_ scroll: ScrollView, context: Context) {
+        guard let view = scroll.documentView as? TextView else { return }
+        let cells = model.displayCells(base: base), peers = model.displayCells(base: !base)
+        let style = MergeEditorPresentationCache.Style(font: model.generalPreferences.nativeFont, tabWidth: model.tabWidth(base: base), inline: model.showInlineDiff && !model.filtering, word: model.inlineWordDiff, maximumInlineLength: model.generalPreferences.maximumInlineLength, palette: model.palette.revision, mode: base ? 0 : 1)
+        let rendered = view.cache.value(text: "", cells: cells, peers: peers, style: style) {
+            .init(text: FileComparisonEditor.attributed(cells, font: style.font, model: model, base: base), missingOffsets: FileComparisonEditor.missingOffsets(cells, model: model, base: base))
+        }
+        view.missingOffsets = rendered.missingOffsets
+        view.backgroundColor = model.palette.color(.normal); scroll.backgroundColor = view.backgroundColor
+        view.whitespace.palette = model.palette; view.whitespace.removal = base
+        view.whitespace.highlightEndings = model.showInlineDiff
+        view.whitespace.update(text: rendered.text.string, cells: cells, otherCells: peers, preferences: model.whitespaceDisplay)
+        model.updateFolding()
+        view.folds.installPresentation(rendered.text, font: style.font, in: view, controller: model.folding)
+        if let ruler = scroll.verticalRulerView as? MergeLineRuler {
+            ruler.showNumbers = model.showLineNumbers
+            ruler.updateRecords(cells, peers: peers)
+            ruler.sourceNumbers = cells.map(\.lineNumber)
+            ruler.updateMetrics(for: view)
+        }
+        model.lineWrapping.update(scroll, key: "Comparison source preview", aligned: true, enabled: model.wrapLines)
+        model.registerComparisonPreview(scroll, base: base)
+        view.needsDisplay = true
+    }
+
+    static func dismantleNSView(_ scroll: ScrollView, coordinator: ()) {
+        scroll.model?.unregisterComparisonPreview(scroll)
+        scroll.model = nil
     }
 }
 struct FileComparisonEditor: NSViewRepresentable {
     @ObservedObject var model: FileComparisonWindowModel
     let cells: [MergeSourceCell]
     let base: Bool
+    var separateEditor = false
     func makeNSView(context: Context) -> NSScrollView {
         context.coordinator.base = base
         let view = FileComparisonTextView(); view.isEditable = false; view.isRichText = false
-        view.model = model; view.baseSide = base
+        view.model = model; view.baseSide = base; view.separateEditor = separateEditor
         view.curvedPresentation=model.comparisonDefaults.bool(forKey:"TurtleGit.Comparison.CurvedInterface")
         view.allowsUndo = true; view.delegate = context.coordinator
         view.isAutomaticQuoteSubstitutionEnabled = false; view.isAutomaticDashSubstitutionEnabled = false
@@ -2900,7 +3099,7 @@ struct FileComparisonEditor: NSViewRepresentable {
         view.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
         view.textContainer?.widthTracksTextView = false; view.textContainer?.containerSize = view.maxSize
         view.usesFindBar = true; view.isIncrementalSearchingEnabled = true
-        view.setAccessibilityLabel(base ? "Base file" : "Destination file")
+        view.setAccessibilityLabel(separateEditor ? String(localized: "Edit file") : base ? "Base file" : "Destination file")
         let scroll = MergePointerScrollView(); scroll.documentView = view; scroll.hasVerticalScroller = true; scroll.hasHorizontalScroller = true
         scroll.borderType = .bezelBorder; scroll.findBarPosition = .belowContent
         scroll.hasVerticalRuler = true; scroll.verticalRulerView = MergeLineRuler(scrollView: scroll, orientation: .verticalRuler)
@@ -2919,7 +3118,8 @@ struct FileComparisonEditor: NSViewRepresentable {
     func updateNSView(_ scroll: NSScrollView, context: Context) {
         guard let view = scroll.documentView as? NSTextView, let presentationCache = (view as? MergeEditorPresentationProviding)?.presentationCache else { return }
         (view as? FileComparisonTextView)?.baseSide = base
-        view.setAccessibilityLabel(base ? "Base file" : "Destination file")
+        (view as? FileComparisonTextView)?.separateEditor = separateEditor
+        view.setAccessibilityLabel(separateEditor ? String(localized: "Edit file") : base ? "Base file" : "Destination file")
         context.coordinator.bind(scroll, base: base)
         let background = model.palette.color(MergeSourceState.normal), foreground = model.palette.foreground(.normal)
         if view.backgroundColor != background { view.backgroundColor = background }
@@ -3360,6 +3560,7 @@ fileprivate final class FileComparisonTextView: MergePaneInputTextView, MergeEdi
     }
     var history: UndoManager?
     var curvedPresentation=false
+    var separateEditor = false
     var nativePresentationEpoch:UUID?
     fileprivate var currentNativeOwner:Bool {model?.ownsNativeEditor(self)==true}
     fileprivate var ownedPresentationReady:Bool {

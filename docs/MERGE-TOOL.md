@@ -22,6 +22,12 @@ for later diff/merge windows. Both interfaces use the same comparison, editing,
 Undo/Redo, source-choice and save operations.
 
 The alternative two-file view connects changed blocks with curved colored bands.
+In **Two-pane view**, choose **Edit file** and then **Edit left file** or
+**Edit right file** to edit a writable file in the lower pane. When editing is
+already enabled for the working file, that pane opens automatically. Drag the
+horizontal divider to resize it. The position is remembered. **Edit file → Hide editor** returns to the
+two source panes and keeps any unsaved changes. Save, Undo and Redo use the
+same draft and history as the Classic view.
 Three-way merge follows the four-pane P4Merge arrangement: **Theirs / Base /
 Yours** above an editable **Merge result**. Purple identifies Theirs, yellow the
 common Base, and green Yours. The source panes show their original lines, so

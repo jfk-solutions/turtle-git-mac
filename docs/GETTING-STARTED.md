@@ -443,6 +443,10 @@ For two-file comparisons, choose **Classic** or **P4Merge-style** from the compa
 dropdown at the upper right. The selected layout is remembered; changing it does
 not save either file.
 
+In **P4Merge-style** with **Two-pane view** enabled, open **Edit file** and
+choose a writable side. Both comparison panes stay above the editor. **Hide
+editor** closes the lower pane and keeps the unsaved draft.
+
 Repository file comparisons use the selected file's actual base and working
 contents. Added files have an empty base; deleted files have an empty destination.
 A file removed only from the index still shows its working contents when it
@@ -454,8 +458,6 @@ index's revision, even when its child checkout has advanced. See
 [Submodules and worktrees](DIALOG-GUIDE.md#submodules-and-worktrees).
 
 ![Two-file comparison in light mode with the compact Classic selector](site/assets/mac-compare-compact-light-classic-2026-10-25.png)
-
-![Two-file comparison in dark mode with the compact P4Merge-style selector](site/assets/mac-compare-compact-dark-p4merge-2026-10-25.png)
 
 Three-file results start unnamed. **Save** asks for a destination; later Save
 uses that file. **Save As…** chooses another destination, and Cancel keeps the
