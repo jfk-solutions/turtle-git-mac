@@ -107,7 +107,8 @@ import TurtleGitCore
         receiver.menuNeedsUpdate(menu)
         let displayedDates = receiver.selectedRows.map { row in
             let index = receiver.rows.firstIndex { $0.path == row.path }!
-            return (receiver.tableView(receiver.table, viewFor: dateColumn, row: index) as! NSTextField).stringValue
+            let view=receiver.tableView(receiver.table,viewFor:dateColumn,row:index)
+            return ((view as? NSTableCellView)?.textField ?? (view as! NSTextField)).stringValue
         }
         precondition(currentColumnItem.title == "Column 'Modification date'" && receiver.clipboardText("column") == displayedDates.joined(separator: "\n") + "\n")
         dateColumn.isHidden = true
@@ -516,7 +517,8 @@ import TurtleGitCore
         precondition(revertTable.rows.first?.kind == .command && revertTable.rows.last?.kind == .finished)
         for row in revertFileRows {
             let action = revertTable.tableView(revertTable.table, viewFor: revertTable.table.tableColumns[0], row: row) as! NSTableCellView
-            let path = revertTable.tableView(revertTable.table, viewFor: revertTable.table.tableColumns[1], row: row) as! NSTextField
+            let pathView=revertTable.tableView(revertTable.table,viewFor:revertTable.table.tableColumns[1],row:row)
+            let path=(pathView as? NSTableCellView)?.textField ?? (pathView as! NSTextField)
             precondition(action.imageView?.image != nil && !action.textField!.stringValue.isEmpty && path.stringValue == revertAdded)
             precondition(path.toolTip == revertAdded + "\nCompleted")
             for name in [NSAppearance.Name.aqua, .darkAqua] {

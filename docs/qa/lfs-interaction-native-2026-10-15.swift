@@ -67,6 +67,11 @@ import TurtleGitCore
         ProgressActionLog.install(store:log,preferences:preferences)
         let owner=LFSLocksWindowController(repository:repository,access:nil,defaults:preferences),model=owner.model
         defer { owner.close() }
+        // Keep automatic sheet presentation off the owner desktop; explicit
+        // compositor captures retain their deliberate visible placement.
+        if ProcessInfo.processInfo.environment["TURTLEGIT_LFS_INTERACTION_CAPTURE"] == nil {
+            owner.window!.setFrameOrigin(NSPoint(x:-24000,y:-24000))
+        }
         owner.window!.alphaValue=0;owner.window!.orderFront(nil)
         var copied:[String]=[];model.publishClipboard={copied.append($0)}
         await model.refresh();try require(model.locks.count==2 && model.hasLFS,"Real simulated lock query")
@@ -146,7 +151,8 @@ import TurtleGitCore
         _ = table.performKeyEquivalent(with:selectAll);try require(table.selectedRowIndexes.count == model.notifications.count,"Command-A did not select notifications")
         let pathColumn = table.tableColumns[1]
         table.delegate?.tableView?(table,didClick:pathColumn);table.delegate?.tableView?(table,didClick:pathColumn)
-        let displayedPath = (table.delegate?.tableView?(table,viewFor:pathColumn,row:1) as? NSTextField)?.stringValue
+        let pathView=table.delegate?.tableView?(table,viewFor:pathColumn,row:1)
+        let displayedPath=((pathView as? NSTableCellView)?.textField ?? (pathView as? NSTextField))?.stringValue
         try require(displayedPath == paths[1] && table.selectedRowIndexes.count == model.notifications.count, "Header descending sort or selected identity")
         await model.progressCommand(.log,target:targetBeforeSort)
         try require(commands.last!.1 == paths[0],"Sorting retargeted old file action")

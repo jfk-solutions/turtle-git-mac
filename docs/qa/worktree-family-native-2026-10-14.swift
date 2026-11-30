@@ -432,7 +432,8 @@ struct WorktreeTestScopes: RepositoryBookmarkProvider {
         model.busy = false; restored.update()
         let pathCell = restored.tableView(restoredTable, viewFor: restoredTable.tableColumns.first(where: { $0.identifier.rawValue == "path" }), row: 0) as! NSTableCellView
         precondition(pathCell.imageView?.image != nil && pathCell.textField?.stringValue == model.rows[0].path.path)
-        let reasonCell = restored.tableView(restoredTable, viewFor: restoredTable.tableColumns.first(where: { $0.identifier.rawValue == "reason" }), row: 0) as! NSTextField
+        let reasonView=restored.tableView(restoredTable,viewFor:restoredTable.tableColumns.first(where:{$0.identifier.rawValue == "reason"}),row:0)
+        let reasonCell=(reasonView as? NSTableCellView)?.textField ?? (reasonView as! NSTextField)
         precondition(reasonCell.alignment == .right && reasonCell.stringValue.isEmpty)
         let fit = restored.fittedWidth(restoredTable.tableColumns[0], includeHeader: false)
         precondition(fit > 24 && restored.fittedWidth(restoredTable.tableColumns[0], includeHeader: true) >= fit)

@@ -54,7 +54,8 @@ import TurtleGitCore
         func headings()throws->[NSTextField] {
             let rows=model.fileTableRows
             return try rows.indices.filter{rows[$0].header != nil}.map{row in
-                guard let field=table.delegate?.tableView?(table,viewFor:nil,row:row) as? NSTextField else{throw Failure(description:"Native parent header view missing")}
+                guard let view=table.delegate?.tableView?(table,viewFor:nil,row:row),
+                      let field=(view as? NSTableCellView)?.textField ?? (view as? NSTextField) else{throw Failure(description:"Native parent header view missing")}
                 try require(field.stringValue==rows[row].header && table.delegate?.tableView?(table,shouldSelectRow:row)==false,"Parent caption/selection identity differs")
                 return field
             }

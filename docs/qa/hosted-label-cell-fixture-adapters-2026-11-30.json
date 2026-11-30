@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-30",
+  "production_source_commit": "ab2a333c84d90fad20cdc6ae30e4eba285aa29d4",
+  "change_scope": "Seven field lookups across six native fixtures now retrieve the original NSTextField from its native report cell; all behavioral assertions, operations and deadlines retained. Automatic LFS parent/sheets are offscreen unless explicit compositor captures are requested.",
+  "fixture_inputs": {
+    "docs/qa/add-dialog-native-2026-10-13.swift": "5940990d98d1b80660ef6d86adc69f88943ed342c038a4876d3db8eed11af0c3",
+    "docs/qa/add-resolve-progress-native-2026-10-19.swift": "74a7e2de7354c439c5865b9f174c74ffe466e709fa7c1b38b61fcc7b3f660875",
+    "docs/qa/lfs-interaction-native-2026-10-15.swift": "ac9246bf9d274f9b253ed1e9a81edbc0f8006caaa9978d97313f00012759d72a",
+    "docs/qa/log-changed-files-native-2026-10-14.swift": "f775e51750ba47026188455b1ac30b06fad25d6066ff42b7e55967c47f2680eb",
+    "docs/qa/log-file-context-native-2026-11-22.swift": "47472c805abb812da5fe08fea7f586b42b25d9286c19e7b8339a0a0cfd0210c9",
+    "docs/qa/worktree-family-native-2026-10-14.swift": "e8aa1f9b87f94668483932e09d5369e0c122b4057ed53a7636944c0188a09fcc"
+  },
+  "production_source_unchanged": {
+    "tracked_product_files_equal_frozen_commit_and_existing_debug_cache": 1025,
+    "debug_app_rebuilt": false,
+    "core_tests_repeated": false
+  },
+  "local_checkpoint": {
+    "path": "build/qa/native-label-cell-fixtures-checkpoint-2026-11-30.json",
+    "sha256": "669e4b0252851a0c1c1150ca3f8efd67128d5639fdcdef748435ee891f169889",
+    "git": "/usr/bin/git",
+    "passed": true,
+    "cases": [
+      "add-dialog",
+      "log-changed-files",
+      "worktree-family",
+      "lfs-interaction",
+      "inline-progress:add-resolve",
+      "history-file-context:log-context"
+    ],
+    "drivers": [
+      {
+        "name": "reference",
+        "returncode": 0,
+        "elapsed_seconds": 48.39340545900001,
+        "log_sha256": "4a050e7244244f4ec5a22798695249ce5440e4ebc9793dfeeb05a31dae085f24",
+        "all_logged_owned_processes_absent": true
+      },
+      {
+        "name": "lfs",
+        "returncode": 0,
+        "elapsed_seconds": 5.757393207999996,
+        "log_sha256": "6253121f58f81b33f61d9975210ca2adec32fdf9f9132e52f93f7fe24dffb243",
+        "all_logged_owned_processes_absent": true
+      },
+      {
+        "name": "progress",
+        "returncode": 0,
+        "elapsed_seconds": 21.206036999999995,
+        "log_sha256": "6eb1c3a4e8b0d810888e58cfa5501e9bed5089129a259eb87ee0b0919c7e9c89",
+        "all_logged_owned_processes_absent": true
+      },
+      {
+        "name": "log-context",
+        "returncode": 0,
+        "elapsed_seconds": 18.70910033300001,
+        "log_sha256": "9f6463c7d59c67cf078f4a44682a48d72862db2c816f9e1d06ae459316908c5a",
+        "all_logged_owned_processes_absent": true
+      }
+    ]
+  },
+  "candidate64": {
+    "production_source_commit": "ab2a333c84d90fad20cdc6ae30e4eba285aa29d4",
+    "source_input_sha256": "d8309ba4217414a79164445e388f87d0bfbd23d8ef09b51a3c503c73f2ccd750",
+    "signed_build_exit_code": 0,
+    "signed_build_seconds": 714.88,
+    "static_receipt_sha256": "0d5029b872a11b7f6ddd3f89ac4111661c907fbc723ed385f3f3a8d16ef41f7f",
+    "fresh_signed_scope": "one packaged public-Core local-tools phase; no physical shipping GUI/Finder execution",
+    "archive_sha256": "4d7d44e13f6f0733cc466f1fcb81af6016909a13707dc53f9a32edf67ada8b3f",
+    "source_archive_sha256": "bb02523f55e4903bf37f5c44913aa86a3d26c6acf04def0e5d91de023cb97772",
+    "installed": "build64 installed; not reopened",
+    "owner_main_quit": false,
+    "prior_owner_main_observed_closed": true,
+    "rollback": "verified build60 preserved",
+    "owner_acceptance": "pending"
+  },
+  "hosted_scope": {
+    "superseded_run": 46424159081,
+    "cancellation_requested": true,
+    "reason": "The current native cells contradict seven old bare-text-field fixture casts; no whole-source pass claimed. New fixture-source CI required.",
+    "known_failed_steps_before_cancellation": [
+      {
+        "job_id": 141867686552,
+        "step": 110
+      },
+      {
+        "job_id": 141867686552,
+        "step": 113
+      }
+    ],
+    "diagnostic_cause": {
+      "artifact_id": 15383118245,
+      "artifact_zip_sha256": "c35c929282122f32f73a2eb9592ba99a790f1d69cca6184313a5feca995925bf",
+      "diagnosis": "build/qa/ci-ab2a333c-commit-early-diagnosis-2026-11-30.json",
+      "diagnosis_sha256": "3c8b43de15f4ac83eb8e6f3ea9d1d45666fd9f31699fd58d480544ecc7a8b4c6",
+      "step110": {
+        "git": "system",
+        "error": "Add native source Action cell missing",
+        "mapping": "add-resolve-progress-native-2026-10-19.swift former line101; original bare-field guard rejects new cell wrapper",
+        "receiver_reaped": 53990,
+        "bundled_case": "not reached"
+      },
+      "step113": {
+        "git": "system",
+        "error": "Header descending sort or selected identity",
+        "mapping": "lfs-interaction-native-2026-10-15.swift former line149; original bare-field cast returns nil for displayedPath",
+        "receiver_reaped": 55251,
+        "bundled_cases": "not reached"
+      },
+      "limit": "The artifact proves the diagnostics and stale view assumptions; no independent product sort/selection defect inferred."
+    },
+    "pages_run": 46424158720,
+    "pages_build_and_deploy": "success",
+    "cancellation_confirmed": "All eight validation jobs cancelled; SVN producer succeeded and aggregate failed."
+  },
+  "limits": [
+    "Local system-Git UI-fixture coverage only, not all engines or full hosted CI.",
+    "Candidate64 compiled product is unchanged by the fixture adapters; no new binary equivalence claim.",
+    "No complete upstream dialog-parity or physical candidate64 Finder acceptance claim.",
+    "No public binary publication, notarization or App Store submission."
+  ]
+}

@@ -383,3 +383,34 @@ remain separate from these scoped local passes. Candidate 63 remains immutable
 at `48d15521`, held and not installed; candidate 64 has not been built. Installed
 owner build 60 remains untouched. Nothing was published, notarized or submitted
 to the Store.
+
+
+## Native report-cell fixture follow-up, 30 November
+
+Seven native fixture lookups across six cases now obtain the original text field
+from its report cell. The existing text, tooltip, font, accessibility, grouping,
+sort, selection and operation assertions remain unchanged. Automatic LFS windows
+and their sheets are offscreen; explicit compositor captures retain their normal
+placement. This is a fixture adaptation, with no production-code change.
+
+One grouped system-Git checkpoint passed all six affected cases: Add, changed-file
+Log, Worktree, LFS interaction, Add/Resolve progress and Log file context. Every
+logged owned process was absent afterward. The previously built Debug product
+was reused; neither the app build nor Core checks were repeated. The exact
+fixture inputs, durations and limits are in [the follow-up receipt](qa/hosted-label-cell-fixture-adapters-2026-11-30.json).
+
+Candidate **64** was separately built once from `ab2a333c` with Apple Development
+signing, passed its static audit and one signed local-tools phase, and was
+packaged with matching source, notices and checksums. It is installed with a
+verified build60 rollback. The owner app was already closed: no user session was
+quit, and the app was not reopened. Owner acceptance remains pending.
+
+Run `46424159081` was cancelled after the stale fixture lookups were identified.
+Its early artifact `15383118245` confirms step110's “Add native source Action cell
+missing” and step113's “Header descending sort or selected identity”. Both occurred
+with system Git; the corresponding bundled cases were not reached. The repaired
+field access supplies the original labels to these unchanged assertions. All eight
+validation jobs were cancelled, while SVN succeeded and the aggregate failed.
+The new fixture-source run remains the complete hosted-CI acceptance gate. Candidate64 production sources and the corresponding Debug sources match
+the frozen `ab2a333c` product inputs exactly; fixture changes do not establish
+physical Finder acceptance, complete dialog parity or shipping-binary equivalence.

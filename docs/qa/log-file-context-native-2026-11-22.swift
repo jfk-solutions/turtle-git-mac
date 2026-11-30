@@ -168,7 +168,8 @@ import TurtleGitCore
             try require(!table.floatsGroupRows && headerRows.count==2,"Parent groups became sticky or disappeared")
             for row in headerRows {
                 try require(table.delegate?.tableView?(table,isGroupRow:row)==true && table.delegate?.tableView?(table,shouldSelectRow:row)==false,"Parent header became a selectable file")
-                let cell=try unwrap(table.delegate?.tableView?(table,viewFor:nil,row:row) as? NSTextField,"Spanning native group cell missing")
+                let view=table.delegate?.tableView?(table,viewFor:nil,row:row)
+                let cell=try unwrap((view as? NSTableCellView)?.textField ?? (view as? NSTextField),"Spanning native group cell missing")
                 try require(cell.stringValue==rows[row].header && cell.accessibilityRole() == .group,"Native parent header lost text/AX group semantics")
             }
             table.sortDescriptors=[NSSortDescriptor(key:StatusListColumn.path.rawValue,ascending:false)]

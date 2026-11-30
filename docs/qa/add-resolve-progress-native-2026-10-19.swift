@@ -98,7 +98,9 @@ private struct FileProgressScopes:RepositoryBookmarkProvider {
             try await wait {table.numberOfRows==model.progress.rows.count}
             try require(table.tableColumns.map(\.title)==["Action","Path"],"Actual Add table lost source columns")
             try await capture(add,"add-completed")
-            guard let row=model.progress.rows.firstIndex(where:{$0.kind == .file}),let action=table.delegate?.tableView?(table,viewFor:table.tableColumns[0],row:row) as? NSTextField else {throw Failure(description:"Add native source Action cell missing")}
+            guard let row=model.progress.rows.firstIndex(where:{$0.kind == .file}),
+                  let view=table.delegate?.tableView?(table,viewFor:table.tableColumns[0],row:row),
+                  let action=(view as? NSTableCellView)?.textField ?? (view as? NSTextField) else {throw Failure(description:"Add native source Action cell missing")}
             try require(action.stringValue=="Added" && action.toolTip==path,"Actual Add notification row lost action/path")
             var privateColorMatches=true
             for appearance in [NSAppearance.Name.aqua,.darkAqua] {
