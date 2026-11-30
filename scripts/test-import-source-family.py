@@ -18,7 +18,9 @@ with tempfile.TemporaryDirectory(prefix='tg-import-source-') as temporary:
  }catch{await ImportSourceVerification.cleanup();fputs("FAIL Import source family: \\(error)\\n",stderr);exit(1)}}
 }
 ''')
-    receiver=build_receiver(root,sources+[main],folder)
+    # Keep the large workflow fixture out of the same Swift frontend job as
+    # the source form and its helpers on the hosted Intel runner.
+    receiver=build_receiver(root,sources+[main],folder,fixture_mode='per-file',fixture_compile_timeout=600)
     env=os.environ.copy();env.update(DYLD_FRAMEWORK_PATH=str(root/'build/Build/Products/Debug'),GIT_CONFIG_GLOBAL=os.devnull,GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_COUNT='0')
     for key in ['TURTLEGIT_IMPORT_LIFECYCLE_ONLY','TURTLEGIT_OUTPUT_OWNERSHIP_ONLY','TURTLEGIT_IMPORT_SOURCE_CAPTURE']:env.pop(key,None)
     for case in args.only or ['source','workflow']:
