@@ -1,0 +1,348 @@
+{
+  "kind": "ManualPrimaryCaptureRefresh",
+  "validation_date": "2026-11-30",
+  "status": "Root visually accepted all ten native PNGs; copied original bytes, updated four documentation references and regenerated Help; grouped Help/site/documentation checks passed.",
+  "scope": "Five source-affected primary scenes, each in light and dark: Classic Commit, Git Gui staging, Log, Resolve and Sync conflicts. Original Sync-history images and all Compare/Unified Diff/Blame assets/references remain unchanged.",
+  "frozen_product_source": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b",
+  "candidate65_input_sha256": "33d1a81fbf82ef4c3b8fd632f5a5fa5f2efb55b260f8c50774fd8501b9030d4d",
+  "capture_checkout_state": {
+    "base_head": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+    "tracked_dirty": true,
+    "tracked_porcelain_sha256": "b8ab801291b311e223f12c23a1cfff5a3083e1cf60596dee37246885ed7796bc",
+    "limit": "The reusable Debug checkout has an older HEAD and dirty source state; it is NOT relabelled a clean source06 checkout. The separate binding verifies the reviewed product bytes/modes; no whole-V3 equality is claimed."
+  },
+  "product_source_binding": {
+    "source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b",
+    "product_count": 1025,
+    "git_records_sha256": "d539cb0768628f6597f7fc345ba4be42432d0889b1d775bfbf73ed65a7b15fef",
+    "source_checkout": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac",
+    "debug_checkout": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac",
+    "all_reviewed_product_bytes_modes_match": true,
+    "whole_v3_equality_claimed": false
+  },
+  "app_object_fingerprint": {
+    "sha256": "33ecc8bfef07034e13510074382883babf618c633e4ed4c5ee28462a10a3b15c",
+    "architecture": "arm64",
+    "object_count": 244,
+    "algorithm": "SHA256 of sorted relative object paths, NUL separators and complete object bytes"
+  },
+  "app_link_fingerprint": "07da924de43ae8b4d03e51c43f59ad4ac95618e9ba159525932a5859fdf63105",
+  "imported_core_sha256": "3c3cb4ec24685b38affe092a275735afe78ec35be886d0e7df421ec5dbc5afc3",
+  "source_fixture": {
+    "path": "docs/qa/manual-primary-captures-2026-11-23.swift",
+    "sha256": "86ae3b9741ef89f65566816b92ce3da78bde56814d72f5699f0e6bebf15cb25e"
+  },
+  "capture_driver": {
+    "path": "scripts/capture-manual-primary-2026-11-23.py",
+    "sha256": "ceb82bde77cdeddf0ece57fd72989543cc26beeadc4c74c84db15c42d78ff762"
+  },
+  "receiver_sha256": "2203d33a36db397a35f03a2b0d78971a530f43f177b2211bbb0599c687a1d055",
+  "raw_capture_manifest": {
+    "path": "build/qa/doc-asset-refresh-staged-resume1-2026-11-30/capture-manifest.json",
+    "sha256": "d8ceea874b6b719dabe5bbb698d411f2297eb447058b23db5f187e2337a53ae2"
+  },
+  "raw_stage_receipt": {
+    "path": "build/qa/doc-asset-refresh-staged-resume1-2026-11-30/refresh-receipt.json",
+    "sha256": "365c4845a600b46142af0e827db25edc293244cad9b5a759b61c6f9bbf896895"
+  },
+  "capture_mechanism": "ScreenCaptureKit currentProcess, exact known owned window ID; one briefly alpha-one screen-contained native window at a time, without app activation or makeKey. Preparation stays alpha-zero/offscreen. No compositing, pixel editing or screenshot postprocessing.",
+  "display_admission": "Fresh NSScreen.screens.first primary display ID; actual owned SCWindow rectangle must be contained by the matching available SCDisplay before the one image call. A bounded metadata-only settling loop records Cocoa/compositor frames; no image retries or other-process window access.",
+  "preflight": {
+    "screen_capture_preflight": true,
+    "capture_scope": "currentProcess known owned window only; no global content or TCC request",
+    "existing_session": true,
+    "lock_flag_present": false,
+    "locked": false,
+    "permission_requested": false
+  },
+  "repository": "Private offline Harbor demo plus separate paused merge; staged/unstaged/deleted/unversioned files, changelists and real local outgoing references; synthetic author, issue catalog/ID and draft",
+  "preferences": "Private suite removed; private CFFIXED_USER_HOME/TMPDIR/XDG and explicit global Git config; no user pasteboard or Keychain",
+  "network": false,
+  "preservation": {
+    "post_capture_git_oracle_passed": true,
+    "evidence": "After all ten frames: CAPTURE baseline HEAD/index tree/raw index/config/working status preserved; no Commit/stage/apply/save actions.",
+    "stdout_sha256": "29bfcf7652889c570287a569bb6276811250c3056e8ccf062bd918946e0831c6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "user_repositories_pasteboard_keychain_registration_untouched": true
+  },
+  "cleanup": {
+    "owned_receiver_pids": [
+      4331
+    ],
+    "owned_receiver_reaped_independently": true,
+    "remaining_owned_pids": [],
+    "known_controllers_retired_once": 10,
+    "all_actual_workers_drained": true,
+    "no_visible_windows_or_sheets": true,
+    "evidence": "CLEANUP 10 known primary owners retired once; no visible windows/sheets; actual workers drained.",
+    "window_ids": [
+      34139,
+      34141,
+      34142,
+      34143,
+      34144,
+      34145,
+      34146,
+      34147,
+      34148,
+      34149
+    ]
+  },
+  "visual_review": {
+    "reviewer": "Root task",
+    "accepted_images": 10,
+    "result": "All five light and five dark images viewed and accepted: centered original status glyphs and text; expected Classic/staging patch, Log merge/file groups and Resolve/Sync paths; no clipping or placeholder content.",
+    "owner_acceptance_claimed": false,
+    "signed_candidate_ui_execution_claimed": false
+  },
+  "prior_failed_attempt": {
+    "stage": "build/qa/doc-asset-refresh-staged-2026-11-30",
+    "receipt_sha256": "5f4bc8a1316852f4194b111c22c21a3f0cbfa947068c6dc3d5d72a41282f506d",
+    "driver_log_sha256": "20d54c15c895c74eb6065be61d5fe37439dbbf7ef664a53e3bebf480b19f013f",
+    "owned_system_log": "build/qa/doc-asset-refresh-staged-2026-11-30/owned-84259-screen-capture-system-log.txt",
+    "owned_system_log_sha256": "5d9fa866ac7ed9590e7bb41ed8bf60765fd02db786e091beb98ea573130a08e4",
+    "failure": "First dark Classic capture failed SC3811. Owned SCWindow34106 had bounds[-2902,96,1160,872] outside the available primary display[0,0,1728,1117]; SCContentFilter logged failed display lookup.",
+    "preserved_partial_pngs": 5,
+    "partial_pngs_accepted_for_publication": false,
+    "whole_post_capture_git_oracle": "Unreached in failed attempt.",
+    "cleanup": "All six known owners drained; receiver84259 reaped; published files unchanged.",
+    "cause_limit": "Display lookup failure is established; why the earlier compositor bounds were negative despite the AppKit containment guard remains unproven. No TCC/lock cause is claimed."
+  },
+  "assets": [
+    {
+      "path": "docs/site/assets/mac-commit-classic-light-2026-11-30.png",
+      "width": 2320,
+      "height": 1744,
+      "bytes": 468129,
+      "sha256": "be00d822b0c59cc02bebd14f2e3254d4bcec73e1167d63cd5141132cc50ad3c1",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-commit-classic-dark-2026-11-30.png",
+      "width": 2320,
+      "height": 1744,
+      "bytes": 448761,
+      "sha256": "1620b4f9634a07184a04bbe0f962e77b5f785539e3bba8688d03c3327dc4d3f4",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-commit-staging-light-2026-11-30.png",
+      "width": 2320,
+      "height": 1744,
+      "bytes": 486728,
+      "sha256": "fb5679d21c92f2c233428ea71e6065956c4a5a8e9d132e4327aadda58180ffcc",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-commit-staging-dark-2026-11-30.png",
+      "width": 2320,
+      "height": 1744,
+      "bytes": 467025,
+      "sha256": "b43f3d918443ac768f58efcf59c69a4f691cece09aa466b4bb344e4ae08cd0b4",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-log-light-2026-11-30.png",
+      "width": 2240,
+      "height": 1644,
+      "bytes": 395555,
+      "sha256": "4366f080b513faab8efd173e441d0d0ea65ec01df6642253e67bbb5ee8c2154f",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-log-dark-2026-11-30.png",
+      "width": 2240,
+      "height": 1644,
+      "bytes": 408786,
+      "sha256": "75ec5ff9ee94dd3071c8a77c79850bb49ead601a2c562c078173c4d415a41a33",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-resolve-light-2026-11-30.png",
+      "width": 1800,
+      "height": 1084,
+      "bytes": 302377,
+      "sha256": "5880183e200176ca2309cafb05a277cf2fbe08ea3b3144a19d76d6037a7c2598",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-resolve-dark-2026-11-30.png",
+      "width": 1800,
+      "height": 1084,
+      "bytes": 220330,
+      "sha256": "2b87fd707368aa78922ba9a986edd021d88fec84a80355de06d5b52508a11a9e",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-sync-conflicts-light-2026-11-30.png",
+      "width": 2100,
+      "height": 1384,
+      "bytes": 395126,
+      "sha256": "9223c1dc10ac5b6e947cbe6c67fb7820bf9e603527454a274b3150ea72d4c37d",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    },
+    {
+      "path": "docs/site/assets/mac-sync-conflicts-dark-2026-11-30.png",
+      "width": 2100,
+      "height": 1384,
+      "bytes": 327630,
+      "sha256": "75aa63fa3eb021ec68566b8f3053accf495605549f401fcf1739d67cc3295470",
+      "capture_source_commit": "12fb532d6f41d8844aaf34e24982a4c8a7187567",
+      "capture_product_source_commit": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b"
+    }
+  ],
+  "retained_sync_history_assets": [
+    {
+      "path": "docs/site/assets/mac-sync-history-light-2026-11-23.png",
+      "width": 2100,
+      "height": 1384,
+      "sha256": "76a50f268355b676d32f0d43abe2329830252d3fed81e20b1c54d19e03824f7c",
+      "capture_source_commit": "c8c89189378e9bed20d284b50878543cc2d27674",
+      "retained_from_prior_attempt": "build/qa/manual-primary-captures-2026-11-23/prior-attempt-20261123T022607568447Z/receipt.json"
+    },
+    {
+      "path": "docs/site/assets/mac-sync-history-dark-2026-11-23.png",
+      "width": 2100,
+      "height": 1384,
+      "sha256": "e665caf9e6beab0a5fed6f17c68ec4f6af34e2f975bf97ac52e1c6731144c533",
+      "capture_source_commit": "c8c89189378e9bed20d284b50878543cc2d27674",
+      "retained_from_prior_attempt": "build/qa/manual-primary-captures-2026-11-23/prior-attempt-20261123T022607568447Z/receipt.json"
+    }
+  ],
+  "original_nov23_receipt_sha256": "42ede7bc15afb1df6e64c5dc2699166d04df4b62e39e785c23e72c277af7b6d5",
+  "original_nov23_assets_unchanged": true,
+  "documentation_replacements": {
+    "README.md": {
+      "mac-log-light-2026-11-23.png": 1
+    },
+    "docs/GETTING-STARTED.md": {
+      "mac-commit-classic-dark-2026-11-23.png": 1,
+      "mac-commit-classic-light-2026-11-23.png": 1,
+      "mac-commit-staging-dark-2026-11-23.png": 1,
+      "mac-commit-staging-light-2026-11-23.png": 1,
+      "mac-log-dark-2026-11-23.png": 1,
+      "mac-log-light-2026-11-23.png": 1,
+      "mac-resolve-dark-2026-11-23.png": 1,
+      "mac-resolve-light-2026-11-23.png": 1,
+      "mac-sync-conflicts-dark-2026-11-23.png": 1,
+      "mac-sync-conflicts-light-2026-11-23.png": 1
+    },
+    "docs/DIALOG-GUIDE.md": {
+      "mac-commit-classic-dark-2026-11-23.png": 1,
+      "mac-commit-classic-light-2026-11-23.png": 1,
+      "mac-commit-staging-dark-2026-11-23.png": 1,
+      "mac-commit-staging-light-2026-11-23.png": 1,
+      "mac-log-dark-2026-11-23.png": 1,
+      "mac-log-light-2026-11-23.png": 1,
+      "mac-resolve-dark-2026-11-23.png": 1,
+      "mac-resolve-light-2026-11-23.png": 1,
+      "mac-sync-conflicts-dark-2026-11-23.png": 1,
+      "mac-sync-conflicts-light-2026-11-23.png": 1
+    },
+    "docs/site/index.html": {
+      "mac-commit-classic-dark-2026-11-23.png": 2,
+      "mac-commit-classic-light-2026-11-23.png": 2,
+      "mac-commit-staging-dark-2026-11-23.png": 2,
+      "mac-commit-staging-light-2026-11-23.png": 2,
+      "mac-log-dark-2026-11-23.png": 2,
+      "mac-log-light-2026-11-23.png": 2,
+      "mac-resolve-dark-2026-11-23.png": 2,
+      "mac-resolve-light-2026-11-23.png": 2,
+      "mac-sync-conflicts-dark-2026-11-23.png": 2,
+      "mac-sync-conflicts-light-2026-11-23.png": 2
+    }
+  },
+  "limits": [
+    "No new app/Core/runtime build or functional regression cohort run for this image refresh.",
+    "The installed and packaged build65 source/Help remain frozen and unchanged; newly generated documentation Help is a later source artifact.",
+    "No full hosted CI, physical Finder, signed UI, owner acceptance or all-dialog parity inferred.",
+    "Current code CI22 remains separate. Capture/local documentation checks do not establish a hosted result or public binary release; any later source/site publication is recorded separately.",
+    "All original stage files and November23 assets/records remain preserved."
+  ],
+  "documentation_checkpoint": {
+    "path": "build/qa/native-doc-assets-checkpoint-2026-11-30.json",
+    "sha256": "4fb402f8db9be4abfc9ca281b2e6d2c8a8c0c7bcbad5b28d2844786ba873649f",
+    "checks": [
+      {
+        "name": "help",
+        "argv": [
+          "/Users/jkuehner/Desktop/git/jfk-solutions/tortoise-git-mac/build/site-venv/bin/python",
+          "scripts/build-help.py",
+          "--check"
+        ],
+        "log": "build/qa/native-doc-assets-help-2026-11-30.log",
+        "pid": 24838,
+        "returncode": 0,
+        "elapsed_seconds": 3.550752834,
+        "log_sha256": "e4a5fdf4879ed2a21632ee123a3c5a312b91cff990a5f82df2ca7e50a5f7531a"
+      },
+      {
+        "name": "site-build",
+        "argv": [
+          "/Users/jkuehner/Desktop/git/jfk-solutions/tortoise-git-mac/build/site-venv/bin/python",
+          "scripts/build-site.py"
+        ],
+        "log": "build/qa/native-doc-assets-site-build-2026-11-30.log",
+        "pid": 24948,
+        "returncode": 0,
+        "elapsed_seconds": 14.443653542,
+        "log_sha256": "abb6669920bb65f3f8e7c7bf1ffce77ccaf9edfb81a6f478bcdc726ab5fec22d"
+      },
+      {
+        "name": "site-docs",
+        "argv": [
+          "/Users/jkuehner/Desktop/git/jfk-solutions/tortoise-git-mac/build/site-venv/bin/python",
+          "scripts/test-site-docs.py"
+        ],
+        "log": "build/qa/native-doc-assets-site-docs-2026-11-30.log",
+        "pid": 25290,
+        "returncode": 0,
+        "elapsed_seconds": 8.990342458,
+        "log_sha256": "d30926f5c7d951d0f1cd52fcdaf4a8a0bd2cc3b96de0664f6ea7e1ae4ac86e7e"
+      },
+      {
+        "name": "dialog-ledger",
+        "argv": [
+          "python3",
+          "scripts/reconcile-dialog-coverage.py"
+        ],
+        "log": "build/qa/native-doc-assets-dialog-ledger-2026-11-30.log",
+        "pid": 25470,
+        "returncode": 0,
+        "elapsed_seconds": 5.149052750000003,
+        "log_sha256": "970778b64ce5a6df4c89c93ed85018cb3966a7540fa067f5844d08f2815e2538"
+      },
+      {
+        "name": "diff",
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "log": "build/qa/native-doc-assets-diff-2026-11-30.log",
+        "pid": 25544,
+        "returncode": 0,
+        "elapsed_seconds": 0.31343025000000324,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "passed": true,
+    "help_generation": {
+      "documents": 64,
+      "topics": 53,
+      "files": 104,
+      "bytes": 11062156
+    },
+    "installed65_help_updated": false,
+    "source_help_is_for_next_package": true
+  }
+}

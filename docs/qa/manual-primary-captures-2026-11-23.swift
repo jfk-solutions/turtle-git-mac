@@ -29,7 +29,11 @@ import TurtleGitCore
     }
     @MainActor static func png(_ window:NSWindow,_ file:URL)async throws {
         guard #available(macOS 14.4,*)else{throw Failure(description:"ScreenCaptureKit compositor capture unavailable")}
-        guard let screen=NSScreen.main ?? NSScreen.screens.first else{throw Failure(description:"Visible visual-capture screen unavailable")}
+        // NSScreen.main follows focus; the first screen is the primary display.
+        // Match the compositor display by its actual display ID, not focus.
+        guard let screen=NSScreen.screens.first,
+              let displayNumber=screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else{throw Failure(description:"Primary visual-capture screen unavailable")}
+        let primaryID=displayNumber.uint32Value
         window.alphaValue=0;window.contentView?.layoutSubtreeIfNeeded()
         let area=screen.visibleFrame,size=window.frame.size
         guard size.width<=area.width,size.height<=area.height else{throw Failure(description:"Native capture frame does not fit the deliberate visual-acceptance screen")}
@@ -40,8 +44,25 @@ import TurtleGitCore
         window.contentView?.layoutSubtreeIfNeeded();window.displayIfNeeded()
         try await Task.sleep(nanoseconds:600_000_000)
         try contained(window,on:screen);try soleVisible(window)
-        let available=try await SCShareableContent.currentProcess
-        guard let owned=available.windows.first(where:{$0.windowID==CGWindowID(window.windowNumber)})else{throw Failure(description:"Own compositor window missing")}
+        var selected:SCWindow?,lastDisplayDiagnostic=""
+        // Only settle compositor metadata. There is exactly one capture call,
+        // no image retry or repositioning of another process's windows.
+        for _ in 0..<40 {
+            let available=try await SCShareableContent.currentProcess
+            let owned=available.windows.first(where:{$0.windowID==CGWindowID(window.windowNumber)})
+            let display=available.displays.first(where:{$0.displayID==primaryID})
+            let screens=NSScreen.screens.map{"id=\(($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value ?? 0),frame=\(NSStringFromRect($0.frame)),visible=\(NSStringFromRect($0.visibleFrame))"}
+            lastDisplayDiagnostic="file=\(file.lastPathComponent),primary=\(primaryID),screens=\(screens),appKitWindow=\(NSStringFromRect(window.frame)),scWindow=\(owned.map{NSStringFromRect($0.frame)} ?? "missing"),scDisplays=\(available.displays.map{"\($0.displayID):\(NSStringFromRect($0.frame))"})"
+            if let owned,let display,display.frame.contains(owned.frame),
+               (NSScreen.screens.first?.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value==primaryID {
+                selected=owned;break
+            }
+            try contained(window,on:screen);try soleVisible(window)
+            try await Task.sleep(nanoseconds:25_000_000)
+        }
+        print("CAPTURE_DISPLAY \(lastDisplayDiagnostic)");fflush(stdout)
+        guard let owned=selected else{throw Failure(description:"Own compositor window is not contained by the available primary display: "+lastDisplayDiagnostic)}
+        try contained(window,on:screen);try soleVisible(window)
         let settings=SCStreamConfiguration();settings.width=Int(window.frame.width*2);settings.height=Int(window.frame.height*2)
         settings.showsCursor=false;settings.ignoreShadowsSingleWindow=true;settings.includeChildWindows=false
         let image=try await SCScreenshotManager.captureImage(contentFilter:SCContentFilter(desktopIndependentWindow:owned),configuration:settings)
@@ -49,8 +70,17 @@ import TurtleGitCore
         try data.write(to:file)
         print("CAPTURE \(file.lastPathComponent) \(image.width)x\(image.height) windowID=\(window.windowNumber) frame=\(window.frame.width)x\(window.frame.height) deliberate-visible-one-owner");fflush(stdout)
     }
-    @MainActor static func conflictGeometry(_ window:NSWindow,paths:[String])throws {
+    @MainActor static func conflictGeometry(_ window:NSWindow,paths:[String])async throws {
         func descendants(_ view:NSView)->[NSView] {[view]+view.subviews.flatMap(descendants)}
+        try await wait {
+            window.contentView?.layoutSubtreeIfNeeded()
+            guard let content=window.contentView,let table=descendants(content).compactMap({$0 as? ConflictReportNativeTable}).first,
+                  table.window === window,table.numberOfRows==paths.count,let column=table.tableColumns.firstIndex(where:{$0.identifier.rawValue=="Path"}) else{return false}
+            return (0..<paths.count).allSatisfy {row in
+                guard let field=(table.view(atColumn:column,row:row,makeIfNecessary:true) as? NSTableCellView)?.textField else{return false}
+                return Data(field.stringValue.utf8)==Data(paths[row].utf8)
+            }
+        }
         window.contentView?.layoutSubtreeIfNeeded()
         guard let content=window.contentView,
               let table=descendants(content).compactMap({$0 as? ConflictReportNativeTable}).first,
@@ -76,12 +106,49 @@ import TurtleGitCore
     @MainActor static func drained()->Bool {
         CommitWindowModel.activeReloads==0 && CommitWindowModel.activeFileOperations==0 && CommitWindowModel.activePreferenceOperations==0 && CommitWindowModel.activeMetadataOperations==0 && CommitWindowModel.activeIssueProviderOperations==0 && CommitWindowModel.activeCommitPreflights==0 && PatchWindowModel.activeOperations==0 && PatchDocumentSession.activeOperations==0 && LogDocumentOpenSession.activeRequests==0 && LogWindowModel.activeHistoryLoads==0 && LogWindowModel.activeFileOpenReads==0 && LogWindowModel.activeActionReads==0 && LogWindowModel.activeReferenceReads==0 && LogWindowModel.activeChangedFileColumnQuestions==0 && ResolveWindowModel.activeOperations==0 && ResolveWindowController.activeReleases==0 && SynchronizationWindowController.activeInlineReleases==0 && StatusWindowModel.activeOperations==0
     }
+    @MainActor static func closeOwned(_ owner:NSWindowController)throws {
+        if let owner=owner as? CommitWindowController {if owner.model.messageFocusAvailable {owner.close()}}
+        else if let owner=owner as? LogWindowController {if !owner.model.isInvalidated {owner.close()}}
+        else if let owner=owner as? ResolveWindowController {if !owner.retired {owner.close()}}
+        else if let owner=owner as? SynchronizationWindowController {if !owner.model.closed {owner.close()}}
+        else {throw Failure(description:"Unrecognized capture controller; refuse generic window close")}
+    }
+    @MainActor static func descendants(_ view:NSView)->[NSView] {[view]+view.subviews.flatMap(descendants)}
+    @MainActor static func commitProjection(_ owner:CommitWindowController)->Bool {
+        guard let window=owner.window,let content=window.contentView else{return false}
+        content.layoutSubtreeIfNeeded()
+        let model=owner.model,probes=descendants(content).compactMap{$0 as? CommitFileInteraction.Probe}
+        let keys=model.gitGuiInterface ? ["unstaged","staged"]:["checkbox"]
+        var tables=Set<ObjectIdentifier>()
+        for key in keys {
+            guard let table=model.fileListTable(key:key),table.window === window,tables.insert(ObjectIdentifier(table)).inserted,
+                  let probe=probes.first(where:{$0.nativeTable === table}),probe.window === window,probe.nativeColumnLayoutReady,
+                  probe.contentRevision==model.fileReportRevision,table.numberOfRows==probe.rows.count else{return false}
+            let expected=model.gitGuiInterface ? model.guiFileListSnapshot(staged:key=="staged").entries:model.displayedFileEntries
+            guard probe.rows.compactMap(\.entry).map({Data($0.path.utf8)})==expected.map({Data($0.path.utf8)}) else{return false}
+        }
+        return true
+    }
+    @MainActor static func logProjection(_ owner:LogWindowController)->Bool {
+        guard let window=owner.window,let content=window.contentView else{return false};content.layoutSubtreeIfNeeded()
+        guard let table=descendants(content).compactMap({$0 as? LogChangedFileNativeTable}).first,
+              table.window === window,table.numberOfRows==owner.model.fileTableRows.count,
+              let column=table.tableColumns.firstIndex(where:{$0.identifier.rawValue==StatusListColumn.path.rawValue}) else{return false}
+        for (index,row) in owner.model.fileTableRows.enumerated() {
+            guard let file=row.file else{continue}
+            guard let cell=table.view(atColumn:column,row:index,makeIfNecessary:true) as? NSTableCellView,
+                  cell.textField?.stringValue==owner.model.changedFileText(file,column:.path) else{return false}
+        }
+        return true
+    }
     @MainActor static func clean()async throws {
-        owners.forEach{$0.close()}
+        let retained=owners;owners=[]
+        for owner in retained {try closeOwned(owner)}
         try await wait{drained()}
-        try await wait{owners.allSatisfy{$0.window?.isVisible != true && $0.window?.attachedSheet==nil}}
+        try await wait{retained.allSatisfy{$0.window?.isVisible != true && $0.window?.attachedSheet==nil && $0.window?.sheetParent==nil}}
         guard NSApp.windows.allSatisfy({!$0.isVisible && $0.attachedSheet==nil && $0.sheetParent==nil})else{throw Failure(description:"Owned capture window/sheet leaked")}
-        print("CLEANUP \(owners.count) primary owners closed; no visible windows/sheets; actual workers drained");fflush(stdout)
+        print("CLEANUP \(retained.count) known primary owners retired once; no visible windows/sheets; actual workers drained");fflush(stdout)
+        withExtendedLifetime(retained){}
     }
     @MainActor static func main()async {
         do{try await run();try await clean();print("Captured current primary cohort; owned cleanup complete");fflush(stdout)}
@@ -168,22 +235,22 @@ import TurtleGitCore
                 guard let window=owner.window else{throw Failure(description:"Actual Commit window missing")}
                 window.alphaValue=0
                 window.appearance=NSAppearance(named:appearance)
-                window.setContentSize(.init(width:1160,height:840));window.contentView?.layoutSubtreeIfNeeded()
+                window.setContentSize(.init(width:1160,height:840));try await prepare(window)
                 owner.model.confirmCancel={$0(true)};owner.model.reload()
-                try await wait{!owner.model.busy && owner.model.hasHead && owner.model.gitGuiInterface==gui && owner.model.nativeIssueProvider != nil && !owner.model.inputsBlocked}
+                try await wait{!owner.model.busy && owner.model.hasHead && owner.model.gitGuiInterface==gui && owner.model.nativeIssueProvider != nil && !owner.model.inputsBlocked && commitProjection(owner)}
                 owner.model.message="Improve repository status display\n\nKeep familiar colors and original icons in native Mac dialogs."
                 owner.model.issueID="42"
                 owner.model.checked=["README.md","Sources/Repository.swift"]
                 owner.model.setFormOption(.authorDate,value:true,receipt:owner.model.formReceipt)
-                try await wait{!owner.model.loadingAuthorDate && !owner.model.inputsBlocked}
+                try await wait{!owner.model.loadingAuthorDate && !owner.model.inputsBlocked && commitProjection(owner)}
                 owner.model.authorDate=Date(timeIntervalSince1970:1793266200)
                 if gui {
                     owner.model.selectGuiFiles(["Sources/Repository.swift"],staged:false)
-                    try await wait{owner.model.guiPatch != nil && owner.model.guiPatch?.busy==false && owner.model.guiPatch?.document.files.isEmpty==false}
+                    try await wait{commitProjection(owner) && owner.model.guiStaged==false && owner.model.selection==["Sources/Repository.swift"] && owner.model.guiPatch != nil && owner.model.guiPatch?.busy==false && owner.model.guiPatch?.document.files.isEmpty==false}
                 }
                 owner.model.supersedeFocusIntent()
                 try await png(window,output.appendingPathComponent("mac-"+kind+"-"+theme+"-"+captureStamp+".png"))
-                owner.close();try await wait{!owner.canReuse && owner.window?.isVisible != true && drained()}
+                try closeOwned(owner);try await wait{!owner.canReuse && owner.window?.isVisible != true && drained()}
             }
             if scenes.contains("log") {
             let log=LogWindowController(repository:repo,access:nil,labelDefaults:prefs,savesColumnLayout:false,savesGeometry:false)
@@ -193,7 +260,8 @@ import TurtleGitCore
             guard let merge=log.model.entries.first(where:{$0.parents.count==2})else{throw Failure(description:"Private Log merge missing")}
             log.model.select([merge.hash]);try await wait{!log.model.busy && log.model.fileGroups.count==2}
             log.model.setChangedFileColumn(.removed,visible:true)
-            try await png(log.window!,output.appendingPathComponent("mac-log-"+theme+"-"+captureStamp+".png"));log.close();try await wait{drained()}
+            try await wait{logProjection(log)}
+            try await png(log.window!,output.appendingPathComponent("mac-log-"+theme+"-"+captureStamp+".png"));try closeOwned(log);try await wait{drained()}
 
             }
             if scenes.contains("resolve") {
@@ -202,8 +270,8 @@ import TurtleGitCore
             resolve.window!.setContentSize(.init(width:900,height:510));try await prepare(resolve.window!);resolve.model.load()
             try await wait{!resolve.model.busy && resolve.model.entries.count==conflictPaths.count}
             resolve.model.selection=[conflictPaths[0]];resolve.model.focusedFilePath=conflictPaths[0]
-            try conflictGeometry(resolve.window!,paths:resolve.model.sortedReportEntries.map(\.path))
-            try await png(resolve.window!,output.appendingPathComponent("mac-resolve-"+theme+"-"+captureStamp+".png"));resolve.close();try await wait{drained()}
+            try await conflictGeometry(resolve.window!,paths:resolve.model.sortedReportEntries.map(\.path))
+            try await png(resolve.window!,output.appendingPathComponent("mac-resolve-"+theme+"-"+captureStamp+".png"));try closeOwned(resolve);try await wait{drained()}
 
             }
             if scenes.contains("sync-history") {
@@ -211,7 +279,7 @@ import TurtleGitCore
             owners.append(sync);sync.window!.alphaValue=0;sync.window!.appearance=NSAppearance(named:appearance)
             sync.window!.setContentSize(.init(width:1050,height:660));try await prepare(sync.window!);sync.model.reload(selectTracking:true,initial:true)
             try await wait{!sync.model.busy && !(sync.model.outgoing?.commits.isEmpty ?? true)}
-            try await png(sync.window!,output.appendingPathComponent("mac-sync-history-"+theme+"-"+captureStamp+".png"));sync.close();try await wait{drained()}
+            try await png(sync.window!,output.appendingPathComponent("mac-sync-history-"+theme+"-"+captureStamp+".png"));try closeOwned(sync);try await wait{drained()}
 
             }
             if scenes.contains("sync-conflicts") {
@@ -222,8 +290,8 @@ import TurtleGitCore
             try await wait{!conflictSync.model.busy && !actions.busy && actions.files.count==conflictPaths.count && !actions.fileListRefresh.hasPendingPosition}
             guard actions.sortedRows.count==conflictPaths.count else{throw Failure(description:"Sync filter lost accepted conflict paths")}
             actions.selection=[conflictPaths[0]]
-            try conflictGeometry(conflictSync.window!,paths:actions.sortedRows.map(\.path))
-            try await png(conflictSync.window!,output.appendingPathComponent("mac-sync-conflicts-"+theme+"-"+captureStamp+".png"));conflictSync.close();try await wait{drained()}
+            try await conflictGeometry(conflictSync.window!,paths:actions.sortedRows.map(\.path))
+            try await png(conflictSync.window!,output.appendingPathComponent("mac-sync-conflicts-"+theme+"-"+captureStamp+".png"));try closeOwned(conflictSync);try await wait{drained()}
             }
         }
         guard try await conflicts.run(["rev-parse","HEAD"]).stdout==conflictHead,

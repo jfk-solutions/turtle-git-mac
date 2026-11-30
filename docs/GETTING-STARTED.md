@@ -153,11 +153,11 @@ source comparisons, verification and remaining work.
 
 The Classic Commit window in light appearance:
 
-![Commit in light mode: message, author options and checked files](site/assets/mac-commit-classic-light-2026-11-23.png)
+![Commit in light mode: message, author options and checked files](site/assets/mac-commit-classic-light-2026-11-30.png)
 
 The same window in dark appearance:
 
-![Commit in dark mode with colored status rows and changelists](site/assets/mac-commit-classic-dark-2026-11-23.png)
+![Commit in dark mode with colored status rows and changelists](site/assets/mac-commit-classic-dark-2026-11-30.png)
 
 ## Edit commit and other messages
 
@@ -212,9 +212,9 @@ working contents equal the base. Normally that base is HEAD. While amending,
 first parent, or an empty base for a root commit. This changes what you review;
 it does not stage files or create a commit.
 
-![Git Gui-style Commit with unstaged and staged lists and an embedded patch](site/assets/mac-commit-staging-light-2026-11-23.png)
+![Git Gui-style Commit with unstaged and staged lists and an embedded patch](site/assets/mac-commit-staging-light-2026-11-30.png)
 
-![Git Gui-style Commit in dark appearance](site/assets/mac-commit-staging-dark-2026-11-23.png)
+![Git Gui-style Commit in dark appearance](site/assets/mac-commit-staging-dark-2026-11-30.png)
 
 ## Use the staging area
 
@@ -255,9 +255,9 @@ load those details; selecting a commit does not change your checkout. Select a
 changed path below and use its context menu to compare or open that version.
 This example selects a merge so you can inspect its differences against each parent.
 
-![Log in light mode showing a branch and merge graph, message and changed files](site/assets/mac-log-light-2026-11-23.png)
+![Log in light mode showing a branch and merge graph, message and changed files](site/assets/mac-log-light-2026-11-30.png)
 
-![The same Log window in dark mode](site/assets/mac-log-dark-2026-11-23.png)
+![The same Log window in dark mode](site/assets/mac-log-dark-2026-11-30.png)
 
 These examples show the native controls using the offline Harbor sample
 repository. Available actions depend on the repository and selection. The
@@ -401,9 +401,9 @@ highlighted files. Resolve separately keeps a checked set for its OK button.
 
 ![Synchronization outgoing history in dark appearance](site/assets/mac-sync-history-dark-2026-11-23.png)
 
-![Synchronization conflict file table in light appearance](site/assets/mac-sync-conflicts-light-2026-11-23.png)
+![Synchronization conflict file table in light appearance](site/assets/mac-sync-conflicts-light-2026-11-30.png)
 
-![Synchronization conflict file table in dark appearance](site/assets/mac-sync-conflicts-dark-2026-11-23.png)
+![Synchronization conflict file table in dark appearance](site/assets/mac-sync-conflicts-dark-2026-11-30.png)
 
 See [Synchronization](SYNCHRONIZATION-PARITY.md) for command details and platform limitations.
 
@@ -415,9 +415,9 @@ rows to inspect conflicts, and check the files whose current contents you want
 **OK** to mark resolved. Return opens highlighted conflict editors in displayed
 order. Resolving does not automatically commit or continue a paused replay.
 
-![Resolve checked conflict list in light appearance](site/assets/mac-resolve-light-2026-11-23.png)
+![Resolve checked conflict list in light appearance](site/assets/mac-resolve-light-2026-11-30.png)
 
-![Resolve checked conflict list in dark appearance](site/assets/mac-resolve-dark-2026-11-23.png)
+![Resolve checked conflict list in dark appearance](site/assets/mac-resolve-dark-2026-11-30.png)
 
 See [Resolve in the dialog guide](DIALOG-GUIDE.md) for file actions
 and resolution choices.

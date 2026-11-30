@@ -140,9 +140,9 @@ Use the compact selector at the upper right to choose **Classic** or
 
 Classic Commit keeps the message above its checked-file list:
 
-![Commit message, options and checked files in light appearance](site/assets/mac-commit-classic-light-2026-11-23.png)
+![Commit message, options and checked files in light appearance](site/assets/mac-commit-classic-light-2026-11-30.png)
 
-![Commit controls and file status colors in dark appearance](site/assets/mac-commit-classic-dark-2026-11-23.png)
+![Commit controls and file status colors in dark appearance](site/assets/mac-commit-classic-dark-2026-11-30.png)
 
 The alternative staging workspace separates the index and working tree. Both
 panes retain bordered **Path** and **Status** tables, including when there are no
@@ -178,9 +178,9 @@ selection instructions rather than a blank patch. During a refresh, the visible
 phase and Cancel control explain ongoing work; a failed or cancelled read keeps
 its own result instead of pretending the repository is empty.
 
-![Git Gui-style staging with separate index and working-tree lists](site/assets/mac-commit-staging-light-2026-11-23.png)
+![Git Gui-style staging with separate index and working-tree lists](site/assets/mac-commit-staging-light-2026-11-30.png)
 
-![The staging workspace in dark appearance](site/assets/mac-commit-staging-dark-2026-11-23.png)
+![The staging workspace in dark appearance](site/assets/mac-commit-staging-dark-2026-11-30.png)
 
 The Check links follow the source action categories: **Added** includes copies,
 while **Modified** selects modification/type-change actions rather than every row
@@ -326,9 +326,9 @@ request. Closing Log cancels remaining preparation and waits for its cleanup;
 viewers already opened retain their independent windows. Resolving a conflict
 refreshes the affected repository views.
 
-![Log revision graph, selected message and changed files in light appearance](site/assets/mac-log-light-2026-11-23.png)
+![Log revision graph, selected message and changed files in light appearance](site/assets/mac-log-light-2026-11-30.png)
 
-![Log history and changed files in dark appearance](site/assets/mac-log-dark-2026-11-23.png)
+![Log history and changed files in dark appearance](site/assets/mac-log-dark-2026-11-30.png)
 
 Drag a file from the changed-file list to another application to copy the
 selected revision's contents. Working-tree rows offer the actual working file.
@@ -531,9 +531,9 @@ progress and conflict result before starting another integration operation.
 
 ![Synchronization outgoing history in dark appearance](site/assets/mac-sync-history-dark-2026-11-23.png)
 
-![Synchronization conflict table, light appearance](site/assets/mac-sync-conflicts-light-2026-11-23.png)
+![Synchronization conflict table, light appearance](site/assets/mac-sync-conflicts-light-2026-11-30.png)
 
-![Synchronization conflict table in dark appearance](site/assets/mac-sync-conflicts-dark-2026-11-23.png)
+![Synchronization conflict table in dark appearance](site/assets/mac-sync-conflicts-dark-2026-11-30.png)
 
 ## Synchronization progress
 
@@ -643,9 +643,9 @@ reviewing the remaining conflicts. [Conflict identities](CONFLICT-IDENTITIES.md)
 explains the side captions, and [Save As targets](SAVE-AS-TARGETS.md) explains
 how an exported copy differs from the actual merge result.
 
-![Resolve with checked conflicts and native Path and Extension columns, light appearance](site/assets/mac-resolve-light-2026-11-23.png)
+![Resolve with checked conflicts and native Path and Extension columns, light appearance](site/assets/mac-resolve-light-2026-11-30.png)
 
-![Resolve checked conflict list in dark appearance](site/assets/mac-resolve-dark-2026-11-23.png)
+![Resolve checked conflict list in dark appearance](site/assets/mac-resolve-dark-2026-11-30.png)
 
 Resolve's operation progress uses a separate Action/Path notification list with
 a timed Finished row. Its file rows offer Log, Open, Open With and Explore to.
