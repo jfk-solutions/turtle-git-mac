@@ -1356,9 +1356,10 @@ struct ConflictReportTable:NSViewRepresentable {
             field.font=owner.geometry.font
             field.textColor=column == .path || column == .status ? value.color:.labelColor;field.toolTip=value.text[column]
             if [.added,.removed,.fileSize].contains(column) {field.alignment = .right}
-            guard column == .path else{return field}
-            let cell=NSTableCellView();let image=NSImageView(frame:NSRect(x:2,y:2,width:16,height:16));image.image=value.icon.image()
-            field.frame=NSRect(x:23,y:2,width:max(0,tableColumn.width-26),height:table.rowHeight-4);field.autoresizingMask=[.width];cell.addSubview(image);cell.addSubview(field);cell.imageView=image;cell.textField=field;cell.toolTip=value.tooltip;return cell
+            let cell=NativeReportLabelCell(field:field,width:tableColumn.width,rowHeight:table.rowHeight,leading:column == .path ? 23:3)
+            guard column == .path else{return cell}
+            let image=NSImageView(frame:NSRect(x:2,y:(table.rowHeight-16)/2,width:16,height:16));image.image=value.icon.image()
+            cell.addSubview(image);cell.imageView=image;cell.toolTip=value.tooltip;cell.layout();return cell
         }
         private func singleLine(_ text:String)->String {
             var result=text.replacingOccurrences(of:"\r\n",with:"↵")

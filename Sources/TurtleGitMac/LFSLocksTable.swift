@@ -148,10 +148,10 @@ struct LFSLocksTable: NSViewRepresentable {
             guard let column, let definition = StatusListColumn(rawValue: column.identifier.rawValue) else { return nil }
             let text = NSTextField(labelWithString: row.text(definition)); text.lineBreakMode = .byTruncatingMiddle
             if model.presentationPreferences.bool(forKey: "LogFontForFileListCtrl") { text.font = MessageEditorFont.resolve(name: model.presentationPreferences.string(forKey:"LogFontName") ?? MessageEditorFont.defaultName, size: model.presentationPreferences.object(forKey:"LogFontSize") as? Int ?? MessageEditorFont.defaultSize) }
-            guard definition == .path else { return text }
-            let view = NSView(frame: NSRect(x:0,y:0,width:column.width,height:22))
+            let view=NativeReportLabelCell(field:text,width:column.width,rowHeight:table.rowHeight,leading:definition == .path ? 22:3,trailing:definition == .path ? 2:3)
+            guard definition == .path else { return view }
             let icon = NSImageView(frame:NSRect(x:2,y:3,width:16,height:16)); icon.image = MenuIcon.lock.image(); view.addSubview(icon)
-            text.frame = NSRect(x:22,y:2,width:max(0,column.width-24),height:18); text.autoresizingMask = [.width]; view.addSubview(text)
+            view.imageView=icon;view.layout()
             let tooltip = RepositoryPresentationSettings(defaults:model.presentationPreferences).fileTooltip(repository:model.repository.root,path:row.path)
             let help = model.pathHelp(row.path); view.toolTip = GitReferenceName.equal(help,row.path) ? tooltip : [tooltip,help].compactMap { $0 }.joined(separator:"\n"); text.setAccessibilityHelp(help); return view
         }

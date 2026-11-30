@@ -4704,9 +4704,8 @@ struct LogChangedFileReport:NSViewRepresentable {
                 // AppKit asks for a spanning group view with tableColumn=nil.
                 let field=NSTextField(labelWithString:singleLine(heading));field.font=geometry.groupFont;field.textColor = .controlAccentColor
                 field.maximumNumberOfLines=1;field.lineBreakMode = .byTruncatingTail;field.toolTip=heading
-                field.frame=NSRect(x:3,y:2,width:max(0,table.bounds.width-6),height:table.rowHeight-4);field.autoresizingMask=[.width]
                 field.setAccessibilityRole(.group);field.setAccessibilityRoleDescription(NSLocalizedString("Group heading",comment:""));field.setAccessibilityLabel(heading)
-                return field
+                return NativeReportLabelCell(field:field,width:table.bounds.width,rowHeight:table.rowHeight)
             }
             guard let tableColumn,let column=definition(tableColumn) else{return nil}
             let value=rows[row],text=singleLine(cells[row][column] ?? "")
@@ -4714,12 +4713,10 @@ struct LogChangedFileReport:NSViewRepresentable {
             field.font=value.file==nil ? geometry.groupFont:geometry.font
             field.textColor=rowColors[row];field.toolTip=cells[row][column]
             if column == .added || column == .removed {field.alignment = .right}
-            guard column == .path else{return field}
-            let cell=NSTableCellView()
+            let cell=NativeReportLabelCell(field:field,width:tableColumn.width,rowHeight:table.rowHeight,leading:column == .path ? 22:3)
+            guard column == .path else{return cell}
             let image=NSImageView(frame:NSRect(x:2,y:max(0,(table.rowHeight-16)/2),width:16,height:16));image.image=value.file.flatMap{model.changedFileIcon($0)}
-            let inset:CGFloat=value.file==nil ? 3:22
-            field.frame=NSRect(x:inset,y:2,width:max(0,tableColumn.width-inset-3),height:table.rowHeight-4);field.autoresizingMask=[.width]
-            cell.addSubview(image);cell.addSubview(field);cell.imageView=image;cell.textField=field;cell.toolTip=tooltips[row]
+            cell.addSubview(image);cell.imageView=image;cell.toolTip=tooltips[row];cell.layout()
             return cell
         }
         func tableViewSelectionDidChange(_ notification:Notification) {

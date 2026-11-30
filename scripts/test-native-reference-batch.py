@@ -151,6 +151,34 @@ CASES = {
     'utility-captures': 'UtilityDialogCapture',
     'issue-captures': 'IssueTrackerCapture',
 }
+def reference_case_cohorts(case):
+    # Independent repositories/workflows share compilation, never a process budget.
+    return ('review', 'mutations') if case == 'rebase-conflict-menus' else (None,)
+
+
+def run_reference_case_cohorts(case, run_cohort):
+    cohorts = reference_case_cohorts(case)
+    if cohorts == (None,):
+        return run_cohort(None)
+    rows = []
+    for cohort in cohorts:
+        row = dict(cohort=cohort, **run_cohort(cohort))
+        rows.append(row)
+        print('Reference cohort completed: ' + json.dumps(dict(case=case, **row), sort_keys=True), flush=True)
+        if not row['cleanup_complete']:
+            break
+    failed = next((row for row in rows if row['timeout'] or row['returncode'] != 0 or not row['cleanup_complete']), None)
+    result = dict(returncode=failed['returncode'] if failed else 0,
+                  timeout=any(row['timeout'] for row in rows),
+                  cleanup_complete=all(row['cleanup_complete'] for row in rows),
+                  cohorts=rows, cohorts_complete=len(rows) == len(cohorts))
+    if any('fallback_helper_cleanup' in row for row in rows):
+        result['fallback_helper_cleanup'] = any(row.get('fallback_helper_cleanup', False) for row in rows)
+    if failed and 'cleanup_error' in failed:
+        result['cleanup_error'] = failed['cleanup_error']
+    return result
+
+
 def run_owned_reference_case(receiver, close_receiver, drain_failure):
     """Reap the launched leader before inspecting any failed-case descendants."""
     timed_out = False
@@ -319,14 +347,20 @@ with ExitStack() as fixture_lifetimes, tempfile.TemporaryDirectory(prefix='Turtl
                        GIT_CONFIG_COUNT='0', GIT_CONFIG_PARAMETERS='')
     for key in ['GIT_AUTHOR_NAME', 'GIT_AUTHOR_EMAIL', 'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL']:
         environment.pop(key, None)
-    def execute_case(index, git, case):
+    def execute_cohort(index, git, case, cohort):
         # Unix-domain agent sockets have a platform path-length limit.
-        fixture = Path(fixture_lifetimes.enter_context(tempfile.TemporaryDirectory(prefix='tg-ssh-', dir='/tmp'))) if case == 'ssh-coordinator' else directory / (str(index) + '-' + case)
+        suffix = case + ('-' + cohort if cohort is not None else '')
+        fixture = Path(fixture_lifetimes.enter_context(tempfile.TemporaryDirectory(prefix='tg-ssh-', dir='/tmp'))) if case == 'ssh-coordinator' else directory / (str(index) + '-' + suffix)
         fixture.mkdir(exist_ok=True)
         command = [str(executable), str(fixture), str(git.absolute()), case]
-        print('Checking ' + case + ' with ' + str(git), flush=True)
+        print('Checking ' + case + (' cohort=' + cohort if cohort is not None else '') + ' with ' + str(git), flush=True)
         case_environment = environment.copy()
-        private_environment = directory / ('.environment-' + str(index) + '-' + case)
+        if case == 'rebase-conflict-menus':
+            # Never inherit an old partial-only seam and silently omit flags/Revert.
+            for key in ['TURTLEGIT_REPLAY_MESSAGE_ONLY', 'TURTLEGIT_REPLAY_MUTATION_ONLY', 'TURTLEGIT_REPLAY_MENU_COHORT']:
+                case_environment.pop(key, None)
+            case_environment['TURTLEGIT_REPLAY_MENU_COHORT'] = cohort
+        private_environment = directory / ('.environment-' + str(index) + '-' + suffix)
         for name in ['home', 'preferences', 'xdg', 'temporary']:
             (private_environment / name).mkdir(parents=True, mode=0o700, exist_ok=True)
         case_environment.update(HOME=str(private_environment / 'home'),
@@ -343,6 +377,8 @@ with ExitStack() as fixture_lifetimes, tempfile.TemporaryDirectory(prefix='Turtl
         if case == 'ssh-coordinator': contexts.append(fixture)
         return run_owned_reference_case(receiver, cleanup['close_receiver'],
             lambda: failed_reference_cleanup(root, git, executable, contexts))
+    def execute_case(index, git, case):
+        return run_reference_case_cohorts(case, lambda cohort: execute_cohort(index, git, case, cohort))
     results = run_reference_plan(args.git or [Path('/usr/bin/git')], args.only, execute_case)
     failures = [row for row in results if row['timeout'] or row['returncode'] != 0 or not row['cleanup_complete']]
     if failures:

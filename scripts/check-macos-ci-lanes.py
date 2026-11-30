@@ -61,7 +61,9 @@ NATIVE_RUNNER_CONTRACT_NAME = 'Native reference coverage and failure ownership c
 NATIVE_RUNNER_CONTRACT_RUN = ('python3 scripts/test-native-reference-groups-contracts.py\n'
                               'python3 scripts/test-native-reference-batch-contracts.py\n'
                               'python3 scripts/test-switch-reset-bisect-workflows-contracts.py\n'
-                              'python3 scripts/test-cherry-pick-native-contracts.py\n')
+                              'python3 scripts/test-cherry-pick-native-contracts.py\n'
+                              'python3 scripts/test-status-primary-activation-contracts.py\n'
+                              'python3 scripts/test-libgit2-native-contracts.py\n')
 CI_STEP_LOG_ENV = {'BASH_ENV': '${{ github.workspace }}/scripts/ci-step-log.sh'}
 CI_STEP_LOG_CONTRACT = {
     'name':'CI step log capture and bounded failure contracts',

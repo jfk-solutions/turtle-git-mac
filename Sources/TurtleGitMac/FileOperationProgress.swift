@@ -151,11 +151,12 @@ struct FileOperationProgressTable: NSViewRepresentable {
         func tableView(_ tableView:NSTableView,viewFor tableColumn:NSTableColumn?,row:Int)->NSView? {
             let snapshot=rows;guard snapshot.indices.contains(row) else{return nil};let value=snapshot[row],field=NSTextField(labelWithString:tableColumn?.identifier.rawValue == "action" ? NSLocalizedString(value.action,comment:""):value.path)
             field.lineBreakMode = .byTruncatingMiddle;field.textColor=parent.state.color(value);field.toolTip=value.path+(value.status.map{"\n"+$0} ?? "")
-            guard parent.fileRowIcons,value.kind == .file,tableColumn?.identifier.rawValue == "action" else{return field}
-            let width=tableColumn?.width ?? 120,cell=NSTableCellView(frame:NSRect(x:0,y:0,width:width,height:22))
+            let usesIcon=parent.fileRowIcons && value.kind == .file && tableColumn?.identifier.rawValue == "action"
+            let cell=NativeReportLabelCell(field:field,width:tableColumn?.width ?? 120,rowHeight:table.rowHeight,leading:usesIcon ? 23:3)
+            guard usesIcon else{return cell}
             let image=NSImageView(frame:NSRect(x:2,y:3,width:16,height:16));image.image=parent.icon.contextImage(defaults:parent.state.preferences)
             cell.imageView=image;cell.textField=field;cell.toolTip=field.toolTip;cell.addSubview(image)
-            field.frame=NSRect(x:23,y:2,width:max(0,width-26),height:18);field.autoresizingMask=[.width];cell.addSubview(field);return cell
+            cell.layout();return cell
         }
         @objc func openRow(_ sender:Any?) {let snapshot=rows;guard parent.actionsAllowed,snapshot.indices.contains(table.clickedRow) else{return};let row=snapshot[table.clickedRow];guard row.kind == .file else{return};dispatch(.open,row)}
         private func dispatch(_ action:FileOperationProgressAction,_ row:FileOperationProgressRow) {if let perform=parent.performRow {perform(action,row)} else {parent.perform(action,row.filePath ?? row.path)}}

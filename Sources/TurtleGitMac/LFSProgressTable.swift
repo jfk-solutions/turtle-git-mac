@@ -162,7 +162,7 @@ struct LFSProgressTable: NSViewRepresentable {
             guard rows.indices.contains(row), let model else { return nil }
             let value = rows[row], field = NSTextField(labelWithString: column?.identifier.rawValue == "action" ? value.action : value.text)
             field.lineBreakMode = .byTruncatingMiddle; field.textColor = value.color(preferences: model.presentationPreferences)
-            field.toolTip = value.text; return field
+            field.toolTip = value.text; return NativeReportLabelCell(field:field,width:column?.width ?? 120,rowHeight:table.rowHeight)
         }
         func copySelection() {
             guard let model else { return }

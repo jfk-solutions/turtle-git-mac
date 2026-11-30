@@ -171,3 +171,30 @@ import ObjectiveC
         deinit {geometryObservations.forEach{$0.invalidate()};if let closingObserver {NotificationCenter.default.removeObserver(closingObserver)}}
     }
 }
+
+/// Keep single-line report text at its intrinsic line height. NSTableView gives
+/// a bare NSTextField the whole row, which top-aligns its title. The container
+/// owns only cell layout; labels, colors, accessibility and row actions stay with
+/// the consumer. Set the initial size before adding subviews to avoid a second
+/// width expansion when AppKit adopts the cell.
+@MainActor final class NativeReportLabelCell:NSTableCellView {
+    private let leading:CGFloat
+    private let trailing:CGFloat
+    init(field:NSTextField,width:CGFloat,rowHeight:CGFloat,leading:CGFloat=3,trailing:CGFloat=3) {
+        self.leading=leading;self.trailing=trailing
+        super.init(frame:NSRect(x:0,y:0,width:width,height:rowHeight))
+        textField=field;addSubview(field);layout()
+    }
+    required init?(coder:NSCoder){fatalError("init(coder:) is not supported")}
+    override func layout() {
+        super.layout()
+        if let field=textField {
+            let width=max(0,bounds.width-leading-trailing)
+            let height=min(bounds.height,max(1,field.intrinsicContentSize.height))
+            let local=NSRect(x:0,y:0,width:width,height:height)
+            let drawing=field.cell?.drawingRect(forBounds:local) ?? local
+            field.frame=NSRect(x:leading,y:bounds.midY-drawing.midY,width:width,height:height)
+        }
+        if let image=imageView {image.frame.origin.y=bounds.midY-image.frame.height/2}
+    }
+}

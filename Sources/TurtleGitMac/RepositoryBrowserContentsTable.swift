@@ -116,7 +116,7 @@ struct RepositoryBrowserContentsTable: NSViewRepresentable {
                 label.toolTip=(label.toolTip ?? "")+"\nRaw Git pathname (escaped bytes). "+RepositoryBrowserWindowModel.rawPathReason
                 label.setAccessibilityLabel(entry.displayName+" – Raw Git pathname (escaped bytes)")
             }
-            if id=="size" { label.alignment = .right };guard id=="name" else { return label }
+            if id=="size" { label.alignment = .right };guard id=="name" else { return NativeReportLabelCell(field:label,width:column.width,rowHeight:tableView.rowHeight) }
             let cell=NSTableCellView();cell.textField=label;let icon=NSImageView()
             icon.image=[.directory,.submodule].contains(entry.kind) ? NSWorkspace.shared.icon(for:.folder) : NSWorkspace.shared.icon(for:UTType(filenameExtension:(entry.name as NSString).pathExtension) ?? .data)
             cell.imageView=icon;cell.addSubview(icon);cell.addSubview(label);icon.translatesAutoresizingMaskIntoConstraints=false;label.translatesAutoresizingMaskIntoConstraints=false

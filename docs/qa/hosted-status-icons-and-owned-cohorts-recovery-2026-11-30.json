@@ -1,0 +1,365 @@
+{
+  "kind": "HostedStatusIconsAndOwnedCohortsRecovery",
+  "date": "2026-11-30",
+  "source_base": "66baadad5400556671ac01672e9a7b2f594b9079",
+  "candidate_source_state": "Batch changes following source66baadad; exact source-input hashes identify each checkpoint. The source66 hosted result does not certify this later patch.",
+  "validation_status": "Scoped icon Core, Debug build, native icon capture and repaired partitioned Rebase passed; later native text-family build/capture passed and all four final captures were visually reviewed by root. Reconciliation pending; no complete corrected-source hosted pass is claimed.",
+  "hosted_evidence": {
+    "run": 46366841911,
+    "failed_steps": [
+      {
+        "job": 141675319463,
+        "step": 275,
+        "name": "Native Sync and replay selected file activation",
+        "case_family": "Sync, Rebase and Cherry Pick primary activation",
+        "recovery": "Exact native publication/ownership and one-use admission receipts; six local processes cover three workflows with both Git engines"
+      },
+      {
+        "job": 141675319531,
+        "step": 246,
+        "name": "Native optional libgit2 backend selection and owned Git authentication",
+        "case": "libgit2-native",
+        "recovery": "Supported real native Save-panel Cancel plus the existing injected accepted-writer seam; physical native OK is not automated"
+      },
+      {
+        "job": 141675319480,
+        "step": 305,
+        "name": "Grouped native references, Worktrees, Revision Graph, pickers, settings, Commit, SVN and external Merge lifecycle",
+        "cases": [
+          {
+            "case": "rebase-conflict-menus",
+            "engine": "/usr/bin/git",
+            "receiver_pid": 89347,
+            "timeout_seconds": 300,
+            "returncode": -15,
+            "cleanup_complete": true,
+            "fallback_helper_cleanup": false,
+            "cause": "Unproven: hosted artifact contains no receiver phase or stack",
+            "recovery": "Monotonic owner/phase diagnostics and structural review/full-mutation partition, not a claimed proven hosted-block fix"
+          },
+          {
+            "case": "finder-publication",
+            "engine": "/usr/bin/git",
+            "receiver_pid": 7251,
+            "returncode": 1,
+            "timeout": false,
+            "cleanup_complete": true,
+            "recovery": "Combined publication receipts retain actual accepted cache/event ownership rather than treating independent publications as one receipt"
+          }
+        ]
+      }
+    ],
+    "editors_artifact": {
+      "id": 15370555327,
+      "zip_sha256": "cf4a06c70251c3d5034151686124c8d9e01997edea0fa17959129d22516d8202",
+      "redacted_report": "build/qa/ci-66baadad-editors-failure-artifact-2026-11-30/30a5d71b-f355-4682-a3c8-966ea64dce0e.txt"
+    },
+    "scope_count": "Three failed steps, four failed receiver cases/families; independent passing cases remain retained",
+    "current_run_boundary": "Terminal source66 run: five validation lanes succeeded and three failed; SVN producer succeeded; aggregate failed. Distribution455 passed all four engine invocations. The later repairs and text follow-up are not a complete corrected-source hosted pass.",
+    "terminal_jobs": [
+      {
+        "id": 141674874464,
+        "name": "svn-runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141675319463,
+        "name": "validation (replay-transport)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 141675319480,
+        "name": "validation (editors)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 141675319487,
+        "name": "validation (history-references)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141675319509,
+        "name": "validation (images-documents)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141675319512,
+        "name": "validation (distribution)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141675319531,
+        "name": "validation (commit-repository)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 141675319558,
+        "name": "validation (core)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141675319562,
+        "name": "validation (settings-finder)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141861342836,
+        "name": "build-and-test",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "distribution_terminal": {
+      "job": 141675319512,
+      "step": 455,
+      "job_conclusion": "success",
+      "step_conclusion": "success",
+      "log_sha256": "4de146586b004fc9cc3c7230328903b51501f3267d908cca6b2a612bde049079",
+      "log_bytes": 10082023,
+      "step_command": "python3 scripts/check-cherry-pick-native.py --git /usr/bin/git --git build/replay-test-git/2.37.1/bin/git --git build/replay-test-git/2.39.5/bin/git --git build-store/Build/Products/AppStore/TurtleGitMac.app/Contents/Helpers/Git/bin/git",
+      "compiler_receipts": [
+        "Native QA preparation: stage=shared-link cache=reused inputs=244 bytes=277238304 timeout=300s",
+        "Native QA preparation completed: stage=shared-link elapsed=0.000s",
+        "Native QA preparation: stage=fixture cache=cold inputs=11 bytes=347264 timeout=600s",
+        "Owned compiler reaped: 22605",
+        "Native QA preparation completed: stage=fixture elapsed=278.101s"
+      ],
+      "cleanup_limit": "Log records owned receiver/compiler reaping; no fresh hosted-PID inspection is possible after runner teardown.",
+      "receipt": "build/qa/ci-66baadad-distribution-terminal-receipt-2026-11-30.json",
+      "receipt_sha256": "e8a2b94e6381e930a9260a55e78e41bd8661aaa3e2e8b21ffbc971542c0457a8",
+      "engines": [
+        {
+          "engine": "/usr/bin/git",
+          "receiver_pid": 27981,
+          "receiver_reaped_utc": "2026-11-30T11:58:25.1971230Z",
+          "last_pass_utc": "2026-11-30T11:58:26.7356760Z",
+          "pass_markers": [
+            "PASS: Log deferred refresh family",
+            "PASS: Cherry Pick selection, mainline, draft Add and replay recovery family"
+          ],
+          "version_gate_skips": []
+        },
+        {
+          "engine": "/Users/runner/work/turtle-git-mac/turtle-git-mac/build/replay-test-git/2.37.1/bin/git",
+          "receiver_pid": 84662,
+          "receiver_reaped_utc": "2026-11-30T12:15:37.4188980Z",
+          "last_pass_utc": "2026-11-30T12:15:38.2185610Z",
+          "pass_markers": [
+            "PASS: Log deferred refresh family",
+            "PASS: Cherry Pick selection, mainline, draft Add and replay recovery family"
+          ],
+          "version_gate_skips": [
+            "Native Rebase reference updates: Git runtime does not advertise update-refs; feature check skipped.",
+            "Native repeated/omitted references: Git runtime lacks update-refs; feature check skipped."
+          ]
+        },
+        {
+          "engine": "/Users/runner/work/turtle-git-mac/turtle-git-mac/build/replay-test-git/2.39.5/bin/git",
+          "receiver_pid": 29700,
+          "receiver_reaped_utc": "2026-11-30T12:32:45.4877030Z",
+          "last_pass_utc": "2026-11-30T12:32:46.3520620Z",
+          "pass_markers": [
+            "PASS: Log deferred refresh family",
+            "PASS: Cherry Pick selection, mainline, draft Add and replay recovery family"
+          ],
+          "version_gate_skips": []
+        },
+        {
+          "engine": "/Users/runner/work/turtle-git-mac/turtle-git-mac/build-store/Build/Products/AppStore/TurtleGitMac.app/Contents/Helpers/Git/bin/git",
+          "receiver_pid": 76720,
+          "receiver_reaped_utc": "2026-11-30T12:50:56.0777310Z",
+          "last_pass_utc": "2026-11-30T12:50:57.1398140Z",
+          "pass_markers": [
+            "PASS: Log deferred refresh family",
+            "PASS: Cherry Pick selection, mainline, draft Add and replay recovery family"
+          ],
+          "version_gate_skips": []
+        }
+      ]
+    }
+  },
+  "rebase_partition": {
+    "case_id": "rebase-conflict-menus",
+    "default_and_only_inventory_unchanged": true,
+    "compiled_fixture_once": true,
+    "ordered_owned_receivers": [
+      "review",
+      "mutations"
+    ],
+    "deadline_seconds_each": 300,
+    "original_wait_iterations_each": 2000,
+    "original_wait_sleep_nanoseconds": 10000000,
+    "original_oracle_call_lines_retained_byte_exact": 92,
+    "full_mutation_coverage": "Index flags, both Revert dispositions, Add, Ignore, Delete and late-confirmation retirement; does not use the old partial MUTATION_ONLY shortcut",
+    "ownership": "Distinct private repositories/preferences and receiver PIDs; explicit review/mutation sheet/window/counter drains; both outcomes aggregate into the original case; unproved cleanup stops continuation",
+    "measured_prior_compound_local_pass_seconds": 228.57,
+    "measured_prior_review_tail_abort_seconds": 92.715,
+    "interpretation": "Two independently authored workflows justify structural decomposition; local elapsed time does not establish the original hosted timeout mechanism"
+  },
+  "status_icon_scope": {
+    "user_request": "Center seven standalone status icons while preserving source pixels, and decode legacy ICO transparency correctly",
+    "pinned_upstream_commit": "7338078f8ddd924b8cddee35f512f2286072136d",
+    "added_source": "src/Resources/Icons/Win10/AddedIcon.ico",
+    "bundled_source": "Sources/TurtleGitCore/Resources/Icons/OverlaySets/Win10/AddedIcon.ico",
+    "source_sha256": "a571c4eb973557cbcd248219733ca4d7594ff5b8bdf3ff03f7759f76851b19c9",
+    "source_byte_identical_to_pin": true,
+    "coordinate_system": "Top-left source raster; bounding-box maximum exclusive",
+    "legacy_added_frames": [
+      {
+        "size": 16,
+        "opaque_AND_mask_pixels": 33,
+        "source_bbox": [
+          1,
+          8,
+          8,
+          15
+        ]
+      },
+      {
+        "size": 32,
+        "opaque_AND_mask_pixels": 125,
+        "source_bbox": [
+          1,
+          16,
+          16,
+          31
+        ]
+      },
+      {
+        "size": 48,
+        "opaque_AND_mask_pixels": 245,
+        "source_bbox": [
+          1,
+          26,
+          22,
+          47
+        ]
+      }
+    ],
+    "semantics": "Legacy palette reserved bytes are not alpha; original AND transparency, RGB colors and HiDPI source representations are retained. Standalone row presentation centers visible content; Finder overlay composition retains the raw source anchor.",
+    "independent_source_facts": [
+      "build/qa/win10-added-source-facts-2026-11-30.json",
+      "build/qa/status-source-colors-2026-11-30.json"
+    ],
+    "color_boundary": "Source color conversion occurs once; unchanged existing color tolerance is retained",
+    "unchanged_scope": "No replacement art, literal UI labels, source ICO bytes or WMF/EMF implementation changes; no claim that the previously opaque 32px black box was correct or preserved"
+  },
+  "validation": {
+    "historical_pre_icon_product_checkpoint": {
+      "receipt": "build/qa/ci-66-native-family-resume4-2026-11-30.json",
+      "exact_12_input_snapshot": "build/qa/ci-66-native-family-passed-inputs-2026-11-30",
+      "scope": "All four affected cases/families passed locally, including Status six processes across both Git engines; binding is historical, not proof for changed icon/partition inputs"
+    },
+    "current_checkpoint": {
+      "receipt": "build/qa/status-icon-delivery-resume3-2026-11-30.json",
+      "reference_contracts": "Prior original passing record retained; root will record partition-contract result",
+      "focused_Core": "Six MenuIconTests passed in 52.553 seconds including warm compilation",
+      "Core_source_sha256": "73ebee3f62f5fb014b1a5a0dd499efa3b11368cd95ea3bf2be8df68f01083bb7",
+      "Core_test_sha256": "2fc72ae92a192755426c63f160ed4fa62013b5caa493d7b6ee03e68d4cc6ecbe",
+      "Debug_app_build": {
+        "result": "passed",
+        "returncode": 0,
+        "elapsed_seconds": 396.802778167,
+        "receipt": "build/qa/status-icon-delivery-resume3-2026-11-30.json",
+        "original_wrapper_cleanup": "Nonzero registration cleanup retained; exact sibling Debug cache registration subsequently removed without rebuild, installed Finder registration unchanged",
+        "cleanup_resolution": "build/qa/status-icon-debug-registration-resolution-2026-11-30.json"
+      },
+      "native_icon_capture": {
+        "result": "passed",
+        "elapsed_seconds": 33.883467458999995,
+        "receipt": "build/qa/status-icon-native-continuation-2026-11-30.json",
+        "owned_pids": [
+          33063,
+          33146,
+          33277
+        ],
+        "owned_pids_present": [],
+        "scope": "Actual icon/Resolve-cell capture at the pre-text-follow-up source; not proof of later text alignment"
+      },
+      "partitioned_Rebase_receivers": {
+        "result": "passed",
+        "elapsed_seconds": 223.109166292,
+        "engine": "/usr/bin/git",
+        "receipt": "build/qa/status-icon-rebase-recheck-2026-11-30.json",
+        "cohort_receipt": "build/qa/status-icon-rebase-cohorts-recheck-2026-11-30.json",
+        "fixture_sha256": "8cc6ff1bb8cf553e2ac1ee0c58431fbf797bd3254f00af7c60e970eba8fca009",
+        "scope": "Independent review and full mutations under the original case; no old partial mutation shortcut",
+        "owned_pids": [
+          38736,
+          38939,
+          42926
+        ],
+        "owned_pids_present": [],
+        "Core_build_capture_repeated": false
+      },
+      "finalization": "Icon checkpoint retained at its exact source; later text-family acceptance is recorded separately below. Root owns final review/reconciliation before commit.",
+      "retained_failure": {
+        "receipt": "build/qa/status-icon-native-continuation-2026-11-30.json",
+        "scope": "Initial partitioned Rebase fixture compilation failed in9.134810667s; compiler33438 reaped. The affected fixture was repaired before the one223.109s recheck; icon Core/build/capture passes were retained."
+      }
+    },
+    "supporting_receipt_hashes": {
+      "status-icon-delivery-resume3-2026-11-30.json": "d94cf4c0f96effb7722d0783cba7fdcfa71d91b7ccf9c4a7d7c9e61606e1b721",
+      "status-icon-debug-registration-resolution-2026-11-30.json": "7cc5a21aaf69a0a12b6e850ebe82746679a8985efa254536e6f09fade6326f36",
+      "status-icon-native-continuation-2026-11-30.json": "412d3bd00578d887265d6ff14642f6dd226a8d0279980b3842352c6b9f91a29c",
+      "status-icon-rebase-recheck-2026-11-30.json": "6dd8d91e363eb82d390a413f3e38deafb2b6d979b1291083cd1197ac2f8304e5",
+      "status-icon-rebase-cohorts-recheck-2026-11-30.json": "ca290af354226f66f19590b927ab6ebfeb96e0b2d6e204cec73f5b839d6c4225"
+    }
+  },
+  "delivery_limits": {
+    "candidate63": "Immutable source48d15521 package, held and not installed following the user icon request",
+    "candidate64": "Not built",
+    "installed_owner_build": "60, untouched",
+    "public_upload_notarization_or_Store_submission": false,
+    "complete_port_or_visual_parity_claim": false
+  },
+  "text_alignment_followup": {
+    "status": "passed scoped checkpoint",
+    "request": "Center the text as well as the icons throughout the related native file-list family",
+    "receipt": "build/qa/status-text-family-checkpoint-2026-11-30.json",
+    "receipt_sha256": "a611f133ab14fb12a78c95e6778ba5e2e86d8e95f642b93798cbdb5c036b3648",
+    "changed_product_inputs": {
+      "Sources/TurtleGitMac/AddFileTable.swift": "4fbe4134e3101e87ae5907eabbfe12e8cc31cdbfe0357d5ac5273f9c64c4d8b8",
+      "Sources/TurtleGitMac/FileOperationProgress.swift": "ddb748de01f5132061edc1293debe7a3052e2fad7ef38bd8951f7dc6d95cf9dc",
+      "Sources/TurtleGitMac/LFSLocksTable.swift": "00ca9e3ab4de83a5d5f2a77aa84b6ba5eb99b3b41b3431e0ad8372ec69b6bd66",
+      "Sources/TurtleGitMac/LFSProgressTable.swift": "b92ce01046fe9f29d23395a99bd40e8ab5f8618a84c0a6a3018c3f4d72ac2a97",
+      "Sources/TurtleGitMac/LogWindow.swift": "c1f004c8590b5a55b63e69bbe5505597b06d3a0e834281bf8f322d624bbcdbcc",
+      "Sources/TurtleGitMac/NativeReportRowGeometry.swift": "bd4a5d8eb6d2975e84c6da1868ffa6014299f5b7d64c3d1a4d82682128700a51",
+      "Sources/TurtleGitMac/RepositoryBrowserContentsTable.swift": "7c8efd1d25d2dc93d9675a7c639572ef6c94f14047441afe9aede109b90334b4",
+      "Sources/TurtleGitMac/ResolveWindow.swift": "ab5763390d1ac70ab36ec259a723349aefd1d05ded7deb63a068f0fbf701c9ff",
+      "Sources/TurtleGitMac/WorktreeListTable.swift": "2fc8c45f066f0b2d03ba40cf933ef946f68267099ffead919658784098592161"
+    },
+    "Debug_build": {
+      "returncode": 0,
+      "elapsed_seconds": 190.881656333,
+      "log_sha256": "7b06aa3445e6dc0ac4c4444c9df556dce5287fa1a145f8983a127a42cb69dc45",
+      "registration_remaining": [],
+      "selected_existing_extension_lines_unchanged": true
+    },
+    "native_capture": {
+      "returncode": 0,
+      "elapsed_seconds": 8.10418870800001,
+      "log_sha256": "748c00a45c8b73473a5dfa4d3814a2e42cbea9f7647b685c60dd770093f37560",
+      "owned_pids": [
+        65670,
+        65709,
+        65825
+      ],
+      "remaining_pids": [],
+      "scope": "Four actual ConflictReport captures: light/dark at default and18-point fonts. All column drawing rectangles centered within0.5points, labels retain intrinsic height rather than stretching to row height, original glyphs and text gap retained.",
+      "visual_review": "Root inspected all four original PNGs: default13-point text/24-point rows and18-point text/25-point rows, both appearances. Text/icon centering visually acceptable in these captures."
+    },
+    "Core_checks_repeated": false,
+    "Git_semantic_checks_repeated": false,
+    "scope_limits": "Shared source changes span nine native product files; actual capture/geometry acceptance is ConflictReport, not physical acceptance of every affected screen. Earlier icon Core73/tests2fc and full Rebase checkpoint remain unchanged and were not repeated. Owner installed60 untouched; no new signed candidate or public release."
+  }
+}

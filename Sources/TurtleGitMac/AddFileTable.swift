@@ -317,12 +317,12 @@ struct AddFileTable: NSViewRepresentable {
             case "date": field.stringValue = row.modified.map { $0.formatted(date: .numeric, time: .shortened) } ?? "–"
             default:
                 field.stringValue = row.path; field.textColor = NSColor(row.status.statusTextColor(preferences:model.presentationPreferences))
-                let cell = NSTableCellView(frame: NSRect(x: 0, y: 0, width: tableColumn?.width ?? 440, height: table.rowHeight)); cell.imageView = NSImageView(); cell.imageView?.image = row.status.statusIcon.image(); cell.textField = field
+                let cell = NativeReportLabelCell(field:field,width:tableColumn?.width ?? 440,rowHeight:table.rowHeight,leading:23); cell.imageView = NSImageView(); cell.imageView?.image = row.status.statusIcon.image()
                 if let image = cell.imageView { image.frame = NSRect(x: 2, y: (table.rowHeight - 16) / 2, width: 16, height: 16); cell.addSubview(image) }
                 if model.restoreCopies[row.path] != nil { let overlay = NSImageView(frame: NSRect(x: 2, y: (table.rowHeight - 16) / 2, width: 16, height: 16)); overlay.identifier = NSUserInterfaceItemIdentifier("restore-overlay"); overlay.image = MenuIcon.restoreOverlay.image(); cell.addSubview(overlay) }
-                field.frame = NSRect(x: 23, y: 2, width: max(0, (tableColumn?.width ?? 440) - 26), height: table.rowHeight - 4); field.autoresizingMask = [.width]; cell.addSubview(field); cell.toolTip = RepositoryPresentationSettings(defaults: model.presentationPreferences).fileTooltip(repository: model.repository.root, path: row.path).map{_ in RepositoryFileHelpText.text(repository:model.repository.root,path:row.path,detail:row.status.actionCaption+(row.status.statusOriginDescription().isEmpty ? "":"\n"+row.status.statusOriginDescription()))}; return cell
+                cell.layout(); cell.toolTip = RepositoryPresentationSettings(defaults: model.presentationPreferences).fileTooltip(repository: model.repository.root, path: row.path).map{_ in RepositoryFileHelpText.text(repository:model.repository.root,path:row.path,detail:row.status.actionCaption+(row.status.statusOriginDescription().isEmpty ? "":"\n"+row.status.statusOriginDescription()))}; return cell
             }
-            return field
+            return NativeReportLabelCell(field:field,width:tableColumn?.width ?? 120,rowHeight:table.rowHeight)
         }
         func tableViewSelectionDidChange(_ notification: Notification) {
             guard !updating else { return }; model.highlighted = GitPathSet(table.selectedRowIndexes.compactMap { rows.indices.contains($0) ? rows[$0].path : nil })

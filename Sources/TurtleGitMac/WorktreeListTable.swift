@@ -85,7 +85,7 @@ struct WorktreeListTable: NSViewRepresentable {
             text.font = id == "hash" ? .monospacedSystemFont(ofSize: 12, weight: .regular) : .systemFont(ofSize: 12)
             text.toolTip = text.stringValue
             if id == "reason" { text.alignment = .right }
-            guard id == "path" else { return text }
+            guard id == "path" else { return NativeReportLabelCell(field:text,width:column.width,rowHeight:tableView.rowHeight) }
             let cell = NSTableCellView(); cell.textField = text
             let icon = NSImageView(); icon.image = NSWorkspace.shared.icon(for: .folder)
             cell.imageView = icon; cell.addSubview(icon); cell.addSubview(text)

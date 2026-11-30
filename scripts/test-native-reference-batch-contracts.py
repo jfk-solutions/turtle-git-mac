@@ -13,7 +13,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parent.parent
 DRIVER = ROOT / 'scripts/test-native-reference-batch.py'
 TREE = ast.parse(DRIVER.read_text())
-NAMES = {'run_owned_reference_case', 'run_reference_plan', 'failed_reference_cleanup'}
+NAMES = {'reference_case_cohorts', 'run_reference_case_cohorts', 'run_owned_reference_case', 'run_reference_plan', 'failed_reference_cleanup'}
 SCOPE = dict(subprocess=subprocess, json=__import__('json'), importlib=__import__('importlib'), CASES={'a': '', 'b': ''})
 exec(compile(ast.Module(body=[node for node in TREE.body if isinstance(node, ast.FunctionDef) and node.name in NAMES], type_ignores=[]), str(DRIVER), 'exec'), SCOPE)
 
@@ -32,6 +32,58 @@ class Receiver:
 
 
 class BatchContracts(unittest.TestCase):
+    def test_replay_workflows_are_owned_separately_and_both_failures_are_retained(self):
+        calls, events = [], []
+        def run(cohort):
+            calls.append(cohort)
+            receiver=Receiver(subprocess.TimeoutExpired(['review'],300) if cohort=='review' else 7,events)
+            def close(value):
+                events.append(('reap',cohort))
+                if value.returncode is None: value.returncode=-15
+            def drain():
+                self.assertIn(('reap',cohort),events)
+                events.append(('drain',cohort));return False
+            return SCOPE['run_owned_reference_case'](receiver,close,drain)
+        with contextlib.redirect_stdout(io.StringIO()):
+            row=SCOPE['run_reference_case_cohorts']('rebase-conflict-menus',run)
+        self.assertEqual(calls,['review','mutations'])
+        self.assertEqual(events,[('wait',300),('reap','review'),('drain','review'),('wait',300),('reap','mutations'),('drain','mutations')])
+        self.assertEqual([value['returncode'] for value in row['cohorts']],[-15,7])
+        self.assertTrue(row['timeout'] and row['cleanup_complete'] and row['cohorts_complete'])
+        self.assertEqual(row['returncode'],-15)
+
+    def test_replay_failed_ownership_stops_before_second_cohort(self):
+        calls=[]
+        def run(cohort):
+            calls.append(cohort)
+            return dict(returncode=1,timeout=False,cleanup_complete=False,cleanup_error='unknown private owner')
+        with contextlib.redirect_stdout(io.StringIO()):
+            row=SCOPE['run_reference_case_cohorts']('rebase-conflict-menus',run)
+        self.assertEqual(calls,['review'])
+        self.assertFalse(row['cleanup_complete'] or row['cohorts_complete'])
+        self.assertEqual(row['cleanup_error'],'unknown private owner')
+
+    def test_nonpartitioned_case_preserves_original_result_and_one_launch(self):
+        result=dict(returncode=0,timeout=False,cleanup_complete=True);calls=[]
+        row=SCOPE['run_reference_case_cohorts']('blame-menus',lambda cohort:calls.append(cohort) or result)
+        self.assertEqual(calls,[None]);self.assertIs(row,result)
+
+    def test_replay_default_case_keeps_full_mutation_not_legacy_partial_seam(self):
+        from native_reference_groups import inventory
+        cases,default,paths,_=inventory(ROOT)
+        self.assertEqual(default.count('rebase-conflict-menus'),1)
+        self.assertEqual(cases['rebase-conflict-menus'],'RebaseConflictMenusVerification')
+        fixture=paths['rebase-conflict-menus'].read_text()
+        full=fixture.split('if cohort=="mutations" {',1)[1].split('if ProcessInfo.processInfo.environment["TURTLEGIT_REPLAY_MESSAGE_ONLY"]',1)[0]
+        self.assertIn('try await verifyMutations(root:root,git:git,prefs:prefs)',full)
+        self.assertIn('Full mutation cohort must not use partial Add/Ignore/Delete seam',full)
+        self.assertIn('if cohort != "review" {try await verifyMutations(root:root,git:git,prefs:prefs)}',fixture)
+        self.assertIn('try require(reviewDrained(),',fixture)
+        source=DRIVER.read_text()
+        self.assertIn("case_environment.pop(key, None)",source)
+        self.assertIn("case_environment['TURTLEGIT_REPLAY_MENU_COHORT'] = cohort",source)
+        self.assertIn("suffix = case + ('-' + cohort if cohort is not None else '')",source)
+
     def case(self, result, cleanup_error=None):
         events = []
         receiver = Receiver(result, events)

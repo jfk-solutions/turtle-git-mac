@@ -333,7 +333,16 @@ private extension NSWindow {
             if cohorts.contains("log") {try await LogWorkingRowAffordanceVerification.verify(base:c.root.appendingPathComponent("log-working-row-family",isDirectory:true),git:c.git)}
             if cohorts.contains("add-resolve") {try await AddResolvePrimaryVerification.verify(base:c.root.appendingPathComponent("add-resolve-family",isDirectory:true),git:c.git)}
             if cohorts.contains("sync") {try await SyncPrimaryActivationVerification.verify(base:c.root.appendingPathComponent("sync-primary-family",isDirectory:true),git:c.git)}
-            if cohorts.contains("replay") {try await ReplayRecoveryPrimaryVerification.verify(base:c.root.appendingPathComponent("replay-recovery-family",isDirectory:true),git:c.git)}
+            if cohorts.contains("replay") {
+                let forms:[Bool]
+                switch ProcessInfo.processInfo.environment["TURTLEGIT_STATUS_PRIMARY_REPLAY_FORM"] {
+                case nil:forms=[false,true]
+                case "rebase":forms=[false]
+                case "cherry-pick":forms=[true]
+                default:throw Failure(description:"Unknown selected-activation replay form")
+                }
+                try await ReplayRecoveryPrimaryVerification.verify(base:c.root.appendingPathComponent("replay-recovery-family",isDirectory:true),git:c.git,cherryForms:forms)
+            }
         }catch{
             let failure=error
             do {try await c.clean()}catch{throw Failure(description:"\(failure); owned primary cleanup: \(error)")}

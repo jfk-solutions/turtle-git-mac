@@ -295,3 +295,91 @@ The original user journeys still require their exact-build owner acceptance;
 see the [local checklist](LOCAL-TESTING-CHECKLIST.md). Missing mapping evidence,
 Windows platform differences and incomplete physical verification must not be
 presented as a newly invented feature backlog or a feature percentage.
+
+## Hosted ownership and status-icon recovery, 30 November
+
+This batch follows `66baadad` with the related changes described below. Run `46366841911`
+has three failed steps covering four receiver cases/families: Sync/replay primary
+activation (275), optional libgit2 ownership (246), and the grouped Rebase file-menu
+and Finder publication cases (305). The verified artifact and actual per-case
+outcomes are recorded in
+[the recovery receipt](qa/hosted-status-icons-and-owned-cohorts-recovery-2026-11-30.json).
+Status recovery previously passed six local processes across both Git engines.
+The libgit2 fixture retains real native Cancel and its injected accepted-writer
+seam; it does not claim an automated physical Save-panel OK. Finder verification
+retains combined publication receipts and their actual ownership.
+
+The original full Rebase menu receiver passed locally in 228.570 seconds, with
+the review tail reaching Abort at 92.715 seconds before an independent mutation
+repository. Review and full mutations now run as two owned receivers under the
+same case ID, each with its original 300-second deadline. All 92 original oracle
+lines remain intact, with explicit sheet/window/worker boundary drains. The
+second receiver includes flags and both Revert policies; it does not use the old
+partial Add/Ignore/Delete shortcut. This structural separation does not prove
+the cause of the original hosted timeout.
+
+The user's icon request centers seven standalone status icons while preserving
+their original artwork. Legacy ICO decoding uses the actual AND mask, including
+the pinned Win10 Added frames: 33, 125 and 245 opaque pixels at 16, 32 and 48 pixels.
+Their top-left source bounds are respectively `[1,8,8,15)`, `[1,16,16,31)` and
+`[1,26,22,47)`. The independent source-bit/color receipts listed in the recovery
+receipt distinguish standalone centering from Finder's raw overlay anchor and
+retain source colors and HiDPI representations. No art files, UI labels or
+WMF/EMF implementation changed; the old opaque 32-pixel black box is not treated
+as correct source imagery.
+
+All six focused icon Core tests passed in 52.553 seconds. The one Debug app
+build returned **0** in 396.803 seconds; its original nonzero registration-cleanup
+wrapper remains recorded. A targeted sibling Debug cache registration cleanup
+resolved that boundary without rebuilding or changing the installed Finder
+registration. Native icon capture passed in 33.883 seconds and all three owned
+processes were absent. These captures precede the later text-alignment follow-up.
+
+The first partitioned Rebase compilation failed in 9.135 seconds. After the
+affected fixture repair, review and full mutations passed under the original
+case in **223.109 seconds** with system Git. All three logged compiler/receiver
+PIDs were absent; the Core check, app build and icon capture were not repeated.
+The earlier four-family local passes and exact twelve-input snapshot retain their
+original source scope. The recovery receipt links the original failures,
+registration resolution and affected-only successful recheck.
+
+Hosted source `66baadad` is now terminal: **five validation lanes succeeded,
+three failed**, the SVN producer succeeded and the aggregate failed. Distribution
+step **455 succeeded** with the complete existing receiver for system Git,
+Git **2.37.1**, Git **2.39.5** and the unsigned AppStore-bundled Git. The cold
+11-input fixture compilation completed in 278.101 seconds within its scoped
+600-second preparation budget. Every engine emitted the aggregate Cherry
+Pick/replay PASS and its owned receiver reaping receipt. Git 2.37.1 retained its
+two advertised-feature skips for unavailable `update-refs`; this is not a claim
+that those unsupported-version checks ran. The bounded terminal evidence is
+`build/qa/ci-66baadad-distribution-terminal-receipt-2026-11-30.json` (log SHA-256
+`4de146586b004fc9cc3c7230328903b51501f3267d908cca6b2a612bde049079`).
+This successful source66 lane does not certify the later repair and text-alignment source or
+clear the three failed lanes.
+
+The user's additional request to center **text** alongside icons now has its
+separate [scoped checkpoint](qa/hosted-status-icons-and-owned-cohorts-recovery-2026-11-30.json).
+Nine related native product files use intrinsic label heights and centered row
+alignment. The affected universal Debug build returned **0** in **190.882 seconds**;
+all three owned app/cache registrations were absent afterward and existing Finder
+extension registration lines, including installed build 60, were unchanged.
+Native capture passed in **8.104 seconds**; compiler PIDs 65670/65709 and receiver
+65825 were reaped and absent.
+
+Four actual ConflictReport captures cover light/dark appearance at default
+13-point text with 24-point rows and 18-point text with 25-point rows. Root
+visually reviewed all four original captures and found text/icon centering
+acceptable. Native geometry assertions place every column drawing rectangle
+within **0.5 points** of the row center while retaining intrinsic text height,
+original glyphs and the icon/text gap. This is acceptance of the actual captured
+report and shared source behavior, not physical verification of all nine affected
+screens. The prior icon Core source/test inputs and partitioned Rebase pass remain
+unchanged; no Core or other Git semantic cohort was repeated for this AppKit-only
+follow-up. The exact source hashes, logs and process/registration receipts are in
+`build/qa/status-text-family-checkpoint-2026-11-30.json`.
+
+Final root review/reconciliation and complete matching-source hosted acceptance
+remain separate from these scoped local passes. Candidate 63 remains immutable
+at `48d15521`, held and not installed; candidate 64 has not been built. Installed
+owner build 60 remains untouched. Nothing was published, notarized or submitted
+to the Store.

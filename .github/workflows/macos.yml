@@ -118,6 +118,8 @@ jobs:
           python3 scripts/test-native-reference-batch-contracts.py
           python3 scripts/test-switch-reset-bisect-workflows-contracts.py
           python3 scripts/test-cherry-pick-native-contracts.py
+          python3 scripts/test-status-primary-activation-contracts.py
+          python3 scripts/test-libgit2-native-contracts.py
       - name: Native receiver cache and process ownership contracts
         if: matrix.lane == 'core'
         run: python3 scripts/test-native-receiver.py

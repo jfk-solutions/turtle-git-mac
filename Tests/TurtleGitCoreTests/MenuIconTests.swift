@@ -1,8 +1,127 @@
 import XCTest
 import AppKit
+import ImageIO
 @testable import TurtleGitCore
 
 final class MenuIconTests: XCTestCase {
+    private func renderedRGBA(_ image:NSImage,pixels:Int) throws -> NSBitmapImageRep {
+        let context=try XCTUnwrap(CGContext(data:nil,width:pixels,height:pixels,bitsPerComponent:8,bytesPerRow:0,space:CGColorSpace(name:CGColorSpace.sRGB)!,bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue))
+        NSGraphicsContext.saveGraphicsState();defer{NSGraphicsContext.restoreGraphicsState()}
+        NSGraphicsContext.current=NSGraphicsContext(cgContext:context,flipped:false)
+        image.draw(in:NSRect(x:0,y:0,width:CGFloat(pixels),height:CGFloat(pixels)),from:.zero,operation:.copy,fraction:1,respectFlipped:false,hints:[.interpolation:NSImageInterpolation.none])
+        return NSBitmapImageRep(cgImage:try XCTUnwrap(context.makeImage()))
+    }
+    private func visiblePixels(_ bitmap:NSBitmapImageRep) throws -> (bounds:NSRect,mean:[Double],count:Int) {
+        var minX=bitmap.pixelsWide,minY=bitmap.pixelsHigh,maxX = -1,maxY = -1
+        var sums=[Double](repeating:0,count:3),weight=0.0,count=0
+        for y in 0..<bitmap.pixelsHigh {for x in 0..<bitmap.pixelsWide {
+            // These pixels were rendered into explicit sRGB. NSColor's
+            // usingColorSpace applies a second generic-RGB transfer on this
+            // SDK; read their already-encoded components without conversion.
+            let color=try XCTUnwrap(bitmap.colorAt(x:x,y:y))
+            let alpha=Double(color.alphaComponent)
+            if alpha>0 {count += 1;minX=min(minX,x);minY=min(minY,y);maxX=max(maxX,x);maxY=max(maxY,y)}
+            for (index,value) in [color.redComponent,color.greenComponent,color.blueComponent].enumerated() {sums[index] += Double(value)*alpha}
+            weight += alpha
+        }}
+        XCTAssertGreaterThan(weight,0,"\(bitmap.pixelsWide)×\(bitmap.pixelsHigh) actual rendered frame")
+        if weight==0 {return (.zero,[0,0,0],0)}
+        return (NSRect(x:CGFloat(minX),y:CGFloat(minY),width:CGFloat(maxX-minX+1),height:CGFloat(maxY-minY+1)),sums.map{$0/max(weight,1)},count)
+    }
+    private func originalStatusPixels(_ url:URL) throws -> [Int:(bounds:NSRect,mean:[Double],count:Int)] {
+        let data=try Data(contentsOf:url)
+        func u16(_ at:Int)->Int {Int(data[at]) | Int(data[at+1])<<8}
+        func u32(_ at:Int)->Int {(0..<4).reduce(0){$0 | Int(data[at+$1])<<($1*8)}}
+        var facts:[Int:(bounds:NSRect,mean:[Double],count:Int)]=[:]
+        for index in 0..<u16(4) {
+            let entry=6+index*16,length=u32(entry+8),offset=u32(entry+12)
+            let payload=data.subdata(in:offset..<offset+length)
+            if payload.starts(with:[137,80,78,71]) {
+                let source=try XCTUnwrap(CGImageSourceCreateWithData(payload as CFData,nil))
+                let image=try XCTUnwrap(CGImageSourceCreateImageAtIndex(source,0,nil))
+                facts[image.width]=try visiblePixels(NSBitmapImageRep(cgImage:image));continue
+            }
+            // The pinned seven status assets provide real 32-bit DIB artwork
+            // at 16/32/48. Read its literal straight BGRA + alpha independently
+            // of ImageIO's reordered alternate palette representations.
+            guard u16(entry+6)==32,payload.count>=40 else{continue}
+            let width=u32(offset+4),height=u32(offset+8)/2,header=u32(offset)
+            var sums=[Double](repeating:0,count:3),weight=0.0,count=0
+            var minX=width,minY=height,maxX = -1,maxY = -1
+            for y in 0..<height {for x in 0..<width {
+                let pixel=offset+header+((height-1-y)*width+x)*4
+                let alpha=Double(data[pixel+3])/255
+                if alpha>0 {count += 1;minX=min(minX,x);minY=min(minY,y);maxX=max(maxX,x);maxY=max(maxY,y)}
+                for (channel,component) in [data[pixel+2],data[pixel+1],data[pixel]].enumerated() {sums[channel] += Double(component)/255*alpha}
+                weight += alpha
+            }}
+            XCTAssertGreaterThan(weight,0,url.lastPathComponent)
+            facts[width]=(NSRect(x:CGFloat(minX),y:CGFloat(minY),width:CGFloat(maxX-minX+1),height:CGFloat(maxY-minY+1)),sums.map{$0/weight},count)
+        }
+        return facts
+    }
+    func testStandaloneFileStatusesFillCenteredCanvasWithoutChangingSourceColorsOrRetinaDensities() throws {
+        for state in FileState.allCases {
+            let icon=state.icon,raw=try XCTUnwrap(MenuIcon.originalImage(resource:icon.rawValue))
+            let root=URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            let url=root.appendingPathComponent("Sources/TurtleGitCore/Resources/Icons/"+icon.rawValue+".ico")
+            let sourceFacts=try originalStatusPixels(url)
+            XCTAssertFalse(raw.representations.isEmpty)
+            XCTAssertTrue(Set(sourceFacts.keys).isSuperset(of:[16,32,48,256]),state.rawValue)
+            for size in [CGFloat(16),CGFloat(32)] {
+                let standalone=try XCTUnwrap(icon.image(size:size))
+                XCTAssertEqual(standalone.size,NSSize(width:size,height:size));XCTAssertFalse(standalone.isTemplate)
+                XCTAssertTrue(standalone === icon.image(size:size),"Rows reuse decoded artwork")
+                let reps=standalone.representations.compactMap{$0 as? NSBitmapImageRep}
+                XCTAssertTrue(Set(reps.map(\.pixelsWide)).isSuperset(of:[16,32]),"\(state.rawValue) size\(size): keep real standard and Retina source pixels")
+                for rep in reps {
+                    let before=try XCTUnwrap(sourceFacts[rep.pixelsWide]),after=try visiblePixels(renderedRGBA(standalone,pixels:rep.pixelsWide))
+                    let context="\(state.rawValue) size\(size) frame\(rep.pixelsWide),source=original32bitDIB/PNG,renderedProfile=\(String(describing:rep.cgImage?.colorSpace))"
+                    XCTAssertLessThan(before.bounds.width,CGFloat(rep.pixelsWide)*0.8,"\(context): source overlay bounds")
+                    XCTAssertEqual(after.bounds.midX,CGFloat(rep.pixelsWide)/2,accuracy:1,context)
+                    XCTAssertEqual(after.bounds.midY,CGFloat(rep.pixelsHigh)/2,accuracy:1,context)
+                    XCTAssertGreaterThanOrEqual(max(after.bounds.width,after.bounds.height),CGFloat(rep.pixelsWide)-1,context)
+                    XCTAssertEqual(after.bounds.width/after.bounds.height,before.bounds.width/before.bounds.height,accuracy:0.12,"\(state.rawValue) size\(size) frame\(rep.pixelsWide): uniform scale preserves glyph shape")
+                    for channel in 0..<3 {XCTAssertEqual(after.mean[channel],before.mean[channel],accuracy:0.08,"\(state.rawValue) size\(size) frame\(rep.pixelsWide) channel\(channel): preserve original colored artwork")}
+                }
+            }
+        }
+    }
+    func testRawFinderAndIntentionalCompositeArtworkKeepsOriginalOverlayAnchor() throws {
+        // The shell-owned placement remains unchanged; only standalone FileState
+        // rendering is normalized. Check actual alpha geometry, not filenames.
+        let expectedAdded:[Int:(Int,NSRect)]=[16:(33,NSRect(x:1,y:8,width:7,height:7)),32:(125,NSRect(x:1,y:16,width:15,height:15)),48:(245,NSRect(x:1,y:26,width:21,height:21))]
+        let added=try XCTUnwrap(FinderOverlayBadge.added.image(set:.win10))
+        for pixels in [16,32,48] {
+            let bitmap=try renderedRGBA(added,pixels:pixels),actual=try visiblePixels(bitmap),expected=try XCTUnwrap(expectedAdded[pixels])
+            XCTAssertEqual(actual.count,expected.0,"Win10 Added \(pixels): original AND=0 pixel count; no opaque black canvas")
+            XCTAssertEqual(actual.bounds,expected.1,"Win10 Added \(pixels): preserve raw shell anchor")
+            if pixels==16 {
+                var originalGreen=0
+                for y in 0..<16 {for x in 0..<16 {
+                    let color=try XCTUnwrap(bitmap.colorAt(x:x,y:y))
+                    if color.alphaComponent>0.99 && abs(color.redComponent)<0.002 && abs(color.greenComponent-212.0/255)<0.002 && abs(color.blueComponent)<0.002 {originalGreen += 1}
+                }}
+                XCTAssertEqual(originalGreen,9,"Preserve original 8-bit palette's green; reserved RGBQUAD byte is not alpha")
+            }
+        }
+        for badge in FinderOverlayBadge.allCases where badge != .added {
+            let raw=try XCTUnwrap(badge.image(set:.win10))
+            let bounds=try visiblePixels(renderedRGBA(raw,pixels:16)).bounds
+            XCTAssertLessThan(bounds.width,16*0.8,"\(badge)")
+            XCTAssertLessThan(bounds.midX,8,"\(badge)")
+            XCTAssertGreaterThan(bounds.midY,8,"\(badge)")
+        }
+        for icon in [MenuIcon.skipWorktreeOverlay,.assumeUnchangedOverlay,.restoreOverlay,.executableOverlay,.symlinkOverlay] {
+            let actual=try XCTUnwrap(icon.image()),raw=try XCTUnwrap(MenuIcon.originalImage(resource:icon.rawValue))
+            let actualReps=actual.representations.compactMap{$0 as? NSBitmapImageRep},rawReps=raw.representations.compactMap{$0 as? NSBitmapImageRep}
+            XCTAssertEqual(actualReps.count,rawReps.count)
+            for (left,right) in zip(actualReps,rawReps) {
+                XCTAssertEqual(left.pixelsWide,right.pixelsWide);XCTAssertEqual(left.pixelsHigh,right.pixelsHigh)
+                XCTAssertEqual(left.representation(using:.png,properties:[:]),right.representation(using:.png,properties:[:]))
+            }
+        }
+    }
     func testBlameToolbarTilesPreserveOriginalRectangularPixelsAndMask() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let path = "Sources/TurtleGitCore/Resources/Icons/blame-toolbar256.bmp"

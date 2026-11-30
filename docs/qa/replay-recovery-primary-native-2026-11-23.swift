@@ -523,8 +523,8 @@ import TurtleGitCore
         resetWindow.close();resetWindow.contentViewController=nil
         try await wait("Forced reset teardown did not drain original links"){resetClosed==1 && resetModel.pendingBatchWorkers==0 && resetQuestion.sheetParent==nil && resetWindow.attachedSheet !== resetQuestion}
     }
-    static func verify(base:URL,git:URL)async throws {
-        for cherry in [false,true] {
+    static func verify(base:URL,git:URL,cherryForms:[Bool]=[false,true])async throws {
+        for cherry in cherryForms {
             trace("COHORT begin git="+git.path+" cherry=\(cherry)")
             let c=try Context(base:base,git:git,cherry:cherry)
             stateWitness={ [weak c] in
@@ -548,6 +548,6 @@ import TurtleGitCore
             if let featureError {throw featureError}
             trace("COHORT complete cherry=\(cherry)")
         }
-        print("PASS: Rebase/Cherry Pick native mixed recovery Return, real stage/orientation and working-file intent, menus/check policy, owned Resolve and close/Quit drain")
+        print("PASS: Rebase/Cherry Pick native mixed recovery Return, real stage/orientation and working-file intent, menus/check policy, owned Resolve and close/Quit drain; verified forms=\(cherryForms)")
     }
 }
