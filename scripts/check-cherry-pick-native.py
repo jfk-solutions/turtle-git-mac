@@ -99,10 +99,10 @@ compilation_receipt=dict(source=str(fixture.relative_to(root)),source_sha256=sou
                          exact_reassembly=True,source_lines=source.count('\n'),partition_count=len(parts),
                          declaration_count=len(declarations),entry_point_count=1,
                          ordered_declarations=declarations,partitions=partition_receipts,
-                         fixture_mode='per-file',compile_only=args.compile_only,receiver_launched=False,compiled=False)
+                         fixture_mode='per-file',fixture_compile_timeout=600,compile_only=args.compile_only,receiver_launched=False,compiled=False)
 receipt_path=root/'build/qa/cherry-pick-native-compilation.json'
 receipt_path.write_text(json.dumps(compilation_receipt,indent=2)+'\n')
-receiver=build_receiver(root,partition_sources,generated,fixture_mode='per-file')
+receiver=build_receiver(root,partition_sources,generated,fixture_mode='per-file',fixture_compile_timeout=600)
 compilation_receipt.update(compiled=True,receiver=str(receiver))
 receipt_path.write_text(json.dumps(compilation_receipt,indent=2)+'\n')
 if args.compile_only:

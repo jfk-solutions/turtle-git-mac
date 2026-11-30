@@ -1,0 +1,194 @@
+{
+  "schema": "TurtleGitHostedPreparationAndConflictReadinessRecoveryV1",
+  "recorded_utc": "2026-11-30T06:26:01.119799+00:00",
+  "source_base": "48d15521f8968333e10f42018014984356734274",
+  "run": 46332607612,
+  "run_conclusion": "failure",
+  "successful_validation_lanes": [
+    "replay-transport",
+    "settings-finder",
+    "editors",
+    "history-references",
+    "core",
+    "images-documents"
+  ],
+  "conflict_failure": {
+    "job": 141566503148,
+    "step": 343,
+    "step_name": "Native conflict identities",
+    "started_utc": "2026-11-30T03:11:55Z",
+    "completed_utc": "2026-11-30T03:12:35Z",
+    "terminal_log": {
+      "file": "ci-48d15521-commit-terminal-2026-11-30.log",
+      "sha256": "00efffc03d093767ba52f5bcb515081964011ec96dff0a8c5ead0cef9e3c68ae"
+    },
+    "actual_assertion": "precondition(editors.count == 3), conflict-identities-native-2026-10-15.swift line 13",
+    "actual_count": "Not logged; no value inferred.",
+    "engine_scope": "System Git completed full family; bundled Git failed before its native glyph checks completed.",
+    "source_contract": "Model document/busy publication can precede SwiftUI native editor creation; the fixture captured/counts native views before entering its existing gutter wait.",
+    "repair": "Reacquire exactly three current-owner native scroll text views inside the existing 2000x5ms gutter wait, preserving the independent count/ruler/first-glyph assertions and all merge/rebase/side/index/file/HEAD/tool assertions. Default automation stays hidden/offscreen with per-engine private configuration; visible capture remains explicit."
+  },
+  "distribution_failure": {
+    "job": 141566503240,
+    "step": 455,
+    "step_name": "Native Cherry Pick and Rebase recovery across Git versions",
+    "unsigned_store_build_step446": "success",
+    "terminal_log": {
+      "file": "ci-48d-distribution-terminal-2026-11-30.log",
+      "sha256": "ce586d1278879bbe7cbd2d8d1549b2edd201d7a98a9d2f3a0d72639270e0b417"
+    },
+    "actual_failure": "One swiftc command compiling all ten exact fixture partitions plus LinkedMain exceeded its 300-second preparation limit.",
+    "timeout_utc": "2026-11-30T05:30:59.710544Z",
+    "architecture": "x86_64",
+    "compiler_pid_logged_reaped": 5129,
+    "runtime_scope": "No Git engine or native semantic receiver launched; all four engine cohorts were unreached.",
+    "later_orphan": "Runner cleanup found swift-frontend 8195; its relationship to compiler 5129 is unproven. No retrospective attribution claimed.",
+    "repair": "Explicit bounded 600-second fixture preparation only for this large partitioned caller; ordinary compilation and shared linking remain 300 seconds. Existing complete source reassembly, cache identities, four engine invocations and independent three-hour semantic receiver bound remain.",
+    "ownership": "Final SIGKILL is followed by bounded owned-PGID drain verification. A readable no-live/zombie-only group is distinguished from a live or unreadable group; cleanup failure cannot print a reaped success.",
+    "diagnostics": "Cold/reused stages, input count/bytes, elapsed time and actual compiler timeout are logged. Only owned compiler sample tails, at most 65536 UTF-8 bytes, enter CI step streams; generic receiver sample contents remain private."
+  },
+  "implementation_inputs": {
+    "docs/qa/conflict-identities-native-2026-10-15.swift": "e092da211e88aaf3006cf1976fefd5216b1f4374620f4bceee6cb09a7fffbb48",
+    "scripts/test-conflict-identities.py": "8d7a997e483f7258c687283e6363f89bebb3ae2c7b2aa210c348536b623aa0e2",
+    "scripts/native_receiver.py": "92b797d180fa33543c336ccce443ea195b0b30df4f2e29822c69da306a58d290",
+    "scripts/check-cherry-pick-native.py": "46727ac25be61813f86bffdbd723edf6a6ddfa5aa7bc199b52e3e7b06e5f5b70",
+    "scripts/test-native-receiver.py": "734e8fe111b99ca94f896864794a319f4ecb7a37acc0da838ebfaf638c52581d",
+    "scripts/test-cherry-pick-native-contracts.py": "5b34cee2cf826594bf3c6e1b93bdd643c93104e2f9bcb3083558f2e1da6e66be"
+  },
+  "validation": {
+    "checkpoint": {
+      "file": "ci-48d-preparation-conflict-checkpoint-2026-11-30.json",
+      "sha256": "eddf6c2ec0af7d5ded6c77cf5e2aa66e7c98eece50cd9df8b4e730086c218ce6"
+    },
+    "product_source_inputs_equal_cached": 1025,
+    "app_build_performed": false,
+    "product_and_imported_debug_code_unchanged": true,
+    "checks": [
+      {
+        "name": "receiver-contracts",
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-native-receiver.py"
+        ],
+        "cwd": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac",
+        "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-48d-preparation-receiver-contracts-2026-11-30.log",
+        "started_utc": "2026-11-30T06:21:48.551123+00:00",
+        "driver_pid": 13010,
+        "returncode": 0,
+        "elapsed_seconds": 12.961913500000001,
+        "finished_utc": "2026-11-30T06:22:01.513034+00:00",
+        "owned_native_pids": [],
+        "owned_pids_present": [],
+        "log_sha256": "a9fd22e23af85c20110bbf16dffaa288fbdac29ebc8e609e1b3f7be93db6ec74"
+      },
+      {
+        "name": "cherry-pick-contracts",
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-cherry-pick-native-contracts.py"
+        ],
+        "cwd": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac",
+        "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-48d-preparation-cherry-pick-contracts-2026-11-30.log",
+        "started_utc": "2026-11-30T06:22:01.527870+00:00",
+        "driver_pid": 13343,
+        "returncode": 0,
+        "elapsed_seconds": 0.07013158299999844,
+        "finished_utc": "2026-11-30T06:22:01.598003+00:00",
+        "owned_native_pids": [],
+        "owned_pids_present": [],
+        "log_sha256": "84ff24306afcf5e19892adf32493aa9bc9dbc8db16870c6155e8e03c23864a33"
+      },
+      {
+        "name": "conflict-identities",
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-conflict-identities.py",
+          "--git",
+          "/usr/bin/git",
+          "--git",
+          "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/git-runtime/Git/bin/git"
+        ],
+        "cwd": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac",
+        "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-48d-preparation-conflict-identities-2026-11-30.log",
+        "started_utc": "2026-11-30T06:22:01.609807+00:00",
+        "driver_pid": 13345,
+        "returncode": 0,
+        "elapsed_seconds": 27.077262042,
+        "finished_utc": "2026-11-30T06:22:28.687043+00:00",
+        "owned_native_pids": [
+          13395,
+          13412,
+          13485,
+          14008
+        ],
+        "owned_pids_present": [],
+        "log_sha256": "082c616f38e08074c6ffc10b401ee842cc918136a42cc331bf210d800c86f75a"
+      },
+      {
+        "name": "cherry-pick-full-compile",
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/check-cherry-pick-native.py",
+          "--compile-only",
+          "--git",
+          "/usr/bin/git"
+        ],
+        "cwd": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac",
+        "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-48d-preparation-cherry-pick-full-compile-2026-11-30.log",
+        "started_utc": "2026-11-30T06:22:28.692316+00:00",
+        "driver_pid": 14451,
+        "returncode": 0,
+        "elapsed_seconds": 34.506539540999995,
+        "finished_utc": "2026-11-30T06:23:03.198847+00:00",
+        "owned_native_pids": [
+          14473
+        ],
+        "owned_pids_present": [],
+        "log_sha256": "8006455b3bb8a654f87d620ca8163b3b5db5a470ee43777d8ab777d54bc30ca1"
+      }
+    ],
+    "contract_tests": {
+      "native_receiver": 21,
+      "cherry_pick_driver": 4
+    },
+    "complete_compile_receipt": {
+      "source": "docs/qa/cherry-pick-native-receiver-2026-10-06.swift",
+      "source_sha256": "414118f0492cc2c8bc6839c50aa0a7418925d237c825602d613eefce29eddd0f",
+      "reassembled_sha256": "414118f0492cc2c8bc6839c50aa0a7418925d237c825602d613eefce29eddd0f",
+      "exact_reassembly": true,
+      "source_lines": 3612,
+      "partition_count": 10,
+      "declaration_count": 31,
+      "entry_point_count": 1,
+      "fixture_mode": "per-file",
+      "fixture_compile_timeout": 600,
+      "compile_only": true,
+      "receiver_launched": false,
+      "compiled": true,
+      "receiver": "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/qa/native-receivers/linked/ce93e3aeb3ce4fdb086730e7f800ee7609792ee4a84305b87c85b6c10a4b2832/receiver-1b56b8a1cce380851272da3ebff14f0ce405b6a4250ca842a31749450996346c"
+    },
+    "complete_compile_receipt_sha256": "f7dfe6119f0c8f6975f6c944dab0d5cd5d950041f3d125c1c3981483df553734",
+    "elapsed_seconds": 74.615846666,
+    "scope": "One grouped checkpoint: ownership/cache/budget contracts, full conflict identity family with system and bundled Git, and cold complete ten-partition compile-only. All recorded owned compiler/receiver/driver PIDs absent.",
+    "full_four_engine_semantic_receiver_executed": false,
+    "full_core_suite_rerun": false
+  },
+  "candidate63": {
+    "source": "48d15521f8968333e10f42018014984356734274",
+    "consolidated_receipt": {
+      "file": "signed63-consolidated-2026-11-30.json",
+      "sha256": "6d63c07f236f19b4de04f414649ee9004b6b203b4d862c0d88f4e82b38c8bf3e"
+    },
+    "status": "Immutable signed/local-verified test package; not installed. No application/Finder/Core/config/project/runtime build recipe changes in this test-preparation batch; do not relabel candidate63 as a later source commit.",
+    "installation": "Pending owner choice; no app quit/open or install by this batch."
+  },
+  "remaining_gates": [
+    "Complete corrected-source hosted CI, including actual four Git engine semantic receivers.",
+    "Owner testing/installation remains separate; no physical Finder/UI/VoiceOver pass inferred.",
+    "No public upload, notarization or App Store submission authorized or performed."
+  ]
+}

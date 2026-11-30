@@ -1,22 +1,47 @@
 import AppKit
+import ObjectiveC
 import ScreenCaptureKit
 import TurtleGitCore
 
+private extension NSWindow {
+    @objc func conflictIdentityHiddenOrder(_ mode:NSWindow.OrderingMode,relativeTo number:Int) {
+        alphaValue=0;setFrameOrigin(NSPoint(x:-24000,y:-24000));conflictIdentityHiddenOrder(mode,relativeTo:number)
+    }
+    @objc func conflictIdentityHiddenSheet(_ sheet:NSWindow,completionHandler:((NSApplication.ModalResponse)->Void)?) {
+        alphaValue=0;sheet.alphaValue=0;sheet.setFrameOrigin(NSPoint(x:-24000,y:-24000));conflictIdentityHiddenSheet(sheet,completionHandler:completionHandler)
+    }
+}
+
 @main struct ConflictIdentityNativeVerification {
-    @MainActor static func wait(_ windows: [NSWindow], _ ready: () -> Bool, line: UInt = #line) async throws {
+    struct Failure:Error,CustomStringConvertible {let description:String}
+    @MainActor static func wait(_ windows: [NSWindow],line: UInt = #line,diagnostic:()->String={""}, _ ready: () -> Bool) async throws {
         for _ in 0..<2000 { windows.forEach { $0.contentView?.layoutSubtreeIfNeeded() }; if ready() { return }; try await Task.sleep(nanoseconds: 5_000_000) }
-        preconditionFailure("Conflict identity receiver did not settle at line \(line)")
+        throw Failure(description:"Conflict identity receiver did not settle at line \(line): \(diagnostic())")
     }
     @MainActor static func assertLeadingGlyphs(_ window: NSWindow) async throws {
         func descendants(_ view: NSView) -> [NSView] { [view] + view.subviews.flatMap(descendants) }
-        let editors = descendants(window.contentView!).compactMap { $0 as? NSTextView }.filter { $0.enclosingScrollView != nil }
-        precondition(editors.count == 3)
-        try await wait([window]) {
-            editors.allSatisfy { view in
-                let clip = view.enclosingScrollView!.contentView
-                return abs(clip.bounds.minX + clip.contentInsets.left) < 0.5
-            }
+        let owner=window.windowController as? TextConflictWindowController
+        func currentEditors()->[NSTextView] {
+            guard let content=window.contentView else{return []}
+            return descendants(content).compactMap{$0 as? NSTextView}.filter{$0.enclosingScrollView != nil && $0.window === window && !$0.isHiddenOrHasHiddenAncestor}
         }
+        func diagnostic()->String {
+            let views=currentEditors().prefix(8).map{view in
+                "id=\(ObjectIdentifier(view)),frame=\(NSStringFromRect(view.frame)),bounds=\(NSStringFromRect(view.bounds)),owner=\(view.window === window),clip=\(view.enclosingScrollView.map{NSStringFromRect($0.contentView.bounds)} ?? "none"),inset=\(view.enclosingScrollView?.contentView.contentInsets.left ?? -1),rulers=\(view.enclosingScrollView?.rulersVisible == true)"
+            }
+            return "editors=\(currentEditors().count),window=\(ObjectIdentifier(window)),visible=\(window.isVisible),controllerCurrent=\(owner?.window === window),modelCurrent=\(owner?.model.window === window),busy=\(owner?.model.busy == true),document=\(owner?.model.document != nil),windowFrame=\(NSStringFromRect(window.frame)),views=\(views)"
+        }
+        var editors:[NSTextView]=[]
+        try await wait([window],diagnostic:diagnostic) {
+            let current=currentEditors()
+            guard let owner,owner.window === window,owner.model.window === window,current.count==3 else{return false}
+            guard current.allSatisfy({view in
+                guard let clip=view.enclosingScrollView?.contentView else{return false}
+                return abs(clip.bounds.minX + clip.contentInsets.left) < 0.5
+            }) else{return false}
+            editors=current;return true
+        }
+        precondition(editors.count == 3)
         for view in editors {
             let scroll = view.enclosingScrollView!, clip = scroll.contentView
             precondition(clip.contentInsets.left > 0 && scroll.rulersVisible)
@@ -50,6 +75,12 @@ import TurtleGitCore
     @MainActor static func main() async throws {
         let root = URL(fileURLWithPath: CommandLine.arguments[1]), git = URL(fileURLWithPath: CommandLine.arguments[2])
         let captures = CommandLine.arguments.count > 3 ? URL(fileURLWithPath: CommandLine.arguments[3]) : nil
+        let orderMethod=class_getInstanceMethod(NSWindow.self,#selector(NSWindow.order(_:relativeTo:)))!,hiddenOrderMethod=class_getInstanceMethod(NSWindow.self,#selector(NSWindow.conflictIdentityHiddenOrder(_:relativeTo:)))!
+        let sheetMethod=class_getInstanceMethod(NSWindow.self,#selector(NSWindow.beginSheet(_:completionHandler:)))!,hiddenSheetMethod=class_getInstanceMethod(NSWindow.self,#selector(NSWindow.conflictIdentityHiddenSheet(_:completionHandler:)))!
+        // Opt-in compositor captures deliberately use visible windows. Every
+        // automated window, including the wrapping helper's children, is quiet.
+        if captures==nil {method_exchangeImplementations(orderMethod,hiddenOrderMethod);method_exchangeImplementations(sheetMethod,hiddenSheetMethod)}
+        defer{if captures==nil {method_exchangeImplementations(sheetMethod,hiddenSheetMethod);method_exchangeImplementations(orderMethod,hiddenOrderMethod)}}
         let suite = "TurtleGit.ConflictIdentities." + UUID().uuidString, prefs = UserDefaults(suiteName: suite)!
         defer { prefs.removePersistentDomain(forName: suite); MergeToolApplication.discardAll() }
         MergeGeneralPreferences(firstDifference: false, firstConflict: false).save(to: prefs)

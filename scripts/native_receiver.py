@@ -29,7 +29,22 @@ def fingerprint(files, settings, relative_to=None):
     return digest.hexdigest()
 
 
-def build_receiver(root: Path, fixtures: list[Path], directory: Path, *, fixture_mode='whole-module') -> Path:
+def compiler_phase(stage, reused, inputs, timeout):
+    # Summarize workload, never dump compiler argv or user/environment contents.
+    print('Native QA preparation: stage=' + stage + ' cache=' + ('reused' if reused else 'cold')
+          + ' inputs=' + str(len(inputs)) + ' bytes=' + str(sum(path.stat().st_size for path in inputs))
+          + ' timeout=' + str(timeout) + 's', flush=True)
+    return time.monotonic()
+
+
+def compiler_phase_finished(stage, started):
+    print('Native QA preparation completed: stage=' + stage + ' elapsed='
+          + format(time.monotonic() - started, '.3f') + 's', flush=True)
+
+
+def build_receiver(root: Path, fixtures: list[Path], directory: Path, *, fixture_mode='whole-module', fixture_compile_timeout=300) -> Path:
+    if type(fixture_compile_timeout) is not int or not 1 <= fixture_compile_timeout <= 600:
+        raise ValueError('Native fixture compiler timeout must be an integer from 1 through 600 seconds')
     fixture_modes = {
         'whole-module': ['-whole-module-optimization'],
         'per-file': ['-disable-batch-mode', '-j', '2'],
@@ -67,6 +82,8 @@ def build_receiver(root: Path, fixtures: list[Path], directory: Path, *, fixture
     generation = root / 'build/qa/native-receivers/linked' / fingerprint(inputs, settings)
     generation.mkdir(parents=True, exist_ok=True)
     library = generation / 'libTurtleGitNativeQA.dylib'
+    library_inputs = objects
+    library_started = compiler_phase('shared-link', library.is_file(), library_inputs, 300)
     if not library.is_file():
         with tempfile.TemporaryDirectory(prefix='link-', dir=generation) as staging:
             output = Path(staging) / library.name
@@ -74,9 +91,11 @@ def build_receiver(root: Path, fixtures: list[Path], directory: Path, *, fixture
                             '-target', settings['target'], '-F', str(products), *map(str, objects),
                             '-framework', 'TurtleGitCore', '-Xlinker', '-rpath', '-Xlinker', str(products),
                             '-Xlinker', '-install_name', '-Xlinker', '@rpath/' + library.name,
-                            '-o', str(output)], cwd=root, check=True, timeout=300, process_role='compiler')
+                            '-o', str(output)], cwd=root, check=True, timeout=300, process_role='compiler',
+                            timeout_sample=directory / 'shared-link-timeout.sample.txt')
             output.replace(library)
         print('Native QA: linked current Debug app objects once.', flush=True)
+    compiler_phase_finished('shared-link', library_started)
     sources = []
     main_name = None
     main_async = False
@@ -112,6 +131,7 @@ def build_receiver(root: Path, fixtures: list[Path], directory: Path, *, fixture
     main.write_text('import AppKit\n@_cdecl("turtlegit_native_qa_main") func nativeBootstrap() -> Int32 {\n    ' + body + '\n}\n')
     recipe = fingerprint([*sources, main], dict(settings, fixture_flags=fixture_flags), relative_to=directory)
     executable = generation / ('receiver-' + recipe)
+    fixture_started = compiler_phase('fixture', executable.is_file(), [*sources, main], fixture_compile_timeout)
     if not executable.is_file():
         output = directory / 'linked-receiver'
         run_receiver(['xcrun', 'swiftc', *fixture_flags,
@@ -120,56 +140,71 @@ def build_receiver(root: Path, fixtures: list[Path], directory: Path, *, fixture
                         '-framework', 'TurtleGitCore', '-Xlinker', '-rpath', '-Xlinker', str(products),
                         '-Xlinker', '-rpath', '-Xlinker', str(generation),
                         '-Xlinker', '-e', '-Xlinker', '_turtlegit_native_qa_main', '-o', str(output)],
-                       cwd=root, check=True, timeout=300, process_role='compiler')
+                       cwd=root, check=True, timeout=fixture_compile_timeout, process_role='compiler',
+                       timeout_sample=directory / 'fixture-compiler-timeout.sample.txt')
         output.replace(executable)
         print('Native QA: compiled fixture only: ' + ', '.join(path.name for path in fixtures), flush=True)
     else:
         print('Native QA: reused unchanged fixture: ' + ', '.join(path.name for path in fixtures), flush=True)
+    compiler_phase_finished('fixture', fixture_started)
     return executable
 
 
-def signal_receiver_group(pid, number):
-    """Darwin may report EPERM for an orphan's zombie-only process group.
+def receiver_group_live(pid):
+    """Verify the exact owned PGID; zombies have no remaining executable work."""
+    table = subprocess.run(['ps', '-axo', 'pgid=,stat='], capture_output=True, text=True, timeout=5)
+    if table.returncode != 0:
+        raise PermissionError('Cannot read owned process group state')
+    try:
+        rows = [(int(fields[0]), fields[1]) for line in table.stdout.splitlines()
+                if (fields := line.split())]
+    except (ValueError, IndexError):
+        raise PermissionError('Cannot verify owned process group state')
+    if not rows:
+        raise PermissionError('Cannot verify an empty process table')
+    return any(group == pid and not state.startswith('Z') for group, state in rows)
 
-    Only confirm that case with the process table; a live member or an unreadable
-    table retains the error. Signal numbers and the owned PGID stay unchanged.
+
+def signal_receiver_group(pid, number):
+    """Signal only the spawned session; never mistake zombie-only for live work.
+
+    EPERM is accepted only after a readable table proves no live owned member.
+    A live member or unreadable state remains a cleanup failure.
     """
     try:
         os.killpg(pid, number)
-        return True
     except ProcessLookupError:
         return False
     except PermissionError:
-        table = subprocess.run(['ps', '-axo', 'pgid=,stat='], capture_output=True, text=True)
-        if table.returncode != 0:
-            raise
-        try:
-            rows = [(int(fields[0]), fields[1]) for line in table.stdout.splitlines()
-                    if (fields := line.split())]
-        except (ValueError, IndexError):
-            raise PermissionError('Cannot verify owned process group state')
-        if not rows:
-            raise PermissionError("Cannot verify an empty process table")
-        members = [state for group, state in rows if group == pid]
-        if not members or all(state.startswith('Z') for state in members):
+        if not receiver_group_live(pid):
             return False
         raise
+    return receiver_group_live(pid) if number == 0 else True
+
+
+def wait_receiver_group(pid, timeout):
+    deadline = time.monotonic() + timeout
+    while True:
+        if not signal_receiver_group(pid, 0):
+            return True
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(0.05)
 
 
 def close_receiver(receiver):
-    """Stop the owned process group, reap its leader, then terminate leftovers."""
+    """Reap the owned leader and verify no live group after TERM/KILL escalation."""
     signal_receiver_group(receiver.pid, signal.SIGTERM)
     try:
         receiver.wait(timeout=5)
     except subprocess.TimeoutExpired:
         signal_receiver_group(receiver.pid, signal.SIGKILL)
-        receiver.wait()
-    deadline = time.monotonic() + 5
-    while time.monotonic() < deadline:
-        if not signal_receiver_group(receiver.pid, 0):
-            return
-        time.sleep(0.05)
+        receiver.wait(timeout=5)
+    if wait_receiver_group(receiver.pid, 5):
+        return
     signal_receiver_group(receiver.pid, signal.SIGKILL)
+    if not wait_receiver_group(receiver.pid, 5):
+        raise RuntimeError('Owned process group remained live after SIGKILL: ' + str(receiver.pid))
 
 
 def sample_receiver(pid, destination):
@@ -182,10 +217,31 @@ def sample_receiver(pid, destination):
         print('Owned receiver stack sample: ' + str(destination) + ' (exit ' + str(result.returncode) + ')', flush=True)
         if result.returncode:
             print((result.stdout + result.stderr)[-2000:], flush=True)
+        return result.returncode == 0
     except (OSError, subprocess.TimeoutExpired) as error:
         # Sampling is diagnostic only. The original receiver timeout and its
         # mandatory process-group cleanup must remain authoritative.
         print('Owned receiver stack sample unavailable: ' + str(error), flush=True)
+        return False
+
+
+def emit_compiler_sample(destination):
+    """Retain a bounded owned compiler trace in CI even when staging is removed.
+
+    Receiver samples deliberately do not use this path: their stacks may carry
+    private fixture context. No directories or unrelated sample files are read.
+    """
+    try:
+        with Path(destination).open('rb') as source:
+            source.seek(0, os.SEEK_END)
+            size = source.tell()
+            source.seek(max(0, size - 65536))
+            tail = source.read(65536).decode('utf-8', errors='replace')
+            # Bound emitted UTF-8 bytes as well, even for a damaged sample.
+            tail = tail.encode('utf-8')[-65536:].decode('utf-8', errors='ignore')
+        print('Owned compiler stack sample (last <=65536 bytes):\n' + tail, flush=True)
+    except OSError as error:
+        print('Owned compiler stack sample contents unavailable: ' + str(error), flush=True)
 
 
 def run_receiver(command, *, timeout=300, timeout_sample=None, process_role='receiver', **kwargs):
@@ -203,6 +259,7 @@ def run_receiver(command, *, timeout=300, timeout_sample=None, process_role='rec
             raise ValueError('stdout and stderr arguments may not be used with capture_output')
         kwargs.update(stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     receiver = subprocess.Popen(command, start_new_session=True, **kwargs)
+    started = time.monotonic()
     try:
         stdout, stderr = receiver.communicate(input=input_data, timeout=timeout)
         result = subprocess.CompletedProcess(command, receiver.returncode, stdout, stderr)
@@ -210,8 +267,12 @@ def run_receiver(command, *, timeout=300, timeout_sample=None, process_role='rec
             result.check_returncode()
         return result
     except subprocess.TimeoutExpired as error:
+        print('Native ' + process_role + ' timeout: pid=' + str(receiver.pid) + ' elapsed='
+              + format(time.monotonic() - started, '.3f') + 's timeout=' + str(timeout) + 's', flush=True)
         if timeout_sample is not None and receiver.poll() is None:
-            sample_receiver(receiver.pid, timeout_sample)
+            sampled = sample_receiver(receiver.pid, timeout_sample)
+            if sampled and process_role == 'compiler':
+                emit_compiler_sample(timeout_sample)
         # communicate retains captured bytes on TimeoutExpired, including when
         # text=True. Preserve the original exception and emit bounded tails so
         # CI does not lose the fixture's last owned phase before cleanup.
@@ -223,6 +284,9 @@ def run_receiver(command, *, timeout=300, timeout_sample=None, process_role='rec
     finally:
         try:
             close_receiver(receiver)
+        except BaseException:
+            print('Owned ' + process_role + ' cleanup incomplete: ' + str(receiver.pid), flush=True)
+            raise
         finally:
             # A timeout retains Popen through its exception traceback. Reaping
             # alone leaves its captured pipes open until that traceback dies.
@@ -232,4 +296,7 @@ def run_receiver(command, *, timeout=300, timeout_sample=None, process_role='rec
                         stream.close()
                     except OSError:
                         pass
+        if process_role == 'compiler':
+            print('Native compiler execution: elapsed=' + format(time.monotonic() - started, '.3f')
+                  + 's timeout=' + str(timeout) + 's', flush=True)
         print('Owned ' + process_role + ' reaped: ' + str(receiver.pid), flush=True)

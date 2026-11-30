@@ -217,6 +217,44 @@ also affects that product source. Its package checks do not establish complete
 workflow acceptance. A corrected signed candidate and complete corrected-source
 CI are separate outstanding gates.
 
+### November 30 compiler preparation and conflict readiness
+
+[Run 46332607612](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46332607612)
+for exact `48d15521` completed with six successful validation lanes: Core,
+History/References, Replay/transport, Editors, Settings/Finder and Images/documents.
+The GUI ownership regression passed. Two failures remain precisely recorded in
+[the compiler/conflict recovery record](qa/hosted-compiler-and-conflict-readiness-recovery-2026-11-30.json).
+
+The conflict-identity fixture counted its three native editors before SwiftUI
+published them. System Git passed; bundled Git failed the exact count assertion,
+without recording the observed count. Its existing gutter wait now reacquires
+the current owner's native editors before the unchanged independent glyph and
+ruler assertions. Per-engine environments are private and default windows/sheets
+are hidden/offscreen; the deliberate capture option remains separate.
+
+Distribution's unsigned universal Store build passed. Its final native replay
+step failed during the single cold compiler command, before any of the four
+Git engines launched. The large source-preserving partitioned fixture now has
+an explicit bounded 600-second preparation limit; other compilation/linking
+limits and the independent three-hour semantic receiver bound are unchanged.
+Complete-output cache publication, all engines and all assertions remain.
+Owned compiler timeout samples and workload/timing diagnostics are bounded;
+post-SIGKILL drainage must be verified rather than assumed. A later runner
+orphan cannot be attributed to that compiler from the available evidence.
+
+One grouped checkpoint passed: 21 receiver contracts, four driver contracts,
+the full conflict family with both Git engines and the complete ten-partition
+compile-only receiver. The checkpoint took 74.616 seconds. The local native
+compiler target is arm64; this does not establish a new hosted Intel pass or
+execute the four-engine semantic family. No application build, full Core suite
+or unrelated native cohort was repeated. All recorded owned PIDs were absent.
+
+Application/Finder/Core/configuration and runtime reconstruction recipes are
+unchanged. Immutable signed candidate 63 remains bound to exact `48d15521`;
+these fixture/driver repairs do not require rebuilding or relabeling its app.
+Complete corrected-source hosted CI and the owner's local testing remain
+separate gates. Nothing was installed or published.
+
 ## Signed local candidate 61
 
 The [candidate summary](qa/hosted-signed61-local-candidate-2026-11-28.json) binds

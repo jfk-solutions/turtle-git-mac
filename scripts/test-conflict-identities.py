@@ -3,6 +3,7 @@
 import argparse
 import os
 from pathlib import Path
+import shutil
 import tempfile
 from native_receiver import build_receiver, run_receiver
 
@@ -19,9 +20,23 @@ with tempfile.TemporaryDirectory(prefix='TurtleGitConflictIdentities-') as tempo
     support = directory / 'TwoPaneSupport.swift'
     support.write_text((root / 'docs/qa/two-pane-engine-native-2026-10-12.swift').read_text().replace('@main struct', 'struct', 1))
     executable = build_receiver(root, [root / 'docs/qa/conflict-identities-native-2026-10-15.swift', support, root / 'docs/qa/merge-wrapping-native-2026-10-12.swift'], directory)
-    environment = os.environ.copy()
-    environment.update(DYLD_FRAMEWORK_PATH=str(root / 'build/Build/Products/Debug'), GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
     for index, git in enumerate(args.git or [Path('/usr/bin/git')]):
-        fixture = directory / str(index); fixture.mkdir()
-        print('Checking conflict identities with ' + str(git), flush=True)
-        run_receiver([str(executable), str(fixture), str(git.absolute()), *([str(args.captures)] if args.captures and index == 0 else [])], cwd=root, env=environment, check=True)
+        context=directory/str(index);context.mkdir(mode=0o700)
+        for name in ('repository','home','preferences','temporary','xdg'):
+            (context/name).mkdir(mode=0o700)
+        fixture=context/'repository';config=context/'global.config';config.write_text('')
+        environment={key:value for key,value in os.environ.items() if not key.startswith('GIT_')}
+        environment.update(DYLD_FRAMEWORK_PATH=str(root/'build/Build/Products/Debug'),
+                           HOME=str(context/'home'),CFFIXED_USER_HOME=str(context/'preferences'),
+                           TMPDIR=str(context/'temporary')+'/',XDG_CONFIG_HOME=str(context/'xdg'),
+                           GIT_CONFIG_GLOBAL=str(config),GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_COUNT='0')
+        print('Checking conflict identities with ' + str(git.absolute()), flush=True)
+        try:
+            run_receiver([str(executable), str(fixture), str(git.absolute()), *([str(args.captures)] if args.captures and index == 0 else [])], cwd=root, env=environment, check=True)
+        except BaseException:
+            evidence=Path(tempfile.mkdtemp(prefix='conflict-identities-failed-'+str(index)+'-',dir=root/'build/qa'))
+            shutil.copytree(context,evidence,dirs_exist_ok=True,symlinks=True)
+            print('Private conflict identity evidence: '+str(evidence),flush=True)
+            raise
+        finally:
+            print('Conflict identity owned receiver cleanup completed; reaping reported by native_receiver.',flush=True)
