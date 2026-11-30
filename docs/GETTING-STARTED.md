@@ -459,6 +459,8 @@ index's revision, even when its child checkout has advanced. See
 
 ![Two-file comparison in light mode with the compact Classic selector](site/assets/mac-compare-compact-light-classic-2026-10-25.png)
 
+[See the two-file comparison with the lower editor open in P4Merge-style](MERGE-TOOL.md#choose-a-comparison-interface).
+
 Three-file results start unnamed. **Save** asks for a destination; later Save
 uses that file. **Save As…** chooses another destination, and Cancel keeps the
 current one. Inputs stay unchanged unless you explicitly select an input file

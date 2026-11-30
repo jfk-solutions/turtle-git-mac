@@ -28,6 +28,11 @@ already enabled for the working file, that pane opens automatically. Drag the
 horizontal divider to resize it. The position is remembered. **Edit file → Hide editor** returns to the
 two source panes and keeps any unsaved changes. Save, Undo and Redo use the
 same draft and history as the Classic view.
+
+![Two-file comparison above the working-file editor in P4Merge-style](site/assets/p4-compare-bottom-editor-dark.png)
+
+[View the comparison in light appearance](site/assets/p4-compare-bottom-editor-light.png).
+
 Three-way merge follows the four-pane P4Merge arrangement: **Theirs / Base /
 Yours** above an editable **Merge result**. Purple identifies Theirs, yellow the
 common Base, and green Yours. The source panes show their original lines, so
