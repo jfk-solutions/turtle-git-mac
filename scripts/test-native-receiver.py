@@ -226,10 +226,10 @@ while True: time.sleep(1)
                 # deliberately stubborn helper alive. Never scan/kill by name.
                 if ownerfile.exists():
                     owner = int(ownerfile.read_text())
-                    try:
-                        os.killpg(owner, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
+                    # Darwin may reject a zombie-only group with EPERM even
+                    # after the verified live work has drained. Use the same
+                    # exact-owner, readable-state policy as the helper itself.
+                    signal_receiver_group(owner, signal.SIGKILL)
                     try:
                         os.waitpid(owner, 0)
                     except ChildProcessError:

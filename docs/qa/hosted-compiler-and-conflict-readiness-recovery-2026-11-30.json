@@ -52,7 +52,7 @@
     "scripts/test-conflict-identities.py": "8d7a997e483f7258c687283e6363f89bebb3ae2c7b2aa210c348536b623aa0e2",
     "scripts/native_receiver.py": "92b797d180fa33543c336ccce443ea195b0b30df4f2e29822c69da306a58d290",
     "scripts/check-cherry-pick-native.py": "46727ac25be61813f86bffdbd723edf6a6ddfa5aa7bc199b52e3e7b06e5f5b70",
-    "scripts/test-native-receiver.py": "734e8fe111b99ca94f896864794a319f4ecb7a37acc0da838ebfaf638c52581d",
+    "scripts/test-native-receiver.py": "a8f3f05004e4630ef72e209b84ccf078fb2caf7046799c61ff20e9a57cc240ae",
     "scripts/test-cherry-pick-native-contracts.py": "5b34cee2cf826594bf3c6e1b93bdd643c93104e2f9bcb3083558f2e1da6e66be"
   },
   "validation": {
@@ -175,7 +175,23 @@
     "elapsed_seconds": 74.615846666,
     "scope": "One grouped checkpoint: ownership/cache/budget contracts, full conflict identity family with system and bundled Git, and cold complete ten-partition compile-only. All recorded owned compiler/receiver/driver PIDs absent.",
     "full_four_engine_semantic_receiver_executed": false,
-    "full_core_suite_rerun": false
+    "full_core_suite_rerun": false,
+    "post_review_test_cleanup": {
+      "base_commit": "0a4264d8ee7e2e0052e48c6edd92e435c6a476ca",
+      "file": "scripts/test-native-receiver.py",
+      "original_grouped_test_input_sha256": "734e8fe111b99ca94f896864794a319f4ecb7a37acc0da838ebfaf638c52581d",
+      "current_test_input_sha256": "a8f3f05004e4630ef72e209b84ccf078fb2caf7046799c61ff20e9a57cc240ae",
+      "scope": "Only the stubborn-child test finally block now uses existing exact-owned-group signaling, including verified zombie-only EPERM policy, rather than raw os.killpg. Primary assertions and production helper unchanged.",
+      "command": [
+        "python3",
+        "scripts/test-native-receiver.py",
+        "ReceiverContracts.test_compiler_timeout_drains_stubborn_same_session_child"
+      ],
+      "returncode": 0,
+      "tests": 1,
+      "elapsed_seconds": 6.122,
+      "limits": "Actual direct-child PID values were retained internally by the test, not emitted; its group-state/child-state/leader-reaping assertions passed. No complete grouped checkpoint, product build or native cohort repeated."
+    }
   },
   "candidate63": {
     "source": "48d15521f8968333e10f42018014984356734274",
