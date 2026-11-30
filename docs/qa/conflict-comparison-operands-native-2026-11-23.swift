@@ -96,15 +96,34 @@ private extension NSWindow {
         return rows.filter{wanted.contains($0)}
     }
     static func nativeMenu(_ owner:ResolveWindowController,alternate:Bool=false)async throws->NSMenu {
-        let table=try table(owner)
-        owner.window?.contentView?.layoutSubtreeIfNeeded()
-        let row=try Prior.unwrap(table.selectedRowIndexes.first,"No selected Resolve row"),column=min(1,table.tableColumns.count-1)
-        let rect=table.frameOfCell(atColumn:column,row:row).intersection(table.visibleRect)
-        try require(!rect.isEmpty && table.window===owner.window,"Resolve menu target clipped or reparented")
-        let point=table.convert(.init(x:rect.midX,y:rect.midY),to:nil)
-        let event=try Prior.unwrap(NSEvent.mouseEvent(with:.rightMouseDown,location:point,modifierFlags:[],timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:owner.window!.windowNumber,context:nil,eventNumber:1,clickCount:1,pressure:1),"Native menu event missing")
-        return try ComparisonToolInvocation.$alternate.withValue(alternate){
-            let menu=try Prior.unwrap(table.menu(for:event),"Actual Resolve context menu unavailable")
+        let window = try Prior.unwrap(owner.window, "Resolve menu owner missing")
+        var readiness = "No mounted Resolve table"
+        do {
+            // AppKit can detach a finished sheet after the model releases its
+            // operation. Wait for the same admission conditions as a real click.
+            try await wait("Resolve menu admission did not settle") {
+                window.contentView?.layoutSubtreeIfNeeded()
+                guard let table = try? table(owner) else { return false }
+                let available = table.selectionMenuAvailable()
+                let hidden = table.isHiddenOrHasHiddenAncestor
+                readiness = "visible=\(window.isVisible), hidden=\(hidden), enabled=\(table.isEnabled), sheet=\(window.attachedSheet != nil), modal=\(NSApp.modalWindow != nil), available=\(available), menu=\(table.menu != nil)"
+                return window.isVisible && !hidden && table.isEnabled && window.attachedSheet == nil &&
+                    NSApp.modalWindow == nil && available && table.menu != nil && !table.selectedRowIndexes.isEmpty
+            }
+        } catch {
+            throw Prior.Failure(description: "\(error); \(readiness)")
+        }
+        let table = try table(owner)
+        let row = try Prior.unwrap(table.selectedRowIndexes.first, "No selected Resolve row")
+        let column = min(1, table.tableColumns.count - 1)
+        let rect = table.frameOfCell(atColumn: column, row: row).intersection(table.visibleRect)
+        try require(!rect.isEmpty && table.window === window, "Resolve menu target clipped or reparented")
+        let point = table.convert(.init(x: rect.midX, y: rect.midY), to: nil)
+        let event = try Prior.unwrap(NSEvent.mouseEvent(with: .rightMouseDown, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: 1), "Native menu event missing")
+        return try ComparisonToolInvocation.$alternate.withValue(alternate) {
+            let hitRow = table.row(at: table.convert(event.locationInWindow, from: nil))
+            let eventMatches = event.window === window
+            let menu = try Prior.unwrap(table.menu(for: event), "Actual Resolve context menu unavailable; \(readiness), eventWindowMatches=\(eventMatches), hitRow=\(hitRow), expectedRow=\(row)")
             let before=menuDiagnostic(menu)
             // menu(for:) prepares the pointed row. AppKit's subsequent menu
             // tracking invokes this real delegate before item inspection.
