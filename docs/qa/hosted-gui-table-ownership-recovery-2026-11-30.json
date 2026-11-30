@@ -1,0 +1,190 @@
+{
+  "schema": "TurtleGitGuiNativeOwnershipRecoveryV1",
+  "recorded_utc": "2026-11-30T01:01:49.366031+00:00",
+  "source_base": "789cb1822597878d857cd331e4b0d54af51007a3",
+  "pinned_upstream": "7338078f8ddd924b8cddee35f512f2286072136d",
+  "hosted": {
+    "run": 46318260813,
+    "job": 141520428774,
+    "step": 294,
+    "name": "Native accepted status comparison operands",
+    "conclusion": "failure",
+    "started_utc": "2026-11-30T00:25:37Z",
+    "completed_utc": "2026-11-30T00:28:42Z",
+    "exact_assertion_initially_unavailable": "Two live job log fetches returned identical stale prefix ending 2026-11-29T23:46:59Z; do not claim this is the exact hosted traceback.",
+    "stale_prefix_sha256": "a3029837c58493ddcf846f67794e54c31f3dff871c37f4607c830b8ccd7fa403",
+    "prior_repair_passes": [
+      {
+        "job": 141520428735,
+        "step": 112
+      },
+      {
+        "job": 141520428774,
+        "step": 157
+      },
+      {
+        "job": 141520428774,
+        "step": 246
+      },
+      {
+        "job": 141520428758,
+        "step": 305
+      }
+    ],
+    "history_lane": "success",
+    "core_integration_step81": "success",
+    "replay": "cancelled during compilation; no compiler error, timeout or initiator established; targeted retry rejected while run active",
+    "terminal_job": "failure; only step294 failed",
+    "terminal_log": {
+      "file": "ci-789-commit-terminal-2026-11-30.log",
+      "sha256": "d6e34b8a60ba8e85f5c409c42169430dc512d0e25844dc6184201366759ce183",
+      "bytes": 11189289
+    },
+    "actual_error": "Native QA failed: Actual GUI native selection unavailable",
+    "actual_error_utc": "2026-11-30T00:28:41.882710Z",
+    "receiver_timeout": false,
+    "receiver_exit_code": 1,
+    "compiler_pid_reaped": 10479,
+    "receiver_pid_reaped": 11442,
+    "passed_system_cohorts": [
+      "commit",
+      "status",
+      "revert",
+      "amend-parent",
+      "amend-HEAD",
+      "root-amend",
+      "unborn"
+    ],
+    "unreached": [
+      "GUI remainder",
+      "system Replay",
+      "all bundled-Git cohorts"
+    ],
+    "owned_helper_cleanup": "Operand receiver and owned helper cleanup completed; 2026-11-30T00:28:42.501700Z",
+    "causal_limit": "Hosted log confirms the identical failed selection conjunct. Specific table identities and product cause are established by the separately recorded source-bound local diagnostic, not invented from the hosted log."
+  },
+  "reproduction": {
+    "affected_full_family": {
+      "sha256": "1beed3f1ad846dcdf8f51cb604d4c7df9d0520ffaf2740e18ddd436fe45addf1",
+      "file": "ci-789-status-operands-local-diagnosis-2026-11-30.json"
+    },
+    "actual_scope": "Seven system-Git cohorts passed, GUI selection failed; Replay and bundled-Git cohorts unreached. No assertions removed.",
+    "diagnostic_compile_failure_retained": "ci-789-status-operands-gui-conjunct-2026-11-30.log; wrong diagnostic-only model.window property, corrected to existing comparisonWindow before any diagnostic receiver launch.",
+    "diagnostic_gui": {
+      "sha256": "ffe6eb1d3970ab9886360769cda0c269e71b554ed06284e236515614bfc89dd3",
+      "file": "ci-789-status-operands-gui-conjunct-repair-2026-11-30.json"
+    },
+    "observed_failure": "Both enabled pane probes registered the same zero-row NSTableView; the distinct seven-row staged table had neither probe. Model guiStaged=false, selection empty, patch absent, all pending work false, captured generation/entries/states unchanged.",
+    "diagnostic_frames": "Not captured; no frame inference claimed.",
+    "product_cause": "Probe discovery could ascend/search outside its hosting pane while its own native Table mounted, then retain the sibling association."
+  },
+  "repair": {
+    "files": {
+      "Sources/TurtleGitMac/CommitWindow.swift": "c72f8d8e70468782eb3bcb89d5fb686a33b74f1c712c8b15320fd1a1acef285f",
+      "Sources/TurtleGitMac/CommitFileInteraction.swift": "0a3aa46208953510783f1ebdf4e04f90df8c443dcbc32675bbf8ab93a180a012",
+      "docs/qa/commit-gui-staging-native-2026-10-28.swift": "e7bb49fd805b15baabe3d9477dffa084df57b265f94f55308b40b4d1afe12a60",
+      "docs/qa/status-comparison-operands-native-2026-11-23.swift": "03bf8228082322f05f515ffe9c6d63d43a4cb87543330e8b41838c144398cb3b"
+    },
+    "behavior": "Only GUI staging probes require a marked native hosting boundary. Cached, ancestor, geometry and event admission remain inside the nearest boundary and require exactly one owned table. Missing/zero/multiple/reparented/retired associations defer or retire exact owned state. Existing unmarked list discovery stays unchanged.",
+    "native_layout": "Existing split controllers, frames, delegate, min widths/heights and divider handling unchanged.",
+    "fixture_changes": "Original comparisons, raw UTF8 identities, wait/process budgets, index/HEAD/file/link preservation and no-jump assertions retained. Adds real per-pane native projection admission, distinct binding checks and empty/ambiguous/reparent/retirement lifecycle coverage."
+  },
+  "validation": {
+    "debug_build": {
+      "sha256": "bc871e57c680b113d39f9090f611198030bad8099b0b819b52d8840c47463632",
+      "file": "ci-gui-ownership-debug-build-2026-11-30.json"
+    },
+    "actual_build_returncode": 0,
+    "actual_build_elapsed_seconds": 96.150464458,
+    "actual_build_count": 1,
+    "original_wrapper_exit": 1,
+    "cleanup_resolution": {
+      "sha256": "731fff0b9296c44fabda67230b91519e7022c16f5fd7dc413248a7a3aa6effb5",
+      "file": "ci-gui-ownership-debug-cleanup-resolution-2026-11-30.json"
+    },
+    "cleanup_note": "Original lsregister app unregister requests returned -10814 and wrapper failed before any native cohort. Separate read-only LaunchServices inventory and PlugInKit prove candidate app/extension absent and installed selection unchanged. Original receipt remains immutable; no build repeat.",
+    "debug_code": {
+      "build/Build/Products/Debug/TurtleGitMac.app/Contents/MacOS/TurtleGitMac": "a8ad1f2419ed4c97804406fea981248d035cc8e0f2041bb0300f9d897e9af639",
+      "build/Build/Products/Debug/TurtleGitMac.app/Contents/MacOS/TurtleGitMac.debug.dylib": "c5647abc85ec8eb945c097d70f827799974440abd2096cb3987f6c9aeea19621"
+    },
+    "debug_code_note": "The Debug executable is a stable launch stub; actual UI code is in TurtleGitMac.debug.dylib. Native receiver cache also binds compiled objects, imported modules/frameworks, compiler/SDK/flags/source.",
+    "cohort": {
+      "sha256": "be716d24f7eabe1efa89645073e4bff3441b16424339673d77eb668173e9bf74",
+      "file": "ci-gui-ownership-cohort-2026-11-30.json"
+    },
+    "checks": [
+      {
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-status-comparison-operands.py",
+          "--git",
+          "/usr/bin/git",
+          "--git",
+          "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/git-runtime/Git/bin/git"
+        ],
+        "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-gui-ownership-status-operands-2026-11-30.log",
+        "started_utc": "2026-11-30T00:58:31.832066+00:00",
+        "driver_pid": 28831,
+        "returncode": 0,
+        "elapsed_seconds": 79.886416208,
+        "finished_utc": "2026-11-30T00:59:51.718960+00:00",
+        "log_sha256": "865366755d8544e4461dccd76771efb9db41d2ad6c0765790272ba707bddc11b",
+        "name": "status-operands",
+        "owned_pids": [
+          28850,
+          28861,
+          28976,
+          31113
+        ],
+        "owned_pids_present": []
+      },
+      {
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-commit-gui-staging.py",
+          "--git",
+          "/usr/bin/git",
+          "--git",
+          "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/git-runtime/Git/bin/git"
+        ],
+        "log": "/Users/jkuehner/.codex/worktrees/turtlegit-ci-reference-family-2026-11-27/tortoise-git-mac/build/qa/ci-gui-ownership-commit-staging-2026-11-30.log",
+        "started_utc": "2026-11-30T00:59:51.724545+00:00",
+        "driver_pid": 33086,
+        "returncode": 0,
+        "elapsed_seconds": 22.143422,
+        "finished_utc": "2026-11-30T01:00:13.868111+00:00",
+        "log_sha256": "2bedb472f5d5571c4310df9b5ba32df4c8edf80e956d822bd7f60e1d6e848ebb",
+        "name": "commit-staging",
+        "owned_pids": [
+          33102,
+          33139,
+          33647
+        ],
+        "owned_pids_present": []
+      }
+    ],
+    "cohort_elapsed_seconds": 102.029838208,
+    "scope": "One full nine-cohort accepted-operand family and one GUI staging family, each system and bundled Git. All passed; all recorded compiler/receiver/driver PIDs absent; app Debug code/runtime inventory and four source inputs unchanged.",
+    "full_core_rerun": false,
+    "reason": "No Core source changed; full hosted Core integration step already passed for source base."
+  },
+  "candidate62": {
+    "source": "789cb1822597878d857cd331e4b0d54af51007a3",
+    "consolidated_receipt": {
+      "sha256": "218932899a8b31c79a23c95cc7edf24a31e9a7c0de77f542eb0de7f2af564996",
+      "file": "signed62-consolidated-2026-11-29.json"
+    },
+    "strict_build_static_local_tools_package": "passed within recorded scope",
+    "installation": "not performed; held because newly reproduced GUI ownership defect also affects this candidate",
+    "immutability": "Preserve candidate62 and prior61; do not relabel or rebuild them as corrected source."
+  },
+  "limits": [
+    "No complete corrected-source hosted CI pass inferred.",
+    "No physical GUI/Finder/VoiceOver or signed current-fix acceptance inferred.",
+    "No installation/public upload/notarization/Store submission.",
+    "No new WMF/EMF development or image cohort.",
+    "A new signed candidate must bind the committed ownership fix."
+  ]
+}

@@ -431,10 +431,29 @@ private extension NSWindow {
             try await c.setup();c.prefs.set(true,forKey:"TurtleGit.Commit.GitGuiInterface")
             let owner=CommitWindowController(repository:c.repo,access:nil,defaults:c.prefs),model=owner.model,root=c.root()
             c.owners.append(owner);owner.window?.alphaValue=0;owner.window?.setFrameOrigin(.init(x:-24000,y:-24000));owner.showWindow(nil);model.reload(paths:["."])
+            func nativePanesCurrent()->Bool {
+                guard let staged=model.fileListTable(key:"staged"),let unstaged=model.fileListTable(key:"unstaged"),staged !== unstaged else{return false}
+                let probes=Prior.views(owner.window?.contentView).compactMap{$0 as? CommitFileInteraction.Probe}
+                for (isStaged,table) in [(true,staged),(false,unstaged)] {
+                    let snapshot=model.guiFileListSnapshot(staged:isStaged),matching=probes.filter{$0.nativeTable === table}
+                    guard table.window === owner.window,!table.isHiddenOrHasHiddenAncestor,table.numberOfRows==snapshot.entries.count,
+                          matching.count==1,let probe=matching.first,probe.window === owner.window,probe.requiresNativeListBoundary,
+                          probe.nativeColumnLayoutReady,probe.contentRevision==model.fileReportRevision,
+                          probe.rows.compactMap(\.entry).map({Data($0.path.utf8)})==snapshot.entries.map({Data($0.path.utf8)}) else{return false}
+                }
+                return true
+            }
             func ready()async throws {
-                try await wait("Actual GUI staged operand report unavailable") {
+                do {try await wait("Actual GUI staged operand report unavailable") {
                     owner.window?.contentView?.layoutSubtreeIfNeeded()
-                    return model.gitGuiInterface && model.fileListAvailable && !model.busy && !model.fileWorkPending && !model.loadingAmendMessage && !model.loadingFileMetadata && model.commitIdentityPrepared && model.changelistsLoaded && model.fileListTable(key:"staged") != nil
+                    return model.gitGuiInterface && model.fileListAvailable && !model.busy && !model.fileWorkPending && !model.loadingAmendMessage && !model.loadingFileMetadata && model.commitIdentityPrepared && model.changelistsLoaded && nativePanesCurrent()
+                }} catch {
+                    let probes=Prior.views(owner.window?.contentView).compactMap{$0 as? CommitFileInteraction.Probe}
+                    let tables=Prior.views(owner.window?.contentView).compactMap{$0 as? NSTableView}.map{table in
+                        "table=\(ObjectIdentifier(table)),rows=\(table.numberOfRows),staged=\(model.fileListTable(key:"staged") === table),unstaged=\(model.fileListTable(key:"unstaged") === table),selection=\(Array(table.selectedRowIndexes)),owner=\(table.window === owner.window),probes="+probes.filter{$0.nativeTable === table}.map{"rows=\($0.rows.compactMap{$0.entry?.path}.prefix(24).map{Data($0.utf8).base64EncodedString()}),revision=\(String(describing:$0.contentRevision)),layoutReady=\($0.nativeColumnLayoutReady),enabled=\($0.enabled)"}.joined(separator:";")
+                    }
+                    print("GUI ADMISSION FAILURE busy=\(model.busy),available=\(model.fileListAvailable),work=\(model.fileWorkPending),metadata=\(model.loadingFileMetadata),stagingRefresh=\(model.stagingStateNeedsRefresh),tables=\(tables)");fflush(stdout)
+                    throw error
                 }
             }
             try await ready()
@@ -444,7 +463,43 @@ private extension NSWindow {
             let table=try Prior.unwrap(model.fileListTable(key:"staged"),"GUI table not mounted")
             try require(table.window===owner.window && owner.window!.makeFirstResponder(table),"GUI staged focus owner changed")
             table.selectRowIndexes(IndexSet(pane.entries.indices.filter{wanted.contains(pane.entries[$0].path)}),byExtendingSelection:false)
-            try await wait("Actual GUI native selection unavailable"){model.guiStaged && model.selection==wanted && model.guiPatch?.busy != true}
+            do {try await wait("Actual GUI native selection unavailable"){model.guiStaged && model.selection==wanted && model.guiPatch?.busy != true}}
+            catch {
+                func paths(_ values:some Sequence<String>)->[[String:String]] {
+                    Array(values.prefix(24)).map{["path":String(reflecting:$0),"utf8":Data($0.utf8).map{String(format:"%02x",$0)}.joined()]}
+                }
+                let current=model.guiFileListSnapshot(staged:true)
+                let tables=Prior.views(owner.window?.contentView).compactMap{$0 as? NSTableView}.map{value -> [String:Any] in
+                    let probes=Prior.views(owner.window?.contentView).compactMap{$0 as? CommitFileInteraction.Probe}.filter{$0.nativeTable === value}
+                    return ["identity":String(describing:ObjectIdentifier(value)),"capturedTable":value === table,
+                            "registeredStaged":value === model.fileListTable(key:"staged"),"registeredUnstaged":value === model.fileListTable(key:"unstaged"),
+                            "rows":value.numberOfRows,"selection":Array(value.selectedRowIndexes),"ownerWindow":value.window === owner.window,
+                            "firstResponder":owner.window?.firstResponder === value,"hidden":value.isHiddenOrHasHiddenAncestor,
+                            "dataSource":String(describing:value.dataSource),"delegate":String(describing:value.delegate),
+                            "probeRows":probes.map{paths($0.rows.compactMap{$0.entry?.path})},
+                            "probeEnabled":probes.map{$0.enabled},"probeRevision":probes.map{String(describing:$0.contentRevision)}]
+                }
+                let details:[String:Any]=[
+                    "phase":"GUI selection wait failed","guiStaged":model.guiStaged,"selection":paths(model.selection),"wanted":paths(wanted),
+                    "patchPresent":model.guiPatch != nil,"patchBusy":model.guiPatch?.busy == true,"patchError":model.guiPatch?.error ?? "none",
+                    "patchPaths":paths(model.guiPatch?.paths ?? []),"patchInformation":String((model.guiPatch?.information ?? "none").prefix(1024)),
+                    "capturedTable":String(describing:ObjectIdentifier(table)),"capturedTableStillRegistered":table === model.fileListTable(key:"staged"),
+                    "snapshotGeneration":pane.generation.uuidString,"currentGeneration":current.generation.uuidString,
+                    "snapshotEntriesEqual":pane.entries == current.entries,"snapshotStatesEqual":pane.states == current.states,
+                    "capturedPaths":paths(pane.entries.map(\.path)),"currentPaths":paths(current.entries.map(\.path)),
+                    "ownerWindow":String(describing:owner.window.map{ObjectIdentifier($0)}),"modelWindowCurrent":model.comparisonWindow === owner.window,
+                    "visible":owner.window?.isVisible == true,"firstResponder":String(describing:owner.window?.firstResponder),
+                    "sheet":owner.window?.attachedSheet != nil,"modal":NSApp.modalWindow != nil,"tables":tables,
+                    "busy":model.busy,"fileListAvailable":model.fileListAvailable,"fileWorkPending":model.fileWorkPending,
+                    "stagingRefresh":model.stagingStateNeedsRefresh,"savingPreferences":model.savingPreferences,"loadingMetadata":model.loadingFileMetadata,
+                    "loadingAmend":model.loadingAmendMessage,"identityPrepared":model.commitIdentityPrepared,"changelistsLoaded":model.changelistsLoaded,
+                    "primaryPending":model.primaryActivationPending,"error":model.error ?? "none"]
+                if let bytes=try? JSONSerialization.data(withJSONObject:details,options:[.sortedKeys,.prettyPrinted]) {
+                    print("GUI SELECTION FAILURE "+String(decoding:bytes,as:UTF8.self));fflush(stdout)
+                    try? bytes.write(to:c.folder.deletingLastPathComponent().appendingPathComponent("gui-selection-failure.json"),options:.atomic)
+                }
+                throw error
+            }
             var deliveries:[Delivery]=[],plan:StatusListPrimaryActivation?,warnings:[Int]=[],answer:CheckedContinuation<Bool,Never>?
             c.unblock.append{answer?.resume(returning:false);answer=nil}
             root.fileComparisonPresentation={deliveries.append(Delivery(snapshot:$0,file:$1))}

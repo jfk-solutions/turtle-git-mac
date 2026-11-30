@@ -3,6 +3,29 @@ import ObjectiveC
 import SwiftUI
 import TurtleGitCore
 
+/// Independent native hosting panes opt in before their SwiftUI children mount.
+/// A list in such a pane must wait for its own Table, never borrow a sibling.
+@MainActor enum NativeListOwnershipBoundary {
+    private static var key:UInt8=0
+    static func mark(_ view:NSView){objc_setAssociatedObject(view,&key,NSNumber(value:true),.OBJC_ASSOCIATION_RETAIN_NONATOMIC)}
+    static func isMarked(_ view:NSView)->Bool {(objc_getAssociatedObject(view,&key) as? NSNumber)?.boolValue == true}
+    static func containing(_ view:NSView)->NSView? {
+        var ancestor:NSView?=view
+        while let current=ancestor {if isMarked(current){return current};ancestor=current.superview}
+        return nil
+    }
+    static func tables(in root:NSView)->[NSTableView] {
+        func collect(_ view:NSView)->[NSTableView] {
+            if view !== root,isMarked(view){return []}
+            if let table=view as? NSTableView{return [table]}
+            var tables:[NSTableView]=[]
+            for child in view.subviews {tables += collect(child);if tables.count>1{break}}
+            return tables
+        }
+        return collect(root)
+    }
+}
+
 /// Preserve the initiating action's Shift choice across asynchronous preparation.
 /// Nested comparison routes inherit it; independent actions capture their own event.
 enum ComparisonToolInvocation {
@@ -489,6 +512,7 @@ struct CommitFileInteraction: NSViewRepresentable {
     var contentRevision:UUID?=nil
     var uniformRowGeometry:FileListUniformRowGeometry?=nil
     var ownsNativeColumns=false
+    var requiresNativeListBoundary=false
     var leadingColumnCount = 1
     var selectionLabelInset:CGFloat = 24
     var keyboardDeleteEnabled = true
@@ -520,11 +544,12 @@ struct CommitFileInteraction: NSViewRepresentable {
     let copyColumn: ([StatusEntry], StatusListColumn) -> Void
     let toggleCheck: ([StatusEntry], StatusEntry) -> Void
 
-    func makeNSView(context: Context) -> Probe { Probe() }
+    func makeNSView(context: Context) -> Probe {let probe=Probe();probe.requiresNativeListBoundary=requiresNativeListBoundary;return probe}
     func sizeThatFits(_ proposal: ProposedViewSize, nsView: Probe, context: Context) -> CGSize? {
         CGSize(width: proposal.width ?? nsView.frame.width, height: proposal.height ?? nsView.frame.height)
     }
     func updateNSView(_ view: Probe, context: Context) {
+        view.requiresNativeListBoundary=requiresNativeListBoundary
         view.preferences=preferences;view.menuIconPreference=showMenuIcons
         view.fileListFont = useLogFont ? MessageEditorFont.resolve(name: fontName, size: fontSize) : nil
         view.uniformRowGeometry=uniformRowGeometry;view.ownsNativeColumns=ownsNativeColumns
@@ -546,6 +571,7 @@ struct CommitFileInteraction: NSViewRepresentable {
     final class Probe: NSView, NSDraggingSource {
         var preferences:UserDefaults = .standard
         var ownsNativeColumns=false
+        var requiresNativeListBoundary=false
         var menuIconPreference=true
         var fileListFont: NSFont?
         var uniformRowGeometry:FileListUniformRowGeometry?
@@ -677,7 +703,40 @@ struct CommitFileInteraction: NSViewRepresentable {
             table.scrollRowToVisible(row)
             return window.makeFirstResponder(table)
         }
-        private weak var configuredTable: NSTableView?
+        private weak var boundTable:NSTableView?
+        private weak var configuredBoundary:NSView?
+        private var configuredWithBoundary=false
+        private var configuredTable:NSTableView? {
+            get {
+                guard let table=boundTable,admitsTableScope(table) else{return nil}
+                if requiresNativeListBoundary || configuredWithBoundary {
+                    guard integrationActive,configuredWithBoundary,configuredBoundary === NativeListOwnershipBoundary.containing(self) else{return nil}
+                }
+                return table
+            }
+            set {boundTable=newValue}
+        }
+        private func admitsTableScope(_ table:NSTableView)->Bool {
+            guard requiresNativeListBoundary || configuredWithBoundary else{return true}
+            guard let owner=NativeListOwnershipBoundary.containing(self),let window,table.window === window else{return false}
+            let candidates=NativeListOwnershipBoundary.tables(in:owner)
+            return candidates.count==1 && candidates[0] === table && NativeListOwnershipBoundary.containing(table) === owner
+        }
+        /// Release only this table association, retaining mount/layout observers
+        /// so an empty or late replacement pane can publish its own Table later.
+        private func detachBoundaryTable() {
+            if let previous=boundTable {
+                NativeListSelection.remove(from:previous,client:self);NativeReportRowGeometry.remove(from:previous,client:self)
+                if previous.headerView?.menu === installedHeaderMenu {previous.headerView?.menu=nil}
+            }
+            CommitNativeColumnOwnership.remove(boundTable,columns:originalColumns,owner:self);columnOwnershipInstalled=false
+            releasePendingSurface();cancelListPosition();finishResetQuestion(false)
+            for observer in geometryObservers+layoutObservers{NotificationCenter.default.removeObserver(observer)}
+            geometryObservers=[];layoutObservers=[];groupHeaders?.removeFromSuperview();groupHeaders=nil;watermark?.removeFromSuperview();watermark=nil
+            boundTable=nil;configuredBoundary=nil;configuredWithBoundary=false;originalColumns=[];originalWidths=[:];desiredColumns=[];desiredWidths=[:];columnDefinitions=[:]
+            invalidateConfiguration();appliedHeaderMenu=nil;installedHeaderMenu=nil;configuredHeader=nil;adornmentBounds=nil;adornmentViewport=nil
+            trackingHeader=false;draggingHeader=false;workingDragPress=nil;contextColumn=nil;contextEntries=[];contextIDs=[]
+        }
         private var columnDefinitions: [ObjectIdentifier: StatusListColumn] = [:]
         private var originalColumns: [NSTableColumn] = []
         private var originalWidths: [ObjectIdentifier: CGFloat] = [:]
@@ -734,6 +793,9 @@ struct CommitFileInteraction: NSViewRepresentable {
         }
         private var needsColumnBinding:Bool {
             guard integrationActive else{return false}
+            if requiresNativeListBoundary || configuredWithBoundary {
+                guard let boundary=NativeListOwnershipBoundary.containing(self),configuredBoundary === boundary else{return true}
+            }
             guard let configuredTable else{return true}
             return configuredTable.window !== window || configuredTable.tableColumns.count != nativeColumns.count+leadingColumnCount || Set(configuredTable.tableColumns.map(ObjectIdentifier.init)) != Set(originalColumns.map(ObjectIdentifier.init)) || configuredTable.headerView !== configuredHeader || configuredTable.headerView?.menu==nil
         }
@@ -906,7 +968,14 @@ struct CommitFileInteraction: NSViewRepresentable {
             // this procedure before its header/menu ownership is installed.
             guard !configuringColumns,integrationActive,let content=window?.contentView else{return}
             configuringColumns=true;defer{configuringColumns=false}
+            let boundary=requiresNativeListBoundary ? NativeListOwnershipBoundary.containing(self):nil
+            if configuredWithBoundary || requiresNativeListBoundary {
+                if configuredBoundary !== boundary || boundTable.map({!admitsTableScope($0)}) == true {detachBoundaryTable()}
+                guard !requiresNativeListBoundary || boundary != nil else{releasePendingSurface();return}
+                if let boundary,NativeListOwnershipBoundary.tables(in:boundary).count != 1 {releasePendingSurface();return}
+            }
             func find(_ view: NSView) -> NSTableView? {
+                if requiresNativeListBoundary,view !== boundary,NativeListOwnershipBoundary.isMarked(view){return nil}
                 if let table = view as? NSTableView, contains(table) { return table }
                 return view.subviews.compactMap(find).first
             }
@@ -914,7 +983,8 @@ struct CommitFileInteraction: NSViewRepresentable {
             // frame. Prefer its nearest unambiguous native-table ancestor;
             // geometry-only discovery used to miss that first configuration.
             func descendantTables(_ view:NSView)->[NSTableView] {
-                if let table=view as? NSTableView{return [table]}
+                if requiresNativeListBoundary,view !== boundary,NativeListOwnershipBoundary.isMarked(view){return []}
+                if let table=view as? NSTableView{return admitsTableScope(table) ? [table]:[]}
                 return view.subviews.flatMap(descendantTables)
             }
             var table=ownsNativeColumns ? configuredTable:nil
@@ -925,10 +995,11 @@ struct CommitFileInteraction: NSViewRepresentable {
                     let candidates=descendantTables(view)
                     if candidates.count==1 {table=candidates[0];break}
                     if candidates.count>1 {break}
+                    if view === boundary {break}
                     ancestor=view.superview
                 }
             }
-            guard let table=table ?? find(content) else{return}
+            guard let table=table ?? find(boundary ?? content) else{return}
             guard table.tableColumns.count == nativeColumns.count+leadingColumnCount else{awaitColumns(table);return}
             let currentObjects = Set(table.tableColumns.map(ObjectIdentifier.init))
             let originalObjects = Set(originalColumns.map(ObjectIdentifier.init))
@@ -939,6 +1010,7 @@ struct CommitFileInteraction: NSViewRepresentable {
                 watermark?.removeFromSuperview(); watermark = nil
                 CommitNativeColumnOwnership.remove(configuredTable,columns:originalColumns,owner:self)
                 configuredTable = table; originalColumns = table.tableColumns
+                configuredBoundary=boundary;configuredWithBoundary=requiresNativeListBoundary
                 invalidateConfiguration();appliedHeaderMenu=nil;installedHeaderMenu=nil;configuredHeader=nil;adornmentBounds=nil;adornmentViewport=nil
                 columnDefinitions = Dictionary(uniqueKeysWithValues: zip(table.tableColumns.dropFirst(leadingColumnCount), nativeColumns).map { column, fallback in
                     let named = FileListLabels.column(named:column.headerCell.stringValue)
@@ -1116,10 +1188,10 @@ struct CommitFileInteraction: NSViewRepresentable {
             }
         }
         func stopObserving() {
-            CommitNativeColumnOwnership.remove(configuredTable,columns:originalColumns,owner:self);columnOwnershipInstalled=false
+            CommitNativeColumnOwnership.remove(boundTable,columns:originalColumns,owner:self);columnOwnershipInstalled=false
             releasePendingSurface()
             if let mountObserver {NotificationCenter.default.removeObserver(mountObserver);self.mountObserver=nil}
-            if let configuredTable {NativeListSelection.remove(from:configuredTable,client:self);NativeReportRowGeometry.remove(from:configuredTable,client:self)}
+            if let boundTable {NativeListSelection.remove(from:boundTable,client:self);NativeReportRowGeometry.remove(from:boundTable,client:self)}
             finishResetQuestion(false)
             if let closeObserver {NotificationCenter.default.removeObserver(closeObserver);self.closeObserver=nil}
             integrationActive = false; integrationGeneration = UUID(); configurationScheduled = false
@@ -1170,6 +1242,7 @@ struct CommitFileInteraction: NSViewRepresentable {
             return nil
         }
         private func contains(_ table: NSTableView) -> Bool {
+            guard admitsTableScope(table) else{return false}
             let area = convert(bounds, to: nil)
             return area.intersects(table.convert(table.visibleRect, to: nil))
         }

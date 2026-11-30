@@ -3960,7 +3960,7 @@ struct CommitDialog: View {
         let key = staged ? "staged" : "unstaged"
         let focus = Binding<String?>(get: { model.focusedFiles[key] }, set: { model.focusedFiles[key] = $0 })
         let columns: Set<StatusListColumn> = [.path, .status]
-        return CommitFileInteraction(rows: entries.map(StatusListRow.file),contentRevision:model.fileReportRevision,uniformRowGeometry: reportGeometry,ownsNativeColumns:true,
+        return CommitFileInteraction(rows: entries.map(StatusListRow.file),contentRevision:model.fileReportRevision,uniformRowGeometry: reportGeometry,ownsNativeColumns:true,requiresNativeListBoundary:true,
             leadingColumnCount: 0, selectionLabelInset: 0, keyboardCheckWithoutColumn: true,
             captureWorkingDrag: { model.captureWorkingDrag($0) }, workingDragOrigin: model.workingDragOrigin,
             nativeColumns: [.path, .status],
@@ -4375,7 +4375,7 @@ private struct CommitStagingSplit:NSViewControllerRepresentable {
     override func loadView(){view=split}
     override func viewDidLoad(){
         super.viewDidLoad();split.dividerStyle = .thin
-        for host in hosts {host.sizingOptions=[];addChild(host);split.addArrangedSubview(host.view)}
+        for host in hosts {host.sizingOptions=[];NativeListOwnershipBoundary.mark(host.view);addChild(host);split.addArrangedSubview(host.view)}
         split.delegate=self;split.adjustSubviews()
     }
     private var available:CGFloat {max(0,(split.isVertical ? split.bounds.width:split.bounds.height)-split.dividerThickness)}

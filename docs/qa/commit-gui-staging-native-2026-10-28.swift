@@ -77,6 +77,58 @@ private extension NSWindow {
         do {try await wait{!model.busy && !model.savingPreferences && !model.fileWorkPending && !model.stagingStateNeedsRefresh && model.commitIdentityPrepared && model.changelistsLoaded && !model.loadingAuthorIdentity && !model.loadingAuthorDate && !model.loadingAmendMessage && !model.mergeHintVisible && !model.stagingHintVisible && model.guiPatch?.busy != true}}
         catch {throw Failure(description:"GUI staging readiness: busy=\(model.busy),refresh=\(model.stagingStateNeedsRefresh),rows=\(model.entries.map(\.path)),error=\(model.error ?? "none"); \(error)")}
         try require(model.error==nil,"GUI staging operation failed: "+(model.error ?? "none"))
+        if model.gitGuiInterface {
+            do {try await wait{owner.window?.contentView?.layoutSubtreeIfNeeded();return nativePaneOwnership(owner)}}
+            catch {throw Failure(description:"GUI pane ownership did not settle: "+stagingDiagnostic(owner,paths:[],staged:model.guiStaged)+"; \(error)")}
+        }
+    }
+    static func nativePaneOwnership(_ owner:CommitWindowController)->Bool {
+        guard let tables=try? nativeTables(owner),tables.count==2,tables[0] !== tables[1] else{return false}
+        let model=owner.model,probes=views(owner.window?.contentView).compactMap{$0 as? CommitFileInteraction.Probe}
+        for (staged,table) in [(false,tables[0]),(true,tables[1])] {
+            let expected=model.guiFileListSnapshot(staged:staged)
+            let matching=probes.filter{$0.nativeTable === table}
+            guard model.fileListTable(key:staged ? "staged":"unstaged") === table,table.window === owner.window,
+                  table.numberOfRows==expected.entries.count,matching.count==1,let probe=matching.first,
+                  probe.window === owner.window,probe.requiresNativeListBoundary,probe.nativeColumnLayoutReady,
+                  probe.contentRevision==model.fileReportRevision,
+                  probe.rows.compactMap(\.entry).map({Data($0.path.utf8)})==expected.entries.map({Data($0.path.utf8)}) else{return false}
+        }
+        return true
+    }
+    static func boundaryAdmission(preferences:UserDefaults)async throws {
+        let window=NSWindow(contentRect:NSRect(x:-22000,y:-22000,width:620,height:180),styleMask:[.titled],backing:.buffered,defer:false)
+        window.isReleasedWhenClosed=false;window.alphaValue=0
+        let first=NSView(frame:NSRect(x:0,y:0,width:200,height:180)),second=NSView(frame:NSRect(x:210,y:0,width:200,height:180)),unmarked=NSView(frame:NSRect(x:420,y:0,width:200,height:180))
+        NativeListOwnershipBoundary.mark(first);NativeListOwnershipBoundary.mark(second)
+        for view in [first,second,unmarked]{window.contentView?.addSubview(view)}
+        func addTable(_ pane:NSView)->(NSScrollView,NSTableView) {
+            let scroll=NSScrollView(frame:pane.bounds),table=NSTableView(frame:pane.bounds)
+            for name in ["Path","Status"]{let column=NSTableColumn(identifier:.init(name));column.title=name;table.addTableColumn(column)}
+            scroll.documentView=table;pane.addSubview(scroll);return (scroll,table)
+        }
+        let (_,firstTable)=addTable(first),(_,secondTable)=addTable(second)
+        let probe=CommitFileInteraction.Probe(frame:.zero)
+        probe.requiresNativeListBoundary=true;probe.ownsNativeColumns=true;probe.enabled=true;probe.preferences=preferences
+        probe.nativeColumns=[.path,.status];probe.savedOrder=[.path,.status];probe.visibleColumns=[.path,.status];probe.leadingColumnCount=0
+        defer{probe.stopObserving();probe.removeFromSuperview();window.close()}
+        // All tables are genuinely empty and the probe has zero geometry: only
+        // pane ownership, not row counts or intersections, can choose a target.
+        unmarked.addSubview(probe);probe.configureColumns()
+        try require(probe.nativeTable==nil,"Unmarked staging probe borrowed another pane's native Table")
+        first.addSubview(probe)
+        try await wait{probe.configureColumns();return probe.nativeTable === firstTable}
+        let (replacement,_)=addTable(first);probe.configureColumns()
+        try require(probe.nativeTable==nil,"Ambiguous old/new Tables retained a cached staging owner")
+        replacement.removeFromSuperview()
+        try await wait{probe.configureColumns();return probe.nativeTable === firstTable}
+        second.addSubview(probe)
+        try await wait{probe.configureColumns();return probe.nativeTable === secondTable}
+        unmarked.addSubview(probe);probe.configureColumns()
+        try require(probe.nativeTable==nil,"Reparented staging probe retained its old boundary's Table")
+        first.addSubview(probe)
+        try await wait{probe.configureColumns();return probe.nativeTable === firstTable}
+        probe.stopObserving();try require(probe.nativeTable==nil,"Retired staging probe exposed its cached Table")
     }
     static func main()async throws {
         NSApplication.shared.setActivationPolicy(.prohibited)
@@ -249,6 +301,7 @@ private extension NSWindow {
         try require(after==before,"Native capture changed exact Git status; QA output must not become repository input: "+path.lastPathComponent)
     }
     static func verify(_ c:Context)async throws {
+        try await boundaryAdmission(preferences:c.prefs)
         let owner=try await c.open(),model=owner.model
         let partial=c.partial,new=c.untracked,deleted=c.deleted
         try require(model.stagedEntries.contains{GitReferenceName.equal($0.path,partial)} && model.unstagedEntries.contains{GitReferenceName.equal($0.path,partial)},"Partially staged file must appear on both sides")
@@ -316,6 +369,7 @@ private extension NSWindow {
         try require(model.reloadPhase == .changes && model.guiFileListMessage(staged:false)?.contains("Reading changes…")==true && model.guiFileListMessage(staged:true)?.contains("Reading changes…")==true,"Held status read did not expose its truthful changes phase")
         await Task.yield()
         try stableGeometry(idleGeometry,owner,"held changes read: operation band and list progress/status")
+        try await wait{owner.window?.contentView?.layoutSubtreeIfNeeded();return nativePaneOwnership(owner)}
         let tables=try nativeTables(owner)
         try require(tables.count==2 && model.guiFileListMessage(staged:false) != nil && model.guiFileListMessage(staged:true) != nil,"Loading removed file frames or feedback")
         model.activateGuiFiles([c.partial],snapshot:old)
@@ -327,6 +381,7 @@ private extension NSWindow {
         // Replacing the presentation must retire its captured staging callbacks.
         _ = try await select(owner,paths:[c.partial],staged:false)
         let stale=model.guiFileListSnapshot(staged:false)
+        let retiringProbes=views(owner.window?.contentView).compactMap{$0 as? CommitFileInteraction.Probe}
         let retiredPreview=try unwrap(model.guiPatch,"Missing read-only preview owner")
         let previousText=retiredPreview.document.text
         var previewCancellations=0
@@ -339,6 +394,8 @@ private extension NSWindow {
         retiredPreview.setReadOnlyDiff(Data("late obsolete preview".utf8));retiredPreview.finishStartupInput()
         try require(retiredPreview.document.text==previousText && !retiredPreview.busy && model.guiPatch==nil,"Retired preview input published late content or reattached")
         try await ready(owner)
+        try await wait{owner.window?.contentView?.layoutSubtreeIfNeeded();return retiringProbes.allSatisfy{$0.nativeTable==nil}}
+        try require(retiringProbes.allSatisfy{$0.nativeTable==nil},"Retired staging pane exposed an actionable native table")
         model.activateGuiFiles([c.partial],snapshot:stale)
         try require(try await c.repository.run(["write-tree"]).stdout==tree,"Retired GUI receipt mutated Classic index")
         model.setCommitInterface(true);try await ready(owner)

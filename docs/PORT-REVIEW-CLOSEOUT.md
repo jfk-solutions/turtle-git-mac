@@ -137,6 +137,86 @@ successfully. Complete corrected-source hosted CI and a matching signed local
 candidate remain separate gates. Partially rendered offscreen bitmap captures
 are not a visual acceptance result or replacement manual screenshots.
 
+### November 30 GUI table ownership recovery
+
+Corrected-source [run 46318260813](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46318260813)
+for `789cb1822597878d857cd331e4b0d54af51007a3` passed the complete
+History/References lane and the Core integration-test step. The preceding
+Add/Revert, staging geometry, libgit2 panel and grouped reference/Blame repairs
+passed their hosted checks. Replay was cancelled during active compilation;
+its available terminal log establishes no compiler failure, timeout or
+cancellation initiator. GitHub rejected a targeted job retry while the overall
+workflow was still active. Neither cancellation nor a local pass establishes
+complete hosted acceptance.
+
+A new failure occurred in the accepted status-comparison operand check,
+step 294 of the Commit/Repository lane. Two live log fetches returned the same
+stale prefix preceding that step, so its exact hosted assertion was initially
+unavailable. The final job log subsequently confirmed the identical
+`Actual GUI native selection unavailable` error, after seven system-Git cohorts
+passed; no other step failed in that lane. One source/module-bound local reproduction failed at the GUI native
+selection boundary after seven system-Git cohorts passed; remaining cohorts
+were unreached. A subsequent diagnostic-only GUI run established that both
+staged and unstaged probes had registered the same empty native table, while
+the separate seven-row table was unregistered. Pending Git work and staging
+receipt replacement did not explain that captured state. The diagnostic's first
+compile failure and subsequent corrected run remain separate evidence.
+
+The repair marks each independent staging hosting pane before native children
+mount. Only the GUI list probes opt in: cached, ancestor and geometry discovery
+must stay within the nearest marked pane, and zero or ambiguous candidate tables
+must defer. Reparenting detaches the old probe's associations without retiring
+its mount/layout observers; a retired scoped probe exposes no actionable table.
+Native split frames, resizing and divider delegates retain the previous repair.
+The existing staging and operand fixtures retain their behavioral assertions
+and budgets and additionally require distinct, current native pane ownership.
+The staging cohort also checks missing/ambiguous boundaries, replacement,
+reparenting and retirement using private native views.
+
+The grouped matching-input Debug/native checkpoint is in progress. Its final
+result and scope must be recorded before this repair is committed. No full Core
+suite, image development or unrelated UI cohort is part of this repair.
+
+## Signed local candidate 62
+
+Candidate **0.1.0 (62)** remains immutable at source `789cb1822597878d857cd331e4b0d54af51007a3`.
+One universal Apple Development-signed build, strict static seal/resource audit,
+one fresh signed local-tools phase and a complete copied/extracted ZIP inventory
+and seal roundtrip passed. Its app ZIP SHA-256 is
+`55516ec9f667bf4283a710d4ae400b7d249c8f1c2ec2d2a3b8b0d811a97c0503`.
+The package includes the exact corresponding-source archive and reconstruction
+material; it does not imply hosted or physical UI/Finder acceptance.
+
+The newly reproduced GUI table-ownership defect also affects this candidate's
+source. Installation is held; a later matching corrected-source candidate is
+required. Nothing was installed or published, and the installed owner build 60
+and immutable candidate 61 remain unchanged.
+
+The [GUI table ownership recovery record](qa/hosted-gui-table-ownership-recovery-2026-11-30.json)
+retains the local failure and diagnostic evidence. Both GUI pane probes had
+registered the same empty native table, while the filled staged table had
+neither. GUI probes now require the nearest marked hosting pane and exactly
+one table within it. Missing, ambiguous, reparented and retired associations
+cannot fall back to a sibling pane. Existing split geometry and unmarked list
+consumers retain their prior behavior.
+
+One universal Debug build succeeded. Its original wrapper exit 1 is retained:
+scoped application unregister requests returned `-10814`; a separate read-only
+LaunchServices inventory and PlugInKit observation verified candidate absence
+and unchanged installed selection. The native cohort had not started, so only
+that unexecuted checkpoint resumed, without another build. The complete
+nine-cohort accepted-operand family and GUI staging family then passed with
+both Git engines in 102.030 seconds. Original semantic, byte-preservation,
+cleanup and geometry assertions remain. Exact Debug dylib/object inputs, not
+only the stable launch stub, bind this evidence. No Core suite was repeated.
+
+Signed local candidate 62 was built and packaged from exact `789cb182`, with
+successful strict static, local-tools and archive roundtrip checks. It remains
+immutable, and its installation is held because this new GUI ownership defect
+also affects that product source. Its package checks do not establish complete
+workflow acceptance. A corrected signed candidate and complete corrected-source
+CI are separate outstanding gates.
+
 ## Signed local candidate 61
 
 The [candidate summary](qa/hosted-signed61-local-candidate-2026-11-28.json) binds
