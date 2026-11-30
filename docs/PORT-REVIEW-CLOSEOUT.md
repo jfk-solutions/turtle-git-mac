@@ -414,3 +414,61 @@ validation jobs were cancelled, while SVN succeeded and the aggregate failed.
 The new fixture-source run remains the complete hosted-CI acceptance gate. Candidate64 production sources and the corresponding Debug sources match
 the frozen `ab2a333c` product inputs exactly; fixture changes do not establish
 physical Finder acceptance, complete dialog parity or shipping-binary equivalence.
+
+## Reference ownership and complete font lines, 30 November
+
+Run `46431852994`, source `7b9763bb`, reached two actual History failures.
+[The recovery record](qa/hosted-reference-font-recovery-2026-11-30.json) links
+verified artifacts and preserves their different diagnoses. Step 262 passed
+system-Git filters, then the bundled-Git filters receiver aborted with Swift's
+`_ContiguousArrayStorage` deinitialization/retain-count diagnostic. Compilation
+passed; this was not a timeout. Its precise deinit source and cause remain
+**unproven**. A later private bundled diagnostic passed every original phase
+before the ownership correction, so that pass neither reproduces the hosted
+failure nor proves a fix. Earlier diagnostic-wrapper and inherited Swift-runtime
+setup failures remain recorded separately from product behavior.
+
+The reference fixture's generic cleanup incorrectly treated
+`isReleasedWhenClosed == false` as proof of ownership, including a real framework
+`TUINSWindow`. Cleanup now closes recognized controllers once, clears the tracked
+registry before callbacks, and detaches/hides framework auxiliaries without
+sending generic close/endEditing. The original 30-second actual owner, counter,
+sheet and visibility drain stays authoritative. A regression probe requires
+known controller callbacks exactly once and **zero** generic close calls on an
+explicit auxiliary/sheet pair; its creator subsequently retires those probe
+windows. Original repository-byte assertions follow that probe. This addresses
+a demonstrated cleanup-contract defect, not a proven cause of the hosted abort.
+
+Step 352 trapped at the original Add font/row-height assertion. Independent
+Menlo at 22pt metrics show intrinsic label height **25** versus a complete font line
+of **25.609375**, while the Add row has height 30. The shared helper now reserves
+`ceil(ascender - descender)` while retaining actual drawing-rectangle centering.
+The original assertion remains, gains measured diagnostics, and is supplemented
+by a drawing-center assertion within 0.5 points. No tolerance or deadline was
+loosened.
+
+The grouped local checkpoint **passed its scoped acceptance**. The original
+Debug app build passed in **136.847 seconds**. The first Reference fixture
+compilation failed because the new auxiliary-sheet probe selected an async
+`beginSheet` overload; that failed attempt remains preserved. Adding only an
+explicit completion handler selected the existing non-async API without changing
+any behavioral assertion or deadline. The affected recheck then passed all
+**six Reference cases across both Git engines** in **167.350 seconds**, the
+**complete font case across both engines** in **42.860 seconds**, and six actual
+font/appearance captures in **5.205 seconds**. All logged owned compiler and
+receiver PIDs were absent. The Debug build, Core and unrelated semantic cohorts
+were not repeated for that fixture repair.
+
+Captures cover light/dark appearance at default 13pt, 18pt and 22pt. Root visually
+reviewed the actual default 13pt and 22pt captures in both appearances: text and
+icons are centered, and enlarged text is not cropped vertically. Horizontal
+ellipsis for long 22pt status text is expected within its fixed-width column.
+This does not certify every shared-label caller or reproduce the hosted ARC
+abort. Exact source hashes, original failed attempts, log hashes and cleanup
+receipts are retained in the recovery record and
+`build/qa/reference-font-family-checkpoint-resume1-2026-11-30.json`.
+
+Installed candidate 64 remains unchanged and does not contain the new font-height
+source correction. Complete matching-source hosted CI and owner acceptance
+remain separate from these private local checks; no public upload, notarization
+or Store submission occurred.

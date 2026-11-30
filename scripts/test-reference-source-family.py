@@ -45,22 +45,16 @@ private extension NSWindow {
  @objc func turtleGitReferenceConstrain(_ frame:NSRect,to screen:NSScreen?)->NSRect {frame}
 }
 @main struct ReferenceSourceMain {
- @MainActor static func cleanup() async {
+ @MainActor static func cleanup() async -> Bool {
   let diagnostics=ProcessInfo.processInfo.environment["TURTLEGIT_REFERENCE_LIFETIME_DIAGNOSTICS"] == "1"
   if diagnostics {FileHandle.standardError.write(Data("REFERENCE CLEANUP: begin\\n".utf8))}
-  RemoteManagementOwnedVerification.windows.forEach {$0.close()};RemoteManagementOwnedVerification.windows=[]
-  for window in NSApp.windows {
-   // AppKit owns release-on-close auxiliary windows. Detach and hide those;
-   // only our ARC-owned windows have an explicit close lifetime here.
-   let arcOwned = !window.isReleasedWhenClosed
-   if diagnostics {FileHandle.standardError.write(Data("REFERENCE CLEANUP: class=\\(type(of:window)) arcOwned=\\(arcOwned) visible=\\(window.isVisible) sheet=\\(window.attachedSheet != nil) parent=\\(window.sheetParent != nil)\\n".utf8))}
-   if let parent=window.sheetParent {parent.endSheet(window,returnCode:.cancel)}
-   if arcOwned {window.makeFirstResponder(nil);window.endEditing(for:nil)}
-   window.orderOut(nil)
-   if arcOwned {window.close()}
-  }
-  await ReferenceSourceVerification.cleanup()
-  if diagnostics {FileHandle.standardError.write(Data("REFERENCE CLEANUP: drained\\n".utf8))}
+  // Detach the test registry before semantic close callbacks, while this
+  // snapshot remains retained through the one shared bounded drain.
+  let controllers=RemoteManagementOwnedVerification.windows
+  RemoteManagementOwnedVerification.windows=[]
+  let drained=await ReferenceSourceVerification.cleanup(controllers:controllers)
+  if diagnostics {FileHandle.standardError.write(Data("REFERENCE CLEANUP: completed drained=\\(drained)\\n".utf8))}
+  return drained
  }
  @MainActor static func main() async {
   NSApp.setActivationPolicy(.prohibited)
@@ -71,12 +65,18 @@ private extension NSWindow {
   let automated=ProcessInfo.processInfo.environment["TURTLEGIT_REFERENCE_SOURCE_CAPTURE"] == nil
   if automated {method_exchangeImplementations(original,hidden);method_exchangeImplementations(constrain,offscreen)}
   defer {if automated {method_exchangeImplementations(original,hidden);method_exchangeImplementations(constrain,offscreen)}}
+  var cleanupAttempted=false,cleanupPassed=false
+  func cleanupOnce()async -> Bool {
+   if cleanupAttempted {return cleanupPassed}
+   cleanupAttempted=true;cleanupPassed=await cleanup();return cleanupPassed
+  }
   do {switch CommandLine.arguments[3] {
 '''+''.join('case "'+case+'": try await '+kind+'.verify()\n' for case,(_,kind) in cases.items())+'''default:fatalError("Unknown reference case")
-  };await cleanup()
+  };let drained=await cleanupOnce()
+  try ReferenceSourceVerification.require(drained,"Owned reference cleanup did not drain")
   try ReferenceSourceVerification.require(ReferenceBrowserWindowModel.activeReads==0 && ReferenceBrowserWindowModel.activeMutations==0 && ReferenceBrowserWindowModel.activeFilters==0 && RemoteTagWindowModel.activeOperations==0 && !NSApp.windows.contains(where:{$0.isVisible || $0.sheetParent != nil || $0.attachedSheet != nil}),"Outstanding owned reference operation/window")
   print("PASS: reference source family case completed")
-  }catch{await cleanup();fputs("FAIL reference source family: \\(error)\\n",stderr);exit(1)}
+  }catch{_ = await cleanupOnce();fputs("FAIL reference source family: \\(error)\\n",stderr);exit(1)}
  }
 }
 '''
@@ -85,7 +85,7 @@ receiver=build_receiver(root,sources+[main],inputs)
 with tempfile.TemporaryDirectory(prefix='tg-reference-source-') as temporary:
     folder=Path(temporary)
     env={key:value for key,value in os.environ.items() if not key.startswith('GIT_')}
-    env.update(DYLD_FRAMEWORK_PATH=str(root/'build/Build/Products/Debug'),GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_COUNT='0')
+    env.update(DYLD_FRAMEWORK_PATH=str(root/'build/Build/Products/Debug'),GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_COUNT='0',TURTLEGIT_REFERENCE_LIFETIME_DIAGNOSTICS='1')
     env.pop('TURTLEGIT_REFERENCE_SOURCE_CAPTURE',None)
     for case in args.only or cases:
         for index,git in enumerate(args.git or [Path('/usr/bin/git')]):

@@ -26,16 +26,61 @@ import TurtleGitCore
             };window.alphaValue=0
         } else {throw Failure(description:"Capture requires macOS 14.4")}
     }
-    @MainActor static func main()async {do {try await verify();await cleanup()}catch {await cleanup();fputs("FAIL reference source: \(error)\n",stderr);exit(1)}}
-    @MainActor static func cleanup()async {
-        for window in NSApp.windows {
-            if let owner=window.delegate as? ReferenceBrowserWindowController {owner.close()}
-            if let owner=window.delegate as? RemoteTagWindowController {owner.close()}
+    @MainActor static func main()async {
+        var attempted=false,drained=false
+        func cleanupOnce()async -> Bool {
+            if attempted {return drained};attempted=true;drained=await cleanup();return drained
+        }
+        do {try await verify();let clean=await cleanupOnce();try require(clean,"Owned reference cleanup did not drain")}
+        catch {_ = await cleanupOnce();fputs("FAIL reference source: \(error)\n",stderr);exit(1)}
+    }
+    @discardableResult @MainActor static func cleanup(controllers:[NSWindowController]=[])async -> Bool {
+        let diagnostics=ProcessInfo.processInfo.environment["TURTLEGIT_REFERENCE_LIFETIME_DIAGNOSTICS"] == "1"
+        func trace(_ text:String) {if diagnostics {FileHandle.standardError.write(Data(("REFERENCE CLEANUP: "+text+"\n").utf8))}}
+        // Retain snapshots through actual drainage. Clear external registries
+        // before this function: close callbacks must not find a stale shared list.
+        let windows=NSApp.windows
+        var seen=Set<ObjectIdentifier>(),owned:[NSWindowController]=[]
+        func retainOwner(_ controller:NSWindowController) {
+            guard controller is ReferenceBrowserWindowController || controller is RemoteTagWindowController,
+                  seen.insert(ObjectIdentifier(controller)).inserted else{return}
+            owned.append(controller)
+        }
+        for controller in controllers {retainOwner(controller)}
+        for window in windows {
+            if let owner=(window.windowController as? ReferenceBrowserWindowController) ?? (window.delegate as? ReferenceBrowserWindowController) {retainOwner(owner)}
+            if let owner=(window.windowController as? RemoteTagWindowController) ?? (window.delegate as? RemoteTagWindowController) {retainOwner(owner)}
+        }
+        for controller in owned {
+            if let owner=controller as? ReferenceBrowserWindowController {
+                trace("controller=ReferenceBrowser closed=\(owner.model.closed) action=\(owner.model.closed ? "already-retired":"close-owned")")
+                if !owner.model.closed {owner.close()}
+            } else if let owner=controller as? RemoteTagWindowController {
+                trace("controller=RemoteTag closed=\(owner.model.closed) action=\(owner.model.closed ? "already-retired":"close-owned")")
+                if !owner.model.closed {owner.close()}
+            }
+        }
+        for window in windows {
+            // A release-on-close flag is not an ownership receipt. In particular
+            // SwiftUI's TUINSWindow is framework-owned even when that flag is false.
+            trace("class=\(type(of:window)) knownController=\(window.windowController.map{seen.contains(ObjectIdentifier($0))} ?? false) action=detach-hide visible=\(window.isVisible) sheet=\(window.attachedSheet != nil) parent=\(window.sheetParent != nil)")
+            if let parent=window.sheetParent {parent.endSheet(window,returnCode:.cancel)}
+            if let sheet=window.attachedSheet {window.endSheet(sheet,returnCode:.cancel);sheet.orderOut(nil)}
+            window.orderOut(nil)
         }
         for _ in 0..<3000 {
-            if ReferenceBrowserWindowModel.activeReads==0 && ReferenceBrowserWindowModel.activeMutations==0 && ReferenceBrowserWindowModel.activeFilters==0 && RemoteTagWindowModel.activeOperations==0 {return}
+            let ownersDrained=owned.allSatisfy {controller in
+                if let owner=controller as? ReferenceBrowserWindowController {return !owner.hasPendingWork}
+                if let owner=controller as? RemoteTagWindowController {return !owner.model.busy}
+                return false
+            }
+            if ownersDrained && ReferenceBrowserWindowModel.activeReads==0 && ReferenceBrowserWindowModel.activeMutations==0 && ReferenceBrowserWindowModel.activeFilters==0 && RemoteTagWindowModel.activeOperations==0 && !NSApp.windows.contains(where:{$0.isVisible || $0.sheetParent != nil || $0.attachedSheet != nil}) {
+                trace("actual owner/counter/sheet drainage complete");withExtendedLifetime((owned,controllers,windows)){};return true
+            }
             try? await Task.sleep(nanoseconds:10_000_000)
         }
+        trace("drain budget exhausted reads=\(ReferenceBrowserWindowModel.activeReads) mutations=\(ReferenceBrowserWindowModel.activeMutations) filters=\(ReferenceBrowserWindowModel.activeFilters) tags=\(RemoteTagWindowModel.activeOperations)")
+        withExtendedLifetime((owned,controllers,windows)){};return false
     }
     @MainActor static func verify()async throws {
         NSApp.setActivationPolicy(.prohibited)

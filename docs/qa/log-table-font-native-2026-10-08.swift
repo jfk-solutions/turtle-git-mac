@@ -93,7 +93,9 @@ import TurtleGitCore
         prefs.set(true, forKey: "LogFontForFileListCtrl"); prefs.set(22, forKey: "LogFontSize"); try await settle(addHost)
         let addLabel = (addTable.view(atColumn: 1, row: 0, makeIfNecessary: true) as! NSTableCellView).textField!
         precondition(addLabel.font?.pointSize == 22 && addLabel.font?.familyName == "Menlo")
-        precondition(addTable.rowHeight > defaultHeight && addLabel.frame.height >= addLabel.font!.ascender - addLabel.font!.descender)
+        precondition(addTable.rowHeight > defaultHeight && addLabel.frame.height >= addLabel.font!.ascender - addLabel.font!.descender, "Add font geometry: default row=\(defaultHeight), configured row=\(addTable.rowHeight), field height=\(addLabel.frame.height), font line=\(addLabel.font!.ascender-addLabel.font!.descender), intrinsic=\(addLabel.intrinsicContentSize.height)")
+        let addDrawing=addLabel.convert(addLabel.cell!.drawingRect(forBounds:addLabel.bounds),to:addTable)
+        precondition(abs(addDrawing.midY-addTable.rect(ofRow:0).midY)<0.5,"Configured Add font drawing is not vertically centered")
         precondition(add.checked == checked && add.highlighted == ["unknown-font-file.txt"] && addTable.selectedRowIndexes == IndexSet(integer: 0))
         prefs.set(false, forKey: "LogFontForFileListCtrl"); try await settle(addHost); precondition(addTable.rowHeight == defaultHeight)
 

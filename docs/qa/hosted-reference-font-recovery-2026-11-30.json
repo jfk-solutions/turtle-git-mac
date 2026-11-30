@@ -1,0 +1,196 @@
+{
+  "kind": "HostedReferenceFontRecovery",
+  "date": "2026-11-30",
+  "hosted_source": "7b9763bbe6d92538f18fab603b19a17ac8c1075f",
+  "local_source_base": "ce0f2e014af80c4da9e44d13ca7c63a4c1cf831b",
+  "status": "Scoped grouped local acceptance passed; original failures retained. Root final review/reconciliation pending. No full corrected-source hosted or owner acceptance claim.",
+  "hosted": {
+    "run": 46431852994,
+    "history_job": 141894112229,
+    "history_job_state": "terminal failure at steps262 and352; other lanes remained live at the parent observation",
+    "failures": [
+      {
+        "step": 262,
+        "name": "Source reference forms and owned remote-tag workflows",
+        "artifact_id": 15391076319,
+        "zip_sha256": "72dc9cdb95bf3e0b5c1b98f15c3739211dd8fc2db3bdbe1ccbeac54b1b45fd96",
+        "receipt": "build/qa/ci-7b9763bb-history262-diagnosis-2026-11-30.json",
+        "receipt_sha256": "38f4cadac56612789b9d67904502313fcf5bffcae819d0f825ec531cf887c4bb",
+        "case": "filters",
+        "engine": "Debug-bundled Git",
+        "compiler_result": "Passed 19.208s; compiler1964 reaped",
+        "receiver_pid": 2734,
+        "returncode": -6,
+        "timeout": false,
+        "diagnostic": "_ContiguousArrayStorage deallocated with non-zero retain count 3; strong reference may outlive deinit",
+        "prior_result": "System-Git filters passed, receiver2386 reaped",
+        "cause": "Unproven: artifact supplies no offending deinit stack; later local pre-repair diagnostic passed, so no hosted-abort reproduction or fix is claimed"
+      },
+      {
+        "step": 352,
+        "name": "Native revision table optional font",
+        "artifact_id": 15393082070,
+        "zip_sha256": "70cd08bc45f2fded3d3f2b6863f03b477f83ed14c4a49bd52817edb9abf25ac4",
+        "receipt": "build/qa/ci-7b9763bb-history352-diagnosis-2026-11-30.json",
+        "receipt_sha256": "6ae9ba5f590669b98d8b53c86aa5933408dddc6153faf659389b6842cb6a1ae0",
+        "case": "font",
+        "engine": "/usr/bin/git",
+        "compiler_result": "Passed 27.586s; compiler51761 reaped",
+        "receiver_pid": 52344,
+        "returncode": -4,
+        "timeout": false,
+        "diagnostic": "log-table-font-native-2026-10-08.swift:96 precondition failed",
+        "original_assertion": "addTable.rowHeight > defaultHeight && addLabel.frame.height >= addLabel.font!.ascender - addLabel.font!.descender",
+        "evidence_limit": "Hosted artifact lacks conjunct measurements; independent local font metrics establish the shared helper can truncate the complete fractional font line."
+      }
+    ]
+  },
+  "independent_font_metrics": {
+    "receipt": "build/qa/report-label-font-metrics-2026-11-30.json",
+    "receipt_sha256": "6f2c644b2c91dfb456d8edfe040968f2500bf2217ff211c2cdce60de9f86b9ad",
+    "os": "Version 27.2.1 (Build 26B131)",
+    "Menlo22": {
+      "addRowHeight": 30,
+      "ascender": 20.4208984375,
+      "descender": -5.1884765625,
+      "font": "Menlo-Regular",
+      "intrinsicHeight": 25,
+      "leading": 0,
+      "lineMetric": 25.609375,
+      "pointSize": 22
+    },
+    "assessment": "Menlo at 22pt intrinsic label height 25 is less than ascent-minus-descent 25.609375 even though Add row 30 has room. Previous helper capped the field at its intrinsic height; reserve ceil(line) = 26 while retaining drawing-rectangle centering."
+  },
+  "implementation": {
+    "production": "NativeReportLabelCell reserves the complete rounded-up ascent/descent line, bounded by the native row, while preserving intrinsic label sizing, source text/icons and actual drawing-rectangle centering.",
+    "font_oracles": "Original row-growth and complete-line-height assertion retained with diagnostic values; an additional actual drawing-center assertion requires less than 0.5 point displacement.",
+    "reference_cleanup": "Close recognized ReferenceBrowser/RemoteTag controllers once through their own APIs. Snapshot and clear the external window registry before callbacks; retain owned snapshots through actual drainage. Untracked framework auxiliary windows, including TUINSWindow, are detached/hidden without generic close/endEditing. One original 30-second owner/counter/sheet/visibility drain remains authoritative; failure is surfaced.",
+    "ownership_regression": "Explicit fake auxiliary and sheet use isReleasedWhenClosed=false but require 0 generic cleanup close calls; known controller callbacks occur once, repeated cleanup stays idempotent, real owner work drains. Creator retires its own probe windows after assertions; original HEAD/refs/index/file checks run after the probe.",
+    "limits": "The ownership correction addresses a proven fixture ownership error, not a demonstrated cause of hosted SIGABRT. No production ReferenceBrowser model/deinit or Git operation changed."
+  },
+  "pre_repair_diagnostics": {
+    "scope": "One bundled filters case on a private debug-signed receiver copy; cached receiver and installed64 unchanged; no app/Core build",
+    "attempts": [
+      {
+        "receipt": "build/qa/reference-filter-arc-diagnostic-2026-11-30.json",
+        "sha256": "db61a6fb5918d7ebd792a1f9b2570f274879659d80e5e1054aece9b873e0b2ec",
+        "outcome": "Diagnostic wrapper rejected compiler invocation before receiver launch"
+      },
+      {
+        "receipt": "build/qa/reference-filter-arc-diagnostic-resume1-2026-11-30.json",
+        "sha256": "42308a01e68d02b2df6c802f8fbc107bb784e9d2182e0d7e15dee8992e9254fe",
+        "outcome": "Inherited Swift crash-runtime configuration contaminated Git setup; filter model assertions were not reached. Diagnostic setup failure, not a product defect."
+      },
+      {
+        "receipt": "build/qa/reference-filter-arc-diagnostic-resume2-2026-11-30.json",
+        "sha256": "b234defe6f3f606bcce02b6a81866c6a22ede63ed2ab99dd989453dd1f798415",
+        "outcome": "Passed all original phases before ownership repair; native run 6.172810s, complete diagnostic 17.880740s; does not reproduce or prove repair of hosted ARC abort."
+      }
+    ],
+    "bootstrap": "Private receiver main clears inherited SWIFT_BACKTRACE before any Git/system child launches; get-task-allow entitlement applies only to the private debug copy."
+  },
+  "validation": {
+    "status": "passed scoped local checkpoint",
+    "planned_scope": "One affected universal Debug app build, all 6 Reference cases with both Git engines, complete font case with both engines, six actual light/dark/default18pt22pt capture variants; no Core or unrelated semantic reruns",
+    "initial_checkpoint": "build/qa/reference-font-family-checkpoint-2026-11-30.json",
+    "initial_checkpoint_sha256": "4b102ddc9e069a26f05baef654d2c992a90a042f44d607e67038b5ec591f04af",
+    "initial_source_inputs": {
+      "Sources/TurtleGitMac/NativeReportRowGeometry.swift": "770604ed78f50948327a23ebb5509d0ba077475526d20b1fda8a0eb3bf8ac51e",
+      "docs/qa/log-table-font-native-2026-10-08.swift": "e278d4513be7d09e0f6b561880882e0dafb90f802189134a22a474097687357a",
+      "docs/qa/reference-filter-native-2026-11-05.swift": "0091f108f508c2e18fd4c9072e114de3802c067bd8f0e4a5f260d75240a96a1e",
+      "docs/qa/reference-source-native-2026-10-17.swift": "79bde7c5aab3f47439e2a76982a7334424dab7efa1d546b2f206761ad7d25f83",
+      "scripts/test-reference-source-family.py": "eeb59b17dfb35777f8ce6a8248701b374076d257783f2a2240dee17ae4bd0b58"
+    },
+    "observed_checks": [
+      {
+        "name": "app-build",
+        "returncode": 0,
+        "elapsed_seconds": 136.84696025,
+        "log_sha256": "774c249bd3449933cfc7cce096cb7562e279d5dc75313e5b70696a3c8a48adde",
+        "owned_pids": null,
+        "owned_pids_present": null
+      },
+      {
+        "name": "reference",
+        "returncode": 1,
+        "elapsed_seconds": 19.042673834,
+        "log_sha256": "a3afbcf0a0586d87511c6b7729b3c9ae3c5a5de86849a836266e4ad9b3088879",
+        "owned_pids": [
+          66138,
+          66370
+        ],
+        "owned_pids_present": null
+      }
+    ],
+    "initial_failure": "Reference fixture compilation rejected auxiliary.beginSheet(sheet): async overload requires await. Reference cases, font receivers and captures were not yet accepted by this checkpoint; root coordinates only the affected repair/recheck.",
+    "final_outcome": "All three affected native groups passed; every logged owned compiler/receiver PID was absent afterward. The one earlier Debug app build remains the production-build evidence; no rebuild was required for the fixture-only completionHandler repair.",
+    "affected_fixture_compile_repair": "Only the new auxiliary-sheet probe gained explicit completionHandler: { _ in } to select the existing non-async API; original behavioral assertions and deadlines unchanged.",
+    "final_checkpoint": "build/qa/reference-font-family-checkpoint-resume1-2026-11-30.json",
+    "final_checkpoint_sha256": "e4f2c0320e9a9b0e85e2e8e6c767f53096bea4a482ff26d4726d5702b037cd1e",
+    "final_source_inputs": {
+      "Sources/TurtleGitMac/NativeReportRowGeometry.swift": "770604ed78f50948327a23ebb5509d0ba077475526d20b1fda8a0eb3bf8ac51e",
+      "docs/qa/reference-filter-native-2026-11-05.swift": "36404502bc9f8e43db4a179775eb561ab88c10740ac7a66f4e287048d56c1b15",
+      "docs/qa/reference-source-native-2026-10-17.swift": "79bde7c5aab3f47439e2a76982a7334424dab7efa1d546b2f206761ad7d25f83",
+      "docs/qa/log-table-font-native-2026-10-08.swift": "e278d4513be7d09e0f6b561880882e0dafb90f802189134a22a474097687357a",
+      "scripts/test-reference-source-family.py": "eeb59b17dfb35777f8ce6a8248701b374076d257783f2a2240dee17ae4bd0b58"
+    },
+    "final_checks": [
+      {
+        "name": "reference",
+        "returncode": 0,
+        "elapsed_seconds": 167.349877834,
+        "log_sha256": "675438f960cdf31e07f4a13eb8cb6be7bf77496cf4cbb4b1cfdf1e9b5d5f40a2",
+        "owned_pids": [
+          85991,
+          86297,
+          86816,
+          87179,
+          87655,
+          87999,
+          88338,
+          88597,
+          89185,
+          89642,
+          90147,
+          90444,
+          90533
+        ],
+        "remaining_pids": []
+      },
+      {
+        "name": "font",
+        "returncode": 0,
+        "elapsed_seconds": 42.85995679099997,
+        "log_sha256": "94b7014fa6c562f3bda7293613dd5de0cef56babe5f0c4fb53147d373be395e3",
+        "owned_pids": [
+          91029,
+          91221,
+          92166
+        ],
+        "remaining_pids": []
+      },
+      {
+        "name": "capture",
+        "returncode": 0,
+        "elapsed_seconds": 5.204814333000002,
+        "log_sha256": "1bbe72c48921006de0dd266afb588fc8658ce4cea325d56f4b02e664e42d9156",
+        "owned_pids": [
+          92812,
+          92853
+        ],
+        "remaining_pids": []
+      }
+    ],
+    "actual_scope": "All six Reference cases with both system and Debug-bundled Git (12 receivers), complete font case with both engines (2 receivers), six actual capture variants: light/dark at default13pt,18pt,22pt.",
+    "app_build_repeated": false,
+    "Core_checks_repeated": false,
+    "unrelated_semantic_checks_repeated": false,
+    "visual_review": "Root inspected actual light/dark default13pt and22pt PNGs: drawing/text/icons centered and enlarged font not vertically cropped. Long22pt status text truncates horizontally within its fixed-width column as intended. This does not claim physical acceptance of every shared-label caller."
+  },
+  "delivery_limits": {
+    "installed_candidate64": "Existing ab2a333c build remains unchanged; does not contain the new font-height source correction.",
+    "owner_acceptance": "Not established by these private receivers or captures",
+    "full_matching_source_hosted_CI": "Not established; the diagnosed run is older source and other lanes were still live at the recorded boundary",
+    "public_upload_notarization_Store_submission": false
+  }
+}

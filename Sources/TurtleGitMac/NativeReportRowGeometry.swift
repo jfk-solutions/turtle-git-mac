@@ -190,7 +190,12 @@ import ObjectiveC
         super.layout()
         if let field=textField {
             let width=max(0,bounds.width-leading-trailing)
-            let height=min(bounds.height,max(1,field.intrinsicContentSize.height))
+            // AppKit can round the intrinsic height below a font's fractional
+            // ascent/descent (Menlo at22pt reports25pt for a25.609pt line). Reserve the
+            // complete line while keeping its drawing rectangle centered.
+            let font=field.font ?? .systemFont(ofSize:NSFont.systemFontSize)
+            let lineHeight=ceil(max(0,font.ascender-font.descender))
+            let height=min(bounds.height,max(1,max(field.intrinsicContentSize.height,lineHeight)))
             let local=NSRect(x:0,y:0,width:width,height:height)
             let drawing=field.cell?.drawingRect(forBounds:local) ?? local
             field.frame=NSRect(x:leading,y:bounds.midY-drawing.midY,width:width,height:height)
