@@ -38,20 +38,40 @@ import TurtleGitCore
         var parentToken: OperationCancellation?, patchToken: OperationCancellation?
         defer { heldParents?.resume(throwing: OperationCancellationFailure.cancelled); heldPatch?.resume(throwing: OperationCancellationFailure.cancelled); browser?.close(); owner.close(); prefs.removePersistentDomain(forName: suite) }
         do {
-            window.alphaValue = 0; window.orderFront(nil)
-            try await wait { !model.busy && !model.syntaxWorking && model.lines.count == 3 }
-            window.contentView?.layoutSubtreeIfNeeded()
-            guard let editor = views(window.contentView!).compactMap({ $0 as? NSTextView }).first(where: { $0.accessibilityLabel() == "Blame source text" }) else { throw Failure(description: "Production source editor missing") }
+            window.alphaValue = 0
+            window.setFrameOrigin(NSPoint(x: -20000, y: -20000))
+            window.orderFront(nil)
             var prior: (String, String, Int)?, priorOptions: GitBlameOptions?, compared: RevisionComparisonSnapshot?, alternate = false
             model.onPrevious = { prior = ($0, $1, $2); priorOptions = $3 }
             model.onChanges = { compared = $0; alternate = ComparisonToolInvocation.capture }
             var menus: [NSMenuItem] = [], presentations = 0
             model.presentSourceMenu = { menu, _, _ in menus = menu.items; presentations += 1; menu.delegate?.menuDidClose?(menu) }
-            func open() throws { editor.setSelectedRange((editor.string as NSString).range(of: "changed line")); try require(editor.accessibilityPerformShowMenu(), "Source request rejected") }
+            func open(_ phase: String) async throws {
+                var editor: NSTextView?
+                var selection = NSRange(location: NSNotFound, length: 0)
+                try await wait {
+                    guard model.canFind, !model.syntaxWorking, model.lines.count == 3,
+                          window.isVisible, let content = window.contentView else { return false }
+                    content.layoutSubtreeIfNeeded()
+                    guard let view = views(content).compactMap({ $0 as? NSTextView }).first(where: {
+                        $0.accessibilityLabel() == "Blame source text" && $0.window === window && !$0.isHiddenOrHasHiddenAncestor
+                    }), let layout = view.layoutManager, let container = view.textContainer else { return false }
+                    let range = (view.string as NSString).range(of: "changed line")
+                    guard range.location != NSNotFound else { return false }
+                    layout.ensureLayout(for: container)
+                    let glyphs = layout.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
+                    guard glyphs.length > 0, NSMaxRange(glyphs) <= layout.numberOfGlyphs else { return false }
+                    editor = view; selection = range
+                    return true
+                }
+                guard let editor else { throw Failure(description: "Native source editor missing during \(phase)") }
+                editor.setSelectedRange(selection)
+                try require(editor.accessibilityPerformShowMenu(), "Source request rejected during \(phase): visible=\(window.isVisible), policy=\(model.canFind), owner=\(editor.window === window), selection=\(editor.selectedRange())")
+            }
             func item(_ title: String) throws -> NSMenuItem { guard let value = menus.first(where: { $0.title == title }) else { throw Failure(description: "Missing source item: " + title) }; return value }
             // Parent read failure must retain upstream's independent Log/Copy popup.
             model.readSourceParents = { _, _, _ in throw Failure(description: "injected parent read failure") }
-            try open(); try await wait { presentations == 1 && drained() }
+            try await open("parent read failure"); try await wait { presentations == 1 && drained() }
             try require(menus.contains { $0.title == "Show log" } && menus.contains { $0.title == "Copy SHA-1 to clipboard" } && !menus.contains { $0.title == "Blame previous revision" }, "Parent failure suppressed independent source actions")
             // A newer request wins even when the old Git reader ignores cancellation.
             var reads = 0
@@ -60,8 +80,8 @@ import TurtleGitCore
                 if reads == 1 { parentToken = token; return try await withCheckedThrowingContinuation { heldParents = $0 } }
                 return choices
             }
-            try open(); try await wait { heldParents != nil }
-            try open(); try await wait { presentations == 2 && reads == 2 }
+            try await open("held parent read"); try await wait { heldParents != nil }
+            try await open("superseding parent read"); try await wait { presentations == 2 && reads == 2 }
             try require(parentToken?.isCancelled == true && BlameWindowModel.activeHistoryOperations > 0, "Superseded read lost owned cancellation/accounting")
             heldParents?.resume(returning: otherChoices); heldParents = nil
             try await wait { drained() }; try require(presentations == 2 && model.parentChoices.map(\.id) == choices.map(\.id), "Late parent reply changed current popup/targets")
