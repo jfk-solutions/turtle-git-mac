@@ -6,6 +6,10 @@ import hashlib
 import io
 import json
 import os
+import runpy
+import sys
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 from pathlib import Path
 import stat
 import subprocess
@@ -79,6 +83,51 @@ class Libgit2FailureRetention(unittest.TestCase):
             self.assertEqual(context['returncode'], 7)
             self.assertIsNone(context['timeout'])
             self.assertEqual(secret.read_bytes(), b'UNRELATED FILE')
+
+    def exercise_driver(self, selection=None, fail_mode=None):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);self.fixture(root)
+            script=root/'scripts/test-libgit2-native.py';script.write_text(DRIVER.read_text())
+            modes=[];homes=[];folders=[]
+            compiler=Mock(return_value=root/'owned-receiver')
+            def receiver(command,**options):
+                mode=command[-1];folder=Path(command[1]);environment=options['env']
+                self.assertIn(mode,('native-cancel','backend-prompts'))
+                self.assertEqual(options['timeout'],300)
+                self.assertEqual(command[2:4],['/owned/git','/owned/helper'])
+                self.assertTrue(Path(environment['HOME']).is_dir())
+                self.assertTrue(Path(environment['CFFIXED_USER_HOME']).is_dir())
+                self.assertTrue(Path(environment['TMPDIR']).is_dir())
+                self.assertEqual(environment['GIT_CONFIG_GLOBAL'],str(folder/'global.config'))
+                self.assertEqual(options['timeout_sample'],folder/'timeout.sample.txt')
+                homes.append(environment['HOME']);folders.append(folder);modes.append(mode)
+                code=1 if mode==fail_mode else 0
+                output='owned failure' if code else 'PASS libgit2 native mode: '+mode+'\n'
+                return subprocess.CompletedProcess(command,code,output,'owned stderr')
+            argv=[str(script),'--git','/owned/git','--helper','/owned/helper']
+            if selection:argv+=['--only',selection]
+            with patch.dict(sys.modules,{'native_receiver':SimpleNamespace(build_receiver=compiler,run_receiver=receiver)}), \
+                    patch.object(sys,'argv',argv),contextlib.redirect_stdout(io.StringIO()):
+                if fail_mode:
+                    with self.assertRaises(subprocess.CalledProcessError):runpy.run_path(str(script),run_name='__main__')
+                else:runpy.run_path(str(script),run_name='__main__')
+            compiler.assert_called_once()
+            self.assertEqual(len(homes),len(set(homes)),'Each mode owns a different HOME')
+            self.assertTrue(all(not folder.exists() for folder in folders),'Mode temporary directories retire')
+            if fail_mode:
+                contexts=list((root/'build/qa/native-libgit2-failures').glob('*/context.json'))
+                self.assertEqual(len(contexts),1)
+                context=json.loads(contexts[0].read_text())
+                self.assertEqual(context['mode'],fail_mode)
+                self.assertEqual(context['returncode'],1)
+            return modes
+
+    def test_modes_compile_once_and_have_private_resources_and_complete_receipts(self):
+        self.assertEqual(self.exercise_driver(),['native-cancel','backend-prompts'])
+        self.assertEqual(self.exercise_driver(selection='backend-prompts'),['backend-prompts'])
+
+    def test_native_cancel_failure_preserves_mode_and_stops_before_remaining_workflow(self):
+        self.assertEqual(self.exercise_driver(fail_mode='native-cancel'),['native-cancel'])
 
     def test_supported_policy_native_actions_and_original_bounded_execution_are_retained(self):
         driver = DRIVER.read_text()

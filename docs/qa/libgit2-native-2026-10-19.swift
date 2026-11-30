@@ -69,10 +69,97 @@ private actor RemoteExportGate{
     }
     @MainActor static func main()async throws{
         let root=URL(fileURLWithPath:CommandLine.arguments[1]),git=URL(fileURLWithPath:CommandLine.arguments[2]),helper=URL(fileURLWithPath:CommandLine.arguments[3])
-        try await backend(root:root,git:git,helper:helper)
-        try await prompts(root:root)
-        try await wait("Owned libgit2 native work survived"){drained()}
-        print("PASS libgit2 native family: private backend snapshots/default CLI/actual local clone+fetch; isolated combined Git credentials; source certificate default Cancel, fingerprints, read-only native inspector; real native export Cancel/completion; separately injected accepted export with duplicate replies, parent cancellation/reject and actual drain. No public remote, Keychain or system trust changes.")
+        let mode=CommandLine.arguments.count>4 ? CommandLine.arguments[4]:"backend-prompts"
+        switch mode {
+        case "native-cancel": try await nativeExportCancellation(root:root)
+        case "backend-prompts":
+            try await backend(root:root,git:git,helper:helper)
+            try await prompts(root:root)
+        default: throw Failure(message:"Unknown libgit2 receiver mode: "+mode)
+        }
+        try await wait("Owned libgit2 native work survived in "+mode){drained()}
+        if mode=="backend-prompts" {
+            print("PASS libgit2 native family: private backend snapshots/default CLI/actual local clone+fetch; isolated combined Git credentials; source certificate default Cancel, fingerprints, read-only native inspector; injected accepted export with duplicate replies, parent cancellation/reject and actual drain. Native export Cancel has its separate owned receiver. No public remote, Keychain or system trust changes.")
+        }
+        print("PASS libgit2 native mode: "+mode)
+    }
+    /// A real Save-panel cancellation owns a separate process and callback chain.
+    /// Do not mix its retained view-service lifetime with the injected chooser.
+    /// Exact identities below are diagnostic evidence, not class-based ownership.
+    @MainActor static func nativeExportCancellation(root:URL)async throws {
+        let der=try Data(contentsOf:URL(fileURLWithPath:ProcessInfo.processInfo.environment["TURTLEGIT_CERTIFICATE_FIXTURE"]!))
+        let details=try GitCertificateDetails(base64DER:der.base64EncodedString())
+        let board=NSPasteboard(name:.init("TurtleGit.Libgit2.NativeCancel."+UUID().uuidString));defer{board.releaseGlobally()}
+        let prompt=GitSVNAuthenticationPrompt(kind:.trust,realm:"https://localhost:8443/native-cancel.git",maySave:false,failures:8,hostname:"localhost",issuer:"CN=Private fixture issuer",fingerprint:details.sha256,certificate:der.base64EncodedString())
+        var decisions=[GitSVNAuthenticationResponse?]()
+        let review=GitSVNPromptWindowController(prompt:prompt,transportName:"Git"){decisions.append($0)}
+        review.makeCertificateViewer={GitCertificateDetailsWindowController(details:$0,pasteboard:board)}
+        review.window!.alphaValue=0;review.window!.setFrameOrigin(.init(x:-20000,y:-20000));review.showWindow(nil)
+        defer{if !review.finished {review.close()}}
+        review.remoteOpenButton!.performClick(nil)
+        try await wait("Native Cancel inspector was not attached"){review.certificateViewer?.window?.sheetParent===review.window}
+        let inspector=review.certificateViewer!,target=root.appendingPathComponent("cancelled-certificate.pem"),gate=RemoteExportGate()
+        var panel:NSSavePanel?,reply:((NSApplication.ModalResponse)->Void)?
+        weak var content:NSView?
+        var responses=[NSApplication.ModalResponse](),panelNumber = -1,contentIdentity="nil",parentNumber = -1
+        func lineage(_ phase:String) {
+            let matches=NSApp.windows.sorted{$0.windowNumber<$1.windowNumber}.prefix(16).map{window in
+                let exactContent=content.map{known in window.contentView.map{root in views(root).contains{$0 === known}} ?? false} ?? false
+                return "#\(window.windowNumber){samePanel=\(window === panel),containsOriginalContent=\(exactContent),sheetParent=\(window.sheetParent?.windowNumber ?? -1),attachedSheet=\(window.attachedSheet?.windowNumber ?? -1)}"
+            }.joined(separator:";")
+            print("Libgit2 native Cancel lineage: phase=\(phase),panel=\(panelNumber),content=\(contentIdentity),parent=\(parentNumber),responses=\(responses.map{$0.rawValue});[\(matches)]; "+ownershipState());fflush(stdout)
+        }
+        func releasePanelReferences() {
+            inspector.presentExport=nil;reply=nil
+            panel?.orderOut(nil);panel?.close();panel=nil
+        }
+        defer{releasePanelReferences();if !inspector.retired {inspector.close()}}
+        inspector.format.selectItem(at:1);inspector.exportDestination={_ in target}
+        inspector.writeExport={bytes,url in await gate.pause();try bytes.write(to:url,options:.atomic)}
+        inspector.presentExport={value,parent,answer in
+            panel=value;reply=answer;content=value.contentView
+            panelNumber=value.windowNumber;parentNumber=parent.windowNumber
+            contentIdentity=content.map{String(describing:ObjectIdentifier($0))} ?? "nil"
+            value.alphaValue=0;value.setFrameOrigin(.init(x:-20000,y:-20000))
+            value.directoryURL=target.deletingLastPathComponent();value.nameFieldStringValue=target.lastPathComponent
+            value.beginSheetModal(for:parent){response in
+                responses.append(response);lineage("native-completion")
+                answer(response)
+            }
+            lineage("presented")
+        }
+        do {
+            inspector.exportButton.performClick(nil)
+            try await wait("Native cancel export sheet missing"){panel?.sheetParent===inspector.window && reply != nil}
+            try require(panel?.sheetParent?.windowNumber==parentNumber && inspector.window?.attachedSheet===panel,"Native Cancel panel lost its exact presenting owner")
+            content=panel?.contentView
+            contentIdentity=content.map{String(describing:ObjectIdentifier($0))} ?? "nil"
+            lineage("before-cancel");cancelPanel(panel!)
+            try await wait("Native export Cancel did not complete and release its owner") {
+                responses == [.cancel] && inspector.window!.attachedSheet==nil && !inspector.exporting && inspector.exportButton.isEnabled
+            }
+            lineage("after-completion")
+            try require(!FileManager.default.fileExists(atPath:target.path),"Cancelled native export created certificate bytes")
+            reply?(.OK);reply?(.cancel)
+            try require(!inspector.exporting && !FileManager.default.fileExists(atPath:target.path),"Late cancelled-panel reply started an export")
+            try require(await gate.pauses==0,"Native Cancel admitted an export writer")
+            releasePanelReferences();lineage("after-panel-reference-release")
+            review.abort();review.trustTemporary()
+            try await wait("Native Cancel certificate parent did not retire once") {
+                decisions.count==1 && review.window?.isVisible==false && inspector.window?.sheetParent==nil && !inspector.exporting
+            }
+            try require(decisions[0]?.decision == .reject && decisions[0]?.save==false,"Native Cancel changed certificate trust")
+            if !inspector.retired {inspector.close()};lineage("before-global-drain")
+        } catch {
+            if let panel,panel.sheetParent != nil || panel.isVisible {
+                cancelPanel(panel)
+                do {try await wait("Failed native Cancel completion did not drain"){responses.count==1 && panel.sheetParent==nil}}
+                catch {lineage("failure-native-completion-not-drained")}
+            }
+            reply?(.cancel);await gate.release();releasePanelReferences()
+            if !review.finished {review.close()};if !inspector.retired {inspector.close()}
+            throw error
+        }
     }
     @MainActor static func backend(root:URL,git:URL,helper:URL)async throws{
         let suite="TurtleGit.Libgit2.Native."+UUID().uuidString,prefs=UserDefaults(suiteName:suite)!
@@ -122,28 +209,8 @@ private actor RemoteExportGate{
     }
     @MainActor static func prompts(root:URL)async throws{
         var owned=[NSWindowController]()
-        var ownedPanels=[NSSavePanel]()
         var injectedPanels=[NSSavePanel]()
-        var panelResponses=[NSApplication.ModalResponse]()
-        func requestPanelCancellation() {
-            for panel in ownedPanels {
-                if panel.sheetParent != nil || panel.isVisible {cancelPanel(panel)}
-                // NSSavePanel's documented completion may precede order-out.
-                panel.orderOut(nil)
-            }
-        }
-        func retirePanels() {
-            for panel in ownedPanels {
-                // Use the save panel's own action before physical fallback:
-                // NSWindow.endSheet alone does not finish its running phase.
-                if panel.sheetParent != nil || panel.isVisible {panel.cancel(nil)}
-                panel.makeFirstResponder(nil);panel.endEditing(for:nil)
-                panel.sheetParent?.endSheet(panel,returnCode:.cancel)
-                panel.orderOut(nil);panel.close()
-            }
-            // Injected accepted choices were never presented or running.
-            for panel in injectedPanels {panel.orderOut(nil);panel.close()}
-        }
+        func retirePanels() {for panel in injectedPanels {panel.orderOut(nil);panel.close()}}
         defer {retirePanels()}
         func own<T:NSWindowController>(_ value:T)->T {owned.append(value);return value}
         defer {for controller in owned.reversed(){controller.close()}}
@@ -223,30 +290,8 @@ private actor RemoteExportGate{
         let target=root.appendingPathComponent("certificate.pem"),gate=RemoteExportGate()
         var answer:((NSApplication.ModalResponse)->Void)?
         inspector.format.selectItem(at:1);inspector.exportDestination={_ in target}
-        inspector.presentExport={panel,parent,reply in
-            answer=reply;ownedPanels.append(panel)
-            panel.alphaValue=0;panel.setFrameOrigin(NSPoint(x:-20000,y:-20000))
-            panel.directoryURL=target.deletingLastPathComponent();panel.nameFieldStringValue=target.lastPathComponent
-            // NSSavePanel.h documents its running phase through this API, not
-            // generic NSWindow.beginSheet. Exercise its real completion before
-            // delivering deliberately stale application replies below.
-            panel.beginSheetModal(for:parent){response in
-                panelResponses.append(response)
-                print("Libgit2 native export panel completion: response=\(response.rawValue),panel=\(panel.windowNumber); "+ownershipState());fflush(stdout)
-                reply(response)
-            }
-            print("Libgit2 owned certificate export panel presented: "+ownershipState());fflush(stdout)
-        }
         inspector.writeExport={bytes,url in await gate.pause();try bytes.write(to:url,options:.atomic)}
         do {
-        inspector.exportButton.performClick(nil);try await wait("Native cancel export sheet missing"){answer != nil && ownedPanels.last?.sheetParent === inspector.window}
-        cancelPanel(ownedPanels.last!)
-        try await wait("Native export Cancel did not complete and release its owner") {
-            panelResponses == [.cancel] && inspector.window!.attachedSheet==nil && !inspector.exporting && inspector.exportButton.isEnabled
-        }
-        try require(!FileManager.default.fileExists(atPath:target.path),"Cancelled native export created certificate bytes")
-        answer?(.OK);answer?(.cancel)
-        try require(!inspector.exporting && !FileManager.default.fileExists(atPath:target.path),"Late cancelled-panel reply started an export")
         // The original accepted-writer oracle uses the existing presenter and
         // destination injection seams. Do not invoke NSSavePanel.ok (which the
         // native panel rejects) or pretend this unpresented choice is native UI.
@@ -267,29 +312,23 @@ private actor RemoteExportGate{
         try require(await gate.pauses==1,"Parent cancellation or stale export reply restarted the accepted writer")
         let cancel=own(GitSVNPromptWindowController(prompt:trust,icon:MenuIcon.originalImage(resource:"certcheck",size:32),transportName:"Git"){trustReplies.append($0)});cancel.window!.alphaValue=0;cancel.showWindow(nil);cancel.remoteCancelButton!.performClick(nil)
         try await wait("Actual default Cancel did not reject"){trustReplies.count==2 && !cancel.window!.isVisible};cancel.close()
-        // Native Cancel has completed; the separate injected accepted writer
-        // has drained. Retire only those exact owned objects and preserve the
-        // independent global assertion, including unexpected system utility UI.
+        // The injected accepted writer has drained. Retire only these exact
+        // owned objects and preserve the independent global assertion, including unexpected system utility UI.
         retirePanels()
         print("Libgit2 owned certificate export panel retired: "+ownershipState());fflush(stdout)
         print("Libgit2 prompt teardown before explicit owned close: "+ownershipState());fflush(stdout)
         for controller in owned.reversed(){controller.close()}
         try await wait("Owned libgit2 prompt teardown did not drain") {
-            !inspector.exporting && panelResponses == [.cancel] && ownedPanels.allSatisfy{!$0.isVisible && $0.sheetParent==nil && $0.attachedSheet==nil} && injectedPanels.allSatisfy{!$0.isVisible && $0.sheetParent==nil && $0.attachedSheet==nil} && owned.allSatisfy{owner in owner.window.map{!$0.isVisible && $0.attachedSheet==nil && $0.sheetParent==nil} ?? true}
+            !inspector.exporting && injectedPanels.allSatisfy{!$0.isVisible && $0.sheetParent==nil && $0.attachedSheet==nil} && owned.allSatisfy{owner in owner.window.map{!$0.isVisible && $0.attachedSheet==nil && $0.sheetParent==nil} ?? true}
         }
         print("Libgit2 prompt teardown after paired drain: "+ownershipState());fflush(stdout)
         }catch {
-            // Settle only this fixture's injected choice, if still outstanding.
-            // Real native choices are cancelled through their own API below.
+            // Settle only this receiver's unpresented injected choice.
             answer?(.cancel)
             await gate.release()
-            requestPanelCancellation()
-            do {try await wait("Failed native export cancellation completion did not drain") {
-                panelResponses.count==ownedPanels.count && ownedPanels.allSatisfy{$0.sheetParent==nil && !$0.isVisible}
-            }}catch {fputs("Libgit2 native panel completion cleanup incomplete: \(ownershipState())\n",stderr)}
             retirePanels()
             for controller in owned.reversed(){controller.close()}
-            do {try await wait("Failed certificate export owner cleanup") {!inspector.exporting && ownedPanels.allSatisfy{!$0.isVisible && $0.sheetParent==nil && $0.attachedSheet==nil} && injectedPanels.allSatisfy{!$0.isVisible && $0.sheetParent==nil && $0.attachedSheet==nil} && owned.allSatisfy{$0.window?.attachedSheet==nil && $0.window?.sheetParent==nil}}}
+            do {try await wait("Failed certificate export owner cleanup") {!inspector.exporting && injectedPanels.allSatisfy{!$0.isVisible && $0.sheetParent==nil && $0.attachedSheet==nil} && owned.allSatisfy{$0.window?.attachedSheet==nil && $0.window?.sheetParent==nil}}}
             catch {fputs("Libgit2 failure cleanup incomplete: \(ownershipState())\n",stderr)}
             throw error
         }

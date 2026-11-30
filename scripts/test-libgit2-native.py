@@ -9,7 +9,7 @@ import tempfile
 from native_receiver import build_receiver, run_receiver
 
 
-def retain_libgit2_failure(root, folder, error, receiver, git, helper):
+def retain_libgit2_failure(root, folder, error, receiver, git, helper, *, mode="unspecified"):
     """Preserve only bounded owned diagnostic files before private HOME removal."""
     parent = root / 'build/qa/native-libgit2-failures'
     parent.mkdir(parents=True, exist_ok=True)
@@ -47,7 +47,7 @@ def retain_libgit2_failure(root, folder, error, receiver, git, helper):
     if isinstance(captured, bytes):
         captured = captured.decode('utf-8', errors='replace')
     last_phase = next((line[-2048:] for line in reversed(captured.splitlines()) if line.startswith('Libgit2 ')), None)
-    context = dict(last_phase=last_phase, error_type=type(error).__name__, timeout=getattr(error, 'timeout', None),
+    context = dict(mode=mode, last_phase=last_phase, error_type=type(error).__name__, timeout=getattr(error, 'timeout', None),
                    returncode=getattr(error, 'returncode', None), receiver=str(receiver),
                    git=str(git), helper=str(helper), files=records,
                    per_file_byte_cap=limit, total_payload_byte_cap=3 * limit,
@@ -63,10 +63,13 @@ def retain_libgit2_failure(root, folder, error, receiver, git, helper):
     print('Owned libgit2 failure diagnostics retained: ' + str(destination), flush=True)
     return destination
 
+CASES = ('native-cancel', 'backend-prompts')
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--git', type=Path, default=Path('/usr/bin/git'))
 parser.add_argument('--helper', type=Path)
 parser.add_argument('--capture-directory', type=Path)
+parser.add_argument('--only', choices=CASES, action='append')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent.parent
 helper = (args.helper or root/'build/libgit2-runtime/LibGit2/bin/turtlegit-libgit2').absolute()
@@ -119,28 +122,32 @@ private extension NSWindow {
 if not main.exists() or main.read_text() != contents:
     main.write_text(contents)
 receiver = build_receiver(root, [bridge, fixture, main], sources)
-with tempfile.TemporaryDirectory(prefix='turtlegit-libgit2-native-') as temporary:
-    folder = Path(temporary)
-    private_temporary = folder/'temporary'; private_temporary.mkdir(mode=0o700)
-    home=folder/'home';(home/'Library/Preferences').mkdir(parents=True,mode=0o700)
-    config = folder/'global.config'
-    config.write_text('')
-    environment = {key:value for key,value in os.environ.items() if not key.startswith('GIT_')}
-    environment.update(HOME=str(home),CFFIXED_USER_HOME=str(home), TMPDIR=str(private_temporary)+'/', DYLD_FRAMEWORK_PATH=str(root/'build/Build/Products/Debug'), GIT_CONFIG_GLOBAL=str(config), GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_COUNT='0', XDG_CONFIG_HOME=str(folder/'xdg'), TURTLEGIT_CERTIFICATE_FIXTURE=str(root/'Tests/TurtleGitCoreTests/Fixtures/Certificates/server.der'))
-    if args.capture_directory:
-        environment['TURTLEGIT_LIBGIT2_CAPTURE'] = str(args.capture_directory.absolute())
-    else:
-        environment.pop('TURTLEGIT_LIBGIT2_CAPTURE', None)
-    for key in ['GIT_CONFIG_PARAMETERS', 'GIT_AUTHOR_NAME', 'GIT_AUTHOR_EMAIL', 'GIT_AUTHOR_DATE', 'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL', 'GIT_COMMITTER_DATE']:
-        environment.pop(key, None)
-    try:
-        result = run_receiver([str(receiver), str(folder), str(args.git.absolute()), str(helper)], cwd=root, env=environment, capture_output=True, text=True, timeout=300, timeout_sample=folder/'timeout.sample.txt')
-        print(result.stdout, end='')
-        print(result.stderr, end='')
-        result.check_returncode()
-    except BaseException as error:
+for mode in args.only or CASES:
+    with tempfile.TemporaryDirectory(prefix='turtlegit-libgit2-native-') as temporary:
+        folder = Path(temporary)
+        private_temporary = folder/'temporary'; private_temporary.mkdir(mode=0o700)
+        home=folder/'home';(home/'Library/Preferences').mkdir(parents=True,mode=0o700)
+        config = folder/'global.config'
+        config.write_text('')
+        environment = {key:value for key,value in os.environ.items() if not key.startswith('GIT_')}
+        environment.update(HOME=str(home),CFFIXED_USER_HOME=str(home), TMPDIR=str(private_temporary)+'/', DYLD_FRAMEWORK_PATH=str(root/'build/Build/Products/Debug'), GIT_CONFIG_GLOBAL=str(config), GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_COUNT='0', XDG_CONFIG_HOME=str(folder/'xdg'), TURTLEGIT_CERTIFICATE_FIXTURE=str(root/'Tests/TurtleGitCoreTests/Fixtures/Certificates/server.der'))
+        if args.capture_directory:
+            environment['TURTLEGIT_LIBGIT2_CAPTURE'] = str(args.capture_directory.absolute())
+        else:
+            environment.pop('TURTLEGIT_LIBGIT2_CAPTURE', None)
+        for key in ['GIT_CONFIG_PARAMETERS', 'GIT_AUTHOR_NAME', 'GIT_AUTHOR_EMAIL', 'GIT_AUTHOR_DATE', 'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL', 'GIT_COMMITTER_DATE']:
+            environment.pop(key, None)
+        print('Checking libgit2 native mode ' + mode + ' with ' + str(args.git.absolute()), flush=True)
         try:
-            retain_libgit2_failure(root, folder, error, receiver, args.git.absolute(), helper)
-        except Exception as diagnostic_error:
-            print('Owned libgit2 failure diagnostics unavailable: ' + str(diagnostic_error), flush=True)
-        raise
+            result = run_receiver([str(receiver), str(folder), str(args.git.absolute()), str(helper), mode], cwd=root, env=environment, capture_output=True, text=True, timeout=300, timeout_sample=folder/'timeout.sample.txt')
+            print(result.stdout, end='')
+            print(result.stderr, end='')
+            result.check_returncode()
+            if 'PASS libgit2 native mode: ' + mode not in result.stdout:
+                raise RuntimeError('Libgit2 receiver exited before its global mode drain: ' + mode)
+        except BaseException as error:
+            try:
+                retain_libgit2_failure(root, folder, error, receiver, args.git.absolute(), helper, mode=mode)
+            except Exception as diagnostic_error:
+                print('Owned libgit2 failure diagnostics unavailable: ' + str(diagnostic_error), flush=True)
+            raise

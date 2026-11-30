@@ -472,3 +472,55 @@ Installed candidate 64 remains unchanged and does not contain the new font-heigh
 source correction. Complete matching-source hosted CI and owner acceptance
 remain separate from these private local checks; no public upload, notarization
 or Store submission occurred.
+
+
+## Submodule command admission and native panel ownership — November 30, 2026
+
+The [bounded recovery record](qa/hosted-command-admission-panel-recovery-2026-11-30.json)
+retains two further failures from `7b9763bb`, run `46431852994`: Replay step
+274's bundled-Git submodule case and Commit step 246's system-Git libgit2 native
+case. Both receivers and their compilers were reaped. Neither failure was an
+outer receiver timeout.
+
+The Submodule fixture previously treated `!busy` and completed Finder authority
+as sufficient admission for another command. The observed refusal came from the
+earlier repository-batch guard, rather than the intended active-Sync guard; it
+does not prove a controller replacement. The fixture now settles actual command
+ownership before each invocation and before authoring the held duplicate-Sync
+state. The original already-running refusal remains required, strengthened by
+exact same-controller identity. Git effects, scopes, permissions and original
+wait budgets remain intact.
+
+The libgit2 native case reached real Cancel completion and injected backend
+assertions, then failed its unchanged final drain because a parentless
+`SPRoundedWindow` remained visible. Its exact ownership/cause is unproven. The
+fixture now separates real native-panel Cancel from injected backend/accepted
+writer workflows into two private, sequential receiver modes with one shared
+compilation. Each retains its original 300-second deadline and requires complete
+window/sheet/worker drainage before its own PASS. No auxiliary is excluded from
+the final oracle.
+
+The scoped local checkpoint **passed**: five driver contracts in **4.105 seconds**,
+the Submodule case with both Git engines in **72.030 seconds**, and both native-cancel
+and backend-prompts modes with system Git in **18.529 seconds** and bundled Git in
+**12.985 seconds**. Every recorded owned PID was absent afterward, and both modes
+passed the unchanged all-window/no-sheet/counter drain. A preparation failure
+before any check is retained separately: the reusable cache lacked the new owned
+contract script. The first libgit2 compilation then failed on an optional-view
+diagnostic before any receiver launched. Root corrected only that diagnostic's
+nil handling; the contracts and Submodule passes were retained without repetition,
+and only failed/unreached libgit2 checks resumed. No global auxiliary-window
+exemption was added. These local passes do not prove the original
+`SPRoundedWindow` ownership/cause or complete hosted acceptance.
+
+The original `7b9763bb` run's Core step 81 (Full Git integration) completed
+successfully at **2026-11-30 16:04:39 UTC**; later step 449 was still active at that
+observation. This is neither a complete Core-lane nor full-CI pass.
+
+Candidate 65 targets exact preceding source `06bc47f0`, which includes the product
+font-height correction and committed reference/font recovery. Its packaging and
+delivery are separate records. This new recovery changes only QA code and
+documentation, so it requires no application binary update. Complete matching-source
+hosted CI, physical/signed acceptance and owner testing remain separate gates.
+Candidate 64 remains immutable; no public upload, notarization or Store submission
+follows from this work.

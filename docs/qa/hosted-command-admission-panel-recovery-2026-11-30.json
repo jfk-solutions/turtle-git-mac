@@ -1,0 +1,243 @@
+{
+  "kind": "HostedCommandAdmissionPanelRecovery",
+  "date": "2026-11-30",
+  "hosted_source": "7b9763bbe6d92538f18fab603b19a17ac8c1075f",
+  "local_source_base": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b",
+  "status": "Scoped grouped local acceptance passed. Original hosted failures and local preparation/compiler failures retained; no complete corrected-source hosted or owner acceptance claim.",
+  "scope": "QA-only submodule command admission and libgit2 native-panel/backend-prompt lifecycle isolation. No production source, application binary, runtime, labels, resources or mappings changed by this recovery.",
+  "hosted_failures": [
+    {
+      "run": 46431852994,
+      "source": "7b9763bbe6d92538f18fab603b19a17ac8c1075f",
+      "lane": "replay",
+      "step": 274,
+      "artifact_id": 15396031781,
+      "zip_sha256": "0e8ba5497bc183ca380dfe12e6c5f716c8050f02b4165f69b6e4d0bb09fc5319",
+      "report_sha256": "99e197570d950d049942ce6844167710faff94b17af4e663aebe234ee08dfc59",
+      "details": {
+        "case": "submodules",
+        "engine": "Debug/Contents/Resources/TurtleGitRuntimes/Git/bin/git",
+        "compiler_pid": 87169,
+        "compiler_seconds": 115.936,
+        "receiver_pid": 9142,
+        "returncode": 1,
+        "timeout": false,
+        "diagnostic": "Sync replaced an owned operation",
+        "state": "busy=false; error=Wait for the current repository operation before opening a command.",
+        "prior_pass": "Submodules system-Git receiver8110 passed; earlier primary cases passed before submodules.",
+        "source_fixture": "docs/qa/submodule-commands-native-2026-10-18.swift:116–118",
+        "source_admission": "RepositoryModel.swift:6348 !busy && commandRepositoryBatchCancellation==nil generic refusal precedes intended SubmoduleSync active-owner guard3954.",
+        "cause_limit": "Observed refusal does not prove replacement. Exact launch-time guard values missing; fixture does not await the full command admission boundary before its deliberate duplicate."
+      },
+      "cleanup_scope": "Compiler and receiver explicitly logged reaped. Additional hosted process inspection not performed; fallback records retained without inventing physical Finder/user session acceptance."
+    },
+    {
+      "run": 46431852994,
+      "source": "7b9763bbe6d92538f18fab603b19a17ac8c1075f",
+      "lane": "commit",
+      "step": 246,
+      "artifact_id": 15396006905,
+      "zip_sha256": "17cf0c6239751f913eeebfa8acc4eccb2cd99240e9b2ab4a4002c178640ed3d2",
+      "report_sha256": "0a1842782e1cbaea41faf903b77ea3c7825ac481350364939fdcff4baf58c917",
+      "details": {
+        "case": "libgit2-native",
+        "engine": "/usr/bin/git",
+        "compiler_pid": 87761,
+        "compiler_seconds": 6.425,
+        "receiver_pid": 88113,
+        "returncode": 1,
+        "timeout": false,
+        "diagnostic": "Timeout: Owned libgit2 native work survived",
+        "state": "clone=0,fetch=0; paired controller/worker/nativeCancel completion drained, but parentless SPRoundedWindow3031 visible with NSRemoteView content/responder. Original final all-windows assertion fails.",
+        "prior_pass": "Native Cancel scheduled/returned; actual completion; separately injected accepted writer and parent rejection/data assertions reached paired drain.",
+        "fallback_cleanup": "Driver fallback reports drained=true and hides remainingSPRoundedWindow; this happens after failure, not beforePASS.",
+        "source_fixture": "docs/qa/libgit2-native-2026-10-19.swift final drained() wait",
+        "cause_limit": "Window-class/content provenance does not prove panel/service ownership; no native operation error or 300s timeout established. Prior lifecycle repair does not establish current hosted success."
+      },
+      "cleanup_scope": "Compiler and receiver explicitly logged reaped. Additional hosted process inspection not performed; fallback records retained without inventing physical Finder/user session acceptance."
+    }
+  ],
+  "submodule_repair": {
+    "fixture": "docs/qa/submodule-commands-native-2026-10-18.swift",
+    "sha256": "22546307ae3bcc2b608fcd6c5453e3847ba1d5dff76d573ffd6df8a4699f07b4",
+    "source_evidence": [
+      "RepositoryModel.swift:6348 guards busy and commandRepositoryBatchCancellation before command dispatch.",
+      "RepositoryModel.swift:6974-6977 clears batch ownership and decrements activeCommandFileOperations in actual task defer.",
+      "RepositoryModel.swift:3951-3954 separately preserves the existing active Submodule Sync controller and reports already running."
+    ],
+    "change": "Before every normal/refused command, yield one native event turn and await the same complete admission boundary as the established integration fixture: not busy, no Finder authority preparation, no pending repository work and zero active command-file operations. Explicitly settle the preceding Sync launch/refresh before setting the child confirmingQuit hold.",
+    "preserved": [
+      "Original 3000 x 10ms native waits and driver receiver/compiler deadlines; no arbitrary sleep or timeout increase.",
+      "Actual duplicate Sync command must retain exactly one window AND the same controller identity, and produce the already-running refusal.",
+      "Add directory/history/clipboard/draft/gitlink, Update selection/persisted recursive-no-fetch-force/real checked checkout, selected Sync URL/file-only scope, unchanged parent HEAD/index, permission refusal and missing-superproject assertions."
+    ],
+    "diagnostics": "Bounded command phase, current admission owner/root, pending-work/authority/busy flags, command worker count, native windows and error.",
+    "limit": "Hosted output did not capture the exact batch-token values at invocation. The observed generic refusal does not prove that a Sync controller was replaced."
+  },
+  "panel_repair": {
+    "inputs": {
+      "docs/qa/libgit2-native-2026-10-19.swift": "571df13543ed6ab8a69f5e330b98d47ddadaa733da01e8b7c3abc6cd795f9fc5",
+      "scripts/test-libgit2-native.py": "ad6d6f8886b5d72db19619acb5295bece3b60c9e1b3f4730df0c6d8bd153e381",
+      "scripts/test-libgit2-native-contracts.py": "a7e915e3352130566b8450080aab8e83f738b2b12c032a3fd2be491b9ce1e94c"
+    },
+    "change": "Compile the complete fixture closure once; run sequential native-cancel and backend-prompts modes in separate private processes/HOME/config/temp contexts, each with its original 300-second receiver deadline.",
+    "preserved": [
+      "Native-cancel performs the real nested-inspector Save-panel Cancel/callback; stale reply refusal, no output/writer and trust rejection remain asserted.",
+      "Backend-prompts retains every backend snapshot/clone/fetch, credential/trust/inspector, injected accepted writer, duplicate OK, parent abort, exact PEM and one-shot assertion.",
+      "Both modes must drain all native windows, sheets and owned counters BEFORE their mode-specific PASS; any remaining auxiliary still fails.",
+      "Driver contracts cover one compilation, both default modes, explicit selection, distinct private resources, failed-mode evidence and fail-fast before the next mode."
+    ],
+    "lifetime": "Native mode logs exact panel/content/sheet identities and clears presenter/reply/panel references after legitimate completion.",
+    "limit": "Both isolated modes passed locally with both Git engines. This does not establish the original parentless SPRoundedWindow ownership/cause or prove a hosted fix; the unchanged all-window oracle remained active."
+  },
+  "validation": {
+    "status": "SCOPED_LOCAL_PASS",
+    "results": [
+      {
+        "name": "contracts",
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-libgit2-native-contracts.py"
+        ],
+        "started_utc": "2026-11-30T16:02:00.593005+00:00",
+        "finished_utc": "2026-11-30T16:02:04.700250+00:00",
+        "elapsed_seconds": 4.105241499999999,
+        "returncode": 0,
+        "log_sha256": "81c78a0faf8d2c7962766677980c8a1371ea7ceab1c72d6ff7065a7cda5fa945",
+        "owned_pids": [],
+        "remaining_pids": []
+      },
+      {
+        "name": "submodules",
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-primary-commands.py",
+          "--only",
+          "submodules",
+          "--git",
+          "/usr/bin/git",
+          "--git",
+          "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app/Contents/Resources/TurtleGitRuntimes/Git/bin/git"
+        ],
+        "started_utc": "2026-11-30T16:02:04.717914+00:00",
+        "finished_utc": "2026-11-30T16:03:16.765347+00:00",
+        "elapsed_seconds": 72.029616375,
+        "returncode": 0,
+        "log_sha256": "a485e1e741b720625f77726ed18e9ec698b3e0834d27695b5afd92503276629b",
+        "owned_pids": [
+          28156,
+          28687,
+          29864
+        ],
+        "remaining_pids": []
+      },
+      {
+        "name": "libgit2-system",
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-libgit2-native.py",
+          "--git",
+          "/usr/bin/git",
+          "--helper",
+          "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app/Contents/Helpers/LibGit2/bin/turtlegit-libgit2"
+        ],
+        "started_utc": "2026-11-30T16:04:38.324005+00:00",
+        "finished_utc": "2026-11-30T16:04:56.854799+00:00",
+        "elapsed_seconds": 18.528644292,
+        "returncode": 0,
+        "log_sha256": "c3743040a2ceb9a616f841b872b2513f3d21bda6b2b64b5584e4b0e9206c73d2",
+        "owned_pids": [
+          32660,
+          32730,
+          32815
+        ],
+        "remaining_pids": []
+      },
+      {
+        "name": "libgit2-bundled",
+        "argv": [
+          "python3",
+          "-u",
+          "scripts/test-libgit2-native.py",
+          "--git",
+          "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app/Contents/Resources/TurtleGitRuntimes/Git/bin/git",
+          "--helper",
+          "/Users/jkuehner/.codex/worktrees/turtlegit-status-family-2026-11-23/tortoise-git-mac/build/Build/Products/Debug/TurtleGitMac.app/Contents/Helpers/LibGit2/bin/turtlegit-libgit2"
+        ],
+        "started_utc": "2026-11-30T16:04:56.904165+00:00",
+        "finished_utc": "2026-11-30T16:05:09.909125+00:00",
+        "elapsed_seconds": 12.985172167000002,
+        "returncode": 0,
+        "log_sha256": "bbabdc19c979d96705fcd96c230b9a51de013a8fcc4af913ac6a7d830ec268b5",
+        "owned_pids": [
+          33122,
+          33191
+        ],
+        "remaining_pids": []
+      }
+    ],
+    "receipt_bindings": [
+      {
+        "path": "build/qa/command-admission-panel-checkpoint-2026-11-30.json",
+        "sha256": "fae2ab26c1e95d03a9437f86dbe0c97b8876d4462a8102d91b528a63f980638c",
+        "overall_original_receipt_passed": false
+      },
+      {
+        "path": "build/qa/command-admission-panel-checkpoint-resume2-2026-11-30.json",
+        "sha256": "3cf38e364c8d696477f80ca29351cb371dfdecd52e6f5776a08f82ffb6b63d8d",
+        "overall_original_receipt_passed": true
+      }
+    ],
+    "retained_failed_attempts": [
+      {
+        "stage": "Preparation before any check",
+        "receipt": "build/qa/command-admission-panel-preparation-failure-2026-11-30.json",
+        "sha256": "1c0c726d78061e4c8098d03cb556a6f6407b2c7945d45b4147235f7d502c22cf",
+        "reason": "The reusable cache lacked the newly introduced owned contract script. No tests ran in that attempt. Bounded preparation admitted only that absent owned QA file or exact source/frozen bytes, retaining the 1025-product-input equality guard."
+      },
+      {
+        "stage": "Initial libgit2 fixture compilation, before any receiver",
+        "receipt": "build/qa/command-admission-panel-checkpoint-2026-11-30.json",
+        "reason": "A diagnostic passed optional window.contentView to a nonoptional view traversal. Root applied only a nil-aware map; no semantic assertion, native-window oracle or timeout changed.",
+        "log_sha256": "af61ac35ac1a05ec95e60eb26f7e050992575e95b385587f14c7d822161dc541",
+        "owned_pids": [
+          31126
+        ],
+        "remaining_pids": [],
+        "check_elapsed_seconds": 21.064198833
+      }
+    ],
+    "scope": "Five driver contracts; actual submodule primary-command case with system and bundled Git; native-cancel and backend-prompts libgit2 receiver modes with each Git engine. One compiled full libgit2 closure reused; no global hidden-auxiliary workaround.",
+    "retained_passes": "Contracts and both-engine submodule passes were not rerun after the diagnostic-only libgit2 compile repair. Only failed/unreached libgit2 checks resumed.",
+    "product_reuse": "1025 product inputs matched the preceding accepted Debug closure. This QA-only checkpoint performed no app/Core/runtime rebuild and no full primary-command family rerun.",
+    "cleanup": "Each retained check receipt reports zero remaining recorded owned PIDs; compilers and receivers were reaped. Original all-native-window/no-sheet/counter assertions passed in each libgit2 mode.",
+    "not_run_by_receipt_author": [
+      "Core suite",
+      "App build",
+      "Native receivers",
+      "GUI acceptance",
+      "Coverage reconciliation"
+    ]
+  },
+  "delivery_boundary": {
+    "candidate65_source": "06bc47f020cf0c4cb62eb6d37317ecdab0c2443b",
+    "candidate65_scope": "Exact preceding source includes the product font-height correction and committed reference/font recovery. Packaging/signing/installation results are recorded separately by the root task, not inferred here.",
+    "binary_update_for_this_recovery": false,
+    "candidate64": "Remains the earlier immutable candidate; this QA-only recovery does not alter it.",
+    "full_current_hosted_ci": "Not established by these scoped local passes; the current preceding-source hosted run still had active work at the final recorded snapshot.",
+    "owner_acceptance": "Not established.",
+    "publication": "No public upload, notarization or Store submission authorized or performed by this recovery."
+  },
+  "hosted_followup_snapshot": {
+    "run": 46431852994,
+    "source": "7b9763bbe6d92538f18fab603b19a17ac8c1075f",
+    "core_step": 81,
+    "step_name": "Full Git integration",
+    "conclusion": "success",
+    "completed_utc": "2026-11-30T16:04:39Z",
+    "scope_limit": "Root-reported actual step completion; later step 449 remained active at that observation. This is not a complete Core lane or full CI success."
+  }
+}
