@@ -116,43 +116,61 @@ import TurtleGitCore
         try Data("head\r\nnew 雪\r\ntail\r\n".utf8).write(to: b)
         let comparison = FileComparisonWindowController(comparison: try WorkingFileComparison(base: a, destination: b), permissions: [], preferences: prefs)
         defer { comparison.close() }
-        comparison.window!.contentView!.layoutSubtreeIfNeeded()
-        try await wait {
-            comparison.window!.contentView!.layoutSubtreeIfNeeded()
-            return comparison.model.alignment != nil && !comparison.model.busy && !comparison.model.filtering && descendants(comparison.window!.contentView!).compactMap { $0 as? NSTextView }.filter { $0 is ComparisonContextMenuProviding }.count == 2
+        let comparisonWindow = comparison.window!
+        let comparisonContent = comparisonWindow.contentView!
+        func installedComparisonPanes() -> [MergePaneInputTextView] {
+            comparisonContent.layoutSubtreeIfNeeded()
+            return descendants(comparisonContent).compactMap { $0 as? MergePaneInputTextView }.filter {
+                $0 is ComparisonContextMenuProviding && $0.window === comparisonWindow &&
+                    !$0.isHiddenOrHasHiddenAncestor && $0.enclosingScrollView?.documentView === $0
+            }
         }
-        print("Two-pane loaded:", comparison.model.busy, comparison.model.error ?? "no error")
-        let panes = descendants(comparison.window!.contentView!).compactMap { $0 as? NSTextView }.filter { $0 is ComparisonContextMenuProviding }
-        try require(panes.count == 2, "Two comparison panes missing")
-        for pane in panes {
-            let text = pane.string, needle = text.contains("old 🦎") ? "old 🦎" : "new 雪", offset = (text as NSString).range(of: needle).location
-            pane.setSelectedRange(NSRange(location: offset, length: 0))
-            (pane as! MergeBlockSelecting).selectContextBlock(at:offset)
-            try require(comparison.window!.firstResponder === pane,"Comparison context retained another pane's focus")
+        func comparisonPane(for needle: String, onePane: Bool) async throws -> MergePaneInputTextView {
+            var current: MergePaneInputTextView?
+            do {
+                try await wait {
+                    let panes = installedComparisonPanes()
+                    guard comparison.model.onePaneActive == onePane, comparison.model.alignment != nil,
+                          panes.count == (onePane ? 1 : 2) else { return false }
+                    current = panes.first { $0.paneInputAllowed && $0.string.contains(needle) }
+                    return current != nil
+                }
+            } catch {
+                throw Failure(description: "Comparison input unavailable for \(needle): onePane=\(comparison.model.onePaneActive), busy=\(comparison.model.busy), filtering=\(comparison.model.filtering), panes=\(installedComparisonPanes().count), error=\(comparison.model.error ?? "none")")
+            }
+            guard let current else { throw Failure(description: "Comparison input disappeared for \(needle)") }
+            return current
+        }
+        func blockCopyMenu(in pane: MergePaneInputTextView, for needle: String) throws -> NSMenu {
+            let range = (pane.string as NSString).range(of: needle)
+            let selector = pane as! MergeBlockSelecting
+            pane.setSelectedRange(NSRange(location: range.location, length: 0))
+            selector.selectContextBlock(at: range.location)
+            try require(comparisonWindow.firstResponder === pane, "Comparison context retained another pane's focus for \(needle)")
+            try require(pane.selectedRange().length == 0 &&
+                        selector.mergeSelectedBlockRange.map { NSIntersectionRange($0, range) == range } == true,
+                        "Comparison did not install a block-only selection for \(needle)")
             let menu = (pane as! ComparisonContextMenuProviding).comparisonContextMenu(defaults: prefs, pasteboard: board)
-            try invoke(menu.items.first { $0.title == "Copy" }!)
+            guard let copy = menu.items.first(where: { $0.title == "Copy" }) else {
+                throw Failure(description: "Comparison contextual Copy missing for \(needle)")
+            }
+            try require(copy.isEnabled, "Comparison contextual Copy disabled for \(needle)")
+            try invoke(copy)
+            return menu
+        }
+        for needle in ["old 🦎", "new 雪"] {
+            let pane = try await comparisonPane(for: needle, onePane: false)
+            let text = pane.string
+            let menu = try blockCopyMenu(in: pane, for: needle)
             try require(board.string(forType: .string)?.contains(needle) == true && board.string(forType: .string)?.contains("\r") == false, "Two-pane block Copy lost text/endings")
             if let item = menu.items.first(where: { $0.title == "Cut" }), item.isEnabled {
                 try invoke(item); try require(pane.string == text, "Block-only Cut deleted comparison text")
             }
         }
         try await wait { !comparison.model.busy && !comparison.model.filtering && !comparison.model.confirmingQuit }
-        print("Mode preflight:", comparison.model.onePaneMode, comparison.model.singleFileMode, comparison.window!.attachedSheet != nil, comparison.model.document != nil)
         comparison.model.switchPaneMode(true)
-        print("Mode submitted:", comparison.model.onePaneMode, comparison.model.busy)
-        do { try await wait {
-            comparison.window!.contentView!.layoutSubtreeIfNeeded()
-            return !comparison.model.busy && !comparison.model.filtering && comparison.model.onePaneActive && descendants(comparison.window!.contentView!).compactMap { $0 as? NSTextView }.filter { $0 is ComparisonContextMenuProviding }.count == 1
-        } } catch {
-            throw Failure(description: "One-pane switch: active=\(comparison.model.onePaneActive), busy=\(comparison.model.busy), error=\(comparison.model.error ?? "none"), views=\(descendants(comparison.window!.contentView!).compactMap { $0 as? NSTextView }.filter { $0 is ComparisonContextMenuProviding }.count), dirty=\(comparison.model.dirty)")
-        }
-        let combined = descendants(comparison.window!.contentView!).compactMap { $0 as? NSTextView }.first { $0 is ComparisonContextMenuProviding }!
-        let removed = (combined.string as NSString).range(of: "old 🦎")
-        try require(removed.location != NSNotFound, "One-pane removed row missing")
-        combined.setSelectedRange(NSRange(location: removed.location, length: 0))
-        (combined as! MergeBlockSelecting).selectContextBlock(at:removed.location)
-        let combinedMenu = (combined as! ComparisonContextMenuProviding).comparisonContextMenu(defaults: prefs, pasteboard: board)
-        try invoke(combinedMenu.items.first { $0.title == "Copy" }!)
+        let combined = try await comparisonPane(for: "old 🦎", onePane: true)
+        _ = try blockCopyMenu(in: combined, for: "old 🦎")
         let copied = board.string(forType: .string) ?? ""
         try require(copied.contains("old 🦎") && !copied.contains("new 雪") && !copied.hasSuffix("\n"), "One-pane context block crossed Removed/Added states or included a synthetic final break")
         let after = try await repo.run(["rev-parse", "HEAD"]).stdout
