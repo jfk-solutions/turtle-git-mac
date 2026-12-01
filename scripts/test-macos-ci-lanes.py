@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
 from pathlib import Path
@@ -344,7 +345,7 @@ class MacOSLaneTests(unittest.TestCase):
             record = next(item for item in inventory['steps'] if item['name'] == name); record['lane'] = 'editors'
             step = next(s for s in value['jobs']['validation']['steps'] if s.get('name') == name); step['if'] = "matrix.lane == 'editors'"
             with self.subTest(name=name), self.assertRaises(AssertionError): self.verify(value, inventory)
-    def testEveryLaneBuildsEditorBeforeEarliestNativeOrCoreConsumer(self):
+    def testEveryLanePreparesItsNativeInputsBeforeConsumers(self):
         steps = self.workflow['jobs']['validation']['steps']
         setup_index = next(i for i, step in enumerate(steps) if step.get('name') == ci.EDITOR_SETUP['name'])
         self.assertEqual(steps[setup_index], ci.EDITOR_SETUP)
@@ -361,6 +362,49 @@ class MacOSLaneTests(unittest.TestCase):
             if mutation == 'conditional': changed[setup_index]['if'] = "matrix.lane == 'distribution'"
             if mutation == 'late': changed.append(changed.pop(setup_index))
             with self.subTest(mutation=mutation), self.assertRaises(AssertionError): self.verify(value)
+    def testNativePreparationExecutesSwiftPMOnlyForItsConsumerLanes(self):
+        step = next(s for s in self.workflow['jobs']['validation']['steps'] if s.get('id') == 'native_ready')
+        swiftpm_lanes = {'core', 'commit-repository', 'replay-transport', 'distribution'}
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            app = root / 'build/Build/Products/Debug/TurtleGitMac.app/Contents/MacOS/TurtleGitMac'
+            app.parent.mkdir(parents=True)
+            app.touch()
+            app.chmod(0o755)
+            arguments = root / 'swift-arguments'
+            swift = root / 'swift'
+            swift.write_text('#!/bin/bash\nprintf "%s\\n" "$@" > "$SWIFT_ARGUMENTS"\nexit "$SWIFT_STATUS"\n')
+            swift.chmod(0o755)
+            environment = dict(os.environ, PATH=str(root), SWIFT_ARGUMENTS=str(arguments), SWIFT_STATUS='0')
+
+            def prepare(lane, **overrides):
+                env = dict(environment, TURTLEGIT_VALIDATION_LANE=lane, **overrides)
+                return subprocess.run(['/bin/bash', '-e', '-c', step['run']], cwd=root,
+                                      env=env, capture_output=True, text=True)
+
+            for lane in ci.LANES:
+                with self.subTest(lane=lane):
+                    result = prepare(lane)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    if lane in swiftpm_lanes:
+                        self.assertEqual(arguments.read_text().splitlines(), ['build', '--product', 'TurtleGitMac'])
+                        arguments.unlink()
+                    else:
+                        self.assertFalse(arguments.exists())
+
+            self.assertEqual(prepare('distribution', SWIFT_STATUS='23').returncode, 23)
+            arguments.unlink()
+            unknown = prepare('unknown')
+            self.assertEqual(unknown.returncode, 2)
+            self.assertIn('Unknown validation lane', unknown.stderr)
+            app.chmod(0o644)
+            for lane in ci.LANES:
+                with self.subTest(missing_native_app=lane):
+                    result = prepare(lane)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn('Missing native app executable', result.stderr)
+                    self.assertFalse(arguments.exists())
+
     def testAppBuildEvidencePreservesOriginalCommandAndFailureExit(self):
         steps=self.workflow['jobs']['validation']['steps']
         index=next(i for i,step in enumerate(steps) if step.get('name')==ci.APP_BUILD_NAME)

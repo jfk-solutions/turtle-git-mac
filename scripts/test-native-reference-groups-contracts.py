@@ -24,12 +24,15 @@ cli = importlib.util.module_from_spec(spec); spec.loader.exec_module(cli)
 class ReferenceGroupContracts(unittest.TestCase):
     def test_default_preserves_every_runtime_case_and_original_typechecks(self):
         cases, default, paths, dependencies = inventory(root)
-        groups = plan(cases, default, dependencies, 12, check_all=True)
+        self.assertEqual(cli.DEFAULT_GROUP_SIZE, 6)
+        output = subprocess.check_output([sys.executable, str(root / 'scripts/test-native-reference-groups.py'),
+                                          '--list'], text=True)
+        groups = json.loads(output)
         self.assertEqual([case for row in groups for case in row['run']], default)
         self.assertEqual({case for row in groups for case in row['compile'] + row['include']}, set(cases))
         self.assertEqual(len(default), len(set(default)))
         self.assertTrue(all(path.is_file() for path in paths.values()))
-        self.assertTrue(all(len(row['compile']) <= 12 for row in groups))
+        self.assertTrue(all(len(row['compile']) <= cli.DEFAULT_GROUP_SIZE for row in groups))
         self.assertTrue(all(not row['run'] or row['run'] == row['compile'] for row in groups))
         for row in groups:
             compiled = set(row['compile'] + row['include'])

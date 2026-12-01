@@ -34,9 +34,27 @@ BASELINE_HEADER = {
                     'cancel-in-progress': False},
 }
 GUARD = {'name': 'Check workflow lane contracts', 'run': 'python3 scripts/test-macos-ci-lanes.py'}
-EDITOR_SETUP = {'name': 'Prepare SwiftPM editor for native and Core consumers',
-                'id': 'native_ready',
-                'run': 'swift build --product TurtleGitMac'}
+EDITOR_SETUP = {
+    'name': 'Verify native app and prepare SwiftPM editor where needed',
+    'id': 'native_ready',
+    'env': {'TURTLEGIT_VALIDATION_LANE': '${{ matrix.lane }}'},
+    'run': ('app=build/Build/Products/Debug/TurtleGitMac.app/Contents/MacOS/TurtleGitMac\n'
+            'if [[ ! -x "$app" ]]; then\n'
+            '  echo "Missing native app executable: $app" >&2\n'
+            '  exit 1\n'
+            'fi\n'
+            'case "$TURTLEGIT_VALIDATION_LANE" in\n'
+            '  core|commit-repository|replay-transport|distribution)\n'
+            '    swift build --product TurtleGitMac\n'
+            '    ;;\n'
+            '  editors|history-references|settings-finder|images-documents)\n'
+            '    ;;\n'
+            '  *)\n'
+            '    echo "Unknown validation lane: $TURTLEGIT_VALIDATION_LANE" >&2\n'
+            '    exit 2\n'
+            '    ;;\n'
+            'esac\n'),
+}
 APP_BUILD_NAME = 'Application and embedded Finder extension'
 APP_BUILD_ORIGINAL_RUN = "xcodebuild -quiet -project TurtleGitMac.xcodeproj -scheme TurtleGitMac -configuration Debug -destination 'platform=macOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build"
 APP_BUILD_RUN = ('mkdir -p build/qa\nset -o pipefail\n'
@@ -493,7 +511,7 @@ def verify(workflow, inventory, originals):
             'Changed app-build artifact failure/cancellation guard, action, paths, name or retention')
     actual.pop(evidence[0])
     require(actual[app_index + 1] == EDITOR_SETUP,
-            'Every lane needs the unconditional SwiftPM executable before native/Core consumers')
+            'Every lane must verify the Debug app and preserve SwiftPM preparation for its consumers')
     actual.pop(app_index + 1)
     require(len(actual) == len(originals), 'New/unmapped, removed or duplicate workflow step')
     assignments = {}

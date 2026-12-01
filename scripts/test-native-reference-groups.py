@@ -12,6 +12,9 @@ import sys
 import time
 from native_reference_groups import inventory, plan
 
+# Bound each Swift compiler invocation on hosted Intel runners.
+DEFAULT_GROUP_SIZE = 6
+
 
 def write_results(path, results, total):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -184,7 +187,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--git', type=Path, action='append')
     parser.add_argument('--only', choices=cases, action='append')
-    parser.add_argument('--group-size', type=int, default=12)
+    parser.add_argument('--group-size', type=int, default=DEFAULT_GROUP_SIZE)
     parser.add_argument('--compile-only', action='store_true')
     parser.add_argument('--list', action='store_true', help='Print the complete plan without building or running receivers.')
     parser.add_argument('--results', type=Path, default=root / 'build/qa/native-reference-groups-results.json',

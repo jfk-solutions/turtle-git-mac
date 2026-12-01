@@ -1,5 +1,39 @@
 # CI runtime reuse
 
+## Native application preparation
+
+Every macOS validation lane still builds the Debug Xcode app and the embedded
+Finder extension. The readiness step checks that the Xcode app executable is
+present before any native consumers run. Lanes that run only native or bundled
+product fixtures reuse that app and its testable framework.
+
+The extra `swift build --product TurtleGitMac` runs in Core, Commit/repository,
+Replay/transport and Distribution. This preserves the SwiftPM product build and
+the editor executable used by the existing unbundled Commit and replay fixtures.
+Editors, History/references, Settings/Finder and Images/documents no longer
+compile that second product. All original native and Core test commands retain
+their lane, readiness and failure-collection conditions. In the previous
+[hosted run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571),
+the removed preparation took about 31 runner minutes across Editors,
+History/references and Settings/Finder. Images/documents was still queued at
+measurement.
+
+The workflow contract executes the actual readiness shell across all eight
+lanes and checks unusable app executables, unknown lanes and SwiftPM
+build failure propagation. Hosted timing and full acceptance still require the
+updated workflow to run on GitHub.
+
+The reference runner defaults to six cases per Swift compiler group. The
+workflow keeps the original runner invocation recorded in the immutable step
+inventory. The default-plan contract reads the runner's actual CLI output and
+checks the complete run order, compile-only inventory and helper dependencies.
+
+Locally, all 59 workflow contracts and 18 reference grouping contracts passed.
+In the same batch, four representative native cases passed with the SwiftPM
+app executable temporarily absent: the two- and three-way comparison editor,
+Log source commands, Settings scope handoff and native image toolbar. The
+original SwiftPM executable was restored after the checks.
+
 The macOS workflow now restores exact prepared runtime packages for Git/LFS/SVN,
 OpenSSH, EditorConfig, IssueRegex and MergeDiff. Existing graph and ARM SVN
 component caching remains in place. This removes unchanged dependency compilation

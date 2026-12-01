@@ -394,11 +394,29 @@ jobs:
             build/qa/app-build-toolchain.txt
           if-no-files-found: warn
           retention-days: 7
-      # Native Commit/replay fixtures and some filtered Core tests use this
-      # executable directly; the Core-only test build does not produce it.
-      - name: Prepare SwiftPM editor for native and Core consumers
+      # Native receivers use the Xcode app and framework. Keep the extra
+      # SwiftPM product in Core and the lanes with SwiftPM editor fixtures.
+      - name: Verify native app and prepare SwiftPM editor where needed
         id: native_ready
-        run: swift build --product TurtleGitMac
+        env:
+          TURTLEGIT_VALIDATION_LANE: ${{ matrix.lane }}
+        run: |
+          app=build/Build/Products/Debug/TurtleGitMac.app/Contents/MacOS/TurtleGitMac
+          if [[ ! -x "$app" ]]; then
+            echo "Missing native app executable: $app" >&2
+            exit 1
+          fi
+          case "$TURTLEGIT_VALIDATION_LANE" in
+            core|commit-repository|replay-transport|distribution)
+              swift build --product TurtleGitMac
+              ;;
+            editors|history-references|settings-finder|images-documents)
+              ;;
+            *)
+              echo "Unknown validation lane: $TURTLEGIT_VALIDATION_LANE" >&2
+              exit 2
+              ;;
+          esac
       - name: Moved blocks and wrapped editor navigation family
         if: ${{ !cancelled() && steps.native_ready.outcome == 'success' && matrix.lane == 'editors' }}
         run: python3 scripts/test-merge-wrapped-family.py
@@ -1183,8 +1201,7 @@ jobs:
         run: python3 scripts/test-primary-file-menus.py --only primary-file-menus-2026-10-16 --git /usr/bin/git --git build/Build/Products/Debug/TurtleGitMac.app/Contents/Resources/TurtleGitRuntimes/Git/bin/git
       - name: Grouped native references, Worktrees, Revision Graph, pickers, settings, Commit, SVN and external Merge lifecycle
         if: ${{ !cancelled() && steps.native_ready.outcome == 'success' && matrix.lane == 'editors' }}
-        # Limit the size of each Swift frontend invocation on hosted runners.
-        run: python3 scripts/test-native-reference-groups.py --group-size 6
+        run: python3 scripts/test-native-reference-groups.py
       - name: Collect redacted CI failures references
         id: ci_failures_references
         if: ${{ !cancelled() && matrix.lane == 'editors' }}
