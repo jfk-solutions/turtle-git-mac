@@ -25,8 +25,11 @@ Installer SHA-256 `3c56aecc804cab5e4e68a7756bcfbaa9907db1e09b0896841134740db5590
 Matching source archive SHA-256 `4e5f31425c76be1728efe88d72feabbaff76766a8d08af307c5db6dc1fec759b`.
 
 Build 65 remains installed. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
-covers the owner test. The complete [matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46727493341)
-is still outstanding.
+covers the owner test. The [first hosted run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46727493341)
+was superseded while queued. The [corrected macOS run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46732917933)
+keeps the Build 72 app, project, runtime configuration and patches at the same
+source contents and checks the updated workflow. The packaged source archive
+continues to identify the exact Build 72 commit.
 
 ## Build 71 installer — December 1, 2026
 
