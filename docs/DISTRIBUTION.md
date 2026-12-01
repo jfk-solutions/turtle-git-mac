@@ -893,6 +893,38 @@ retains its exact artifact path, UUID/inventory evidence and initial fixture
 repairs. That historical candidate does not establish acceptance of a later
 archive, signed export or Store submission.
 
+## Local macOS Installer package
+
+Use the Apple Development-signed universal app and the source archive built
+from its exact commit. The input archive uses Git's commit comment and the
+`TurtleGit-for-Mac-source/` prefix:
+
+```sh
+commit=$(git rev-parse HEAD)
+mkdir -p build/local-testing
+source_archive="build/local-testing/TurtleGit-for-Mac-source-$commit.tar.gz"
+git archive --format=tar.gz --prefix=TurtleGit-for-Mac-source/ \
+  --output="$source_archive" "$commit"
+python3 scripts/package-local-installer.py \
+  --app build/signed-development/Build/Products/AppStore/TurtleGitMac.app \
+  --source-archive "$source_archive" \
+  --source-commit "$commit" \
+  --output build/local-testing/installer
+```
+
+The command creates a new directory with the unsigned `.pkg`, the source archive,
+verification manifest and SHA-256 checksums. It checks the signed app, the Finder
+extension and cache service, both architectures, the archive commit and its
+license notices. It expands the finished package and compares the payload with
+the original app, including file modes and links, then verifies the extracted
+app's signatures. The final Installer screen explains how to enable Finder
+integration in English and German.
+
+This package is for local testing. Use the
+[local acceptance checklist](LOCAL-TESTING-CHECKLIST.md) after installation
+and the [offline export workflow](#reviewable-xcarchive-and-offline-export) when
+preparing a Store distribution build.
+
 ## Local Release preview ZIP
 
 `package-local-preview.py` consumes a successful Release distribution audit,
