@@ -1221,7 +1221,6 @@ import TurtleGitCore
     @Published var keepChangelists = false { didSet { if keepChangelists != oldValue { providerDraftChanged() } } }
     @Published var creatingChangelist = false
     @Published var changelistName = ""
-    private var changelistPaths: [String] = []
     private var changelistMenu: FileMenuSnapshot?
     @Published var branch = ""
     private(set) var branchFocusIntent=UUID()
@@ -2236,18 +2235,25 @@ import TurtleGitCore
     }
 
     func newChangelist(_ selected: [StatusEntry]) {
-        guard fileListAvailable, !selected.isEmpty else { return }
-        changelistMenu = activeFileMenu ?? fileMenu(GitPathSet(selected.map(\.id)))
-        changelistPaths = selected.map(\.path); changelistName = ""; creatingChangelist = true
+        let captured = activeFileMenu ?? fileMenu(selected.map(\.id))
+        guard !creatingChangelist, captured.status.offersChangelists, acceptsFileMenu(captured) else { return }
+        changelistMenu = captured
+        changelistName = ""
+        creatingChangelist = true
     }
     func createChangelist() {
-        guard messageFocusAvailable, !changelistName.isEmpty, let captured = changelistMenu, acceptsFileMenu(captured) else { cancelChangelist(); return }
-        let paths = changelistPaths, name = changelistName
-        creatingChangelist = false; changelistPaths = []; changelistName = ""
-        changelistMenu = nil
-        withFileMenu(captured) { moveToChangelist(paths, name: name) }
+        guard creatingChangelist, !changelistName.isEmpty else { return }
+        let captured = changelistMenu
+        let name = changelistName
+        cancelChangelist()
+        guard let captured else { return }
+        withFileMenu(captured) { moveToChangelist(captured.entries.map(\.path), name: name) }
     }
-    func cancelChangelist() { changelistMenu = nil; creatingChangelist = false; changelistPaths = []; changelistName = "" }
+    func cancelChangelist() {
+        changelistMenu = nil
+        creatingChangelist = false
+        changelistName = ""
+    }
     func saveKeepChangelists(_ value: Bool) {
         guard messageFocusAvailable, !inputsBlocked else { return }
         keepChangelists = value; dialogDefaults.set(value, forKey: "Commit.KeepChangelists")
@@ -2268,7 +2274,9 @@ import TurtleGitCore
         dialogDefaults.set(true, forKey: "Commit.TemplateNotEdited.Proceed")
     }
     func moveToChangelist(_ paths: [String], name: String?) {
-        guard fileListAvailable,!paths.isEmpty else { return }
+        let captured = activeFileMenu ?? fileMenu(paths)
+        guard !creatingChangelist, captured.status.offersChangelists, acceptsFileMenu(captured),
+              GitPathSet(paths) == GitPathSet(captured.entries.map(\.path)) else { return }
         let staging = stagingEnabled
         runFileOperation("Moving to changelist…", operation: { [self] token, _ in
             let saved = try await repository.assignChangelist(paths: paths, name: name, cancellation: token)
@@ -2276,7 +2284,7 @@ import TurtleGitCore
             if name == GitChangelists.ignored {
                 checked.subtract(paths)
                 if staging {
-                    do { try await repository.unstage(paths, cancellation: token) }
+                    do { try await repository.setCommitFilesStaged(captured.entries, staged: false, cancellation: token) }
                     catch { throw StatusFileActionFailure(message: "The changelist was saved, but unstaging its paths failed.\n\n" + error.localizedDescription) }
                 }
             }
@@ -3891,7 +3899,9 @@ struct CommitDialog: View {
         .alert("TurtleGit", isPresented: Binding(get: { model.error != nil }, set: { if !$0,model.messageFocusAvailable,!model.confirmingQuit { model.error = nil } })) {
             Button("OK") {if model.messageFocusAvailable,!model.confirmingQuit{model.error = nil}}
         } message: { Text(model.error ?? "") }
-        .sheet(isPresented: $model.creatingChangelist) { CreateChangelistSheet(model: model) }
+        .sheet(isPresented: $model.creatingChangelist, onDismiss: model.cancelChangelist) {
+            CreateChangelistSheet(name: $model.changelistName, accept: model.createChangelist, cancel: model.cancelChangelist)
+        }
 
     }
     private var feedbackBand:some View {
@@ -4349,24 +4359,14 @@ GroupBox("Changes made (F5: refresh, double-click on file for diff):") {
                 }
             } label: { CommandLabel(title: "Copy to Clipboard", icon: .copy) }
         }
-        // The pinned upstream gate compares legacy status values to action
-        // bits: only a pure Added action (1) is excluded, not UNVER (0x80000000).
-        if !selected.isEmpty, let mark = selectionMark, !(mark.index == "A" && mark.worktree == " ") {
-            Divider()
-            if selected.contains(where: { model.changelists.name(for: $0.path) != nil }) {
-                Button("Remove from changelist") { model.withFileMenu(menuSnapshot) { model.moveToChangelist(selected.map(\.path), name: nil) } }
-            }
-            Menu("Move to changelist") {
-                Button("<new changelist>") { model.withFileMenu(menuSnapshot) { model.newChangelist(selected) } }
-                Divider()
-                Button(GitChangelists.ignored) { model.withFileMenu(menuSnapshot) { model.moveToChangelist(selected.map(\.path), name: GitChangelists.ignored) } }
-                let names = model.changelistNameIdentities.filter { $0.rawValue != GitChangelists.ignored }
-                if !names.isEmpty {
-                    Divider()
-                    ForEach(names, id: \.self) { name in Button(name.rawValue) { model.withFileMenu(menuSnapshot) { model.moveToChangelist(selected.map(\.path), name: name.rawValue) } }.help(changelistNameHelp(name, names: names)).accessibilityLabel(changelistNameHelp(name, names: names)) }
-                }
-            }
-            Toggle("Keep changelists", isOn: Binding(get: { model.keepChangelists }, set: { value in model.withFileMenu(menuSnapshot) { model.saveKeepChangelists(value) } }))
+        if menuSnapshot.status.offersChangelists {
+            ChangelistFileMenu(
+                names: model.changelistNameIdentities,
+                canRemove: selected.contains { model.changelists.name(for: $0.path) != nil },
+                create: { model.withFileMenu(menuSnapshot) { model.newChangelist(selected) } },
+                move: { name in model.withFileMenu(menuSnapshot) { model.moveToChangelist(selected.map(\.path), name: name) } },
+                keep: Binding(get: { model.keepChangelists }, set: { value in model.withFileMenu(menuSnapshot) { model.saveKeepChangelists(value) } })
+            )
         }
     }
 

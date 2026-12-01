@@ -11,8 +11,8 @@
     "mapped_controls": 1578,
     "statuses": {
       "pending-review": 9,
-      "partial-native-replacement": 90,
-      "partial": 24,
+      "partial-native-replacement": 91,
+      "partial": 23,
       "native-partial": 1,
       "partial-workflow-replacement": 3,
       "partial-native": 3
@@ -2388,7 +2388,7 @@
       "resource": "src/Resources/TortoiseProcENG.rc",
       "id": "IDD_CREATECHANGELIST",
       "caption": "Create Changelist",
-      "status": "partial",
+      "status": "partial-native-replacement",
       "source_blob": "c14c10664826999d31fcba652a0ea2157377a19f",
       "static_controls": 4,
       "mapped_controls": 4,
@@ -2397,11 +2397,21 @@
       "native_sources": [
         {
           "path": "Sources/TurtleGitMac/CreateChangelistSheet.swift",
-          "origin": "recorded-control-mapping"
+          "anchor": "struct CreateChangelistSheet"
+        },
+        {
+          "path": "Sources/TurtleGitMac/CommitWindow.swift",
+          "anchor": "func newChangelist"
+        },
+        {
+          "path": "Sources/TurtleGitMac/StatusWindow.swift",
+          "anchor": "func presentChangelistName"
         }
       ],
       "missing_native_references": [],
-      "parity_documents": [],
+      "parity_documents": [
+        "docs/COMMIT-FILE-WORKFLOWS-PARITY.md"
+      ],
       "qa_records": []
     },
     {

@@ -80,6 +80,13 @@ struct StatusFileMenuSnapshot {
     var offersRevert: Bool { !entries.isEmpty && mark.map { ![FileState.untracked, .ignored].contains($0.state) } == true }
     var offersResolve: Bool { !entries.isEmpty && mark?.state == .conflicted }
     var offersIgnore: Bool { !entries.isEmpty && mark.map { [FileState.untracked, .deleted].contains($0.state) } == true }
+    var offersChangelists: Bool {
+        guard !entries.isEmpty, let mark else { return false }
+        // The upstream tests compare action bits to the legacy none (0) and
+        // unversioned (1) enum values. The actual unversioned bit is distinct.
+        return mark.state == .untracked || mark.state == .ignored
+            || (!mark.reportingActions.isEmpty && mark.reportingActions != .added)
+    }
     func addModes(extended: Bool) -> [WorkingFileAddMode] {
         guard offersAdd else { return [] }
         return extended && !markIsDirectory ? [.normal, .executable, .symlink] : [.normal]
@@ -141,15 +148,9 @@ final class StatusNativeWindow: NSWindow {
         }
 
 
-        model.chooseChangelistName = { [weak window] in
-            guard let window, window.attachedSheet == nil else { return nil }
-            let alert = NSAlert(); alert.messageText = "Create changelist"; alert.informativeText = "Enter a name for the new changelist:"
-            let name = NSTextField(frame: NSRect(x: 0, y: 0, width: 320, height: 24)); name.setAccessibilityLabel("Changelist name")
-            alert.accessoryView = name; alert.addButton(withTitle: "OK"); alert.addButton(withTitle: "Cancel")
-            return await withCheckedContinuation { reply in
-                alert.beginSheetModal(for: window) { reply.resume(returning: $0 == .alertFirstButtonReturn && !name.stringValue.isEmpty ? name.stringValue : nil) }
-                alert.window.makeFirstResponder(name)
-            }
+        model.chooseChangelistName = { [weak model, weak window] in
+            guard let model, let window, window.attachedSheet == nil else { return nil }
+            return await model.presentChangelistName()
         }
         model.chooseApplication = { [weak window] in
             guard let window, window.attachedSheet == nil else { return nil }
@@ -246,6 +247,10 @@ final class StatusNativeWindow: NSWindow {
     @Published var changelists = GitChangelists()
     @Published private(set) var keepChangelists = false
     var chooseChangelistName: () async -> String? = { nil }
+    @Published var showingChangelistName = false
+    @Published var changelistName = ""
+    private var changelistNameReply: CheckedContinuation<String?, Never>?
+    private var acceptedChangelistName: String?
     @Published var conflictRebase = false
     @Published var submodules = GitPathSet()
     @Published var hasLFS = false
@@ -545,11 +550,12 @@ final class StatusNativeWindow: NSWindow {
         // restarting the same read in its defer. A separately accepted scope
         // request remains owed; later genuine external changes may queue anew.
         refreshRequested = pendingScope != nil
-        cancelling = true; token.cancel();missingStagedRecovery.cancel();fileListRefresh.cancel(); ownerCancellation?.cancel(); submoduleLog.cancel(); return true
+        cancelling = true; token.cancel(); dismissChangelistName(); missingStagedRecovery.cancel();fileListRefresh.cancel(); ownerCancellation?.cancel(); submoduleLog.cancel(); return true
     }
     func invalidate() {
         guard !retired else { return }; retired = true;missingStagedRecovery.retire();fileListRefresh.retire(); refreshRequested = false; pendingScope = nil
         cancelRevert?();operationCancellation?.cancel(); ownerCancellation?.cancel(); submoduleLog.retire()
+        dismissChangelistName(); finishChangelistNameDismissal()
         unifiedWindow?.close(); unifiedWindow = nil
     }
     private func isLive(_ token: OperationCancellation) -> Bool {
@@ -850,10 +856,33 @@ final class StatusNativeWindow: NSWindow {
         }
     }
     func canAssignChangelist(_ snapshot: StatusFileMenuSnapshot) -> Bool {
-        // Pinned source compares wcStatus with enum values 0/1, excluding a pure
-        // Added action, rather than masking all unversioned rows.
-        guard let mark = snapshot.mark else { return false }
-        return !snapshot.entries.isEmpty && !(mark.index == "A" && mark.worktree == " ")
+        groupsEnabled && snapshot.offersChangelists
+    }
+    func presentChangelistName() async -> String? {
+        guard let token = operationCancellation, isLive(token), changelistNameReply == nil else { return nil }
+        return await withCheckedContinuation { reply in
+            changelistNameReply = reply
+            changelistName = ""
+            acceptedChangelistName = nil
+            showingChangelistName = true
+        }
+    }
+    func acceptChangelistName() {
+        guard showingChangelistName, !changelistName.isEmpty, !retired, !confirmingQuit else { return }
+        acceptedChangelistName = changelistName
+        showingChangelistName = false
+    }
+    func dismissChangelistName() {
+        acceptedChangelistName = nil
+        showingChangelistName = false
+    }
+    func finishChangelistNameDismissal() {
+        let reply = changelistNameReply
+        changelistNameReply = nil
+        let name = acceptedChangelistName
+        acceptedChangelistName = nil
+        changelistName = ""
+        reply?.resume(returning: name)
     }
     func setKeepChangelists(_ value: Bool, snapshot: StatusFileMenuSnapshot) {
         guard accepts(snapshot), canAssignChangelist(snapshot) else { return }
@@ -1113,19 +1142,13 @@ struct StatusDialog: View {
                         IgnoreSelectionMenu(paths: selected.map(\.id), action: { action, paths in model.withFileMenu(snapshot) { model.onAction(action, paths) } })
                     }
                     if model.canAssignChangelist(snapshot) {
-                        Divider()
-                        if snapshot.entries.contains(where: { model.changelists.name(for: $0.path) != nil }) {
-                            Button("Remove from changelist") { model.assignChangelist(snapshot, name: nil) }
-                        }
-                        Menu("Move to changelist") {
-                            Button("<new changelist>") { model.assignChangelist(snapshot, name: nil, creating: true) }
-                            Divider()
-                            Button(GitChangelists.ignored) { model.assignChangelist(snapshot, name: GitChangelists.ignored) }
-                            ForEach(model.changelists.nameIdentities.filter { $0.rawValue != GitChangelists.ignored }, id: \.self) { name in
-                                Button(name.rawValue) { model.assignChangelist(snapshot, name: name.rawValue) }.help(changelistNameHelp(name, names: model.changelists.nameIdentities)).accessibilityLabel(changelistNameHelp(name, names: model.changelists.nameIdentities))
-                            }
-                        }
-                        Toggle("Keep changelists", isOn: Binding(get: { model.keepChangelists }, set: { model.setKeepChangelists($0, snapshot: snapshot) }))
+                        ChangelistFileMenu(
+                            names: model.changelists.nameIdentities,
+                            canRemove: snapshot.entries.contains { model.changelists.name(for: $0.path) != nil },
+                            create: { model.assignChangelist(snapshot, name: nil, creating: true) },
+                            move: { model.assignChangelist(snapshot, name: $0) },
+                            keep: Binding(get: { model.keepChangelists }, set: { model.setKeepChangelists($0, snapshot: snapshot) })
+                        )
                     }
                     Divider()
                     ForEach(snapshot.commands, id: \.self) { command in
@@ -1188,6 +1211,9 @@ struct StatusDialog: View {
             }
         }.padding(12)
         .onChange(of: model.filter) { _ in model.selection.formIntersection(GitPathSet(model.visibleFiles.map(\.id))) }
+        .sheet(isPresented: $model.showingChangelistName, onDismiss: model.finishChangelistNameDismissal) {
+            CreateChangelistSheet(name: $model.changelistName, accept: model.acceptChangelistName, cancel: model.dismissChangelistName)
+        }
         .alert("Git operation failed", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
             Button("OK") { model.error = nil }
         } message: { Text(model.error ?? "") }

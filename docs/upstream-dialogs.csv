@@ -58,7 +58,7 @@ src/Resources/TortoiseProcENG.rc,IDD_SETTINGSHOOKS,Hook Scripts,partial
 src/Resources/TortoiseProcENG.rc,IDD_SETTINGSHOOKCONFIG,Configure Hook Scripts,partial
 src/Resources/TortoiseProcENG.rc,IDD_EXPORT,Export,partial
 src/Resources/TortoiseProcENG.rc,IDD_SETTINGSTBLAME,TortoiseGitBlame,partial-native-replacement
-src/Resources/TortoiseProcENG.rc,IDD_CREATECHANGELIST,Create Changelist,partial
+src/Resources/TortoiseProcENG.rc,IDD_CREATECHANGELIST,Create Changelist,partial-native-replacement
 src/Resources/TortoiseProcENG.rc,IDD_SETTINGSBUGTRAQ,Issue Tracker Integration,partial-native-replacement
 src/Resources/TortoiseProcENG.rc,IDD_SETTINGSBUGTRAQ_CONFIG,Issue Tracker Config,partial-native-replacement
 src/Resources/TortoiseProcENG.rc,IDD_SETTINGSBUGTRAQADV,Configure Issue Tracker Integration,partial-native-replacement

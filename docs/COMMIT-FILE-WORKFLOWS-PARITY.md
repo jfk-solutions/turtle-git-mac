@@ -52,3 +52,31 @@ An injected held refresh checks that cleanup cannot prematurely clear busy.
 Actual results, any repairs and the unsigned/signed limits are in the dated QA
 record. Full physical menu/panel/keyboard, Trash/editor/Finder activation, signed
 sandbox grants, minimum-OS execution and full application parity remain open.
+
+## Changelist menu and name sheet
+
+Commit and Working Tree use the same compact Create Changelist sheet and menu.
+The sheet follows `IDD_CREATECHANGELIST` with a focused single-line name field,
+disabled OK for an empty name, and native Return and Escape shortcuts. The
+menu follows `GitStatusListCtrl.cpp` with conditional removal, new and ignored
+destinations, a separate group of existing names, and Keep changelists.
+TurtleGit uses its configured context menu icons and preserves literal names.
+
+Only the selected paths captured for an eligible marked row can be assigned.
+Working Tree waits for its name sheet to dismiss before saving. A cancelled
+or retired owner discards its draft. Working Tree changes worktree-local
+membership without staging files. Commit's Ignore-on-commit also unchecks the
+captured paths and, when staging is enabled, uses the regular file-level
+unstaging operation. This handles both sides of a rename and skips untracked
+paths while retaining unrelated staged files.
+
+The [native changelist fixture](qa/changelist-identities-native-2026-10-17.swift)
+covers the shared workflow, including Working Tree sheet dismissal, preservation
+of byte-distinct names, and mixed renamed/untracked Commit selections.
+The December 1 Debug build passed on arm64 with Xcode 27.2. The changelist
+fixture passed with Apple Git and bundled Git, and the Working Tree groups
+and Commit file workflows passed with Apple Git. The 16 focused Core tests
+passed against the unchanged Core build. The first mixed-selection fixture
+attempt reused a Commit controller retired by its preceding successful commit.
+The verified run opens a fresh controller for that case.
+Signed keyboard, accessibility and appearance acceptance remain pending.

@@ -75,12 +75,39 @@ import TurtleGitCore
         tree.selectGroup(.changelist(second)); try require(tree.selection == ["two","three"], "Second exact group selected another name")
         try require(Set(tree.tableRows.map(\.id)).count == tree.tableRows.count, "Working Tree group IDs collide")
         try await capture(status.window!, name: "working-tree")
+        status.window?.setFrameOrigin(NSPoint(x: -24000, y: -24000))
+        tree.assignChangelist(tree.fileMenu(["three"]), name: nil, creating: true)
+        try await wait { tree.showingChangelistName && status.window?.attachedSheet != nil }
+        try require(tree.changelistName.isEmpty, "New Working Tree sheet reused a draft")
+        tree.acceptChangelistName()
+        try require(tree.showingChangelistName, "Working Tree accepted an empty name")
+        tree.changelistName = "Discard this draft"
+        tree.dismissChangelistName()
+        try await wait { !tree.busy && status.window?.attachedSheet == nil }
+        try require(try Data(contentsOf: metadata) == beforeCancel, "Working Tree Cancel wrote metadata")
+
+        tree.assignChangelist(tree.fileMenu(["three"]), name: nil, creating: true)
+        try await wait { tree.showingChangelistName && status.window?.attachedSheet != nil }
+        tree.changelistName = first
+        tree.acceptChangelistName()
+        try await wait { !tree.busy && status.window?.attachedSheet == nil }
+        try require(GitReferenceName.equal(first, tree.changelists.name(for: "three")), "Working Tree accepted name was not delivered")
+        tree.assignChangelist(tree.fileMenu(["three"]), name: second)
+        try await wait { !tree.busy && StatusWindowModel.activeOperations == 0 }
+
         tree.assignChangelist(tree.fileMenu(["two"]), name: first)
         try await wait { !tree.busy && StatusWindowModel.activeOperations == 0 }
         try require(GitReferenceName.equal(tree.changelists.name(for: "two")!, first) && GitReferenceName.equal(tree.changelists.name(for: "three")!, second), "Working Tree move merged canonical names")
         let unchangedHead = try await repo.run(["rev-parse","HEAD"]).stdout
         try require(try Data(contentsOf: root.appendingPathComponent(".git/index")) == index && unchangedHead == head, "Membership changed Git state")
+        tree.assignChangelist(tree.fileMenu(["two"]), name: nil, creating: true)
+        try await wait { tree.showingChangelistName && status.window?.attachedSheet != nil }
+        tree.changelistName = "Discard on parent close"
         status.close()
+        try await wait { StatusWindowModel.activeOperations == 0 && status.window?.attachedSheet == nil }
+        let listsAfterClose = try await repo.changelists()
+        try require(GitReferenceName.equal(first, listsAfterClose.name(for: "two")), "Parent close wrote the unaccepted changelist")
+
         model.reload(); try await ready(model)
         model.onCommitProgress = nil
         model.checked = ["one"]; model.message = "Selected changelist commit"; model.commit()
@@ -91,6 +118,27 @@ import TurtleGitCore
         let committed = try await repo.run(["show", "--format=", "--name-only", "HEAD"]).stdout
         try require(String(decoding: committed, as: UTF8.self).trimmingCharacters(in: .newlines) == "one", "Commit included unchecked files")
         commit.close()
-        print("PASS: byte-distinct changelist names, native group slots/menus/help, canonical-only menu invalidation, Commit create/cancel, Working Tree group selection/move, real selected commit cleanup, preserved unchecked names, owned light/dark windows and private preferences")
+
+        _ = try await repo.run(["mv", "one", "renamed"])
+        try await repo.stage(["two"])
+        let untracked = "Untracked [draft].txt"
+        let draftBytes = Data("never staged\n".utf8)
+        try draftBytes.write(to: root.appendingPathComponent(untracked))
+        let staging = CommitWindowController(repository: repo, access: nil, defaults: defaults)
+        defer { staging.close() }
+        let stagingModel = staging.model
+        stagingModel.reload(); try await ready(stagingModel)
+        stagingModel.stagingEnabled = true
+        let mixed = stagingModel.fileMenu(["renamed", untracked], mark: "renamed")
+        try require(mixed.entries.count == 2 && mixed.mark?.isRenamed == true,
+                    "Staging did not expose the rename and untracked path: \(mixed.entries.map(\.path))")
+        stagingModel.withFileMenu(mixed) { stagingModel.moveToChangelist(["renamed", untracked], name: GitChangelists.ignored) }
+        try await ready(stagingModel)
+        let ignored = try await repo.changelists()
+        try require(stagingModel.error == nil && ignored.ignores("renamed") && ignored.ignores(untracked), "Mixed Ignore-on-commit failed")
+        let stagedPaths = try await repo.run(["diff", "--cached", "--name-only"]).text
+        try require(stagedPaths.trimmingCharacters(in: .newlines) == "two", "Ignore-on-commit left half a rename staged or changed unrelated staging")
+        try require(try Data(contentsOf: root.appendingPathComponent(untracked)) == draftBytes, "Ignore-on-commit changed the untracked file")
+        print("PASS: byte-distinct changelist names, native group slots/menus/help, canonical-only invalidation, Commit create/cancel and cleanup, Working Tree owned name sheet/accept/cancel/parent close/group moves, mixed staged rename and untracked Ignore-on-commit, private preferences and window cleanup")
     }
 }

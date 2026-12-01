@@ -4,6 +4,26 @@
   "reviews": [
     {
       "resource": "src/Resources/TortoiseProcENG.rc",
+      "id": "IDD_CREATECHANGELIST",
+      "native_sources": [
+        {
+          "path": "Sources/TurtleGitMac/CreateChangelistSheet.swift",
+          "anchor": "struct CreateChangelistSheet"
+        },
+        {
+          "path": "Sources/TurtleGitMac/CommitWindow.swift",
+          "anchor": "func newChangelist"
+        },
+        {
+          "path": "Sources/TurtleGitMac/StatusWindow.swift",
+          "anchor": "func presentChangelistName"
+        }
+      ],
+      "parity_document": "docs/COMMIT-FILE-WORKFLOWS-PARITY.md",
+      "status": "partial-native-replacement"
+    },
+    {
+      "resource": "src/Resources/TortoiseProcENG.rc",
       "id": "IDD_SETTINGSMAIN",
       "native_sources": [
         {
