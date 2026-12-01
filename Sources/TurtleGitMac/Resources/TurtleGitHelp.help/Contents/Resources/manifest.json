@@ -1,6 +1,6 @@
 {
   "files": {
-    "Contents/Info.plist": "82d65d7eadd67ac918d14dffb48dabfe96cb50ee7a90ad9c48a9295fc0b9ef58",
+    "Contents/Info.plist": "6b9fb4765ace835e08033ebfe8662d8f0676faae4983e0b8c94144055e693e34",
     "Contents/Resources/en.lproj/ACTION-LOG.html": "0e241ba6cddcb22c6b1010894a65189c10b9b37f003474f4c11fec7296d5b5f5",
     "Contents/Resources/en.lproj/BISECT.html": "9ac18c6c2f3040b6c027330d6c69e4d11030e8c0f8ebf006ac7ed9afd318fb89",
     "Contents/Resources/en.lproj/BLAME-FILE-OPEN.html": "25d04d51dec9a0e28cf188aef74042ab05e86f586b11216e9de757a1ed6f2ac2",
@@ -31,7 +31,7 @@
     "Contents/Resources/en.lproj/LOG-FIND.html": "5bc1d9757a6584f642cfaabdf2389bc962453f7a92004bf46dd61a7d3cadbdd0",
     "Contents/Resources/en.lproj/MERGE-FILTERS.html": "5c992970839b6d5ac7ca55aa4600c49fc1605afeb7f2088778c40cd8f9351cea",
     "Contents/Resources/en.lproj/MERGE-PANE-PRESENTATION-PARITY.html": "0e261188fe16841e5823513299043584bc9b7835b5f635fc5a409ca2ea6e6ae8",
-    "Contents/Resources/en.lproj/MERGE-TOOL.html": "f4b3d59acf7ba4485d868d157eba4f569cd6a9ac3b345f89bd15faf7ea09589f",
+    "Contents/Resources/en.lproj/MERGE-TOOL.html": "2b9e78d8988f53be121877de506cf18e884d2e8a29f8135c106eefde858b15b0",
     "Contents/Resources/en.lproj/METAFILE-DRAWING-STATE-PARITY.html": "ecdc87236c2222acfc6da16cd3dce4f09e38ab4216ea6927456667913bc31f6c",
     "Contents/Resources/en.lproj/METAFILE-IMAGE-EFFECTS-PARITY.html": "850c17834c210c10578735158b07d3c2a46b1a78d9f975c83454f6504995a1b8",
     "Contents/Resources/en.lproj/METAFILE-POINTWISE-EFFECTS-PARITY.html": "b5a0ab961e2fc7b5350758a56cac34cb44b1f5eda7a8132d0f78b016ed2eb6b7",
@@ -135,7 +135,7 @@
     "docs/LOG-FIND.md": "76d55d6d65a79e6bb066468bddd465e81c3a038b4289e2db84a3ded13c5d7e9e",
     "docs/MERGE-FILTERS.md": "c32dbedd77e3f6903bb05bac9d9edc9efbdfad6942bdaad57752a27c7107f028",
     "docs/MERGE-PANE-PRESENTATION-PARITY.md": "d665f3e7123c76ffc62de335c9d446528fc76836e6fbcba80d0c3a2324090357",
-    "docs/MERGE-TOOL.md": "66f63ff261cc7314aa93d31d43972e34b5475d3b27dd8d1b3c5799ae25abdb31",
+    "docs/MERGE-TOOL.md": "4367939dfa6479f7533b322da19b16f0dbadc9db0e5dfe9cbaad4b9b625388ac",
     "docs/METAFILE-DRAWING-STATE-PARITY.md": "a96e020674d715ff6862134d0708c9241dc5f821ee9fe8c618fb4a13fe25a1fa",
     "docs/METAFILE-IMAGE-EFFECTS-PARITY.md": "36487cce615557dd224d585298b06b9709bda6c1c7b5427e42af2e6a0c7bcd65",
     "docs/METAFILE-POINTWISE-EFFECTS-PARITY.md": "c588acb00aebb1e160686fa251514bb61067398d7538ce2fbf50f87f61edb4bd",

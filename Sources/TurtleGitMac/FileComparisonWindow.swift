@@ -1382,7 +1382,19 @@ private extension FileComparisonDocument {
     var transferRows: Range<Int>? { selectedRows }
     func useOtherBlock(_ choice: FileComparisonEditing.BlockChoice = .other, targetBase: Bool? = nil) {
         let base = targetBase ?? activeBase
-        guard !onePaneActive, canTransfer(toBase: base), let alignment, let rows = transferRows else { return }
+        guard let rows = transferRows else { return }
+        transferBlock(rows, choice: choice, toBase: base)
+    }
+    fileprivate func transferSeparateBlock(_ rows: Range<Int>, toBase base: Bool, from editor: FileComparisonTextView, epoch: UUID) {
+        guard contextCommandsAllowed, separateEditorBase == base, editor.separateEditor,
+              editor.baseSide == base, ownsNativeEditor(editor),
+              editor.nativePresentationEpoch == epoch, nativePresentationEpoch == epoch,
+              alignment?.differences.contains(rows) == true else { return }
+        activatePane(base: base)
+        transferBlock(rows, choice: .other, toBase: base)
+    }
+    private func transferBlock(_ rows: Range<Int>, choice: FileComparisonEditing.BlockChoice, toBase base: Bool) {
+        guard !onePaneActive, canTransfer(toBase: base), let alignment else { return }
         do { let edit = try FileComparisonEditing.takingOtherRows(alignment, rows: rows, targetBase: base, choice: choice); editingActions(for: base)?.replace(edit.text, edit.caret, choice == .other ? rows : nil) }
         catch { self.error = error.localizedDescription }
     }
@@ -2797,8 +2809,14 @@ struct FileComparisonPane: View {
             let activate=model.panePresentationAction(base:base)
             MergePaneHeader(title:caption,location:model.onePaneActive ? model.paneHelp(base:true)+"\n"+model.paneHelp(base:false):model.paneHelp(base:base),modified:model.onePaneActive ? model.paneModified(base:true) || model.paneModified(base:false):model.paneModified(base:base),active:model.focusedPresentationPane==base,kind:model.onePaneActive ? .removed:model.singleFileMode ? .neutral:base ? .removed:.added,font:model.generalPreferences.nativeFont,enabled:model.panePresentationAvailable,preferences:model.comparisonDefaults,activate:activate,actions:model.paneHeaderActions(base:base))
                 .frame(maxWidth:.infinity)
-            if let alignment = model.alignment {
-                FileComparisonEditor(model: model, cells: model.displayCells(base: base), base: base, separateEditor: separateEditor)
+            if model.alignment != nil {
+                HStack(spacing: 0) {
+                    FileComparisonEditor(model: model, cells: model.displayCells(base: base), base: base, separateEditor: separateEditor)
+                    if separateEditor {
+                        FileComparisonBlockTransfers(model: model, base: base)
+                            .frame(width: 29)
+                    }
+                }
             } else if let content {
                 if let text = content.text { FileComparisonEditor(model: model, cells: FileComparisonAlignment(base: text, destination: text).rows.map(\.base), base: base) }
                 else if let image = NSImage(data: content.bytes) { Image(nsImage: image).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: .infinity) }
@@ -2820,6 +2838,175 @@ struct FileComparisonPane: View {
         }.padding(8).frame(minWidth: 300, maxWidth: .infinity, maxHeight: .infinity)
     }
 }
+
+/// One native action beside each visible difference in the lower editor. The
+/// alignment and write ownership belong to the existing comparison document.
+private struct FileComparisonBlockTransfers: NSViewRepresentable {
+    @ObservedObject var model: FileComparisonWindowModel
+    let base: Bool
+
+    func makeNSView(context: Context) -> Gutter { Gutter(frame: .zero) }
+    func updateNSView(_ gutter: Gutter, context: Context) {
+        let editors = model.connectionEditors()
+        gutter.bind(model: model, scroll: base ? editors.0 : editors.1, base: base)
+    }
+    static func dismantleNSView(_ gutter: Gutter, coordinator: ()) { gutter.retire() }
+
+    @MainActor final class Gutter: NSView {
+        private struct Anchor {
+            let rows: Range<Int>
+            let offset: Int
+        }
+
+        private weak var model: FileComparisonWindowModel?
+        private weak var scroll: NSScrollView?
+        private weak var editor: FileComparisonTextView?
+        private var base = false
+        private var epoch: UUID?
+        private var anchors: [Anchor] = []
+        private var buttons: [Int: NSButton] = [:]
+        private var observations: [NSObjectProtocol] = []
+        override var isFlipped: Bool { true }
+        deinit { observations.forEach(NotificationCenter.default.removeObserver) }
+
+        func bind(model: FileComparisonWindowModel, scroll: NSScrollView?, base: Bool) {
+            self.model = model
+            self.base = base
+            let current = scroll?.documentView as? FileComparisonTextView
+            if self.editor !== current || self.scroll !== scroll {
+                retire()
+                self.model = model
+                self.scroll = scroll
+                editor = current
+                if let clip = scroll?.contentView, let current {
+                    clip.postsBoundsChangedNotifications = true
+                    clip.postsFrameChangedNotifications = true
+                    current.postsFrameChangedNotifications = true
+                    observe(NSView.boundsDidChangeNotification, object: clip)
+                    observe(NSView.frameDidChangeNotification, object: clip)
+                    observe(NSView.frameDidChangeNotification, object: current)
+                }
+            }
+            needsLayout = true
+        }
+
+        private func observe(_ event: Notification.Name, object: NSView) {
+            let token = NotificationCenter.default.addObserver(forName: event, object: object, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.needsLayout = true }
+            }
+            observations.append(token)
+        }
+
+        func retire() {
+            observations.forEach(NotificationCenter.default.removeObserver)
+            observations.removeAll()
+            setVisibleButtons([])
+            anchors.removeAll()
+            epoch = nil
+            scroll = nil
+            editor = nil
+            model = nil
+        }
+
+        override func draw(_ dirtyRect: NSRect) {
+            NSColor.controlBackgroundColor.setFill()
+            dirtyRect.fill()
+        }
+
+        private func refreshAnchors(_ differences: [Range<Int>], in text: FileComparisonTextView, epoch: UUID) {
+            setVisibleButtons([])
+            self.epoch = epoch
+            anchors = []
+            var offset = 0, index = differences.startIndex
+            for (row, cell) in text.sourceCells.enumerated() {
+                guard index < differences.endIndex else { break }
+                if differences[index].lowerBound == row {
+                    anchors.append(Anchor(rows: differences[index], offset: offset))
+                    index += 1
+                }
+                offset += cell.displayText.utf16.count + 1
+            }
+        }
+
+        private func setVisibleButtons(_ visible: Set<Int>) {
+            for index in buttons.keys.filter({ !visible.contains($0) }) {
+                if let button = buttons.removeValue(forKey: index) {
+                    button.target = nil
+                    button.action = nil
+                    button.removeFromSuperview()
+                }
+            }
+        }
+
+        override func layout() {
+            super.layout()
+            guard let model, let scroll, let editor, editor.separateEditor,
+                  editor.window === window, model.ownsNativeEditor(editor),
+                  editor.nativePresentationEpoch == model.nativePresentationEpoch,
+                  let alignment = model.alignment, let manager = editor.layoutManager,
+                  let container = editor.textContainer else {
+                setVisibleButtons([])
+                return
+            }
+            let currentEpoch = model.nativePresentationEpoch
+            if epoch != currentEpoch {
+                refreshAnchors(alignment.differences, in: editor, epoch: currentEpoch)
+            }
+            guard !anchors.isEmpty else { return }
+            let origin = editor.textContainerOrigin
+            let clip = editor.convert(scroll.contentView.bounds, from: scroll.contentView)
+            let viewport = NSRect(x: 0, y: clip.minY - origin.y, width: max(1, editor.bounds.width), height: clip.height)
+            let glyphs = manager.glyphRange(forBoundingRect: viewport, in: container)
+            let characters = manager.characterRange(forGlyphRange: glyphs, actualGlyphRange: nil)
+
+            var first = 0, end = anchors.count
+            while first < end {
+                let middle = first + (end - first) / 2
+                if anchors[middle].offset < characters.location { first = middle + 1 }
+                else { end = middle }
+            }
+            let enabled = model.contextCommandsAllowed && model.canTransfer(toBase: base)
+            let title = base ? String(localized: "Use right block") : String(localized: "Use left block")
+            var visible: Set<Int> = []
+            for index in first..<anchors.count {
+                let anchor = anchors[index]
+                guard anchor.offset < NSMaxRange(characters) else { break }
+                let glyph = manager.glyphIndexForCharacter(at: anchor.offset)
+                let line = manager.lineFragmentUsedRect(forGlyphAt: glyph, effectiveRange: nil)
+                let center = convert(NSPoint(x: 0, y: origin.y + line.midY), from: editor).y
+                let height = min(23, line.height), top = center - height / 2
+                guard height > 0, top < bounds.height, top + height > 0 else { continue }
+                visible.insert(index)
+                let button = buttons[index] ?? makeButton(index: index, title: title)
+                button.frame = NSRect(x: 3, y: top, width: 23, height: height)
+                button.isEnabled = enabled
+            }
+            setVisibleButtons(visible)
+        }
+
+        private func makeButton(index: Int, title: String) -> NSButton {
+            let symbol = base ? "arrow.left.square.fill" : "arrow.right.square.fill"
+            let image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil) ?? NSImage()
+            let button = NSButton(image: image, target: self, action: #selector(transfer(_:)))
+            button.tag = index
+            button.imagePosition = .imageOnly
+            button.isBordered = false
+            button.contentTintColor = .controlAccentColor
+            button.toolTip = title
+            button.setAccessibilityLabel(title)
+            addSubview(button)
+            buttons[index] = button
+            return button
+        }
+
+        @objc private func transfer(_ sender: NSButton) {
+            guard sender.isEnabled, buttons[sender.tag] === sender,
+                  anchors.indices.contains(sender.tag), let epoch, let editor else { return }
+            model?.transferSeparateBlock(anchors[sender.tag].rows, toBase: base, from: editor, epoch: epoch)
+        }
+    }
+}
+
 private struct FileComparisonDialog: View {
     @ObservedObject var model: FileComparisonWindowModel
     @AppStorage("TurtleGit.Comparison.CurvedInterface") private var curvedInterface = false

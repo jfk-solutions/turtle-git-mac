@@ -106,5 +106,19 @@
       "build/p4merge-line-alignment-native.log"
     ],
     "result": "Unsigned Debug build and grouped native checks passed; selector-to-first-line assertions passed for populated and empty chunks; actual capture visually inspected"
+  },
+  "two_file_block_transfers": {
+    "date": "2026-12-01",
+    "scope": "Native left/right block transfer buttons beside visible changes in the lower two-file editor. The buttons use the same comparison document and edit history as the existing context commands.",
+    "core": "43 focused FileComparisonEditing, FileComparisonInPlace and P4MergePresentation tests passed against the unchanged Core build.",
+    "native": "Unsigned arm64 Debug with Xcode 27.2: both transfer directions, row alignment and scrolling, stale-button refusal, undo/redo, hide and reopen, save target and read-only state passed. The same receiver passed the three-way source selection, saved result and window cleanup checks.",
+    "initial_fixture_failure": "The three-way selector geometry was evaluated immediately after Undo, before its view settled. The fixture now checks the current result view, waits for layout and keeps its original alignment tolerance.",
+    "logs": [
+      "build/qa/compare-block-buttons-build-2026-12-01.log",
+      "build/qa/compare-block-buttons-core-2026-12-01.log",
+      "build/qa/compare-block-buttons-native-first-2026-12-01.log",
+      "build/qa/compare-block-buttons-native-2026-12-01.log"
+    ],
+    "remaining_acceptance": "Physical input, accessibility and release-package appearance."
   }
 }

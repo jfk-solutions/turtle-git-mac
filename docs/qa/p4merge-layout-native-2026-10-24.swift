@@ -73,9 +73,11 @@ import TurtleGitCore
             let allButtons=MergeConflictInspectionVerification.descendants(window.contentView,NSButton.self)
             let choices=allButtons.filter {($0.accessibilityLabel() ?? "").hasSuffix(", chunk 1")}
             try MergeConflictInspectionVerification.require(choices.count==3 && Set(choices.map{$0.frame.minY}).count==1,"Source choices are scattered instead of aligned")
-            func requireLineAlignment() throws {
-                guard let manager=result.layoutManager,let container=result.textContainer else {throw MergeConflictInspectionVerification.Failure(description:"Missing result layout")}
+            func lineAlignmentFailure() -> String? {
+                guard let result = model.p4Scroll(.result)?.documentView as? NSTextView,
+                      let manager=result.layoutManager,let container=result.textContainer else {return "Missing result layout"}
                 manager.ensureLayout(for:container)
+                window.contentView?.layoutSubtreeIfNeeded()
                 let controls=MergeConflictInspectionVerification.descendants(window.contentView,NSButton.self)
                 for (index,chunk) in model.p4Chunks.enumerated() {
                     guard let raw=model.p4ResultRange(chunk) else {continue}
@@ -83,13 +85,29 @@ import TurtleGitCore
                     let glyph=manager.glyphRange(forCharacterRange:NSRange(location:range.location,length:0),actualCharacterRange:nil)
                     let line=range.location==result.string.utf16.count || manager.numberOfGlyphs==0 ? manager.extraLineFragmentRect:manager.lineFragmentUsedRect(forGlyphAt:min(glyph.location,manager.numberOfGlyphs-1),effectiveRange:nil)
                     let expected=result.convert(NSPoint(x:0,y:line.midY+result.textContainerOrigin.y),to:nil).y
-                    for control in controls where (control.accessibilityLabel() ?? "").hasSuffix(", chunk \(index+1)") {
+                    let chunkControls = controls.filter { ($0.accessibilityLabel() ?? "").hasSuffix(", chunk \(index+1)") }
+                    guard chunkControls.count == 3 else { return "Missing source selectors for chunk \(index+1)" }
+                    for control in chunkControls {
                         let actual=control.convert(NSPoint(x:control.bounds.midX,y:control.bounds.midY),to:nil).y
-                        try MergeConflictInspectionVerification.require(abs(actual-expected)<0.75,"Source selector is not centered on its first result line: chunk \(index+1), actual \(actual), expected \(expected), line height \(line.height)")
+                        if abs(actual-expected) >= 0.75 {
+                            return "Source selector is not centered on its first result line: chunk \(index+1), actual \(actual), expected \(expected), line height \(line.height)"
+                        }
                     }
                 }
+                return nil
             }
-            try requireLineAlignment()
+            func requireLineAlignment() async throws {
+                var failure: String?
+                do {
+                    try await MergeConflictInspectionVerification.wait {
+                        failure = lineAlignmentFailure()
+                        return failure == nil
+                    }
+                } catch {
+                    throw MergeConflictInspectionVerification.Failure(description: failure ?? String(describing: error))
+                }
+            }
+            try await requireLineAlignment()
             guard let chunkIndex = model.p4Chunks.firstIndex(where: { $0.id == chunk.id }) else {
                 throw MergeConflictInspectionVerification.Failure(description: "Conflict chunk was not in the displayed sequence")
             }
@@ -129,7 +147,7 @@ import TurtleGitCore
             try await MergeConflictInspectionVerification.wait {model.resultPresentation.selectedInputs(for:chunk).isEmpty && model.nativeEditorReady}
             try MergeConflictInspectionVerification.require(!model.result.contains("refreshInterval = 60") && !model.result.contains("refreshInterval = 15"),"Excluded candidate text remained in result")
             window.contentView?.layoutSubtreeIfNeeded()
-            try requireLineAlignment()
+            try await requireLineAlignment()
             if CommandLine.arguments.count>2 {try await MergeConflictInspectionVerification.capture(window,directory:URL(fileURLWithPath:CommandLine.arguments[2]).appendingPathComponent("none-selected"))}
             model.undo()
             try await MergeConflictInspectionVerification.wait {model.resultPresentation==chosen && model.nativeEditorReady}
@@ -195,7 +213,9 @@ import TurtleGitCore
     @MainActor private static func verifyTwoFileEditor(folder: URL, preferences: UserDefaults) async throws {
         typealias Check = MergeConflictInspectionVerification
         let left = folder.appendingPathComponent("Before.swift"), right = folder.appendingPathComponent("Working.swift")
-        let originalLeft = "let value = 1\n", originalRight = "let value = 2\n"
+        let shared = (1...72).map { "// Common line \($0)\n" }.joined()
+        let originalLeft = "let value = 1\n" + shared + "let final = true\n"
+        let originalRight = "let value = 2\n" + shared + "let final = false\n"
         try Data(originalLeft.utf8).write(to: left)
         try Data(originalRight.utf8).write(to: right)
         let owner = FileComparisonWindowController(comparison: try WorkingFileComparison(base: left, destination: right), permissions: [], preferences: preferences)
@@ -257,11 +277,53 @@ import TurtleGitCore
             try await Check.wait { model.draftText(base: intoLeft) == expected && model.canUndo }
         }
 
-        try await transferOtherBlock(intoLeft: false, needle: "value = 2", expected: originalLeft)
+        func gutterButton(intoLeft: Bool, needle: String) async throws -> NSButton {
+            let (_, editor) = try await panes(base: intoLeft)
+            let range = (editor.string as NSString).range(of: needle)
+            try Check.require(range.location != NSNotFound, "Gutter test row missing from bottom editor")
+            editor.scrollRangeToVisible(range)
+            let title = intoLeft ? "Use right block" : "Use left block"
+            var matched: NSButton?
+            try await Check.wait {
+                window.contentView?.layoutSubtreeIfNeeded()
+                guard let manager = editor.layoutManager else { return false }
+                let glyph = manager.glyphIndexForCharacter(at: range.location)
+                let row = manager.lineFragmentUsedRect(forGlyphAt: glyph, effectiveRange: nil)
+                let center = editor.convert(NSPoint(x: row.midX, y: row.midY + editor.textContainerOrigin.y), to: nil).y
+                matched = Check.descendants(window.contentView, NSButton.self).first {
+                    $0.toolTip == title && $0.isEnabled && abs($0.convert($0.bounds, to: nil).midY - center) < 1
+                }
+                return matched != nil
+            }
+            guard let matched else { throw Check.Failure(description: "No gutter button aligned to edit row") }
+            return matched
+        }
+
+        let rightChoice = try await gutterButton(intoLeft: false, needle: "let final = false")
+        let rightWithLastChange = originalRight.replacingOccurrences(of: "final = false", with: "final = true")
+        rightChoice.performClick(nil)
+        try await Check.wait { model.draftText(base: false) == rightWithLastChange && model.canUndo }
+        try Check.require(model.draftText(base: true) == originalLeft, "Right gutter wrote to the upper source")
+        model.undo()
+        try await Check.wait { model.draftText(base: false) == originalRight }
+        model.redo()
+        try await Check.wait { model.draftText(base: false) == rightWithLastChange }
+        model.undo()
+        try await Check.wait { model.draftText(base: false) == originalRight }
+        rightChoice.performClick(nil)
+        try Check.require(model.draftText(base: false) == originalRight, "A gutter button survived replacement of its alignment")
+
+        try await transferOtherBlock(intoLeft: false, needle: "value = 2", expected: originalRight.replacingOccurrences(of: "value = 2", with: "value = 1"))
         model.undo()
         try await Check.wait { model.draftText(base: false) == originalRight }
         model.setSeparateEditor(true)
-        try await transferOtherBlock(intoLeft: true, needle: "value = 1", expected: originalRight)
+        let leftChoice = try await gutterButton(intoLeft: true, needle: "let value = 1")
+        let leftWithFirstChange = originalLeft.replacingOccurrences(of: "value = 1", with: "value = 2")
+        leftChoice.performClick(nil)
+        try await Check.wait { model.draftText(base: true) == leftWithFirstChange && model.canUndo }
+        model.undo()
+        try await Check.wait { model.draftText(base: true) == originalLeft }
+        try await transferOtherBlock(intoLeft: true, needle: "value = 1", expected: leftWithFirstChange)
         model.undo()
         try await Check.wait { model.draftText(base: true) == originalLeft }
         model.setSeparateEditor(false)
@@ -280,6 +342,9 @@ import TurtleGitCore
         model.setSeparateEditor(nil)
         try await Check.wait { model.separateEditorBase == nil && model.connectionEditors().1?.documentView !== rightEditor }
         try Check.require(model.dirty && model.draftText(base: false) == insertion + originalRight, "Hide editor discarded the draft")
+        try Check.require(Check.descendants(window.contentView, NSButton.self).allSatisfy {
+            $0.toolTip != "Use left block" && $0.toolTip != "Use right block"
+        }, "Block buttons remained after hiding the separate editor")
         try Check.require(try Data(contentsOf: right) == Data(originalRight.utf8), "An unsaved draft wrote to disk")
         model.setSeparateEditor(false)
         _ = try await panes(base: false)
@@ -297,6 +362,6 @@ import TurtleGitCore
         try Check.require(model.separateEditorBase == nil, "Read-only comparison opened an editable pane")
         owner.close()
         try await Check.wait { !model.mergeToolHasPendingWork && !window.isVisible && window.attachedSheet == nil }
-        print("PASS P4Merge two-file comparison: editable pane below both sources, native block transfer in both directions, undo and redo, hide and reopen, save target, read-only gate and cleanup")
+        print("PASS P4Merge two-file comparison: editable pane below both sources, row-aligned native block buttons and context transfer in both directions, scrolling, stale-button refusal, undo and redo, hide and reopen, save target, read-only gate and cleanup")
     }
 }

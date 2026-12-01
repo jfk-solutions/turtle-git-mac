@@ -26,10 +26,12 @@ In **Two-pane view**, choose **Edit file** and then **Edit left file** or
 **Edit right file** to edit a writable file in the lower pane. When editing is
 already enabled for the working file, that pane opens automatically. Drag the
 horizontal divider to resize it. The position is remembered. **Edit file → Hide editor** returns to the
-two source panes and keeps any unsaved changes. Right-click a changed block in
-the bottom editor and choose **Use other block** when editing the right file,
-or **Use right block** when editing the left file. Save, Undo and Redo use the
-same draft and history as the Classic view.
+two source panes and keeps any unsaved changes. In the lower editor, click the
+arrow beside a changed block to **Use left block** when editing the right file,
+or **Use right block** when editing the left file. The arrows follow their
+blocks as you scroll. A block that now matches the comparison file no longer
+has an arrow. Right-click for additional block commands. Save, Undo and Redo
+use the same draft and history as the Classic view.
 
 ![Two-file comparison above the working-file editor in P4Merge-style](site/assets/p4-compare-bottom-editor-dark.png)
 

@@ -31,7 +31,9 @@ merge conflict. Its README describes the initial state and reset procedure.
   presentation selector and Encoding choice. An accepted choice should apply
   once; Cancel should leave the document unchanged.
 - In **P4Merge-style** two-file Diff, open **Edit file → Edit right file** and
-  confirm the two sources remain above the editable pane. In a three-way merge,
+  confirm the two sources remain above the editable pane. In builds with block
+  arrows, use the arrow beside one change and undo it. Repeat with **Edit left
+  file** and check that only the lower editor's file is changed. In a three-way merge,
   check the **Theirs**, **Base** and **Yours** buttons beside a result chunk.
   [Merge editor guide](MERGE-TOOL.md#choose-a-comparison-interface)
 
