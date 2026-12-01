@@ -17,7 +17,13 @@ was verified against all 14,967 tracked files. The package checksum is
 Build 65 remains installed. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
 covers the installer, app and Finder acceptance for Build 70. Its
 [matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571)
-has started, with the SVN runtime producer passed.
+passed the SVN runtime producer and produced the unsigned universal distribution
+audit. The editor job reached the compiler time limit before launching the
+fourth reference group. The follow-up gives the hosted compiler smaller
+fixture groups and reports compilation and cleanup failures separately.
+It preserves all 124 runtime cases and all 134 fixture compile checks.
+All 12 cases from the affected group passed locally with Apple Git and
+Xcode 27.2 in two groups. Hosted confirmation remains pending.
 
 ## Build 69 installer — December 1, 2026
 

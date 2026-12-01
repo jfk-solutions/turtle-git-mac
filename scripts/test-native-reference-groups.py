@@ -249,6 +249,7 @@ def main():
             print('Reference group ' + str(index + 1) + ' ' + row['status'] + ' in ' + format(row['seconds'], '.2f') +
                   ' seconds; exit=' + str(row['returncode']) + (('; launch error=' + row['error']) if 'error' in row else '') + '.', flush=True)
             if stop:
+                print('Reference group cleanup error: ' + row['cleanup_error'], flush=True)
                 print('Reference groups stopped: private helper cleanup could not prove drainage; context retained: ' + str(context), flush=True)
                 break
     failed = [row for row in results if row['status'] == 'failed']

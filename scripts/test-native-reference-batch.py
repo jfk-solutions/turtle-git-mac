@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Link reference-family QA once against the built app; run owned bounded receivers."""
 import argparse
-from native_receiver import run_receiver as run_compiler
+from native_receiver import compiler_phase, compiler_phase_finished, run_receiver as run_compiler
 import ast
 from contextlib import ExitStack
 import hashlib
@@ -325,17 +325,22 @@ with ExitStack() as fixture_lifetimes, tempfile.TemporaryDirectory(prefix='Turtl
         digest.update(source.name.encode()); digest.update(source.read_bytes())
     cache = root / 'build/qa/native-receivers'; cache.mkdir(parents=True, exist_ok=True)
     executable = cache / ('reference-' + digest.hexdigest())
-    if not executable.exists():
+    compile_timeout = 300
+    cached = executable.is_file()
+    compile_started = compiler_phase('reference-fixtures', cached, [*sources, main], compile_timeout)
+    if not cached:
         staging = directory / 'reference-receiver'
         run_compiler(['xcrun', 'swiftc', '-whole-module-optimization', '-Onone', '-parse-as-library', '-swift-version', '5',
                         '-target', platform.machine() + '-apple-macos13.0', '-I', str(products), '-F', str(products),
                         *map(str, sources), str(main), *map(str, objects), '-framework', 'TurtleGitCore',
                         '-Xlinker', '-rpath', '-Xlinker', str(products), '-Xlinker', '-e', '-Xlinker', '_turtlegit_reference_batch_main',
-                        '-o', str(staging)], cwd=root, check=True, timeout=300)
+                        '-o', str(staging)], cwd=root, check=True, timeout=compile_timeout,
+                     process_role='compiler', timeout_sample=directory / 'compiler-timeout.sample.txt')
         staging.replace(executable)
         print('Reference receivers linked once to the current Debug app objects.', flush=True)
     else:
         print('Reusing reference receiver for unchanged objects/modules/fixtures/toolchain.', flush=True)
+    compiler_phase_finished('reference-fixtures', compile_started)
     if args.compile_only:
         print('Reference compile-only complete: ' + ', '.join(compiled_cases), flush=True)
         raise SystemExit(0)

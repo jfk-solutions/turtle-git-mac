@@ -1183,7 +1183,8 @@ jobs:
         run: python3 scripts/test-primary-file-menus.py --only primary-file-menus-2026-10-16 --git /usr/bin/git --git build/Build/Products/Debug/TurtleGitMac.app/Contents/Resources/TurtleGitRuntimes/Git/bin/git
       - name: Grouped native references, Worktrees, Revision Graph, pickers, settings, Commit, SVN and external Merge lifecycle
         if: ${{ !cancelled() && steps.native_ready.outcome == 'success' && matrix.lane == 'editors' }}
-        run: python3 scripts/test-native-reference-groups.py
+        # Limit the size of each Swift frontend invocation on hosted runners.
+        run: python3 scripts/test-native-reference-groups.py --group-size 6
       - name: Collect redacted CI failures references
         id: ci_failures_references
         if: ${{ !cancelled() && matrix.lane == 'editors' }}
