@@ -40,9 +40,10 @@ private extension NSWindow {
             task_add=false
             for task_arg in "$@"; do if [ "$task_arg" = add ]; then task_add=true; fi; done
             if [ "$task_add" = true ] && [ -f "$0.mode" ]; then
+              IFS= read -r task_mode < "$0.mode"
+              if [ "$task_mode" = hold ]; then trap 'exit 0' INT TERM; fi
               printf '%s\\0' "$@" > "$0.arguments"
               printf '%s\\n' "$$" > "$0.entered"
-              IFS= read -r task_mode < "$0.mode"
               if [ "$task_mode" = fail ]; then printf '%s\\n' 'Controlled conflict Add failure' >&2; exit 17; fi
               if [ "$task_mode" = hold ]; then IFS= read -r task_release < "$0.fifo"; fi
             fi

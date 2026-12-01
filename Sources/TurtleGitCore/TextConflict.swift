@@ -247,9 +247,22 @@ extension GitRepository {
                 guard bytes == saved.workingContents, mode == nil || mode == saved.permissions else { throw TextConflictFailure.changedWorkingFile }
                 do { _ = try run(["add", "-f", "--", document.entry.path], cancellation: cancellation) }
                 catch let completed as GitCommandCancellationFailure where completed.result.exitCode == 0 {
-                    // Git completed the index publication before cancellation
-                    // was observed. Return success rather than inventing a
-                    // failed Resolve that a retry would find already resolved.
+                    // A wrapper may exit zero when interrupted before Git Add.
+                    // Adopt a late success only when the saved result is staged.
+                    let path = document.entry.path
+                    let index = try run(["ls-files", "--stage", "-z", "--", path]).stdout.split(separator: 0)
+                    if deleting {
+                        guard index.isEmpty else { throw completed }
+                    } else {
+                        guard index.count == 1, let record = index.first else { throw completed }
+                        let fields = record.split(separator: 9, maxSplits: 1)
+                        guard fields.count == 2, fields[0].suffix(2).elementsEqual(" 0".utf8),
+                              fields[1].elementsEqual(path.utf8) else { throw completed }
+                    }
+                    let difference = try run(["diff-files", "--quiet", "--", path], successfulExitCodes: 0...1)
+                    let (currentBytes, currentMode) = try conflictWorkingSnapshot(location)
+                    guard difference.exitCode == 0, currentBytes == saved.workingContents,
+                          currentMode == nil || currentMode == saved.permissions else { throw completed }
                 }
                 removeSourceMergeFiles(document.entry.path)
             } catch {

@@ -331,7 +331,6 @@ final class TextConflictTests: XCTestCase {
         /usr/bin/git "$@"
         status=$?
         [ "$status" -eq 0 ] || exit "$status"
-        trap 'exit 0' INT TERM
         """ : ""
         let script = """
         #!/bin/sh
@@ -339,6 +338,7 @@ final class TextConflictTests: XCTestCase {
         for arg in "$@"; do [ "$arg" = add ] && is_add=1; done
         if [ "$is_add" = 1 ]; then
         \(action)
+        trap 'exit 0' INT TERM
         /usr/bin/touch \(warningShellQuote(marker.path))
         /bin/sleep 30
         exit 0
@@ -361,6 +361,8 @@ final class TextConflictTests: XCTestCase {
         let (root, repo, path) = try await ConflictResolutionTests().fixture()
         defer { try? FileManager.default.removeItem(at: root) }
         let original = try await repo.textConflictDocument(path: path), index = try Data(contentsOf: root.appendingPathComponent(".git/index"))
+        let artifact = URL(fileURLWithPath: root.appendingPathComponent(path).path + ".LOCAL.txt")
+        try Data("source side".utf8).write(to: artifact)
         let before = try Data(contentsOf: root.appendingPathComponent(path))
         let cancelledBefore = OperationCancellation(); cancelledBefore.cancel()
         do { _ = try await repo.saveTextConflict(original, result: "never written", markResolved: true, allowUnresolvedConflicts: true, cancellation: cancelledBefore); XCTFail("Precancelled Save mutated output") }
@@ -377,8 +379,13 @@ final class TextConflictTests: XCTestCase {
         XCTAssertEqual(receipt.workingContents, Data(original.initialResult.utf8))
         XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent(path)), receipt.workingContents)
         XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent(".git/index")), index)
+        XCTAssertEqual(try Data(contentsOf: artifact), Data("source side".utf8))
         do { _ = try await repo.saveTextConflict(receipt, result: receipt.initialResult, markResolved: true); XCTFail("Cancel persisted warning authorization") }
         catch TextConflictFailure.markers {}
+        _ = try await repo.saveTextConflict(receipt, result: receipt.initialResult, markResolved: true, allowUnresolvedConflicts: true)
+        let staged = try await repo.run(["show", ":" + path]).stdout
+        XCTAssertEqual(staged, receipt.workingContents)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: artifact.path))
     }
     func testCompletedResolveIsNotReportedAsFailureWhenCancellationArrivesAfterGitSuccess() async throws {
         let (root, repo, path) = try await ConflictResolutionTests().fixture()

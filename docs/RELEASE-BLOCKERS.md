@@ -1,5 +1,22 @@
 # Local testing and release gates
 
+## Build 69 installer — December 1, 2026
+
+The local `TurtleGit-for-Mac-0.1.0-build69.pkg` contains the Apple
+Development-signed universal app from `835a540ca4df7aea38bad470a688b0c7f59e3625`.
+The installer itself is unsigned. It targets Applications on macOS 13 or later
+and includes German and English Finder setup instructions on its final screen.
+The macOS Installer recognized the package, its extracted app passed a strict
+signature and complete inventory check, and the matching source archive was
+verified. Physical installation and Finder acceptance remain open.
+
+The local full Build 68 Core run executed 3,544 tests, with 3 skipped and 2
+failed assertions in one cancelled conflict-resolution test. The follow-up
+checks the exact staged path and working result before accepting a cancelled
+Git process's zero exit status. All 19 focused conflict tests passed after the
+change. The native Save Anyway, cancellation and fresh retry group passed with
+Apple Git and bundled Git. This source fix follows the Build 69 package.
+
 ## Local candidate — December 1, 2026
 
 Build 68 is packaged for local testing. Its exact source is
