@@ -2,13 +2,21 @@
 
 *A macOS fork of TortoiseGit*
 
-Local testing comes before publication. The latest separately packaged local
-candidate is signed build60. It is installed for the next owner launch;
-[the installation record](qa/signed-consolidation-build60-installation-2026-11-27.json) verifies
-the exact installed package, closed-session update and preserved build59 rollback.
-There is no public App Store listing or submitted release. The App Store remains
-a future channel after owner acceptance, distribution signing and the existing
-license/Store terms review.
+Local testing comes before publication. The [release checkpoint](RELEASE-BLOCKERS.md)
+identifies the current local installer, its exact source, the installed build
+and the status of hosted checks. The [acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
+covers the Finder extension, Commit, Log and native comparison workflows.
+
+The local Installer places the app in Applications and shows how to enable
+the Finder extension. Its App Store build configuration supplies the sandbox
+and bundled Git runtime. Distribution through the Mac App Store follows local
+acceptance, distribution signing and the
+[paid distribution review](#paid-mac-app-store-review--december-1-2026).
+The [submission draft](APP-STORE-SUBMISSION-DRAFT.md) collects the listing,
+reviewer instructions and screenshot preparation for that step.
+
+The dated build and installation records below preserve the evidence from
+their respective checkpoints.
 
 ## Signed local testing build60 — November 27, 2026
 

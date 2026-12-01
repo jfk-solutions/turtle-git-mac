@@ -50,7 +50,9 @@ The first build prepares pinned runtime dependencies and can take some time.
 See [testing](docs/TESTING.md), [Finder development](docs/SIGNED-FINDER-DEVELOPMENT.md)
 and [distribution](docs/DISTRIBUTION.md) for development and release requirements.
 The website sources are in `docs/site`; see [website maintenance](docs/WEBSITE.md).
-For a supplied local build, follow the [acceptance checklist](docs/LOCAL-TESTING-CHECKLIST.md).
+For a supplied local build, find its source and test status in the
+[release checkpoint](docs/RELEASE-BLOCKERS.md), then follow the
+[acceptance checklist](docs/LOCAL-TESTING-CHECKLIST.md).
 
 ## Contributing
 

@@ -1,6 +1,11 @@
 # TurtleGit for Mac — full port tracking
 
-## Current testing candidate and CI — November 27, 2026
+The [release checkpoint](RELEASE-BLOCKERS.md) tracks the current installer,
+exact app source and hosted validation. The [dialog ledger](DIALOG-COVERAGE.md)
+and [source-resource review](PENDING-RESOURCE-REVIEW.md) track the remaining
+TortoiseGit dialog and platform differences.
+
+## Testing candidate and CI — November 27, 2026
 
 [Signed build60](qa/signed-consolidation-build60-2026-11-27.json) is installed
 for the next owner launch. Its exact app/runtime source is `da754caa`; the

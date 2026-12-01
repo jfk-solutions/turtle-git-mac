@@ -1,5 +1,33 @@
 # Local testing and release gates
 
+## Build 72 installer — December 1, 2026
+
+The local test installer `TurtleGit-for-Mac-0.1.0-build72.pkg` contains source
+`04a0724e4bd5a1a10c071def4fa24a7848c9466f`. This build replaces Build 71 for
+local testing. In Build 71, the new transfer gutter could paint over parts of the
+comparison window. The fixed version keeps both source panes, the bottom editor
+and transfer arrows visible in light and dark appearance.
+
+The grouped native two- and three-way comparison check passed. The new
+[manual captures](https://jfk-solutions.github.io/turtle-git-mac/manual/MERGE-TOOL.html)
+match the light and dark assets deployed by GitHub Pages. The selected dark
+capture is also verified inside the packaged offline help.
+
+The app, Finder extension and cache service are Apple Development-signed
+and universal. The unsigned installer targets Applications on macOS 13 or later
+and shows Finder setup instructions in English and German after installation.
+macOS Installer recognized the package. The expanded app passed strict signature
+and complete inventory verification. The signed sandbox local-tools probe
+passed using the packaged Core and Git. The source archive was verified against
+all 14,967 tracked files.
+
+Installer SHA-256 `3c56aecc804cab5e4e68a7756bcfbaa9907db1e09b0896841134740db5590e68`.
+Matching source archive SHA-256 `4e5f31425c76be1728efe88d72feabbaff76766a8d08af307c5db6dc1fec759b`.
+
+Build 65 remains installed. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
+covers the owner test. The complete [matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46727493341)
+is still outstanding.
+
 ## Build 71 installer — December 1, 2026
 
 The local candidate `TurtleGit-for-Mac-0.1.0-build71.pkg` contains the exact
@@ -19,13 +47,13 @@ The installer checksum is
 `46988cb087cfc9f74ae9786533ad4638a0bd456725b7e578b603239c0695603f`.
 The matching source archive checksum is
 `f24e25509f74bb330e783d2ca7510480faddbb72e9562de1901d2f9cae875173`.
-Build 65 remains installed. Build 71 still needs local owner acceptance and a
-hosted run on its exact source. The [preceding Changelist run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46720023554)
+Build 72 supersedes this package for local testing. The
+[preceding Changelist run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46720023554)
 uses an earlier source commit.
 
 ## Build 70 installer — December 1, 2026
 
-The current local test package is `TurtleGit-for-Mac-0.1.0-build70.pkg`. It
+The local test package was `TurtleGit-for-Mac-0.1.0-build70.pkg`. It
 adds the conflict-resolution cancellation fix to Build 69. The app, Finder
 extension and cache service use the exact source
 `119f584e663c767a46fcdc102004e85d5b6873f3`.
