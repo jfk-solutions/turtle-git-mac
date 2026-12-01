@@ -340,3 +340,30 @@ the projected paths, including staged files outside the selected folder. The
 dialog enables file actions and checkboxes when the complete read is accepted.
 An initial error clears preliminary rows. Refresh keeps the previous accepted list
 visible until its replacement is ready.
+
+## Build 72 source: time to the first changed row
+
+This offscreen native measurement used a fresh private Ladybird checkout with
+47,961 tracked files and one modified file. The receiver used the Build 72 app
+sources and existing Debug objects. Timings start at window construction after
+fixture safety preflight. The first changed row includes native table layout and
+header readiness. Every sample showed the real row while write actions were
+still disabled.
+
+| Layout and Git | First changed row | File actions ready | Refresh ready |
+| --- | ---: | ---: | ---: |
+| Classic, Apple Git, first sample | 4.97 s | 5.53 s | 1.32 s |
+| Git GUI, Apple Git | 1.66 s | 2.20 s | 1.45 s |
+| Git GUI, bundled Git | 1.57 s | 2.05 s | 1.51 s |
+| Classic, bundled Git | 1.69 s | 2.26 s | 1.51 s |
+
+The first sample spent 4.43 seconds between identity readiness and publication of
+the preview from the Git status path. In the later samples that interval was
+1.12–1.22 seconds. The preview reached the table 0.48–0.58 seconds before full
+action readiness. This separates initial repository scanning and form preparation
+from the table’s window construction and layout.
+
+These are consecutive runs on one fixture with uncontrolled filesystem caches.
+They do not rank the two layouts or Git executables. Signed Finder startup
+remains a separate observation. HEAD and index checksums were preserved in the
+original and private repositories, and all four test receivers exited.
