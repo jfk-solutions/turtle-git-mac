@@ -108,7 +108,13 @@ import TurtleGitCore
         model.back(); model.back()
         try await capture(main,page:"language")
         let languageContext=model.formContext,languageGeneration=model.pageGeneration
+        var finderSettingsOpened = 0
+        model.openFinderExtensionSettings = { finderSettingsOpened += 1 }
+        model.manageFinderExtension(context: languageContext)
+        try require(finderSettingsOpened == 1, "First-run Finder guide did not open extension settings")
         model.next(context:languageContext)
+        model.manageFinderExtension(context: languageContext)
+        try require(finderSettingsOpened == 1, "An old Finder guide button reopened extension settings")
         try await capture(main,page:"welcome")
         model.next(context:languageContext);model.back(context:languageContext)
         try require(model.page == .welcome,"Retained Language actions changed Welcome")

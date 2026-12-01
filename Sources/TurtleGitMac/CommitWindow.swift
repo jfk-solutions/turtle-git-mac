@@ -902,7 +902,7 @@ import TurtleGitCore
         let states: [Int]
     }
     func guiFileListSnapshot(staged: Bool) -> GuiFileListSnapshot {
-        let entries = staged ? stagedEntries : unstagedEntries
+        let entries = initialFilePreview.map { staged ? $0.staged : $0.unstaged } ?? (staged ? stagedEntries : unstagedEntries)
         return GuiFileListSnapshot(staged: staged, generation: guiFileListGeneration, entries: entries, states: entries.map { stagingState($0).rawValue })
     }
     private func guiActionPaths(_ ids: some Sequence<String>, snapshot: GuiFileListSnapshot) -> GitPathSet {
@@ -1081,6 +1081,14 @@ import TurtleGitCore
     @Published var partialMode: Bool?
     @Published var stagedDiff = true { didSet { if stagedDiff != oldValue { invalidateFileMenuReceipts() } } }
     private var hasLoaded = false
+    private struct InitialFilePreview {
+        let visible: [StatusEntry]
+        let staged: [StatusEntry]
+        let unstaged: [StatusEntry]
+    }
+    @Published private var initialFilePreview: InitialFilePreview?
+    var presentedFileEntries: [StatusEntry] { initialFilePreview?.visible ?? visibleEntries }
+    var showingInitialFilePreview: Bool { initialFilePreview != nil }
     static private(set) var activeFileDrops = 0
     var readDroppedURL: (NSItemProvider) async throws -> URL = CommitFileURLReader.read
     var applyDroppedURLs: (([URL], OperationCancellation) async throws -> [CommitDroppedItem])?
@@ -1660,7 +1668,7 @@ import TurtleGitCore
     }
     static let noChangesMessage="No files were changed or added since\nthe last commit."
     var fileListEmptyMessage:String? {
-        guard visibleEntries.isEmpty else {return nil}
+        guard presentedFileEntries.isEmpty else {return nil}
         if pendingReloadCancel {return "Cancelling…"}
         if preparingCommitIdentity {return reloadStatusMessage}
         if reloadCancellation != nil {return reloadStatusMessage}
@@ -1712,13 +1720,16 @@ import TurtleGitCore
     }
     var visibleEntries: [StatusEntry] {
         if let visibleEntryProjection { return visibleEntryProjection }
-        let scope = scopePaths.map { (name: $0.utf8, prefix: ($0 + "/").utf8) }
-        let visible = entries.filter { entry in
-            entry.state != .ignored && (showUnversioned || entry.state != .untracked) &&
-                (entry.staged || showWholeProject || scope.contains { entry.path.utf8.elementsEqual($0.name) || entry.path.utf8.starts(with: $0.prefix) })
-        }
+        let visible = filterFiles(entries, paths: scopePaths, wholeProject: showWholeProject)
         visibleEntryProjection = visible
         return visible
+    }
+    private func filterFiles(_ entries: [StatusEntry], paths: [String], wholeProject: Bool) -> [StatusEntry] {
+        let scope = paths.map { (name: $0.utf8, prefix: ($0 + "/").utf8) }
+        return entries.filter { entry in
+            entry.state != .ignored && (showUnversioned || entry.state != .untracked) &&
+                (entry.staged || wholeProject || scope.contains { entry.path.utf8.elementsEqual($0.name) || entry.path.utf8.starts(with: $0.prefix) })
+        }
     }
     func sortedFiles(_ files: [StatusEntry], statistics: GitPathMap<CommitFile>) -> [StatusEntry] {
         guard let comparator = fileSortOrder.first else { return files }
@@ -1824,15 +1835,18 @@ import TurtleGitCore
     func isStaged(_ entry: StatusEntry) -> Bool { stagingState(entry) != .off }
     private var entriesByStage: (staged: [StatusEntry], unstaged: [StatusEntry]) {
         if let stagedEntryProjection { return stagedEntryProjection }
+        let projection = splitByStage(visibleEntries)
+        stagedEntryProjection = projection
+        return projection
+    }
+    private func splitByStage(_ entries: [StatusEntry]) -> (staged: [StatusEntry], unstaged: [StatusEntry]) {
         var staged: [StatusEntry] = [], unstaged: [StatusEntry] = []
-        for entry in visibleEntries {
+        for entry in entries {
             let state = stagingState(entry)
             if state != .off { staged.append(entry) }
             if state != .on { unstaged.append(entry) }
         }
-        let projection = (staged: staged, unstaged: unstaged)
-        stagedEntryProjection = projection
-        return projection
+        return (staged, unstaged)
     }
     var stagedEntries: [StatusEntry] { entriesByStage.staged }
     var unstagedEntries: [StatusEntry] { entriesByStage.unstaged }
@@ -2394,6 +2408,7 @@ import TurtleGitCore
                 process.endActivity(activity)
                 Self.activeReloads -= 1; fileListRefresh.finish(position); withExtendedLifetime(access) {}
                 if reloadCancellation === token {
+                    if initialFilePreview != nil { initialFilePreview = nil }
                     reloadCancellation=nil;reloadPhase=nil;reloadTask=nil;busy=false;offerMergeHint();offerStagingHint();offerUnversionedFiles()
                     if hasLoaded, !token.isCancelled, fileListReadError == nil { NativeDialogStartupTrace.mark("commit.read.ready", began: loadBegan, count: entries.count) }
                     if amend,amendMessageReadFailed,!loadingAmendMessage,!confirmingQuit,fileListReadError==nil,!fileListReadCancelled {amendChanged()}
@@ -2403,17 +2418,39 @@ import TurtleGitCore
                 try validateRestoreAccess()
                 guard try await requireCommitIdentity(token) else {busy=false;close();return}
                 NativeDialogStartupTrace.mark("commit.identity.ready", began: loadBegan)
-                // Collect the entire next display before changing the accepted
-                // one. Every suspension checks both token and owning window.
+                setReloadPhase(.changes, token: token)
+                // Fill the initial tables while Git gathers statistics and
+                // Commit prepares its form. Publication below remains the only
+                // path that can change the accepted snapshot or enable actions.
+                let preview: (@Sendable ([StatusEntry]) -> Void)?
+                if hasLoaded { preview = nil }
+                else {
+                    preview = { [weak self] files in
+                        Task { @MainActor [weak self] in
+                            guard let self, self.reloadCancellation === token, !token.isCancelled,
+                                  self.messageFocusAvailable, !self.hasLoaded, !self.confirmingQuit else { return }
+                            let shown = self.filterFiles(files, paths: requestedScope, wholeProject: requestedWholeProject)
+                            guard !shown.isEmpty else { return }
+                            let split = self.splitByStage(shown)
+                            self.initialFilePreview = InitialFilePreview(visible: shown, staged: split.staged, unstaged: split.unstaged)
+                            NativeDialogStartupTrace.mark("commit.rows.preview", began: loadBegan, count: shown.count)
+                        }
+                    }
+                }
+                let captured:CommitDialogRead?
+                if usesCapturedCommitRead {
+                    captured = try await readReload(token) {
+                        try await repository.commitDialogRead(amend: amend, amendDiffToLastCommit: amendDiffToLastCommit,
+                                                              paths: requestedReadScope, cancellation: token, onInitialFiles: preview)
+                    }
+                }
+                else {captured=nil}
+                NativeDialogStartupTrace.mark("commit.change-read.ready", began: loadBegan, count: captured?.entries.count ?? 0)
                 setReloadPhase(.settings, token: token)
                 let preferences:CommitPreferences?
                 if loadedPreferences { preferences=nil }
                 else { preferences=try await readReload(token) { try await repository.commitPreferences(cancellation:token) } }
                 setReloadPhase(.changes, token: token)
-                let captured:CommitDialogRead?
-                if usesCapturedCommitRead {captured=try await readReload(token) {try await repository.commitDialogRead(amend:amend,amendDiffToLastCommit:amendDiffToLastCommit,paths:requestedReadScope,cancellation:token)}}
-                else {captured=nil}
-                NativeDialogStartupTrace.mark("commit.change-read.ready", began: loadBegan, count: captured?.entries.count ?? 0)
                 let nextOperation:CommitOperation?,nextHasHead:Bool,nextHasParent:Bool
                 if let captured {nextOperation=captured.operation;nextHasHead=captured.hasHead;nextHasParent=captured.hasParent}
                 else {
@@ -2556,6 +2593,7 @@ import TurtleGitCore
                 lfsOwners=nextOwners;lfsLockedPaths=nextLocked;lfsOwnershipKnown=nextOwnershipKnown
                 acceptedFileListReadWarnings=warnings;fileListReadWarnings=warnings.map(\.message)
                 nativeIssueProvider=provider.provider;issueProviderError=provider.error
+                if initialFilePreview != nil { initialFilePreview = nil }
                 if resetChecks {
                     let directFiles = GitPathSet(requestedScope)
                     checked=GitPathSet(visibleEntries.filter {entry in
@@ -2918,6 +2956,7 @@ import TurtleGitCore
         diffSession?.cancel(); diffSession = nil
         retireCommitIdentitySettings();retireDetachedChildren();clientHooks.retire(); submoduleLog.retire();fileListRefresh.retire()
         reloadCancellation?.cancel(); reloadTask?.cancel(); lfsOwnerCancellation?.cancel()
+        if initialFilePreview != nil { initialFilePreview = nil }
         reloadCancellation = nil; reloadPhase = nil; reloadTask = nil; lfsOwnerCancellation = nil
         pendingReloadCancel = false; busy = false
         invalidateMessageFocus()
@@ -4076,9 +4115,9 @@ GroupBox("Changes made (F5: refresh, double-click on file for diff):") {
                             categoryButton("Files",.files)
                             categoryButton("Submodules",.submodules)
                         }.font(.system(size: 12)).disabled(model.messageOnly)
-                        fileTable(model.visibleEntries, staged: model.stagingEnabled ? model.stagedDiff : nil)
+                        fileTable(model.presentedFileEntries, staged: model.stagingEnabled ? model.stagedDiff : nil)
                             .overlay {if let text=model.fileListEmptyMessage {Text(text).multilineTextAlignment(.center).font(.callout).foregroundStyle(.secondary).padding(20).frame(maxWidth:.infinity,maxHeight:.infinity).allowsHitTesting(false).accessibilityLabel(text)}}
-                            .frame(minHeight: 120).disabled(model.messageOnly)
+                            .frame(minHeight: 120).disabled(model.messageOnly || model.showingInitialFilePreview)
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 6) {
                                 Toggle("Staging support (EXPERIMENTAL)",isOn:formBinding(.staging,\.stagingEnabled))

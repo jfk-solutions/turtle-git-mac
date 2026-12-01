@@ -71,12 +71,13 @@ the folder again through Open Repository.
 ### Enable Finder after installation
 
 The signed app includes the Finder extension. On a first installation, turn it
-on in macOS before using badges and context menus.
+on in macOS before using badges and context menus. The first screen of the
+First Start Wizard shows these steps when you first open TurtleGit from
+Applications.
 
 1. Open TurtleGit from **Applications**.
-2. Choose **Settings → Icon Overlays → Manage Finder Extension…** to open the
-   correct macOS settings pane. On recent versions of macOS, you can also
-   open **System Settings → General → Login Items & Extensions**.
+2. Click **Manage Finder Extension…** in the wizard. You can also find the
+   button under **Settings → Icon Overlays**.
 3. In the **Finder** or **Added Extensions** list, enable **TurtleGit for Mac**
    for Finder and click **Done** if shown. Back in TurtleGit's **Icon Overlays**
    settings, the status should read **Finder extension enabled**.

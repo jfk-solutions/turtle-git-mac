@@ -73,6 +73,44 @@ import TurtleGitCore
         defer {for key in ["TG_COMMIT_MODE","TG_COMMIT_READY","TG_COMMIT_RELEASE","TG_COMMIT_REAL_GIT"] {unsetenv(key)}}
         let repo=GitRepository(root:root,executable:wrapper,askpass:nil),suite="TurtleGit.CommitSnapshot."+UUID().uuidString,prefs=UserDefaults(suiteName:suite)!
         ownedPreferenceSuites.append(suite)
+        // A first whole-project read can display the status rows while Git is
+        // still gathering statistics. A late failure must clear that preview
+        // and leave all accepted state and commands untouched.
+        for gui in [false, true] {
+            let previewSuite = "TurtleGit.CommitInitialRows." + UUID().uuidString
+            ownedPreferenceSuites.append(previewSuite)
+            let previewPreferences = UserDefaults(suiteName: previewSuite)!
+            previewPreferences.set(gui, forKey: "TurtleGit.Commit.GitGuiInterface")
+            let previewOwner = CommitWindowController(repository: repo, access: nil, defaults: previewPreferences)
+            let preview = previewOwner.model
+            defer { previewOwner.close() }
+            guard let previewWindow = previewOwner.window else { throw Failure.assertion("Commit preview window missing") }
+            previewWindow.alphaValue = 0
+            previewWindow.setContentSize(NSSize(width: 1280, height: 980))
+            previewWindow.orderFront(nil)
+            try Data().write(to: mode)
+            defer { if fm.fileExists(atPath: mode.path) { try? Data().write(to: release) } }
+            preview.reload(paths: ["."])
+            let tableKey = gui ? "unstaged" : "checkbox"
+            try await wait {
+                previewWindow.contentView?.layoutSubtreeIfNeeded()
+                return fm.fileExists(atPath: ready.path) && preview.presentedFileEntries.map(\.path) == ["a"] &&
+                    preview.fileListTable(key: tableKey)?.numberOfRows == 1
+            }
+            let snapshot = preview.guiFileListSnapshot(staged: false)
+            try require(preview.busy && !preview.fileListAvailable && preview.entries.isEmpty &&
+                        preview.checked.isEmpty && preview.message.isEmpty &&
+                        !preview.canMoveGuiFiles(["a"], snapshot: snapshot),
+                        "Visible first-read rows acquired accepted state or command authority")
+            try Data().write(to: release)
+            try await wait { !preview.busy && CommitWindowModel.activeReloads == 0 }
+            try require(preview.presentedFileEntries.isEmpty && preview.entries.isEmpty &&
+                        preview.fileListReadError?.contains("injected late statistics failure") == true,
+                        "Failed first read retained preliminary rows")
+            try await acknowledgeError(previewOwner)
+            previewOwner.close()
+            for file in [mode, ready, release] { try fm.removeItem(at: file) }
+        }
         prefs.set(true,forKey:"Commit.SkipCancelConfirmation");prefs.set(false,forKey:"Autocompletion")
         let owner=CommitWindowController(repository:repo,access:nil,defaults:prefs),model=owner.model;defer {owner.close()}
         guard let window=owner.window else{throw Failure.assertion("Commit window missing")}

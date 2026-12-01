@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import AppKit
+import FinderSync
 import SwiftUI
 import Combine
 import TurtleGitCore
@@ -94,6 +95,12 @@ import TurtleGitCore
     }
     func browseGit(context:FormContext) {guard accepts(context),page == .git,git.draft.choice == .custom else{return};git.browse()}
     func checkGit(context:FormContext) {guard accepts(context),page == .git else{return};git.check()}
+    var openFinderExtensionSettings = { FIFinderSyncController.showExtensionManagementInterface() }
+    func manageFinderExtension(context: FormContext) {
+        guard accepts(context), page == .language, let window,
+              window.isVisible, window.attachedSheet == nil else { return }
+        openFinderExtensionSettings()
+    }
     func cancelGitCheck() {guard !retired,page == .git else{return};git.cancelCheck()}
     func next(context:FormContext) {guard accepts(context) else{return};next()}
     func back(context:FormContext) {guard accepts(context) else{return};back()}
@@ -384,6 +391,17 @@ private struct FirstStartWizardDialog: View {
                     }
                     Text("Restart TurtleGit to apply a language change. Some text is still in English.").foregroundStyle(.secondary)
                     Button("Language help") { TurtleGitHelp.show(.languages) }.buttonStyle(.link)
+                    GroupBox("Finder setup") {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Enable TurtleGit for Mac for Finder to see Git commands and status badges.")
+                            Button("Manage Finder Extension…") { model.manageFinderExtension(context: context) }
+                            Text("In Finder, right-click a repository folder and choose TurtleGit → Add to TurtleGit…")
+                                .foregroundStyle(.secondary)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(4)
+                    }
                 case .welcome:
                     Text("This wizard configures your Git engine, user information and authentication defaults.")
                     Button("Read the TurtleGit documentation") { TurtleGitHelp.show(.overview) }.buttonStyle(.link)

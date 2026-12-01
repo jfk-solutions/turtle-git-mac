@@ -330,3 +330,13 @@ the native file list and headers once the window opens in the offscreen harness.
 Classic used Apple Git and staging used bundled Git. Filesystem caches were
 uncontrolled. Finder launch and signed sandbox behavior were outside the
 measurement. HEAD and index bytes stayed unchanged and all receivers exited.
+
+## Show the initial file list before preparation completes
+
+On the first open, Classic and Git GUI staging can show read-only rows from the
+current Git scan while statistics and the Commit form are prepared. Whole-project
+reads can show the status immediately. Scoped, Amend and operation reads wait for
+the projected paths, including staged files outside the selected folder. The
+dialog enables file actions and checkboxes when the complete read is accepted.
+An initial error clears preliminary rows. Refresh keeps the previous accepted list
+visible until its replacement is ready.

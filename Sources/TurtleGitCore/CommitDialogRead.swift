@@ -154,7 +154,9 @@ extension GitRepository {
         try cancellation?.check()
         return result
     }
-    public func commitDialogRead(amend:Bool,amendDiffToLastCommit:Bool,paths:[String]?=nil,cancellation:OperationCancellation? = nil)throws->CommitDialogRead {
+    public func commitDialogRead(amend:Bool,amendDiffToLastCommit:Bool,paths:[String]?=nil,
+                                 cancellation:OperationCancellation? = nil,
+                                 onInitialFiles: (@Sendable ([StatusEntry]) -> Void)? = nil)throws->CommitDialogRead {
         try cancellation?.check()
         let scope=try workingStatusScope(paths)
         func directory(_ argument:String)throws->URL {
@@ -186,6 +188,12 @@ extension GitRepository {
         // still change Git/index/worktree state: this is display data, never a
         // substitute for fresh mutation preflight/index bytes at Commit time.
         var current=try status(readPolicy:.automatic,includeIgnored:false,sourceReporting:false,paths:scope,cancellation:cancellation)
+        try cancellation?.check()
+        // Ordinary whole-tree status has its row names before numstat.
+        // Scoped and amend views need the projected rows and included-staged
+        // inventory first. Neither callback is an accepted dialog snapshot.
+        let canShowPorcelain = !amend && scope == nil && operation == nil
+        if canShowPorcelain { onInitialFiles?(current) }
         // Porcelain tells us which sides have display rows in an ordinary
         // whole-tree Commit. Amend can show committed changes and a scoped read
         // still needs globally staged paths. Keep all streams for those reads,
@@ -278,6 +286,8 @@ extension GitRepository {
             var present=GitPathSet(working.map(\.path))
             for file in staged where accepted.contains(file.path) && !workingStatusPath(file.path,isWithin:scope) && present.insert(file.path).inserted {working.append(file)}
         }
+        try cancellation?.check()
+        if !canShowPorcelain { onInitialFiles?(entries) }
         // Unversioned embedded repositories can be reported as "nested/".
         // They have no index flags or gitlink mode to query; keep their display
         // row unchanged and use the ordinary false defaults below.
