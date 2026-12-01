@@ -24,6 +24,11 @@ merge conflict. Its README describes the initial state and reset procedure.
 - On the first open in each layout, any early file rows should stay read-only
   while the dialog is preparing. Check that they become usable when loading
   finishes and that F5 retains the current list until the new read succeeds.
+- Select several changed files or folders in Finder and open **Commit…** from
+  that selection. Check that the selected changes appear and that a file already
+  staged elsewhere in the repository is still included. Try it in both Commit
+  layouts. The same [performance record](COMMIT-REFRESH-PERFORMANCE.md#multiple-selected-files-and-directories)
+  covers the measured multi-selection path and the separate rename case.
 - Open Log. Select commits and inspect their graph lanes, message and changed
   files. Open a file comparison using Return or double-click. Resize the columns
   and repeat in light and dark appearance.
