@@ -1,5 +1,27 @@
 # Local testing and release gates
 
+## Local candidate — December 1, 2026
+
+Build 68 is packaged for local testing. Its exact source is
+`d85622eaee3cf273df1b67e3dff7349f89744abd`. It includes the first-launch
+Finder guide, full-width sidebar actions, and the faster Commit read and
+initial file preview in both layouts.
+
+| Release item | Verified evidence and what remains |
+| --- | --- |
+| Local package | The Apple Development-signed app and its Finder and cache peers report version 0.1.0, build 68. The app code occupies both Apple Silicon and Intel slices. The focused signed runtime check, strict signature checks and ZIP extraction/inventory comparison passed. The archive includes first-launch instructions, license and notices. |
+| Installed app | Build 65 remains installed. The existing Finder extension selection was observed after packaging. Build 68 still needs installation and the physical [local acceptance check](LOCAL-TESTING-CHECKLIST.md). |
+| macOS CI | The [Build 68 source run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46609786784) is pending. In the [preceding run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46564952911), Core, history, Commit, Replay, Finder and image jobs passed. Editors and distribution were in progress at this checkpoint. |
+| App Store | The [submission draft](APP-STORE-SUBMISSION-DRAFT.md) records the remaining account and signing setup, listing, privacy, and licensing review. A signed Store export and submission follow owner acceptance. |
+
+The local ZIP and its manifest are in
+`build/local-testing/TurtleGit-for-Mac-0.1.0-build68-signed`.
+The archive SHA-256 is
+`61ace85d62717df7b232e1e1c0eb8510f4d7bf83266685eb6c8d43e32dfbf850`.
+The [Commit measurements](COMMIT-REFRESH-PERFORMANCE.md#initial-load-and-repeated-row-projection)
+cover a private Ladybird checkout, and the [Finder setup guide](GETTING-STARTED.md#enable-finder-after-installation)
+is live in the public manual.
+
 ## Release checkpoint — November 30, 2026
 
 **Build65 is packaged and installed for owner testing, and was left closed.**
@@ -56,9 +78,8 @@ blobs/modes. Candidate65 remains exact `06bc47f0`; this is not a claim of comple
 V3 input-fingerprint equality, because that fingerprint includes all scripts.
 The QA-only follow-up does not require another application binary.
 
-This is the current local delivery snapshot. The dated history below
-preserves earlier results and limits; an old “pending” statement is superseded
-only by later evidence of the same scope. The [dialog ledger](DIALOG-COVERAGE.md)
+The dated history below preserves earlier results and limits. An old “pending”
+statement is superseded only by later evidence of the same scope. The [dialog ledger](DIALOG-COVERAGE.md)
 remains a coverage record, rather than a feature percentage or whole-port
 completion certificate. Broader platform, accessibility, provider and unusual
 repository/path limits remain explicit in the remaining-gates table.

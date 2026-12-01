@@ -11,6 +11,8 @@ merge conflict. Its README describes the initial state and reset procedure.
 
 ## Commit and history
 
+- In the workspace sidebar, click the blank area after **Check for modifications**.
+  The status window should open just as it does when clicking the label.
 - Open Classic Commit. Type a message, select/check files and toggle Amend. The
   message area, list headers and footer should stay in place while work loads.
   Check the author/date, unversioned, whole-project and message-only options, and
@@ -19,15 +21,27 @@ merge conflict. Its README describes the initial state and reset procedure.
   should be recognizable when empty. Double-click a file to stage or unstage it;
   selection, counters and patch preview should follow the action without shifting
   the lists. Return to Classic and check the preserved message and repository.
+- On the first open in each layout, any early file rows should stay read-only
+  while the dialog is preparing. Check that they become usable when loading
+  finishes and that F5 retains the current list until the new read succeeds.
 - Open Log. Select commits and inspect their graph lanes, message and changed
   files. Open a file comparison using Return or double-click. Resize the columns
   and repeat in light and dark appearance.
 - In Compare/Merge, inspect context-menu and toolbar-overflow icons, the compact
   presentation selector and Encoding choice. An accepted choice should apply
   once; Cancel should leave the document unchanged.
+- In **P4Merge-style** two-file Diff, open **Edit file → Edit right file** and
+  confirm the two sources remain above the editable pane. In a three-way merge,
+  check the **Theirs**, **Base** and **Yours** buttons beside a result chunk.
+  [Merge editor guide](MERGE-TOOL.md#choose-a-comparison-interface)
 
 ## Finder and standalone windows
 
+- On a fresh macOS user account, open the installed app and check that the
+  first wizard screen shows **Finder setup**. Click **Manage Finder
+  Extension…** and enable TurtleGit for Finder in macOS. On an existing setup,
+  open **First Start Wizard…** from the app menu to review the same screen.
+  [Finder setup guide](GETTING-STARTED.md#enable-finder-after-installation)
 - With TurtleGit closed and its Finder extension enabled, choose **Add to
   TurtleGit…** on a disposable existing repository. If access is required, the
   chooser should start at that folder. Allow access. Registration should enable
