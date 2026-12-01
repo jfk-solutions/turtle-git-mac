@@ -21,6 +21,14 @@ and complete inventory verification. The signed sandbox local-tools probe
 passed using the packaged Core and Git. The source archive was verified against
 all 14,967 tracked files.
 
+A follow-up ran the signed App Group, History and Unified Diff probes against
+the same Core binary. A private App Group snapshot could be read by the
+entitled peer and was denied to the peer without entitlement. History checked
+literal references, pinned Browser objects and empty Notes. Unified Diff
+checked byte-exact editing and sandboxed save and reload. All six probe
+processes and four observed Git/libgit2 helpers exited. The probes did not
+register the Finder extension or background service.
+
 Installer SHA-256 `3c56aecc804cab5e4e68a7756bcfbaa9907db1e09b0896841134740db5590e68`.
 Matching source archive SHA-256 `4e5f31425c76be1728efe88d72feabbaff76766a8d08af307c5db6dc1fec759b`.
 
