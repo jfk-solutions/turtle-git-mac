@@ -76,10 +76,10 @@
   "preparation_review": {
     "date": "2026-12-01",
     "latest_packaged_candidate": {
-      "build": "0.1.0 (72)",
-      "source_commit": "04a0724e4bd5a1a10c071def4fa24a7848c9466f",
-      "evidence": "../RELEASE-BLOCKERS.md#build-72-installer--december-1-2026",
-      "scope": "Apple Development-signed universal app in an unsigned local installer. Installer, matching source, extracted app inventory, updated bundled Help capture and signed local-tools probe verified. Installation and owner workflow acceptance for build 72 are pending."
+      "build": "0.1.0 (73)",
+      "source_commit": "0580cf7ed6f11043185c7bc830538260b05121f4",
+      "evidence": "../RELEASE-BLOCKERS.md#build-73-installer--december-1-2026",
+      "scope": "Apple Development-signed universal app in an unsigned local installer. Installer, matching source, extracted bundle and signed local-tools probe verified. Local owner acceptance remains pending."
     },
     "installed_state": {
       "build": "0.1.0 (65)",
@@ -98,7 +98,7 @@
     "acceptance_tracker": "../RELEASE-BLOCKERS.md",
     "next_delivery": "Local owner testing before any later App Store distribution.",
     "account_or_submission_changes": false,
-    "hosted_validation": "The build 70 source run passed its unsigned universal distribution audit and recovery across four Git executables. The build 72 Pages deployment passed. Full hosted validation of build 72 and a distribution-signed Store export remain pending.",
+    "hosted_validation": "The exact Build 73 macOS run is pending. App Store distribution signing and export are also pending.",
     "screenshot_drafts": {
       "count": 4,
       "locale": "en-US",

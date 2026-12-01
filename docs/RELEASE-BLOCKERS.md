@@ -1,5 +1,29 @@
 # Local testing and release gates
 
+## Build 73 installer — December 1, 2026
+
+The local test installer `TurtleGit-for-Mac-0.1.0-build73.pkg` contains source
+`0580cf7ed6f11043185c7bc830538260b05121f4`. Classic and Git GUI Commit now group Git
+reads for ordinary disjoint multi-path selections. The
+[Commit performance record](COMMIT-REFRESH-PERFORMANCE.md#multiple-selected-files-and-directories)
+records 42 focused Core tests and both native layouts with 24 selected paths.
+The source also contains the Sync Stash fixture handoff correction verified
+locally with Apple and bundled Git.
+
+The app, Finder extension and cache service are Apple Development-signed and
+universal. The unsigned installer targets Applications on macOS 13 or later.
+Its final screen shows Finder setup in English and German. Installer recognized
+the package, the expanded app matched the signed app's complete inventory, and
+its strict signatures verified. The signed sandbox local-tools probe passed.
+The attached source archive matches 14,967 tracked blobs.
+
+Installer SHA-256 `b3dce5131999c0f24c2807bf6e4f02f1ece4a556dc40caca5c85f236b873fbdf`.
+Matching source archive SHA-256 `a7dd9cf692b6f8d07fdec87927ea5c4a74364a71c8bef4dfc56bfe5a73e4d886`.
+
+Build 65 remains installed. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
+covers the owner test. The complete [matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46738727240)
+and physical Finder acceptance are outstanding.
+
 ## Build 72 installer — December 1, 2026
 
 The local test installer `TurtleGit-for-Mac-0.1.0-build72.pkg` contains source
