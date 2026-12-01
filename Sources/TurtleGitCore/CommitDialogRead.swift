@@ -48,6 +48,45 @@ private struct CommitDisplayRepositoryLayout {
     }
 }
 
+/// Ordinary, disjoint selections can share Git processes. Structural changes
+/// still need the source's separate pathspecs for rename/copy detection.
+private struct CommitPathBatch {
+    let paths: [String]
+    private let positions: GitPathMap<Int>
+
+    init?(_ paths: [String]) {
+        guard (4...64).contains(paths.count),
+              paths.reduce(0, { $0 + $1.utf8.count + 1 }) <= 16_384,
+              paths.allSatisfy({ path in
+                  !path.components(separatedBy: "/").contains(where: { $0.isEmpty || $0 == "." })
+              }) else { return nil }
+
+        // Aliases and overlapping selections retain the individual pathspecs.
+        let folded = paths.map { $0.precomposedStringWithCanonicalMapping.lowercased() }
+        guard Set(folded).count == folded.count,
+              !folded.contains(where: { path in folded.contains(where: { path.hasPrefix($0 + "/") }) })
+        else { return nil }
+        self.paths = paths
+        positions = GitPathMap(uniqueKeysWithValues: paths.enumerated().map { ($0.element, $0.offset) })
+    }
+
+    func ordered<Value>(_ values: [Value], path: KeyPath<Value, String>) -> [Value]? {
+        var groups = Array(repeating: [Value](), count: paths.count)
+        for value in values {
+            var candidate = value[keyPath: path]
+            // Git reports an unversioned embedded repository as "folder/".
+            if candidate.hasSuffix("/") { candidate.removeLast() }
+            while positions[candidate] == nil {
+                guard let separator = candidate.lastIndex(of: "/") else { return nil }
+                candidate = String(candidate[..<separator])
+            }
+            guard let position = positions[candidate] else { return nil }
+            groups[position].append(value)
+        }
+        return groups.flatMap { $0 }
+    }
+}
+
 /// Git diff.c diff_flush emits the complete raw section followed by numstat.
 /// In -z form filenames are separate NUL packets; tabs/newlines/colon-leading
 /// names are not separators. NAME_STATUS must not be requested: it disables RAW.
@@ -187,7 +226,25 @@ extension GitRepository {
         // One repository actor call owns this read. External processes may
         // still change Git/index/worktree state: this is display data, never a
         // substitute for fresh mutation preflight/index bytes at Commit time.
-        var current=try status(readPolicy:.automatic,includeIgnored:false,sourceReporting:false,paths:scope,cancellation:cancellation)
+        var batch = !amend && operation == nil && head != nil ? scope.flatMap(CommitPathBatch.init) : nil
+        var current: [StatusEntry]
+        if let candidates = batch,
+           let bytes = try? workingStatusPorcelain(readPolicy: .automatic, includeIgnored: false, includeUntracked: true,
+                                                   paths: candidates.paths, cancellation: cancellation),
+           bytes.isEmpty || bytes.last == 0,
+           let ordered = candidates.ordered(StatusEntry.parse(bytes), path: \.path),
+           ordered.allSatisfy({ entry in
+               entry.state == .untracked || ([" ", "M"].contains(entry.index) && [" ", "M"].contains(entry.worktree))
+           }) {
+            current = ordered
+        } else {
+            // A combined status can pair a rename across selected paths. Use
+            // it only when its rows prove the scopes have no structural action.
+            batch = nil
+            try cancellation?.check()
+            current = try status(readPolicy: .automatic, includeIgnored: false, sourceReporting: false,
+                                 paths: scope, cancellation: cancellation)
+        }
         try cancellation?.check()
         // Ordinary whole-tree status has its row names before numstat.
         // Scoped and amend views need the projected rows and included-staged
@@ -224,6 +281,15 @@ extension GitRepository {
                 let bytes = try diffData(arguments, sourceIndexed: sourceIndexed, detection: detection, selectedPaths: modifiedPaths)
                 return (bytes, try CommitCombinedDiff.parse(bytes, cancellation: cancellation))
             }
+            if let batch,
+               let bytes = try? diffData(arguments, sourceIndexed: sourceIndexed, detection: detection, selectedPaths: batch.paths),
+               let merged = try? CommitCombinedDiff.parse(bytes, cancellation: cancellation),
+               merged.allSatisfy({ $0.action == "M" && $0.oldPath == nil }),
+               let ordered = batch.ordered(merged, path: \.path) {
+                try cancellation?.check()
+                return (bytes, ordered)
+            }
+            try cancellation?.check()
             let queries:[String?]=scope.map{$0.map{Optional($0)}} ?? [nil]
             var bytes=Data(),files:[CommitFile]=[]
             for path in queries {

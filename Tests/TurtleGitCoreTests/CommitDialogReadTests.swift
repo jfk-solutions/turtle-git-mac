@@ -105,6 +105,82 @@ final class CommitDialogReadTests:XCTestCase {
         XCTAssertEqual(staged.staged, wholeStaged)
         XCTAssertEqual(try Data(contentsOf: indexURL), index)
     }
+    func testDisjointSelectedPathsShareReadProcessesAndKeepExactProjection() async throws {
+        let (root, repo) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let helper = CommitSelectionTests()
+        let scope = ["z-last", "dir", ":literal\npath", "snow 雪"]
+        let selected = ["z-last", "dir/inner", ":literal\npath", "snow 雪"]
+        let tracked = selected + ["outside-staged", "outside-unstaged"]
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("dir"), withIntermediateDirectories: true)
+        for file in tracked { try helper.write(root, file, "before\n") }
+        try await repo.stage(tracked)
+        _ = try await repo.commit(message: "base")
+
+        try helper.write(root, "outside-staged", "staged\n")
+        try await repo.stage(["outside-staged"])
+        for file in tracked { try helper.write(root, file, "local\nsecond line\n") }
+        try helper.write(root, "dir/new", "untracked\n")
+        let indexURL = root.appendingPathComponent(".git/index")
+        let indexBefore = try Data(contentsOf: indexURL)
+        let (reader, log) = try counted(repo)
+        let actual = try await reader.commitDialogRead(amend: false, amendDiffToLastCommit: true, paths: scope)
+        let commands = try String(contentsOf: log, encoding: .utf8).split(separator: "\n")
+        XCTAssertEqual(commands.filter { $0 == "status" }.count, 2)
+        XCTAssertEqual(commands.filter { $0 == "diff-index" }.count, 2)
+        XCTAssertEqual(commands.filter { $0 == "diff" }.count, 2)
+
+        // A literal dot component preserves Git's selection but exercises the
+        // existing per-scope reader. Compare all accepted report streams.
+        let individual = try await repo.commitDialogRead(amend: false, amendDiffToLastCommit: true,
+                                                         paths: scope.map { "./" + $0 })
+        XCTAssertEqual(actual.entries, individual.entries)
+        XCTAssertEqual(actual.working, individual.working)
+        XCTAssertEqual(actual.staged, individual.staged)
+        XCTAssertEqual(actual.unstaged, individual.unstaged)
+        XCTAssertEqual(actual.indexFlags.map(\.id), individual.indexFlags.map(\.id))
+        XCTAssertEqual(actual.entries.map(\.path), ["z-last", "dir/inner", "dir/new", ":literal\npath", "snow 雪", "outside-staged"])
+        XCTAssertTrue(actual.unstaged.contains { $0.path == "outside-staged" })
+        XCTAssertEqual(try Data(contentsOf: indexURL), indexBefore)
+    }
+
+    func testMultiSelectionRetainsSourceReadsForRenamesAndOverlaps() async throws {
+        let (root, repo) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let helper = CommitSelectionTests()
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("dir"), withIntermediateDirectories: true)
+        for file in ["from", "dir/child", "last"] { try helper.write(root, file, "before\n") }
+        try await repo.stage(["from", "dir/child", "last"])
+        _ = try await repo.commit(message: "base")
+        _ = try await repo.run(["mv", "--", "from", "to"])
+        try helper.write(root, "dir/child", "changed\n")
+        try helper.write(root, "last", "changed\n")
+        let indexURL = root.appendingPathComponent(".git/index")
+        let indexBefore = try Data(contentsOf: indexURL)
+        let (reader, log) = try counted(repo)
+
+        for (paths, expectedStatusCommands) in [
+            (["to", "last", "dir", "from"], 5),
+            (["to", "last", "dir", "dir/child", "from"], 5)
+        ] {
+            try Data().write(to: log)
+            let actual = try await reader.commitDialogRead(amend: false, amendDiffToLastCommit: true, paths: paths)
+            let commands = try String(contentsOf: log, encoding: .utf8).split(separator: "\n")
+            XCTAssertEqual(commands.filter { $0 == "status" }.count, expectedStatusCommands)
+            let individual = try await repo.commitDialogRead(amend: false, amendDiffToLastCommit: true,
+                                                             paths: paths.map { "./" + $0 })
+            XCTAssertEqual(actual.entries, individual.entries)
+            XCTAssertEqual(actual.working, individual.working)
+            XCTAssertEqual(actual.staged, individual.staged)
+            XCTAssertEqual(actual.unstaged, individual.unstaged)
+            let rename = try XCTUnwrap(actual.entries.first { $0.path == "to" })
+            XCTAssertEqual(rename.index, "A")
+            XCTAssertEqual(rename.sourceOriginalPath, "from")
+            XCTAssertTrue(rename.isRenamed)
+        }
+        XCTAssertEqual(try Data(contentsOf: indexURL), indexBefore)
+    }
+
     func testCapturedReadMatchesExactMixedClassicAndStagingFactsWithoutNineDiffPasses()async throws {
         let helper=CommitSelectionTests(),(root,repo)=try await fixture();defer{try? FileManager.default.removeItem(at:root)}
         let old="old\tfile\n",new="new\tfile\n",partial="partial",deleted="deleted"

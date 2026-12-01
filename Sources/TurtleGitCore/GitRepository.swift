@@ -233,7 +233,7 @@ public actor GitRepository {
     /// Automatic observers must not publish Git's optional index-stat refresh:
     /// that write is itself a repository event and can retrigger every observer.
     /// Disabling optional locks still computes status from current file contents.
-    private func workingStatusPorcelain(readPolicy:GitStatusReadPolicy,includeIgnored:Bool,includeUntracked:Bool,paths:[String]?,cancellation:OperationCancellation?)throws->Data {
+    func workingStatusPorcelain(readPolicy:GitStatusReadPolicy,includeIgnored:Bool,includeUntracked:Bool,paths:[String]?,cancellation:OperationCancellation?)throws->Data {
         try run(["status","--porcelain=v1","-z",includeUntracked ? "--untracked-files=all":"--untracked-files=no"] + (includeIgnored ? ["--ignored"]:[]) + [diffDetection.statusArgument] + (paths.map{["--"]+$0} ?? []),environmentOverrides:readPolicy == .automatic ? ["GIT_OPTIONAL_LOCKS":"0"]:[:],cancellation:cancellation).stdout
     }
     func workingStatusIncludingStaged(_ entries:[StatusEntry],names:[String],readPolicy:GitStatusReadPolicy,cancellation:OperationCancellation?)throws->[StatusEntry] {

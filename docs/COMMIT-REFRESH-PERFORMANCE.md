@@ -367,3 +367,31 @@ These are consecutive runs on one fixture with uncontrolled filesystem caches.
 They do not rank the two layouts or Git executables. Signed Finder startup
 remains a separate observation. HEAD and index checksums were preserved in the
 original and private repositories, and all four test receivers exited.
+
+## Multiple selected files and directories
+
+When started for several disjoint selected paths, Classic and Git GUI Commit
+can collect ordinary status, working and unstaged display data in one Git
+invocation per read. The results are returned in selection order, with
+untracked paths included and the global staged inventory handled as before.
+Path names remain literal and the read is still cancellable and read-only.
+
+A combined result containing a structural action or an unrecognized path uses
+the existing separate source queries. The same applies to overlapping selections,
+Amend, active repository operations and an unborn branch. This preserves
+per-selection rename and copy detection and commit action preflight.
+
+On a private Ladybird checkout with 24 selected modified files, the three
+affected Git commands took about 1.22 seconds as separate queries and
+0.08 seconds in direct combined-query samples. This comparison measures those
+Git invocations and excludes the rest of Commit dialog startup.
+
+The grouped Core check passed 42 tests. The new cases compare the exact
+status and comparison rows with separate literal invocations, including a
+directory, an untracked file, a staged file outside the selection, a cross-scope
+rename and overlapping paths. In a separate offscreen native run on the same
+size of checkout, the 24 selected rows and their controls were ready in
+1.65 seconds for Classic with Apple Git and 1.25 seconds for staging with bundled
+Git. Refresh took 0.63 and 0.61 seconds respectively. There was one sample per
+pair. HEAD and index checksums were preserved, and both test windows and
+processes closed.
