@@ -37,6 +37,9 @@ merge conflict. Its README describes the initial state and reset procedure.
 
 ## Finder and standalone windows
 
+- If using the local `.pkg`, check that Installer's final screen shows the
+  Finder setup steps. Open TurtleGit from Applications and confirm the build
+  number in About.
 - On a fresh macOS user account, open the installed app and check that the
   first wizard screen shows **Finder setup**. Click **Manage Finder
   Extension…** and enable TurtleGit for Finder in macOS. On an existing setup,

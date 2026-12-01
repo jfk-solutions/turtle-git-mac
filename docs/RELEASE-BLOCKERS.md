@@ -1,5 +1,24 @@
 # Local testing and release gates
 
+## Build 70 installer — December 1, 2026
+
+The current local test package is `TurtleGit-for-Mac-0.1.0-build70.pkg`. It
+adds the conflict-resolution cancellation fix to Build 69. The app, Finder
+extension and cache service use the exact source
+`119f584e663c767a46fcdc102004e85d5b6873f3`.
+
+The package targets Applications on macOS 13 or later and includes German and
+English Finder setup steps on its final screen. macOS Installer recognized the
+unsigned local package, and the extracted Apple Development-signed app passed
+strict signature and complete inventory checks. The matching source archive
+was verified against all 14,967 tracked files. The package checksum is
+`717ad1a8a49c85aadef728752a0bb221798be10ab4816f065c99c1c9f2a70d59`.
+
+Build 65 remains installed. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
+covers the installer, app and Finder acceptance for Build 70. Its
+[matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571)
+has started, with the SVN runtime producer passed.
+
 ## Build 69 installer — December 1, 2026
 
 The local `TurtleGit-for-Mac-0.1.0-build69.pkg` contains the Apple
