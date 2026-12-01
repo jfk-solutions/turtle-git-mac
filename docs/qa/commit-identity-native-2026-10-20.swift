@@ -205,8 +205,26 @@ import TurtleGitCore
             retry.model.readCommitIdentity={_ in attempts += 1;if attempts==1 {throw Failure(description:"Injected initial identity read failure")};return identity("Captured author",email:"captured@example.invalid")}
             retry.model.queryCommitStatus={parent,token in retryStatuses += 1;return try await retryRepo.commitDialogStatus(amendToParent:parent,cancellation:token)}
             retry.model.reload();try await wait{!retry.model.busy && retry.model.error != nil && !retry.model.preparingCommitIdentity}
-            try require(retryStatuses==0 && !retry.model.commitIdentityPrepared && retry.model.inputsBlocked && retry.model.canRefresh && retry.refreshCommandAvailable,"Failed identity read entered status, enabled form actions or lost Refresh retry")
-            retry.model.reload();try await ready(retry.model)
+            try require(retryStatuses==0 && !retry.model.commitIdentityPrepared && retry.model.inputsBlocked && retry.model.canRefresh,"Failed identity read entered status, enabled form actions or lost the model's retry")
+            // SwiftUI attaches the alert on a later AppKit turn. The native
+            // Refresh shortcut is intentionally blocked until it detaches.
+            guard let retryWindow = retry.window else { throw Failure(description: "Retry owner window missing") }
+            var errorSheet: NSWindow?, acknowledge: NSButton?
+            try await wait {
+                guard let sheet = retryWindow.attachedSheet, sheet.sheetParent === retryWindow else { return false }
+                sheet.alphaValue = 0
+                guard let button = views(sheet.contentView).compactMap({ $0 as? NSButton }).first(where: { $0.title == "OK" && $0.isEnabled }) else { return false }
+                errorSheet = sheet; acknowledge = button
+                return true
+            }
+            try require(!retry.refreshCommandAvailable,"Refresh was accepted while the identity error sheet owned input")
+            acknowledge?.performClick(nil)
+            try await wait { errorSheet?.sheetParent == nil && retryWindow.attachedSheet == nil && retry.model.error == nil }
+            try require(retry.refreshCommandAvailable,"Dismissing the identity error did not enable Refresh")
+            retry.commandMenu?.keyWindow = { [weak retry] in retry?.window }
+            guard let f5 = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [.function], timestamp: 0, windowNumber: retryWindow.windowNumber, context: nil, characters: "", charactersIgnoringModifiers: "", isARepeat: false, keyCode: 96) else { throw Failure(description: "Native identity retry event missing") }
+            try require(retryWindow.performKeyEquivalent(with: f5),"Native F5 did not route to the Commit identity retry")
+            try await ready(retry.model)
             try require(attempts==2 && retryStatuses==1 && retry.model.author=="Captured author <captured@example.invalid>" && retry.model.message.contains("Template waits for identity"),"Retry did not initialize from the captured effective author/template")
             retry.close();try await wait{drained()}
             // A retired model retains the actual ignored-cancellation read until
