@@ -42,23 +42,42 @@ extension PrimaryCommandsVerification {
                 return sources.map {RepositoryAccessLease(url:$0,provider:TransferCommandGrant(true))}
             }
         }
-        defer {moves.forEach {$0.close()};copies.forEach {$0.close()};workspace.stopMonitoringForTermination();for window in NSApp.windows {window.close()}}
-        @MainActor func invoke(_ args:[String]) {workspace.handleCommandLine(arguments:args,currentDirectory:root.path)}
-        invoke(["--command=dropmove","--path",root.appendingPathComponent("first").path,"--droptarget",destination.path])
+        defer {
+            moves.forEach { $0.close() }; copies.forEach { $0.close() }
+            reply?.resume(returning: nil)
+            workspace.stopMonitoringForTermination()
+            for window in NSApp.windows { window.close() }
+        }
+        var phase = "starting"
+        func wait(_ ready: () -> Bool, line: Int = #line) async throws {
+            do { try await PrimaryCommandsVerification.wait(ready, line: line) }
+            catch {
+                throw Failure(description: "\(error); phase=\(phase), busy=\(workspace.busy), pending=\(workspace.hasPendingRepositoryWork), moves=\(moves.count), copies=\(copies.count), grantHeld=\(reply != nil), copyWorkers=\(FileCopyWindowModel.activeOperations), error=\(workspace.error ?? "none")")
+            }
+        }
+        func invoke(_ args: [String], phase description: String) async throws {
+            phase = description
+            // Closing a completed transfer can leave a workspace refresh
+            // queued. The next CLI command must enter only after it drains.
+            await Task.yield()
+            try await wait { !workspace.busy && !workspace.hasPendingRepositoryWork }
+            workspace.error = nil
+            workspace.handleCommandLine(arguments: args, currentDirectory: root.path)
+        }
+        try await invoke(["--command=dropmove","--path",root.appendingPathComponent("first").path,"--droptarget",destination.path], phase: "Move")
         try await wait {!workspace.busy && !workspace.hasPendingRepositoryWork && moves.first?.model.progress==true && moves.first?.model.busy==false}
         let moved=moves[0],adopted=try workspace.gitConfigurationContext()
         try require(workspace.root?.path==root.path && moved.model.moved==1 && moved.model.preferences === prefs && moved.model.repository === adopted.repository && moved.model.access === adopted.access,"Drop Move did not adopt destination, start or retain preferences")
         let staged=try await repository.run(["show",":dest/first"]).stdout
         try require(staged==Data("index bytes\n".utf8) && String(contentsOf:destination.appendingPathComponent("first"))=="working bytes\n" && !FileManager.default.fileExists(atPath:root.appendingPathComponent("first").path),"Automatic Move lost separate staged/working bytes")
         moved.close()
-        invoke(["/command:dropmove","--path",root.appendingPathComponent("rename").path,"--droptarget",destination.path,"--rename"])
+        try await invoke(["/command:dropmove","--path",root.appendingPathComponent("rename").path,"--droptarget",destination.path,"--rename"], phase: "Move and rename")
         try await wait {!workspace.busy && moves.count==2 && moves[1].model.progress && !moves[1].model.busy}
         try require(moves[1].model.renameFirst && moves[1].model.moved==1 && FileManager.default.fileExists(atPath:destination.appendingPathComponent("renamed").path),"Move/Rename did not use the captured name plan")
         moves[1].close()
         let index=try Data(contentsOf:root.appendingPathComponent(".git/index"))
         for (source,target) in [(external.appendingPathComponent("foreign"),destination),(root.appendingPathComponent("guarded"),root.appendingPathComponent(".git")),(root.appendingPathComponent("guarded"),root.appendingPathComponent("guarded"))] {
-            workspace.error=nil
-            invoke(["--command=dropmove","--path",source.path,"--droptarget",target.path])
+            try await invoke(["--command=dropmove","--path",source.path,"--droptarget",target.path], phase: "Refuse invalid move")
             try await wait {!workspace.busy && !workspace.hasPendingRepositoryWork}
             try require(workspace.error != nil && moves.count==2 && (try Data(contentsOf:root.appendingPathComponent(".git/index")))==index,"Invalid/cross-worktree move reached native execution")
         }
@@ -70,7 +89,7 @@ extension PrimaryCommandsVerification {
         let paths=container.appendingPathComponent("copy-paths")
         try Data((keep.path+"\0"+nested.path+"\0"+external.appendingPathComponent(".git/config").path+"\0"+destination.path+"\0").utf8).write(to:paths)
         workspace.commandLinePathListPermission={file,_ in RepositoryAccessLease(url:file.deletingLastPathComponent())}
-        invoke(["--command=dropcopyadd","--droptarget",destination.path,"--pathfile",paths.path,"--pathfile0","--deletepathfile"])
+        try await invoke(["--command=dropcopyadd","--droptarget",destination.path,"--pathfile",paths.path,"--pathfile0","--deletepathfile"], phase: "Copy and Add from path file")
         try await wait {!workspace.busy && copies.first?.model.progress==true && copies.first?.model.busy==false && FileCopyWindowModel.activeOperations==0}
         let copied=copies[0],kept=try await repository.run(["show",":dest/keep"]).stdout,nestedBytes=try await repository.run(["show",":dest/nested/body"]).stdout
         try require(!copied.model.failed && copied.model.kept==1 && copied.model.copied==1 && copied.model.preferences === prefs && !copied.model.paste && authorizations==1,"Copy/Add command lost batch policy, permissions or preferences")
@@ -79,8 +98,8 @@ extension PrimaryCommandsVerification {
         copied.close()
         // A held source grant owns the operation until it actually returns.
         let late=external.appendingPathComponent("late");try Data("late body".utf8).write(to:late)
-        hold=true;workspace.error=nil
-        invoke(["--command=dropcopyadd","--path",late.path,"--droptarget",destination.path])
+        hold=true
+        try await invoke(["--command=dropcopyadd","--path",late.path,"--droptarget",destination.path], phase: "Copy with held source authorization")
         try await wait {copies.count==2 && reply != nil}
         let closing=copies[1];closing.close()
         try require(FileCopyWindowModel.activeOperations>0,"Forced close released a pending source grant before actual return")
@@ -89,7 +108,7 @@ extension PrimaryCommandsVerification {
         try require(!FileManager.default.fileExists(atPath:destination.appendingPathComponent("late").path),"Late grant copied after retirement")
         // A receiving window closed before destination preflight cannot hand off.
         let owner=NSWindow(contentRect:.init(x:0,y:0,width:200,height:100),styleMask:[.titled],backing:.buffered,defer:false);owner.isReleasedWhenClosed=false;workspace.workspaceWindow=owner
-        invoke(["--command=dropmove","--path",root.appendingPathComponent("guarded").path,"--droptarget",destination.path]);owner.close()
+        try await invoke(["--command=dropmove","--path",root.appendingPathComponent("guarded").path,"--droptarget",destination.path], phase: "Close receiving owner during preflight");owner.close()
         try await wait {!workspace.busy && !workspace.hasPendingRepositoryWork}
         try require(moves.count==2 && FileManager.default.fileExists(atPath:root.appendingPathComponent("guarded").path),"Closed receiving owner started a transfer")
         workspace.workspaceWindow=nil

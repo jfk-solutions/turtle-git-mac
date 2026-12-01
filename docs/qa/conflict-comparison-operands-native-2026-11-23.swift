@@ -103,7 +103,7 @@ private extension NSWindow {
             // operation. Wait for the same admission conditions as a real click.
             try await wait("Resolve menu admission did not settle") {
                 window.contentView?.layoutSubtreeIfNeeded()
-                guard let table = try? table(owner) else { return false }
+                guard let table = try? Self.table(owner) else { return false }
                 let available = table.selectionMenuAvailable()
                 let hidden = table.isHiddenOrHasHiddenAncestor
                 readiness = "visible=\(window.isVisible), hidden=\(hidden), enabled=\(table.isEnabled), sheet=\(window.attachedSheet != nil), modal=\(NSApp.modalWindow != nil), available=\(available), menu=\(table.menu != nil)"
@@ -113,7 +113,7 @@ private extension NSWindow {
         } catch {
             throw Prior.Failure(description: "\(error); \(readiness)")
         }
-        let table = try table(owner)
+        let table = try Self.table(owner)
         let row = try Prior.unwrap(table.selectedRowIndexes.first, "No selected Resolve row")
         let column = min(1, table.tableColumns.count - 1)
         let rect = table.frameOfCell(atColumn: column, row: row).intersection(table.visibleRect)
