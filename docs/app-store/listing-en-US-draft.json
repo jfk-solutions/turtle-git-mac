@@ -74,31 +74,31 @@
     "confirmation": "Owner explicitly requested testing the finished app before App Store distribution on 2026-10-26."
   },
   "preparation_review": {
-    "date": "2026-11-25",
+    "date": "2026-12-01",
     "latest_packaged_candidate": {
-      "build": "0.1.0 (58)",
-      "source_commit": "98d35b8b819b3de68e39318030d300e2b32b69a5",
-      "evidence": "../qa/signed-consolidation-build58-2026-11-25.json",
-      "scope": "Signed local candidate including progress-font and Statistics changes; installed and reopened with owner approval. Initial workspace ready; owner workflow testing pending."
-    },
-    "supplemental_signed_ssh_acceptance": {
-      "build": "57",
-      "evidence": "../qa/signed57-ssh-permission-acceptance-2026-11-25.json",
-      "scope": "Disposable separately signed host-architecture sandbox app reusing byte-identical candidate Core/Git/OpenSSH: actual folder grant, persisted bookmark across fresh processes, inherited config read, adjacent known-host rewrite and Forget/new-process denial with synthetic local files. Not shipping-main-app, installed, physical Finder, real SSH server/key/agent or Store acceptance.",
-      "initial_incomplete_attempt": "../qa/signed57-ssh-permission-incomplete-2026-11-25.json"
+      "build": "0.1.0 (70)",
+      "source_commit": "119f584e663c767a46fcdc102004e85d5b6873f3",
+      "evidence": "../RELEASE-BLOCKERS.md#build-70-installer--december-1-2026",
+      "scope": "Apple Development-signed universal app in an unsigned local installer. Installer, matching source and extracted app inventory verified. Installation and owner workflow acceptance for build 70 pending."
     },
     "installed_state": {
-      "build": "0.1.0 (58)",
-      "evidence": "../qa/signed58-installed-2026-11-25.json",
+      "build": "0.1.0 (65)",
+      "evidence": "../RELEASE-BLOCKERS.md#release-checkpoint--november-30-2026",
       "owner_authorized": true,
-      "initial_workspace_ready": true,
       "owner_workflow_acceptance": false,
-      "previous52_rollback_preserved": true
+      "previous_build_rollback_preserved": "64"
+    },
+    "paid_distribution": {
+      "agreement": "Apple Paid Apps Agreement (Schedule 2)",
+      "account_role": "Account Holder",
+      "agreement_acceptance": "unverified",
+      "license_terms_clearance": "pending",
+      "evidence": "../DISTRIBUTION.md#paid-mac-app-store-review--december-1-2026"
     },
     "acceptance_tracker": "../RELEASE-BLOCKERS.md",
     "next_delivery": "Local owner testing before any later App Store distribution.",
     "account_or_submission_changes": false,
-    "hosted_validation": "98d35b8b Pages passed; its macOS producer was abandoned. Later36305169 reached runners but stopped at unmapped existing SSH-step admission. A focused52-method checker repair preserves workflow and app sources; complete hosted app validation is pending."
+    "hosted_validation": "The build 70 source run produced the unsigned universal distribution audit. Full hosted validation and a distribution-signed Store export remain pending."
   },
   "historical_preparation_reviews": [
     {

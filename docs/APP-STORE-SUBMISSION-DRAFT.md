@@ -80,10 +80,11 @@ has passed those checks.
 
 ## Local preparation — December 1, 2026
 
-The [Build 68 checkpoint](RELEASE-BLOCKERS.md#local-candidate--december-1-2026)
-records the signed local package, matching source and remaining Finder
-acceptance. Its app metadata records the macOS 27.2 SDK and a macOS 13.0
-deployment target. Apple lists Xcode 27.2 with the macOS 27.2 SDK among the
+The [Build 70 checkpoint](RELEASE-BLOCKERS.md#build-70-installer--december-1-2026)
+records the Apple Development-signed universal app, local installer, matching
+source and remaining Finder acceptance. The installer itself is unsigned.
+Build 65 remains installed. Build 70's app metadata records the macOS 27.2 SDK
+and a macOS 13.0 deployment target. Apple lists Xcode 27.2 with the macOS 27.2 SDK among the
 toolchains accepted for Mac App Store uploads.
 [App Store Connect release notes](https://developer.apple.com/help/app-store-connect/release-notes/).
 
@@ -91,6 +92,12 @@ The build Mac has one usable Apple Development identity. The local Keychain
 check found no usable Mac App Store distribution identity or installer signing
 identity. The account owner still needs to confirm the distribution signing
 setup, profile and App Group before export.
+
+The proposed paid listing requires the Account Holder to accept Apple's Paid
+Apps Agreement. The [paid distribution review](DISTRIBUTION.md#paid-mac-app-store-review--december-1-2026)
+ties the relevant Apple terms and source-delivery questions to Build 70's
+verified notices and runtime archives. Account setup and rights clearance
+remain pending.
 
 ## Current local preparation — November 25, 2026
 
@@ -344,7 +351,7 @@ image was edited into a store asset or submitted.
 | Deliverable | State / owner |
 | --- | --- |
 | Listing copy/category/localizations and support contact | Draft above; account owner approves |
-| Seller identity, rights, license/distribution terms | Jochen Kühner is the intended seller; the [dated terms worksheet](DISTRIBUTION.md#terms-review-worksheet--october-31-2026) identifies the unresolved agreement/source/permissions decisions. No permission or clearance is inferred from this draft |
+| Seller identity, rights, license/distribution terms | Jochen Kühner is the intended seller. The [paid distribution review](DISTRIBUTION.md#paid-mac-app-store-review--december-1-2026) records the agreement, source delivery and permissions decisions pending review. |
 | Privacy/export/age questionnaire | Evidence worksheet; owner answers and documents decisions |
 | Price/territories/tax/banking/agreements | Account-owner decisions; not queried or changed |
 | App identifier/SKU/version/build admission | Confirm in the actual Connect record; do not infer from local build values |

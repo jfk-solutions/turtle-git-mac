@@ -631,6 +631,34 @@ This worksheet records questions for the distribution review, not a replacement
 license or a clearance decision. No custom EULA has been entered in Connect and
 no application has been submitted. Local testing proceeds independently.
 
+### Paid Mac App Store review — December 1, 2026
+
+The proposed listing uses a one-time price of €7.99, subject to the owner's
+confirmation of the price point and storefronts. Apple assigns acceptance of
+the Paid Apps Agreement to the Account Holder.
+[App Store Connect agreement instructions](https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements/).
+
+| Review subject | Basis for the decision |
+| --- | --- |
+| Recipient rights | GPL v2 sections 3 and 6 govern source availability and retention of recipients' rights. Apple Schedule 2 §4.2 applies the standard EULA by default. A custom agreement must satisfy Schedule 2 Exhibit D, whose license scope references the Usage Rules. Review the standard EULA's open-source carve-out and the rules of the actual storefronts against the rights in GPL v2. Germany is the pricing reference, with storefronts still to be selected. [GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html), [Schedule 2](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/), [EULA minimum terms](https://www.apple.com/legal/internet-services/itunes/dev/minterms/), [standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/), [German storefront terms](https://www.apple.com/legal/internet-services/itunes/de/terms.html). |
+| Code signing and content protection | Apple Program Agreement §5.1 requires the developer to confirm consistency between the application's and its components' licenses and Apple's signing and content-protection terms. Determine how Apple's delivery of the actual Mac binary and the applicable EULA affect lawful copying, modification and redistribution by recipients. The Apple Development signature on the local candidate establishes only its local signing identity. [Apple Program Agreement](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/). |
+| Rightsholder scope | The retained TortoiseGit implementation sources and artwork, TurtleGit Swift implementations, and bundled upstream runtimes have separate attribution and license records. Schedule 2 §5.1 covers the publisher's rights to authorize delivery through Apple. If the proposed terms require additional permission, identify the affected rightsholders and record their permission for the exact distribution arrangement. [NOTICE](../NOTICE), [Schedule 2](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/). |
+| Corresponding source delivery | Select a durable source delivery method and verify availability for every binary offered to recipients. Keep exact source, applicable patches, build scripts and notices in the delivery record. Repeat the inventory against the final exported package and its matching source. [GPL v2 §3](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html). |
+
+Build 70 provides concrete inputs for this review. Its app resources carry
+`LICENSE`, `NOTICE`, and the retained upstream branding and command/status icon
+licenses, all byte-identical to source `119f584e663c767a46fcdc102004e85d5b6873f3`.
+The app's runtime directory has 21 verified archive entries against that
+commit's version pins, including the Git and SVN sources, both Git LFS publisher
+binary archives, and the LibGit2, OpenSSH/OpenSSL, EditorConfig/PCRE2, OGDF,
+PuTTY, Lexilla and Metafile source archives. The local installer and its
+matching source archive also match the recorded SHA-256 checksums.
+[Build 70 installer evidence](RELEASE-BLOCKERS.md#build-70-installer--december-1-2026).
+
+Review the then-current agreement in the publisher's account before recording
+a decision. Store terms clearance, any additional permissions and the effective
+terms for the final exported binary are pending.
+
 ## Release evidence still required
 
 - Full functional and UI parity audit; no unimplemented workflows presented as complete.
