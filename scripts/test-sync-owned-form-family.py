@@ -33,10 +33,12 @@ def retire_owned_helpers(context, approved):
                 found.append(pid)
                 continue
             if paths.intersection({str(Path('/bin/sh').resolve()), '/bin/bash'}):
-                command = subprocess.run(['/bin/ps', '-p', str(pid), '-o', 'command='], capture_output=True, text=True, timeout=5).stdout.strip()
+                command = subprocess.run(['/bin/ps', '-ww', '-p', str(pid), '-o', 'command='], capture_output=True, text=True, timeout=5).stdout.strip()
                 # Every named script is authored inside this exact private tree.
                 wrappers = [path for path in context.rglob('*') if path.is_file() and path.name in {
-                    'history-held-git', 'recovery-held-merge', 'metadata-git', 'qa-checkout-git', 'qa-sync-git'}]
+                    'history-held-git', 'recovery-held-merge', 'metadata-git', 'qa-checkout-git', 'qa-sync-git',
+                    'qa-shift-git', 'blocked-push', 'blocked-load', 'blocked-options', 'blocked-git',
+                    'reference-git-1', 'reference-git-2', 'branch-git', 'manage-git'}]
                 if any(command == '/bin/sh '+str(path) or command.startswith('/bin/sh '+str(path)+' ') for path in wrappers):
                     found.append(pid)
         return found

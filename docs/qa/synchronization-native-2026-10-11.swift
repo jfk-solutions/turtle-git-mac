@@ -21,6 +21,30 @@ import TurtleGitCore
     }
     inspect_git_arguments "$@"
     """ + "\n"
+    static func publishHeldPID(_ quotedPath: String) -> String {
+        // Rename a complete same-directory record. A redirect to the final
+        // path would expose a zero-length file to the polling main actor.
+        """
+        pid_marker=\(quotedPath)
+        pending_pid="$pid_marker.pending.$$"
+        printf '%s\\n' "$$" > "$pending_pid" &&
+          /bin/mv -f "$pending_pid" "$pid_marker" || exit 1
+        """ + "\n"
+    }
+    struct HeldFixtureFailure: Error, CustomStringConvertible { let description: String }
+    @MainActor static func awaitHeldPID(_ marker: URL, line: UInt = #line,
+                                       ready: () -> Bool = { true }) async throws -> pid_t {
+        var pid: pid_t?
+        try await settle({
+            guard let text = try? String(contentsOf: marker, encoding: .utf8),
+                  let value = pid_t(text.trimmingCharacters(in: .newlines)), value > 1,
+                  ready() else { return false }
+            pid = value
+            return true
+        }, line: line)
+        guard let pid else { throw HeldFixtureFailure(description: "Held Git PID missing at fixture line \(line)") }
+        return pid
+    }
     @MainActor static func views(_ view: NSView) -> [NSView] { [view] + view.subviews.flatMap(views) }
     @MainActor static func settle(_ condition: () -> Bool, line: UInt = #line) async throws {
         // Parent waits include Fetch, owned Rebase load/replay and result refresh.
@@ -475,7 +499,7 @@ import TurtleGitCore
         precondition(model.closed && !model.busy && model.commandOutput == closedOutput && owner.optionsController == nil && orphan.window?.sheetParent == nil && orphan.window?.isVisible == false)
         let shim = directory.appendingPathComponent("qa-shift-git"), marker = directory.appendingPathComponent("fetch-running")
         func quote(_ value: String) -> String { "'" + value.replacingOccurrences(of: "'", with: "'\"'\"'") + "'" }
-        let script = "#!/bin/sh\n" + inspectGitArguments + "if [ \"$git_command\" = fetch ]; then\nprintf '%s\\n' \"$$\" > " + quote(marker.path) + "\nwhile :; do sleep 1; done\nfi\nexec " + quote(git.path) + " \"$@\"\n"
+        let script = "#!/bin/sh\n" + inspectGitArguments + "if [ \"$git_command\" = fetch ]; then\n" + publishHeldPID(quote(marker.path)) + "while :; do sleep 1; done\nfi\nexec " + quote(git.path) + " \"$@\"\n"
         try Data(script.utf8).write(to: shim); try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: shim.path)
         let blockedOwner = SynchronizationWindowController(repository: GitRepository(root: clientRoot, executable: shim), access: nil, preferences: preferences)
         blockedOwner.window!.alphaValue = 0; blockedOwner.showWindow(nil); defer { blockedOwner.close() }
@@ -491,8 +515,10 @@ import TurtleGitCore
         try await settle { blockedOwner.optionsController != nil && !blockedOwner.optionsController!.model.busy }
         let blockedChild = blockedOwner.optionsController!
         blockedChild.model.options.branch = "main"; blockedChild.model.launchRebase = false; blockedChild.model.fetch()
-        try await settle { FileManager.default.fileExists(atPath: marker.path) && blockedChild.fetchProgressController != nil }
-        let progress = blockedChild.fetchProgressController!, pid = pid_t(try String(contentsOf: marker, encoding: .utf8).trimmingCharacters(in: .newlines))!
+        let pid = try await awaitHeldPID(marker) { blockedChild.fetchProgressController != nil }
+        guard let progress = blockedChild.fetchProgressController else {
+            throw HeldFixtureFailure(description: "Shift Fetch progress detached before its forced-close check")
+        }
         precondition(progress.model.busy)
         blockedOwner.close(); let stoppedOutput = blocked.commandOutput
         try await settle { kill(pid, 0) == -1 && errno == ESRCH }
@@ -960,7 +986,7 @@ import TurtleGitCore
         for writing in [false, true] {
             let shim = directory.appendingPathComponent(writing ? "blocked-push" : "blocked-load"), marker = directory.appendingPathComponent(writing ? "push-pid" : "load-pid")
             let condition = writing ? "[ \"$6\" = push ]" : "[ \"$4\" = ls-remote ]"
-            let script = "#!/bin/sh\nif " + condition + "; then\nprintf '%s\\n' \"$$\" > " + quote(marker.path) + "\nwhile :; do sleep 1; done\nfi\nexec " + quote(git.path) + " \"$@\"\n"
+            let script = "#!/bin/sh\nif " + condition + "; then\n" + publishHeldPID(quote(marker.path)) + "while :; do sleep 1; done\nfi\nexec " + quote(git.path) + " \"$@\"\n"
             try Data(script.utf8).write(to: shim); try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: shim.path)
             let blockedOwner = SynchronizationWindowController(repository: GitRepository(root: clientRoot, executable: shim), access: nil, preferences: preferences)
             blockedOwner.window!.alphaValue = 0; blockedOwner.showWindow(nil); defer { blockedOwner.close() }
@@ -968,8 +994,10 @@ import TurtleGitCore
             try await settle { !blocked.busy && blocked.outgoing != nil }
             blocked.compareTags()
             if writing { try await settle { !blocked.busy }; blocked.performTag(.push, row: blocked.tagSnapshot!.rows.first { $0.name.rawValue == "v10" }!) }
-            try await settle { FileManager.default.fileExists(atPath: marker.path) }
-            let progress = blockedOwner.commandProgress!, pid = pid_t(try String(contentsOf: marker, encoding: .utf8).trimmingCharacters(in: .newlines))!
+            let pid = try await awaitHeldPID(marker) { blockedOwner.commandProgress != nil }
+            guard let progress = blockedOwner.commandProgress else {
+                throw HeldFixtureFailure(description: "Compare Tags progress detached before its forced-close check")
+            }
             precondition(progress.model.busy && progress.window?.sheetParent === blockedOwner.window)
             let refsBeforeClose = try await repo.run(["show-ref"]).stdout
             blockedOwner.close(); try await settle { kill(pid, 0) == -1 && errno == ESRCH && !blocked.busy && !progress.model.busy && progress.window?.sheetParent == nil && blockedOwner.commandProgress == nil }
@@ -1099,7 +1127,7 @@ import TurtleGitCore
         func quote(_ value: String) -> String { "'" + value.replacingOccurrences(of: "'", with: "'\"'\"'") + "'" }
         for shift in [false, true] {
             let shim = directory.appendingPathComponent(shift ? "blocked-options" : "blocked-push"), marker = directory.appendingPathComponent(shift ? "options-pid" : "push-pid")
-            let script = "#!/bin/sh\nfor argument; do\nif [ \"$argument\" = push ]; then\nprintf '%s\\n' \"$$\" > " + quote(marker.path) + "\nwhile :; do sleep 1; done\nfi\ndone\nexec " + quote(git.path) + " \"$@\"\n"
+            let script = "#!/bin/sh\nfor argument; do\nif [ \"$argument\" = push ]; then\n" + publishHeldPID(quote(marker.path)) + "while :; do sleep 1; done\nfi\ndone\nexec " + quote(git.path) + " \"$@\"\n"
             try Data(script.utf8).write(to: shim); try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: shim.path)
             let blockedOwner = SynchronizationWindowController(repository: GitRepository(root: clientRoot, executable: shim), access: nil, preferences: preferences)
             blockedOwner.window!.alphaValue = 0; blockedOwner.showWindow(nil); defer { blockedOwner.close() }
@@ -1111,8 +1139,8 @@ import TurtleGitCore
                 try await settle { blockedOwner.pushOptionsController != nil && !blockedOwner.pushOptionsController!.model.busy }
                 let child = blockedOwner.pushOptionsController!; child.model.sshSettings.enabled = false; child.model.options.destination = "blocked"; child.model.push(confirmed: true)
             }
-            try await settle { FileManager.default.fileExists(atPath: marker.path) }
-            let pid = pid_t(try String(contentsOf: marker, encoding: .utf8).trimmingCharacters(in: .newlines))!, refsBeforeClose = try await refs()
+            let pid = try await awaitHeldPID(marker)
+            let refsBeforeClose = try await refs()
             blockedOwner.close(); try await settle { kill(pid, 0) == -1 && errno == ESRCH }
             let refsAfterClose = try await refs()
             precondition(blocked.closed && !blocked.busy && !blocked.transportRunning && !blocked.cancelling && blockedOwner.pushOptionsController == nil && refsAfterClose == refsBeforeClose)
@@ -1169,14 +1197,14 @@ import TurtleGitCore
         owner.close(); model.submodule(.initialize, shift: true)
         precondition(model.closed && children.count == 3 && !model.busy)
         let blockedShim = directory.appendingPathComponent("blocked-git"), marker = directory.appendingPathComponent("blocked-pid")
-        let blockedScript = "#!/bin/sh\nfor argument; do\nif [ \"$argument\" = submodule ]; then\nprintf '%s\\n' \"$$\" > " + quote(marker.path) + "\nwhile :; do sleep 1; done\nfi\ndone\nexec " + quote(shim.path) + " \"$@\"\n"
+        let blockedScript = "#!/bin/sh\nfor argument; do\nif [ \"$argument\" = submodule ]; then\n" + publishHeldPID(quote(marker.path)) + "while :; do sleep 1; done\nfi\ndone\nexec " + quote(shim.path) + " \"$@\"\n"
         try Data(blockedScript.utf8).write(to: blockedShim); try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: blockedShim.path)
         let blockedOwner = SynchronizationWindowController(repository: GitRepository(root: directory, executable: blockedShim), access: nil, preferences: preferences)
         blockedOwner.window!.alphaValue = 0; blockedOwner.showWindow(nil); defer { blockedOwner.close() }
         let blocked = blockedOwner.model; try await settle { !blocked.busy && blocked.outgoing != nil }
         var lateCompletions = 0; blocked.onTransportFinished = { _ in lateCompletions += 1 }
-        blocked.submodule(.update, shift: false); try await settle { FileManager.default.fileExists(atPath: marker.path) }
-        let pid = pid_t(try String(contentsOf: marker, encoding: .utf8).trimmingCharacters(in: .newlines))!
+        blocked.submodule(.update, shift: false)
+        let pid = try await awaitHeldPID(marker)
         blockedOwner.close(); try await settle { kill(pid, 0) == -1 && errno == ESRCH }
         precondition(blocked.closed && !blocked.busy && !blocked.transportRunning && !blocked.cancelling && lateCompletions == 0)
         // Exercise the actual standalone controller lifetimes. RepositoryModel's
@@ -1220,8 +1248,7 @@ import TurtleGitCore
             syncChild = child; child.showWindow(nil); child.model.start()
         }
         syncOwner.model.submodule(.sync, shift: true)
-        try await settle { FileManager.default.fileExists(atPath: marker.path) }
-        let childPID = pid_t(try String(contentsOf: marker, encoding: .utf8).trimmingCharacters(in: .newlines))!
+        let childPID = try await awaitHeldPID(marker)
         syncOwner.close(); precondition(syncChild!.window!.isVisible && syncChild!.model.busy && kill(childPID, 0) == 0 && !syncOwner.model.busy)
         syncChild!.close(); try await settle { kill(childPID, 0) == -1 && errno == ESRCH && !syncChild!.model.busy }
         precondition(synced == 0 && syncChild!.model.output.contains("git submodule sync\n"))
@@ -1289,14 +1316,14 @@ import TurtleGitCore
         let parentOfConflict = try await repo.run(["rev-parse","HEAD^"]).stdout; precondition(parentOfConflict == head)
         func quote(_ value:String)->String { "'" + value.replacingOccurrences(of:"'",with:"'\"'\"'") + "'" }
         let shim = directory.appendingPathComponent("blocked-git"), marker = directory.appendingPathComponent("stash-pid")
-        let script = "#!/bin/sh\nfor argument; do\nif [ \"$argument\" = stash ]; then\nprintf '%s\\n' \"$$\" > " + quote(marker.path) + "\nwhile :; do sleep 1; done\nfi\ndone\nexec " + quote(git.path) + " \"$@\"\n"
+        let script = "#!/bin/sh\nfor argument; do\nif [ \"$argument\" = stash ]; then\n" + publishHeldPID(quote(marker.path)) + "while :; do sleep 1; done\nfi\ndone\nexec " + quote(git.path) + " \"$@\"\n"
         try Data(script.utf8).write(to:shim); try FileManager.default.setAttributes([.posixPermissions:0o700],ofItemAtPath:shim.path)
         let blockedOwner = SynchronizationWindowController(repository:GitRepository(root:directory,executable:shim),access:nil,preferences:preferences)
         blockedOwner.window!.alphaValue = 0; blockedOwner.showWindow(nil); defer { blockedOwner.close() }
         try await settle { !blockedOwner.model.busy && blockedOwner.model.outgoing != nil }
         var late = 0; blockedOwner.model.onTransportFinished = { _ in late += 1 }
-        blockedOwner.model.stash(.save,shift:false); try await settle { FileManager.default.fileExists(atPath:marker.path) }
-        let pid = pid_t(try String(contentsOf:marker).trimmingCharacters(in:.newlines))!
+        blockedOwner.model.stash(.save,shift:false)
+        let pid = try await awaitHeldPID(marker)
         blockedOwner.close(); try await settle { kill(pid,0) == -1 && errno == ESRCH }
         precondition(blockedOwner.model.closed && !blockedOwner.model.busy && !blockedOwner.model.transportRunning && late == 0)
         preferences.set(0,forKey:"AutoCloseGitProgress")
@@ -1329,8 +1356,10 @@ import TurtleGitCore
         var childReplies = 0; blockedChild.model.onSaved = { _ in childReplies += 1 }; blockedChild.model.onFailed = { _ in childReplies += 1 }
         try await awaitStashForm(blockedChild)
         blockedChild.model.save(); let blockedProgress = try await awaitStashProgress(blockedChild)
-        try await settle { FileManager.default.fileExists(atPath:marker.path) && blockedChild.window!.attachedSheet != nil }
-        let sheet = blockedChild.window!.attachedSheet!, childPID = pid_t(try String(contentsOf:marker).trimmingCharacters(in:.newlines))!
+        let childPID = try await awaitHeldPID(marker) { blockedChild.window?.attachedSheet != nil }
+        guard let sheet = blockedChild.window?.attachedSheet else {
+            throw HeldFixtureFailure(description: "Stash progress sheet detached before its forced-close check")
+        }
         // Live command preambles remain visible after forced closure. Retire
         // output publication, then await the actual worker as well as the sheet.
         let frozenOutput=blockedProgress.output, frozenWork=blockedProgress.currentWork, frozenPercentage=blockedProgress.percentage, frozenCompletion=blockedProgress.completionRange
@@ -1341,7 +1370,7 @@ import TurtleGitCore
         for target in [1,2] {
             let referenceShim = directory.appendingPathComponent("reference-git-" + String(target)), referenceMarker = directory.appendingPathComponent("reference-pid-" + String(target)), counter = directory.appendingPathComponent("reference-count-" + String(target))
             let environment = GitRuntime.environment(executable:git).sorted { $0.key < $1.key }.map { "export " + $0.key + "=" + quote($0.value) }.joined(separator:"\n")
-            let referenceScript = "#!/bin/sh\n" + environment + "\nseen=\nfor argument; do\nif [ \"$argument\" = rev-parse ]; then seen=yes; fi\nif [ \"$argument\" = refs/stash ] && [ \"$seen\" = yes ]; then\ncount=0\nif [ -f " + quote(counter.path) + " ]; then read count < " + quote(counter.path) + "; fi\ncount=$((count+1))\nprintf '%s\\n' \"$count\" > " + quote(counter.path) + "\nif [ \"$count\" -eq " + String(target) + " ]; then\nprintf '%s\\n' \"$$\" > " + quote(referenceMarker.path) + "\nwhile :; do sleep 1; done\nfi\nfi\ndone\nexec " + quote(git.path) + " \"$@\"\n"
+            let referenceScript = "#!/bin/sh\n" + environment + "\nseen=\nfor argument; do\nif [ \"$argument\" = rev-parse ]; then seen=yes; fi\nif [ \"$argument\" = refs/stash ] && [ \"$seen\" = yes ]; then\ncount=0\nif [ -f " + quote(counter.path) + " ]; then read count < " + quote(counter.path) + "; fi\ncount=$((count+1))\nprintf '%s\\n' \"$count\" > " + quote(counter.path) + "\nif [ \"$count\" -eq " + String(target) + " ]; then\n" + publishHeldPID(quote(referenceMarker.path)) + "while :; do sleep 1; done\nfi\nfi\ndone\nexec " + quote(git.path) + " \"$@\"\n"
             try Data(referenceScript.utf8).write(to:referenceShim); try FileManager.default.setAttributes([.posixPermissions:0o700],ofItemAtPath:referenceShim.path)
             let work = "reference cancellation " + String(target) + "\n"
             try Data(work.utf8).write(to:file)
@@ -1351,8 +1380,7 @@ import TurtleGitCore
             var referenceReplies = 0; refChild.model.onSaved = { _ in referenceReplies += 1 }; refChild.model.onFailed = { _ in referenceReplies += 1 }
             try await awaitStashForm(refChild)
             refChild.model.save(); let refProgress = try await awaitStashProgress(refChild)
-            try await settle { FileManager.default.fileExists(atPath:referenceMarker.path) }
-            let referencePID = pid_t(try String(contentsOf:referenceMarker).trimmingCharacters(in:.newlines))!
+            let referencePID = try await awaitHeldPID(referenceMarker)
             if target == 1 {
                 refChild.close(); try await settle { kill(referencePID,0) == -1 && errno == ESRCH && refChild.window?.attachedSheet == nil && refChild.model.progress == nil && StashWindowController.activeChildReleases == 0 }
                 precondition(!refProgress.busy && !refProgress.success && refProgress.result == nil && referenceReplies == 0 && refChild.window!.attachedSheet == nil && refChild.model.progress == nil)
@@ -1429,7 +1457,7 @@ import TurtleGitCore
         let shim = directory.appendingPathComponent("branch-git"), marker = directory.appendingPathComponent("branch-pid"), enable = directory.appendingPathComponent("branch-stall")
         func quote(_ value: String) -> String { "'" + value.replacingOccurrences(of: "'", with: "'\"'\"'") + "'" }
         let environment = GitRuntime.environment(executable: selected).sorted { $0.key < $1.key }.map { "export " + $0.key + "=" + quote($0.value) }.joined(separator: "\n")
-        let script = "#!/bin/sh\n" + environment + "\nif [ -f " + quote(enable.path) + " ]; then\nfor argument; do\nif [ \"$argument\" = for-each-ref ]; then\nprintf '%s\\n' \"$$\" > " + quote(marker.path) + "\nwhile :; do sleep 1; done\nfi\ndone\nfi\nexec " + quote(selected.path) + " \"$@\"\n"
+        let script = "#!/bin/sh\n" + environment + "\nif [ -f " + quote(enable.path) + " ]; then\nfor argument; do\nif [ \"$argument\" = for-each-ref ]; then\n" + publishHeldPID(quote(marker.path)) + "while :; do sleep 1; done\nfi\ndone\nfi\nexec " + quote(selected.path) + " \"$@\"\n"
         try Data(script.utf8).write(to: shim); try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: shim.path)
         let repo = GitRepository(root: directory, executable: shim)
         _ = try await repo.run(["config", "core.precomposeunicode", "false"])
@@ -1483,8 +1511,7 @@ import TurtleGitCore
         let finalIndex = try Data(contentsOf: directory.appendingPathComponent(".git/index")), finalConfig = try Data(contentsOf: directory.appendingPathComponent(".git/config"))
         precondition(finalHead == head && finalRefs == refs && index == finalIndex && config == finalConfig)
         try Data().write(to: enable); model.browseBranch(.remote); let blocked = owner.branchPicker!
-        try await settle { FileManager.default.fileExists(atPath: marker.path) }
-        let pid = pid_t(try String(contentsOf: marker).trimmingCharacters(in: .newlines))!
+        let pid = try await awaitHeldPID(marker)
         owner.close(); try await settle { kill(pid, 0) == -1 }
         let state = kill(pid, 0), processError = errno
         precondition(state == -1 && processError == ESRCH && model.closed && blocked.model.closed && !blocked.model.busy)
@@ -1501,7 +1528,7 @@ import TurtleGitCore
         let shim = directory.appendingPathComponent("manage-git"), marker = directory.appendingPathComponent("manage-pid"), enable = directory.appendingPathComponent("manage-stall")
         func quote(_ value: String) -> String { "'" + value.replacingOccurrences(of: "'", with: "'\"'\"'") + "'" }
         let environment = GitRuntime.environment(executable: selected).sorted { $0.key < $1.key }.map { "export " + $0.key + "=" + quote($0.value) }.joined(separator: "\n")
-        let script = "#!/bin/sh\n" + environment + "\nif [ -f " + quote(enable.path) + " ]; then\nfor argument; do\nif [ \"$argument\" = remote ]; then\nprintf '%s\\n' \"$$\" > " + quote(marker.path) + "\nwhile :; do sleep 1; done\nfi\ndone\nfi\nexec " + quote(selected.path) + " \"$@\"\n"
+        let script = "#!/bin/sh\n" + environment + "\nif [ -f " + quote(enable.path) + " ]; then\nfor argument; do\nif [ \"$argument\" = remote ]; then\n" + publishHeldPID(quote(marker.path)) + "while :; do sleep 1; done\nfi\ndone\nfi\nexec " + quote(selected.path) + " \"$@\"\n"
         try Data(script.utf8).write(to: shim); try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: shim.path)
         // This receiver intentionally holds the CLI remote process below.
         let repo = GitRepository(root: directory, executable: shim, libgit2Configuration: .init(enabled:false))
@@ -1592,8 +1619,7 @@ import TurtleGitCore
         precondition(model.remote == "origin")
         // Force owner closure while the actual Remote settings reader is stalled.
         try Data().write(to: enable); model.manageRemotes(); let blocked = owner.remoteSettingsController!
-        try await settle { FileManager.default.fileExists(atPath: marker.path) }
-        let pid = pid_t(try String(contentsOf: marker).trimmingCharacters(in: .newlines))!
+        let pid = try await awaitHeldPID(marker)
         owner.close()
         precondition(model.closed && blocked.model.closed,"Closing Sync must synchronously revoke both native owners")
         try await settle { kill(pid, 0) == -1 && !model.busy && !model.managingRemotes && !model.hasPendingInlineWork && !blocked.model.busy && !blocked.model.hasPendingWork && owner.remoteSettingsController == nil && owner.window!.attachedSheet == nil && blocked.window!.sheetParent == nil }

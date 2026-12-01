@@ -149,3 +149,22 @@ Hosted acceptance of these new conditions remains pending. A grouped command can
 still stop at its first internal failure, and a lane can reach its existing
 timeout; this collects more independent failures rather than guaranteeing an
 exhaustive report or application parity.
+
+## Synchronization held-process handoff
+
+The [Build 70 transport job](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571/job/142809409042)
+failed at step 401 in the Apple Git Sync Stash fixture. The assertion at
+`synchronization-native-2026-10-11.swift:1333` could read an empty PID marker
+after the shell created it and before it wrote the PID. The bundled Git pass
+finished all phases in the same job.
+
+The fixture now publishes a complete PID record by an atomic same-directory
+rename. Its waits require a valid PID and, for the affected child checks, the
+expected sheet or progress controller. The same handoff is used for held
+Fetch, Compare Tags, Push, Submodule, branch-picker and Remote settings
+processes. Failure cleanup can identify the exact additional private wrappers
+by script path and command arguments. The command, sheet, late-result and
+process-drain assertions remain in place.
+
+One complete patched native Sync pass on Apple Git and one patched Stash pass
+on bundled Git succeeded locally. Both receivers and their owned helpers exited.
