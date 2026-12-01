@@ -22,11 +22,12 @@ Matching source archive SHA-256 `a7dd9cf692b6f8d07fdec87927ea5c4a74364a71c8bef4d
 
 Build 65 remains installed. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
 covers the owner test. The complete [matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46738727240)
-and physical Finder acceptance are outstanding. The Build 73 run is pending.
+and physical Finder acceptance are outstanding.
 The [older Build 70 run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571)
-has passed the Core, distribution, settings/Finder, history/references and SVN
-jobs. Its replay fixture and editor compilation failures have focused local
-fixes in Build 73 that still require hosted confirmation.
+passed the Core, distribution, settings/Finder, history/references, image/document,
+and SVN jobs. Its replay fixture and editor compilation failures have focused local
+fixes in Build 73 that still require hosted confirmation. The remaining Commit/repository
+job on Build 70 was cancelled to admit the Build 73 run, which retains the same tests.
 
 ## Build 72 installer — December 1, 2026
 
