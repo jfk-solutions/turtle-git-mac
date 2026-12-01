@@ -20,9 +20,17 @@ The attached source archive matches 14,967 tracked blobs.
 Installer SHA-256 `b3dce5131999c0f24c2807bf6e4f02f1ece4a556dc40caca5c85f236b873fbdf`.
 Matching source archive SHA-256 `a7dd9cf692b6f8d07fdec87927ea5c4a74364a71c8bef4dfc56bfe5a73e4d886`.
 
-Build 65 remains installed. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
-covers the owner test. The complete [matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46738727240)
-and physical Finder acceptance are outstanding.
+Build 73 is installed and was reopened with owner approval. Build 65 is
+preserved for rollback. The installed Finder extension preselected the private
+test repository in the access panel, enabled the Git command menu after approval
+and opened Commit with the expected changed and untracked files. The unchanged
+badge appeared after reopening the folder. The modified and untracked badges
+were not observed, and Commit from a closed app remains to be verified.
+The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md) covers the owner test.
+
+The [matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46738727240)
+was retried after GitHub reported that no hosted macOS runner took its first job.
+The first attempt did not execute the macOS tests.
 The [older Build 70 run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571)
 passed the Core, distribution, settings/Finder, history/references, image/document,
 and SVN jobs. Its replay fixture and editor compilation failures have focused local
@@ -1771,7 +1779,7 @@ signed candidate was replaced by this source checkpoint.
 | Source behavior and layout | [Family records](PORTING.md#current-component-and-workflow-state--october-25-2026) describe connected implementations. The [resource ledger](DIALOG-COVERAGE.md) keeps partial controls and unmapped platform/example resources explicit. Complete dialog states, command eligibility, layout, keyboard and accessibility acceptance must be established from their actual consumers, rather than counting screens. |
 | Connected workflow evidence | Commit cross-presentation workflows have a [grouped checkpoint](qa/commit-presentation-workflows-2026-10-29.json). Explicit working-file Compare/conflict intent, captured requesting-repository routing, and Browser read-to-panel/launch ownership now pass their [connected native checkpoint](qa/file-comparison-browser-ownership-2026-10-29.json) with both Git engines and affected regressions. Explicit unchanged-file, copy/rename, Amend first-parent and added/deleted gitlink comparisons pass their [content checkpoint](qa/working-file-content-selection-2026-10-29.json), including read-only index preservation. The later [Log file inspection checkpoint](qa/log-streamed-file-navigation-2026-10-29.json) covers historical navigation and delivery during streamed history; its shared list-control regression is recorded separately. Current Commit screenshots cover both layouts and appearances; signed workflow acceptance remains separate. |
 | Current hosted integration | The [Build 73 GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46738727240) checks the source packaged in the current test installer. A complete green run is outstanding. The [Pages deployment](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46741881088) already passed for the Build 73 installer notes and checklist. |
-| Installed workflow acceptance | Build 65 is the installed version. Build 73 is packaged and verified for local testing. Use the [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md) on Build 73 for both Commit layouts, Log, Settings and the Finder workflows. |
+| Installed workflow acceptance | Build 73 is installed. Finder registration and opening Commit from Finder with the app running passed in a private repository. Finder badge coverage and Commit with the app closed remain open. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md) covers both Commit layouts, Log, Settings and Finder. |
 | Finder and permissions | [Build18 cold registration](qa/signed-consolidation-build18-2026-10-27.json) records badges and menus without an unwanted workspace. Current-version first-use grants, persisted watched folders, background refresh, multiple repositories, external file grants and the complete command set still need scoped physical acceptance. Finder Sync's native badge placement is the macOS integration. |
 | Startup and large repositories | The [connected readiness batch](qa/finder-readiness-publication-2026-11-03.json) separates usable workspace facts from optional Finder publication. Installed52 first shows usable commands at1.225s while publication continues, and correct Commit rows at the first successful5.569s observation. These include automation overhead and warm filesystem/cache state; cold Finder delivery and every-repository latency remain unproven. |
 | Image menu ownership | The [native image menu family](qa/image-main-menu-2026-10-31.json) connects comparison, standalone selection and repository conflict File/View commands, toolbar state and key ownership. Its record distinguishes hidden native checks from physical menu/keyboard/VoiceOver acceptance. Installed build48 contains this family. |
