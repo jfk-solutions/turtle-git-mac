@@ -53,7 +53,7 @@ uses an earlier source commit.
 
 ## Build 70 installer — December 1, 2026
 
-The current local test package is `TurtleGit-for-Mac-0.1.0-build70.pkg`. It
+The local test package was `TurtleGit-for-Mac-0.1.0-build70.pkg`. It
 adds the conflict-resolution cancellation fix to Build 69. The app, Finder
 extension and cache service use the exact source
 `119f584e663c767a46fcdc102004e85d5b6873f3`.
