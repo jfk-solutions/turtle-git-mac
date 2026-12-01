@@ -1,6 +1,6 @@
 # App Store submission dossier — draft
 
-Listing copy drafted 26 October 2026; local delivery status reviewed 25 November 2026.
+Listing copy drafted 26 October 2026. Local delivery status reviewed 1 December 2026.
 
 This is a reviewable preparation artifact, **not an approved listing, signed export,
 license clearance or submission**. No App Store Connect fields were changed. The
@@ -77,6 +77,20 @@ Sources checked on 26 October 2026: [program overview](https://developer.apple.c
 The test app's signing, entitlements and Finder integration still need their own
 measured acceptance; an account answer is not evidence that a particular build
 has passed those checks.
+
+## Local preparation — December 1, 2026
+
+The [Build 68 checkpoint](RELEASE-BLOCKERS.md#local-candidate--december-1-2026)
+records the signed local package, matching source and remaining Finder
+acceptance. Its app metadata records the macOS 27.2 SDK and a macOS 13.0
+deployment target. Apple lists Xcode 27.2 with the macOS 27.2 SDK among the
+toolchains accepted for Mac App Store uploads.
+[App Store Connect release notes](https://developer.apple.com/help/app-store-connect/release-notes/).
+
+The build Mac has one usable Apple Development identity. The local Keychain
+check found no usable Mac App Store distribution identity or installer signing
+identity. The account owner still needs to confirm the distribution signing
+setup, profile and App Group before export.
 
 ## Current local preparation — November 25, 2026
 
