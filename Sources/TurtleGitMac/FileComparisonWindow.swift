@@ -2815,6 +2815,8 @@ struct FileComparisonPane: View {
                     if separateEditor {
                         FileComparisonBlockTransfers(model: model, base: base)
                             .frame(width: 29)
+                            .background(Color(nsColor: .controlBackgroundColor))
+                            .clipped()
                     }
                 }
             } else if let content {
@@ -2906,11 +2908,6 @@ private struct FileComparisonBlockTransfers: NSViewRepresentable {
             scroll = nil
             editor = nil
             model = nil
-        }
-
-        override func draw(_ dirtyRect: NSRect) {
-            NSColor.controlBackgroundColor.setFill()
-            dirtyRect.fill()
         }
 
         private func refreshAnchors(_ differences: [Range<Int>], in text: FileComparisonTextView, epoch: UUID) {

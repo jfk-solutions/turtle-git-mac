@@ -33,7 +33,7 @@ blocks as you scroll. A block that now matches the comparison file no longer
 has an arrow. Right-click for additional block commands. Save, Undo and Redo
 use the same draft and history as the Classic view.
 
-![Two-file comparison above the working-file editor in P4Merge-style](site/assets/p4-compare-bottom-editor-dark.png)
+![Two-file comparison above the working-file editor with transfer arrows beside the changes](site/assets/p4-compare-bottom-editor-dark.png)
 
 [View the comparison in light appearance](site/assets/p4-compare-bottom-editor-light.png).
 

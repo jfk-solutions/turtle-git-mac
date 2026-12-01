@@ -119,6 +119,22 @@
       "build/qa/compare-block-buttons-native-first-2026-12-01.log",
       "build/qa/compare-block-buttons-native-2026-12-01.log"
     ],
-    "remaining_acceptance": "Physical input, accessibility and release-package appearance."
+    "remaining_acceptance": "Physical input, accessibility and release-package appearance.",
+    "native_rendering_followup": {
+      "finding": "The original AppKit gutter background covered neighboring comparison content in actual window captures.",
+      "fix": "The background is drawn and clipped by SwiftUI within the gutter frame.",
+      "verification": "Inspected real native window captures in both appearances. Both source panes and the editor remain readable, with transfer arrows beside the changed blocks.",
+      "capture_size": [2240, 1686],
+      "images": {
+        "light": {
+          "asset": "docs/site/assets/p4-compare-bottom-editor-light.png",
+          "sha256": "82d9526455057045d76d58d34b48685ee6932b8512b7e28b56a615c4567d13cb"
+        },
+        "dark": {
+          "asset": "docs/site/assets/p4-compare-bottom-editor-dark.png",
+          "sha256": "ddaa45ddc1b548ab3c28afb735585e862676862c68c91180daa599e4a9bf29e8"
+        }
+      }
+    }
   }
 }
