@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import AppKit
+import ObjectiveC
 import SwiftUI
 import ScreenCaptureKit
 import TurtleGitCore
@@ -12,6 +13,55 @@ import TurtleGitCore
         var settled=0
         for _ in 0..<3000 {window?.contentView?.layoutSubtreeIfNeeded();settled = ready() ? settled+1:0;if settled==2{return};try await Task.sleep(nanoseconds:10_000_000)}
         throw Failure(description:"Workspace wait at \(line)")
+    }
+    @MainActor static func checkSidebarRow(_ window: NSWindow) async throws {
+        guard let content = window.contentView else { throw Failure(description: "Workspace content missing") }
+        guard let sidebar = views(content).compactMap({ $0 as? NSScrollView }).first(where: {
+            $0.bounds.width >= 180 && $0.bounds.width <= 260 && $0.bounds.height >= 400
+        }) else { throw Failure(description: "Workspace sidebar geometry unavailable") }
+        let frame = sidebar.convert(sidebar.bounds, to: nil)
+        // The first row is just below the header in the unscrolled sidebar.
+        // Click inside its trailing padding, well away from its icon and label.
+        let point = NSPoint(x: frame.maxX - 16, y: frame.maxY - 58)
+        try require(frame.contains(point), "Workspace sidebar action is outside the visible scroll area")
+        let time = ProcessInfo.processInfo.systemUptime
+        guard let down = NSEvent.mouseEvent(with: .leftMouseDown, location: point, modifierFlags: [], timestamp: time,
+                                           windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: 1),
+              let up = NSEvent.mouseEvent(with: .leftMouseUp, location: point, modifierFlags: [], timestamp: time + 0.01,
+                                         windowNumber: window.windowNumber, context: nil, eventNumber: 2, clickCount: 1, pressure: 0) else {
+            throw Failure(description: "Workspace sidebar click unavailable")
+        }
+        let keySelector = #selector(getter: NSWindow.isKeyWindow)
+        let orderSelector = #selector(NSWindow.order(_:relativeTo:))
+        let key = class_getInstanceMethod(NSWindow.self, keySelector)!
+        let order = class_getInstanceMethod(NSWindow.self, orderSelector)!
+        let originalKey = method_getImplementation(key), originalOrder = method_getImplementation(order)
+        let ownedKey: @convention(block) (NSWindow) -> Bool = { candidate in
+            if candidate === window { return true }
+            typealias Getter = @convention(c) (NSWindow, Selector) -> Bool
+            return unsafeBitCast(originalKey, to: Getter.self)(candidate, keySelector)
+        }
+        let quietOrder: @convention(block) (NSWindow, NSWindow.OrderingMode, Int) -> Void = { candidate, mode, relative in
+            candidate.alphaValue = 0
+            typealias Order = @convention(c) (NSWindow, Selector, NSWindow.OrderingMode, Int) -> Void
+            unsafeBitCast(originalOrder, to: Order.self)(candidate, orderSelector, mode, relative)
+        }
+        let keyImpl = imp_implementationWithBlock(ownedKey), orderImpl = imp_implementationWithBlock(quietOrder)
+        method_setImplementation(key, keyImpl); method_setImplementation(order, orderImpl)
+        defer {
+            method_setImplementation(key, originalKey); method_setImplementation(order, originalOrder)
+            imp_removeBlock(keyImpl); imp_removeBlock(orderImpl)
+        }
+        func statusWindow() -> StatusWindowController? {
+            NSApp.windows.compactMap { $0.windowController as? StatusWindowController }.first
+        }
+        defer { statusWindow()?.close() }
+        NSApp.postEvent(up, atStart: true)
+        NSApp.sendEvent(down)
+        try await wait(window) { statusWindow()?.model.busy == false }
+        statusWindow()?.close()
+        try await wait { StatusWindowModel.activeOperations == 0 }
+        print("PASS Workspace sidebar: trailing blank area opened Check for modifications")
     }
     @MainActor static func capture(_ window:NSWindow) async throws {
         guard let folder=ProcessInfo.processInfo.environment["TURTLEGIT_WORKSPACE_CAPTURE"] else{return}
@@ -64,6 +114,7 @@ import TurtleGitCore
         defer{Array(model.fileComparisonWindows.values).forEach {$0.close()};Array(model.blameWindows.values).forEach {$0.close()};Array(model.moveWindows.values).forEach {$0.close()};window.close()}
         model.entries=[entry(a,index:"M",worktree:" "),entry(b,index:"M",worktree:" ")]
         try await wait(window) {window.frame.width >= 920 && window.frame.height >= 650 && views(window.contentView).compactMap {$0 as? NSTableView}.contains {$0.tableColumns.count==3 && $0.numberOfRows==2}}
+        try await checkSidebarRow(window)
         let table=views(window.contentView).compactMap {$0 as? NSTableView}.first {$0.tableColumns.count==3}!
         func select(_ paths:GitPathSet) async throws {
             let indexes=IndexSet(model.visibleEntries.enumerated().compactMap {paths.contains($0.element.path) ? $0.offset:nil})

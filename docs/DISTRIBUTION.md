@@ -870,6 +870,15 @@ script does not install, launch, register services, notarize, upload or submit.
 This is a local preview path; signed runtime/Finder and App Store acceptance
 remain governed by the [release blocker list](RELEASE-BLOCKERS.md).
 
+## First launch after installing a signed build
+
+The installer delivers the Finder extension inside the app bundle. macOS
+controls whether Finder loads it. Point users to [Finder setup after
+installation](GETTING-STARTED.md#enable-finder-after-installation) in the
+installer's completion instructions. Users open **Settings → Icon Overlays →
+Manage Finder Extension…**, enable TurtleGit in macOS, and register the
+repository folders they want to see in Finder.
+
 ## Microsoft Word comparison Automation target
 
 The Word document-diff adapter adds a `com.microsoft.Word` Apple-event temporary

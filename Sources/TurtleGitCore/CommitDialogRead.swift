@@ -186,12 +186,36 @@ extension GitRepository {
         // still change Git/index/worktree state: this is display data, never a
         // substitute for fresh mutation preflight/index bytes at Commit time.
         var current=try status(readPolicy:.automatic,includeIgnored:false,sourceReporting:false,paths:scope,cancellation:cancellation)
+        // Porcelain tells us which sides have display rows in an ordinary
+        // whole-tree Commit. Amend can show committed changes and a scoped read
+        // still needs globally staged paths. Keep all streams for those reads,
+        // active operations and conflicts.
+        let versioned = current.filter { $0.state != .untracked && $0.state != .ignored }
+        let needsFullDiff = scope != nil || amend || operation != nil ||
+            versioned.contains { $0.state == .conflicted }
+        let needsStagedDiff = needsFullDiff || versioned.contains(where: \.staged)
+        let needsUnstagedDiff = needsFullDiff || versioned.contains { $0.worktree != " " }
+        // Plain modifications have no added or deleted endpoints for cross-path
+        // rename/copy detection. Let porcelain scan the tree once, then diff
+        // those exact names. Bound both the argument count and encoded size.
+        let modifiedPaths: [String]?
+        if !needsFullDiff, (1...64).contains(versioned.count),
+           versioned.allSatisfy({ [" ", "M"].contains($0.index) && [" ", "M"].contains($0.worktree) }),
+           versioned.reduce(0, { $0 + $1.path.utf8.count + 1 }) <= 16_384 {
+            modifiedPaths = versioned.map(\.path)
+        } else {
+            modifiedPaths = nil
+        }
         func diffData(_ arguments:[String],sourceIndexed:Bool=false,detection:[String]?=nil,selectedPaths:[String]?=nil)throws->Data {
             let command=sourceIndexed ? "diff-index":"diff"
             let args=["-c","diff.autoRefreshIndex=false",command,"--no-ext-diff","--no-color","--no-abbrev"]+(detection ?? [diffDetection.copyArgument,diffDetection.renameArgument])+arguments+["--raw","--numstat","-z","--"]+(selectedPaths ?? [])
             return try run(args,environmentOverrides:["GIT_OPTIONAL_LOCKS":"0"],cancellation:cancellation).stdout
         }
         func scopedDiff(_ arguments:[String],sourceIndexed:Bool=false,detection:[String]?=nil)throws->(Data,[CommitFile]) {
+            if let modifiedPaths {
+                let bytes = try diffData(arguments, sourceIndexed: sourceIndexed, detection: detection, selectedPaths: modifiedPaths)
+                return (bytes, try CommitCombinedDiff.parse(bytes, cancellation: cancellation))
+            }
             let queries:[String?]=scope.map{$0.map{Optional($0)}} ?? [nil]
             var bytes=Data(),files:[CommitFile]=[]
             for path in queries {
@@ -202,20 +226,21 @@ extension GitRepository {
             }
             return(bytes,files)
         }
-        let (workingData,scopedWorking)=try scopedDiff(base.map{[$0]} ?? head.map{[$0]} ?? ["--cached"],sourceIndexed:head != nil)
+        let (workingData,scopedWorking)=needsStagedDiff || needsUnstagedDiff
+            ? try scopedDiff(base.map{[$0]} ?? head.map{[$0]} ?? ["--cached"],sourceIndexed:head != nil)
+            : (Data(),[])
         // Included-staged is global even for selected paths. An unborn GLOBAL
         // read can reuse its whole stream, preserving the existing two walks.
         let stagedData:Data
-        if scope?.isEmpty == true {stagedData=Data()}
+        if !needsStagedDiff || scope?.isEmpty == true {stagedData=Data()}
         else if head == nil && scope == nil {stagedData=workingData}
-        else {stagedData=try diffData(["--cached"]+(base.map{[$0]} ?? head.map{[$0]} ?? []),sourceIndexed:head != nil,detection:["-C","-M"])}
+        else {stagedData=try diffData(["--cached"]+(base.map{[$0]} ?? head.map{[$0]} ?? []),sourceIndexed:head != nil,detection:["-C","-M"],selectedPaths:modifiedPaths)}
         let staged=try CommitCombinedDiff.parse(stagedData,cancellation:cancellation)
         if scope != nil {
             // Reuse cached bytes, not another global roster/enrichment walk.
             current=try workingStatusIncludingStaged(current,names:staged.flatMap{[$0.path]+($0.oldPath.map{[$0]} ?? [])},readPolicy:.automatic,cancellation:cancellation)
         }
-        let (_,scopedUnstaged)=try scopedDiff([],detection:["-C","-M"])
-        var unstaged=scopedUnstaged
+        var unstaged = needsUnstagedDiff ? try scopedDiff([],detection:["-C","-M"]).1 : []
         if let scope {
             // Source diff-files updates staging even outside the selected
             // directory. Read only captured outside cached names, never an

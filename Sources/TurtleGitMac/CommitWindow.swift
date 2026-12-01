@@ -844,7 +844,12 @@ import TurtleGitCore
     let access: RepositoryAccessLease?
     lazy var clientHooks = ClientHookSession(preferences: dialogDefaults)
     @Published var conflictRebase = false
-    @Published var entries: [StatusEntry] = [] { didSet {fileReportRevision=UUID(); if entries != oldValue { invalidateFileMenuReceipts(); guiFileListGeneration = UUID(); providerDraftChanged() } } }
+    @Published var entries: [StatusEntry] = [] { didSet {
+        fileReportRevision=UUID()
+        if entries != oldValue {
+            invalidateVisibleEntryProjection(); invalidateFileMenuReceipts(); guiFileListGeneration = UUID(); providerDraftChanged()
+        }
+    } }
     @Published var indexFlagFiles:[WorkingTreeFile] = []{didSet{fileReportRevision=UUID()}}
     @Published var restoreCopies: GitPathMap<WorkingFileRestoreCopy> = [:] { didSet {fileReportRevision=UUID(); invalidateFileMenuReceipts();guiFileListGeneration = UUID() } }
     var restoreWorkingCopy:((WorkingFileRestoreCopy,OperationCancellation?)async throws->Void)?
@@ -1558,7 +1563,7 @@ import TurtleGitCore
     var queryCommitAuthor: ((Bool, OperationCancellation) async throws -> String?)?
     var queryCommitAuthorDate: ((OperationCancellation) async throws -> Date?)?
     var queryAmendMessage: ((OperationCancellation) async throws -> String?)?
-    @Published var showUnversioned = true { didSet { if showUnversioned != oldValue { invalidateFileMenuReceipts();guiFileListGeneration = UUID();retireFormReceipts() } } }
+    @Published var showUnversioned = true { didSet { if showUnversioned != oldValue { invalidateVisibleEntryProjection();invalidateFileMenuReceipts();guiFileListGeneration = UUID();retireFormReceipts() } } }
     private let unversionedDefaults: UserDefaults
     var messageEditorPreferences: UserDefaults { dialogDefaults }
     private let dialogDefaults: UserDefaults
@@ -1568,9 +1573,14 @@ import TurtleGitCore
     @Published private(set) var fileListReportInEnglish=true
     @Published var showWholeProject = true {
         willSet {if newValue != showWholeProject,messageFocusAvailable,!busy {filterPosition = fileListRefresh.begin(preferences:dialogDefaults,selectedIDs:selection)}}
-        didSet {if showWholeProject != oldValue{guiFileListGeneration=UUID();retireFormReceipts()};updateScopeTitle();if let position = filterPosition {filterPosition = nil;restoreVisibleFilePosition(position)}}
+        didSet {if showWholeProject != oldValue{invalidateVisibleEntryProjection();guiFileListGeneration=UUID();retireFormReceipts()};updateScopeTitle();if let position = filterPosition {filterPosition = nil;restoreVisibleFilePosition(position)}}
     }
-    @Published var scopePaths: [String] = [] { didSet { updateScopeTitle(); if scopePaths.map({Data($0.utf8)}) != oldValue.map({Data($0.utf8)}) { guiFileListGeneration=UUID();providerDraftChanged() } } }
+    @Published var scopePaths: [String] = [] { didSet {
+        let changed = scopePaths.map { Data($0.utf8) } != oldValue.map { Data($0.utf8) }
+        if changed { invalidateVisibleEntryProjection() }
+        updateScopeTitle()
+        if changed { guiFileListGeneration=UUID();providerDraftChanged() }
+    } }
     @Published var busy = false {didSet{
         if busy != oldValue {retireFormReceipts(); guiFileListGeneration = UUID()}
         if busy {cancelFileMetadataRead()} else {refreshRequiredFileMetadata()}
@@ -1691,11 +1701,24 @@ import TurtleGitCore
         let ignored = GitPathSet(indexFlagFiles.filter {$0.assumeUnchanged || $0.skipWorktree}.map {$0.entry.path})
         return StatusListGroups.rows(entries:sortedFiles(visibleEntries,statistics:statistics),changelists:changelists,locallyIgnored:ignored).map(\.id)
     }
+    // Render/selection updates often ask for the same file projection several
+    // times per frame. Tie it to file and filter changes, independent of draft
+    // text, focus, selection and other form state.
+    private var visibleEntryProjection: [StatusEntry]?
+    private var stagedEntryProjection: (staged: [StatusEntry], unstaged: [StatusEntry])?
+    private func invalidateVisibleEntryProjection() {
+        visibleEntryProjection = nil
+        stagedEntryProjection = nil
+    }
     var visibleEntries: [StatusEntry] {
-        entries.filter { entry in
+        if let visibleEntryProjection { return visibleEntryProjection }
+        let scope = scopePaths.map { (name: $0.utf8, prefix: ($0 + "/").utf8) }
+        let visible = entries.filter { entry in
             entry.state != .ignored && (showUnversioned || entry.state != .untracked) &&
-                (entry.staged || showWholeProject || scopePaths.contains { GitReferenceName.equal($0,entry.path) || entry.path.utf8.starts(with:($0 + "/").utf8) })
+                (entry.staged || showWholeProject || scope.contains { entry.path.utf8.elementsEqual($0.name) || entry.path.utf8.starts(with: $0.prefix) })
         }
+        visibleEntryProjection = visible
+        return visible
     }
     func sortedFiles(_ files: [StatusEntry], statistics: GitPathMap<CommitFile>) -> [StatusEntry] {
         guard let comparator = fileSortOrder.first else { return files }
@@ -1792,15 +1815,27 @@ import TurtleGitCore
     // m_stagingStatus changes independently. Do not replace the displayed rows
     // with porcelain records after each checkbox or partial patch operation.
     @Published private(set) var stagingStateNeedsRefresh = false
-    @Published private var stagingStates:GitPathMap<NSControl.StateValue>?{didSet{fileReportRevision=UUID()}}
+    @Published private var stagingStates:GitPathMap<NSControl.StateValue>?{didSet{stagedEntryProjection=nil;fileReportRevision=UUID()}}
     func stagingState(_ entry: StatusEntry) -> NSControl.StateValue {
         if let stagingStates { return stagingStates[entry.path] ?? .off }
         if entry.state == .conflicted {return .off}
         return entry.staged ? (entry.worktree == " " ? .on : .mixed) : .off
     }
     func isStaged(_ entry: StatusEntry) -> Bool { stagingState(entry) != .off }
-    var stagedEntries: [StatusEntry] { visibleEntries.filter { isStaged($0) } }
-    var unstagedEntries: [StatusEntry] { visibleEntries.filter { stagingState($0) != .on } }
+    private var entriesByStage: (staged: [StatusEntry], unstaged: [StatusEntry]) {
+        if let stagedEntryProjection { return stagedEntryProjection }
+        var staged: [StatusEntry] = [], unstaged: [StatusEntry] = []
+        for entry in visibleEntries {
+            let state = stagingState(entry)
+            if state != .off { staged.append(entry) }
+            if state != .on { unstaged.append(entry) }
+        }
+        let projection = (staged: staged, unstaged: unstaged)
+        stagedEntryProjection = projection
+        return projection
+    }
+    var stagedEntries: [StatusEntry] { entriesByStage.staged }
+    var unstagedEntries: [StatusEntry] { entriesByStage.unstaged }
 
     /// Reuse the owned reload lifetime without reloading groups, metadata, hooks,
     /// message completions, preferences or LFS locks. Publish one coherent index
@@ -2352,8 +2387,11 @@ import TurtleGitCore
         let loadBegan = ProcessInfo.processInfo.systemUptime
         NativeDialogStartupTrace.mark("commit.read.started", began: loadBegan)
         setReloadPhase(.identity, token: token)
-        reloadTask = Task {
+        reloadTask = Task(priority: .userInitiated) {
+            let process = ProcessInfo.processInfo
+            let activity = process.beginActivity(options: .userInitiatedAllowingIdleSystemSleep, reason: "Load Commit changes")
             defer {
+                process.endActivity(activity)
                 Self.activeReloads -= 1; fileListRefresh.finish(position); withExtendedLifetime(access) {}
                 if reloadCancellation === token {
                     reloadCancellation=nil;reloadPhase=nil;reloadTask=nil;busy=false;offerMergeHint();offerStagingHint();offerUnversionedFiles()
@@ -2519,13 +2557,12 @@ import TurtleGitCore
                 acceptedFileListReadWarnings=warnings;fileListReadWarnings=warnings.map(\.message)
                 nativeIssueProvider=provider.provider;issueProviderError=provider.error
                 if resetChecks {
+                    let directFiles = GitPathSet(requestedScope)
                     checked=GitPathSet(visibleEntries.filter {entry in
                         if let retained=retainedScopeChecks[entry.path] {return retained}
-                        let inScope=entry.staged || requestedWholeProject || requestedScope.isEmpty || requestedScope.contains {GitReferenceName.equal($0,entry.path) || entry.path.utf8.starts(with:($0+"/").utf8)}
-                        let directFile=requestedScope.contains {GitReferenceName.equal($0,entry.path)}
                         let missing=entry.worktree == "D"
                         let automatic=(changingWholeProject || selectFilesAutomatically || replaySplit != nil) && entry.state != .untracked && (!doNotAutoselectMissing || !missing)
-                        return inScope && (directFile || automatic) && !changelists.ignores(entry.path) && (!doNotAutoselectSubmodules || !submodules.contains(entry.path))
+                        return (directFiles.contains(entry.path) || automatic) && !changelists.ignores(entry.path) && (!doNotAutoselectSubmodules || !submodules.contains(entry.path))
                     }.map(\.id))
                 } else {checked.formIntersection(GitPathSet(entries.map(\.id)))}
                 for item in droppedChecks {

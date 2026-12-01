@@ -28,6 +28,7 @@ final class CommitDialogReadTests:XCTestCase {
     }
     private func counted(_ repo:GitRepository,detection:GitDiffDetection=GitDiffDetection())throws->(GitRepository,URL) {
         let wrapper=repo.root.appendingPathComponent(".git/commit-read-wrapper"),log=repo.root.appendingPathComponent(".git/commit-read-log")
+        let targets = log.appendingPathExtension("diff-paths")
         func quote(_ text:String)->String {"'"+text.replacingOccurrences(of:"'",with:"'\\''")+"'"}
         let script="""
         #!/bin/sh
@@ -36,6 +37,15 @@ final class CommitDialogReadTests:XCTestCase {
             case "$1" in -C|-c) shift;shift;; --*) shift;; *) break;; esac
           done
           printf '%s\n' "${1-}" >> \(quote(log.path))
+          case "$1" in
+            diff|diff-index)
+              while [ "$#" -gt 0 ] && [ "$1" != -- ]; do shift; done
+              if [ "$#" -gt 1 ]; then
+                shift
+                printf '%s\\0' "$@" >> \(quote(targets.path))
+              fi
+              ;;
+          esac
         }
         command "$@"
         exec \(quote(repo.executable.path)) "$@"
@@ -43,12 +53,57 @@ final class CommitDialogReadTests:XCTestCase {
         try Data(script.utf8).write(to:wrapper);try FileManager.default.setAttributes([.posixPermissions:0o700],ofItemAtPath:wrapper.path)
         return (GitRepository(root:repo.root,executable:wrapper,diffDetection:detection,libgit2Configuration:.init(enabled:false)),log)
     }
-    private func assertCommands(_ log:URL,diffs:Int=3,indexDiffs:Int=2,file:StaticString = #filePath,line:UInt = #line)throws {
+    private func assertCommands(_ log:URL,diffs:Int=3,indexDiffs:Int=2,indexReads:Int=1,file:StaticString = #filePath,line:UInt = #line)throws {
         let commands=try String(contentsOf:log,encoding:.utf8).split(separator:"\n")
         XCTAssertEqual(commands.filter{$0=="diff"}.count,diffs-indexDiffs,file:file,line:line)
         XCTAssertEqual(commands.filter{$0=="diff-index"}.count,indexDiffs,file:file,line:line)
         XCTAssertEqual(commands.filter{$0=="status"}.count,1,file:file,line:line)
-        XCTAssertEqual(commands.filter{$0=="ls-files"}.count,1,file:file,line:line)
+        XCTAssertEqual(commands.filter{$0=="ls-files"}.count,indexReads,file:file,line:line)
+    }
+    func testOrdinaryDisplayOmitsUnusedDiffsAndFindsNewChangesOnEachRead() async throws {
+        let (root, repo) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let helper = CommitSelectionTests()
+        try helper.write(root, "tracked", "before\n")
+        try await repo.stage(["tracked"])
+        _ = try await repo.commit(message: "base")
+        let (reader, log) = try counted(repo)
+        let targets = log.appendingPathExtension("diff-paths")
+
+        for expected in [[], ["untracked"]] {
+            if !expected.isEmpty { try helper.write(root, "untracked", "new\n") }
+            try Data().write(to: log)
+            let snapshot = try await reader.commitDialogRead(amend: false, amendDiffToLastCommit: true)
+            XCTAssertEqual(snapshot.entries.map(\.path), expected)
+            XCTAssertTrue(snapshot.working.isEmpty && snapshot.staged.isEmpty && snapshot.unstaged.isEmpty)
+            try assertCommands(log, diffs: 0, indexDiffs: 0, indexReads: 0)
+        }
+        try helper.write(root, "tracked", "after\n")
+        try Data().write(to: log)
+        let modified = try await reader.commitDialogRead(amend: false, amendDiffToLastCommit: true)
+        try assertCommands(log, diffs: 2, indexDiffs: 1)
+        XCTAssertEqual(modified.working.map(\.path), ["tracked"])
+        XCTAssertEqual(modified.unstaged.map(\.path), ["tracked"])
+        XCTAssertTrue(modified.staged.isEmpty)
+        XCTAssertEqual(try Data(contentsOf: targets), Data("tracked\0tracked\0".utf8))
+        let wholeWorking = try await repo.workingTreeFiles(), wholeUnstaged = try await repo.stagingFiles(staged: false)
+        XCTAssertEqual(modified.working, wholeWorking)
+        XCTAssertEqual(modified.unstaged, wholeUnstaged)
+
+        try await repo.stage(["tracked"])
+        let indexURL = root.appendingPathComponent(".git/index")
+        let index = try Data(contentsOf: indexURL)
+        try Data().write(to: log)
+        try Data().write(to: targets)
+        let staged = try await reader.commitDialogRead(amend: false, amendDiffToLastCommit: true)
+        try assertCommands(log, diffs: 2, indexDiffs: 2)
+        XCTAssertEqual(staged.staged.map(\.path), ["tracked"])
+        XCTAssertEqual(staged.working.map(\.path), ["tracked"])
+        XCTAssertTrue(staged.unstaged.isEmpty)
+        XCTAssertEqual(try Data(contentsOf: targets), Data("tracked\0tracked\0".utf8))
+        let wholeStaged = try await repo.stagingFiles(staged: true)
+        XCTAssertEqual(staged.staged, wholeStaged)
+        XCTAssertEqual(try Data(contentsOf: indexURL), index)
     }
     func testCapturedReadMatchesExactMixedClassicAndStagingFactsWithoutNineDiffPasses()async throws {
         let helper=CommitSelectionTests(),(root,repo)=try await fixture();defer{try? FileManager.default.removeItem(at:root)}
@@ -63,6 +118,7 @@ final class CommitDialogReadTests:XCTestCase {
         let beforeHead=try await repo.run(["rev-parse","HEAD"]).stdout,beforeIndex=try Data(contentsOf:root.appendingPathComponent(".git/index"))
         let (reader,log)=try counted(repo),snapshot=try await reader.commitDialogRead(amend:false,amendDiffToLastCommit:true)
         try assertCommands(log)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: log.appendingPathExtension("diff-paths").path))
         XCTAssertTrue(snapshot.hasHead);XCTAssertFalse(snapshot.hasParent);XCTAssertNil(snapshot.comparisonBase)
         XCTAssertTrue(snapshot.entries.contains{$0.path==deleted && $0.hasUnversionedCopy})
         XCTAssertTrue(snapshot.entries.contains{$0.path==partial && $0.index=="M" && $0.worktree=="M"})
@@ -93,7 +149,7 @@ final class CommitDialogReadTests:XCTestCase {
         try Data("new\n".utf8).write(to:root.appendingPathComponent("new"));try await repo.stage(["new"])
         let before=try Data(contentsOf:root.appendingPathComponent(".git/index")),(reader,log)=try counted(repo)
         let snapshot=try await reader.commitDialogRead(amend:false,amendDiffToLastCommit:true)
-        try assertCommands(log,diffs:2,indexDiffs:0);XCTAssertFalse(snapshot.hasHead);XCTAssertFalse(snapshot.hasParent)
+        try assertCommands(log,diffs:1,indexDiffs:0);XCTAssertFalse(snapshot.hasHead);XCTAssertFalse(snapshot.hasParent)
         XCTAssertEqual(snapshot.entries.map(\.path),["new"]);XCTAssertEqual(snapshot.staged.map(\.action),["A"])
         XCTAssertEqual(try Data(contentsOf:root.appendingPathComponent(".git/index")),before)
         try Data().write(to:log);let token=OperationCancellation();token.cancel()
@@ -112,7 +168,7 @@ final class CommitDialogReadTests:XCTestCase {
         let index=try Data(contentsOf:root.appendingPathComponent(".git/index"))
         let (reader,log)=try counted(repo,detection:.init(percentage:80))
         let snapshot=try await reader.commitDialogRead(amend:false,amendDiffToLastCommit:true)
-        try assertCommands(log,diffs:3,indexDiffs:2)
+        try assertCommands(log,diffs:2,indexDiffs:2)
         let copied=try XCTUnwrap(snapshot.entries.first{$0.path=="copy"})
         XCTAssertEqual(copied.index,"A");XCTAssertEqual(copied.worktree," ")
         XCTAssertEqual(copied.actionCaption,"Added");XCTAssertNil(copied.reportingOriginalPath)

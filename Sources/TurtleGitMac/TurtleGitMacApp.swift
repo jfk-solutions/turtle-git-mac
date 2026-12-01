@@ -223,15 +223,11 @@ struct RepositoryWindow: View {
                     ScrollView { VStack(alignment: .leading, spacing: 8) {
                         Text("TurtleGit").font(.headline).padding(.bottom, 8)
                         ForEach([RepositoryAction.status, .commit, .log, .daemon, .revisionGraph, .referenceBrowser, .repositoryBrowser, .export, .bisect, .formatPatch, .importPatch, .requestPull]) { action in
-                            Button { model.activate(action) } label: {
-                                CommandLabel(title: action.title, icon: action.icon).frame(maxWidth: .infinity, alignment: .leading).padding(6)
-                                    .background(model.section == action ? Color.accentColor.opacity(0.14) : .clear)
-                                    .cornerRadius(4)
-                            }.buttonStyle(.plain).disabled(model.bare && action.requiresWorkingTree)
+                            sidebarAction(action, highlighted: model.section == action)
                         }
                         Divider()
                         ForEach([RepositoryAction.pull, .push, .fetch, .branch, .tag, .switchBranch, .merge, .mergeAbort, .rebase, .stash, .stashApply, .stashPop, .stashList, .reflog]) { action in
-                            Button { model.activate(action) } label: { CommandLabel(title: action.title, icon: action.icon) }.buttonStyle(.plain).padding(6).disabled((model.bare && action.requiresWorkingTree) || (action == .mergeAbort && !model.mergeActive))
+                            sidebarAction(action)
                         }
                         Spacer()
                     }.padding(12) }.frame(minWidth: 185, idealWidth: 205, maxWidth: 260).disabled(model.busy)
@@ -278,6 +274,19 @@ struct RepositoryWindow: View {
             Button("OK") { model.error = nil }
         } message: { Text(model.error ?? "") }
     }
+    private func sidebarAction(_ action: RepositoryAction, highlighted: Bool = false) -> some View {
+        Button { model.activate(action) } label: {
+            CommandLabel(title: action.title, icon: action.icon)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(6)
+                .background(highlighted ? Color.accentColor.opacity(0.14) : .clear)
+                .cornerRadius(4)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled((model.bare && action.requiresWorkingTree) || (action == .mergeAbort && !model.mergeActive))
+    }
+
     var welcome: some View {
         VStack(spacing: 16) {
             Image(systemName: "arrow.triangle.branch").font(.system(size: 56)).foregroundStyle(.green)

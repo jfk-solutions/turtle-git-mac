@@ -23,6 +23,9 @@ store listing or purchase available yet.
 
 Finder commands can open their own dialogs without opening a repository workspace.
 Use **Open Repository…** when you want the main repository window.
+After installing a signed build, open **Settings → Icon Overlays → Manage Finder
+Extension…** and turn on TurtleGit in macOS. Then register each folder you want
+to watch. [Finder setup](docs/GETTING-STARTED.md#enable-finder-after-installation)
 
 See the [user manual](docs/GETTING-STARTED.md) for workflows and
 [documentation index](docs/README.md) for detailed guides and known limitations.

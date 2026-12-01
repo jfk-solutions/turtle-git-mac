@@ -288,3 +288,45 @@ consumers. The initial assertion compared an invisible parent's screen origin;
 diagnostics proved unchanged internal controls while AppKit repositioned that
 parent for its alert. The repaired assertion retains exact internal geometry and
 window size. Physical screen placement and complete hosted acceptance remain open.
+
+## Initial load and repeated row projection
+
+Ordinary whole-project Commit uses the captured porcelain status to skip
+versioned diff scans when only unversioned paths appear. A staged-only or
+unstaged-only list also skips the empty side's scan. The working comparison
+still calculates statistics for visible tracked changes. Scoped reads, Amend,
+conflicts and ongoing merge, cherry-pick or revert keep their full comparison
+reads. Each refresh reads Git again, and the Commit action still runs its own
+preflight.
+
+When status reports a bounded set of plain modifications, the follow-up diffs
+use those exact paths. Structural changes such as additions, deletions and
+renames keep the full comparison so matching can look across file names.
+On the private Ladybird checkout, five paired Git runs for one modified file
+returned identical raw and line-count bytes. The median working comparison
+fell from 0.77 to 0.04 seconds, and the median unstaged comparison fell from
+0.80 to 0.04 seconds. The initial whole-tree status scan remained variable
+and took up to 9.18 seconds in those runs.
+
+The dialog holds a user-initiated activity while loading changes and releases it
+when the read finishes or drains after cancellation. Both layouts reuse the
+accepted visible file projection while you type or select rows. File changes,
+scope and unversioned filters invalidate the projection. Staging refresh
+invalidates the staged and unstaged split.
+
+The final Debug measurement used a private Ladybird checkout with 47,961
+tracked files. Each row is the median of three new dialog openings and their
+subsequent refreshes.
+
+| Checkout state | Classic open / refresh | Git GUI staging open / refresh |
+| --- | ---: | ---: |
+| Clean | 1.63 s / 1.09 s | 1.61 s / 0.89 s |
+| One modified file | 1.64 s / 1.07 s | 1.72 s / 1.93 s |
+| One modified file in a selected folder | 1.05 s / 0.69 s | 1.15 s / 0.43 s |
+
+Window construction took 0.16–0.21 seconds. The slowest final opening took
+5.89 seconds and the slowest refresh took 5.77 seconds. These timings include
+the native file list and headers once the window opens in the offscreen harness.
+Classic used Apple Git and staging used bundled Git. Filesystem caches were
+uncontrolled. Finder launch and signed sandbox behavior were outside the
+measurement. HEAD and index bytes stayed unchanged and all receivers exited.

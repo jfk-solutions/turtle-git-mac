@@ -68,16 +68,28 @@ the folder again through Open Repository.
 
 ## Start from Finder
 
+### Enable Finder after installation
+
+The signed app includes the Finder extension. On a first installation, turn it
+on in macOS before using badges and context menus.
+
+1. Open TurtleGit from **Applications**.
+2. Choose **Settings → Icon Overlays → Manage Finder Extension…** to open the
+   correct macOS settings pane. On recent versions of macOS, you can also
+   open **System Settings → General → Login Items & Extensions**.
+3. In the **Finder** or **Added Extensions** list, enable **TurtleGit for Mac**
+   for Finder and click **Done** if shown. Back in TurtleGit's **Icon Overlays**
+   settings, the status should read **Finder extension enabled**.
+4. In Finder, right-click an existing repository folder and choose
+   **TurtleGit → Add to TurtleGit…**. If prompted, click **Allow Access** for
+   that folder. Reopen the folder in Finder to see its Git commands and badges.
+
+### Open Git commands from Finder
+
 Finder commands start TurtleGit when needed. You do not need to open the app or
 its workspace first. If the selected repository has no saved folder permission,
 choose its folder when macOS asks; receiving a Finder command does not itself
 grant access to your files.
-
-First open **Settings → Icon Overlays → Manage Finder Extension…** and enable
-TurtleGit in the macOS Finder extensions list. Return to Settings to see the
-activation status. **Apply** saves badge preferences; macOS controls extension
-activation. Enabling the extension does not grant folder access or register a
-repository.
 
 With the signed Finder extension enabled, select a folder and open **TurtleGit**
 in its context menu. **Clone…** opens the clone form using that folder as the parent
