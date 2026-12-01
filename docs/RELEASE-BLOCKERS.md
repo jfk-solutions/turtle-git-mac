@@ -25,6 +25,14 @@ The [Commit measurements](COMMIT-REFRESH-PERFORMANCE.md#initial-load-and-repeate
 cover a private Ladybird checkout, and the [Finder setup guide](GETTING-STARTED.md#enable-finder-after-installation)
 is live in the public manual.
 
+In the Build 68 source run, GitHub cancelled Core during its integration suite.
+The [Settings/Finder job](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46609786784/job/142611846411)
+also stopped before its native checks when the Swift 16.4 toolchain crashed
+type-checking LFS progress rows. The follow-up simplifies diagnostic line
+splitting and keeps filenames intact. The Debug build and native LFS progress
+checks passed with both Apple Git and bundled Git on the local Mac. The hosted
+compiler and Settings/Finder checks still need the follow-up run.
+
 ## Release checkpoint — November 30, 2026
 
 **Build65 is packaged and installed for owner testing, and was left closed.**

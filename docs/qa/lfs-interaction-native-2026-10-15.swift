@@ -53,7 +53,7 @@ import TurtleGitCore
             deadline=time.monotonic()+20
             while not (root/'.git/lfs-release').exists() and time.monotonic()<deadline:time.sleep(.01)
             if not (root/'.git/lfs-release').exists():print('fixture release timed out',file=sys.stderr);sys.exit(70)
-        if path==config['paths'][1] and '--force' not in cmd:print('owned by another user\npermission detail',file=sys.stderr);sys.exit(1)
+        if path==config['paths'][1] and '--force' not in cmd:print('owned by another user\r\n\npermission detail\u2028next step',file=sys.stderr);sys.exit(1)
         records=json.loads(state.read_text());state.write_text(json.dumps([r for r in records if r['path']!=path]))
         print('Unlocked '+path)
         """#
@@ -111,7 +111,8 @@ import TurtleGitCore
         try require(LFSLocksWindowModel.activeOperations==1 && TurtleGitApplicationDelegate().applicationShouldTerminate(NSApplication.shared) == .terminateCancel,"Streaming LFS Quit ownership")
         let beforeBusy=copied.count;model.copy(target,information:.all);try require(copied.count==beforeBusy,"Busy menu copied")
         try Data().write(to:root.appendingPathComponent(".git/lfs-release"));await operation.value
-        try require(model.results.map(\.success)==[true,false] && model.notifications.map(\.action)==["Command","Unlock","Unlock","Error","Error","Finished!"],"Source progress row order or multiline error")
+        try require(model.results.map(\.success)==[true,false] && model.notifications.map(\.action)==["Command","Unlock","Unlock","Error","Error","Error","Finished!"],"Source progress row order or multiline error")
+        try require(model.notifications.filter { $0.kind == .error }.map(\.text)==["owned by another user","permission detail","next step"],"Diagnostic separators or blank rows changed")
         try require(model.notifications.filter{$0.kind == .file}.map(\.text)==paths,"Progress lost literal Unicode/tab paths")
         let sheet=owner.window!.attachedSheet!
         try await wait { views(sheet.contentView!).compactMap{$0 as? NSTableView}.contains{$0.tableColumns.map(\.title)==["Action","Path"] && $0.numberOfRows==model.notifications.count} }

@@ -411,7 +411,14 @@ import TurtleGitCore
         }
     }
     private func appendNotification(action: String, text: String, kind: LFSProgressRow.Kind) {
-        for line in (kind == .file ? [text] : text.components(separatedBy: .newlines)) where !line.isEmpty {
+        let lines: [String]
+        if kind == .file {
+            lines = [text]
+        } else {
+            let separators = CharacterSet.newlines
+            lines = text.unicodeScalars.split { separators.contains($0) }.map { String($0) }
+        }
+        for line in lines where !line.isEmpty {
             notifications.append(LFSProgressRow(id: batchID.uuidString + ":" + String(notifications.count), action: action, text: line, kind: kind))
         }
     }
