@@ -112,20 +112,24 @@ concurrently. Each lane has a 300-minute timeout and failure does not cancel its
 siblings. The SVN runtime remains a separate producer with its own 300-minute
 bound.
 
-The matrix lists Core, distribution, replay/transport and editors first so the
-longer jobs can start while Core provides early feedback. Distribution started
-3 hours 16 minutes and 3 hours 23 minutes after the first matrix jobs in two
-December 1 runs of the previous order. Its Store build and Git-version checks
-then ran in series on that lane. GitHub creates matrix jobs in configuration
-order. Runner availability determines their actual start times.
-[First run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46531023486).
-[Second run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46564952911).
+The matrix lists Core, distribution, replay/transport and Commit/repository
+first. In the December 1 Build 70 run, Commit/repository started 2 hours 31
+minutes after the first matrix jobs and was still running when all seven
+siblings had finished. It occupied its runner for more than two hours. Giving
+it the fourth position lets it start earlier when a runner is available.
+Editors is first among the remaining lanes. This ordering keeps distribution
+early too, following two earlier runs in which it started more than three
+hours after the first matrix jobs. Runner availability determines actual
+start times. [Build 70 run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571).
+[First earlier run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46531023486).
+[Second earlier run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46564952911).
 [GitHub matrix documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategymatrix).
 
 Every lane checks out the same source, restores or builds the exact runtime
 packages, downloads the SVN payload, validates its runtime inputs and builds its
-own Debug app and SwiftPM editor executable before validation consumers. Native
-receiver caches remain local to that job and retain their
+own Debug app before validation consumers. Core, Commit/repository,
+replay/transport and distribution also build the SwiftPM editor executable.
+Native receiver caches remain local to that job and retain their
 existing source/framework/compiler keys. DerivedData and native receivers are
 not transferred between machines. The intentional repeated bootstrap is recorded
 alongside each original validation step in

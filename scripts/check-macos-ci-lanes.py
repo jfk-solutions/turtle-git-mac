@@ -17,7 +17,8 @@ INVENTORY = ROOT / 'Configuration/CI/MacOSValidationInventory.json'
 WORKFLOW = ROOT / '.github/workflows/macos.yml'
 LANES = ['core', 'commit-repository', 'history-references', 'replay-transport',
          'editors', 'settings-finder', 'images-documents', 'distribution']
-EARLY_LANES = ['core', 'distribution', 'replay-transport', 'editors']
+VALIDATION_LANE_ORDER = ['core', 'distribution', 'replay-transport', 'commit-repository',
+                         'editors', 'history-references', 'settings-finder', 'images-documents']
 # The original inventory remains immutable. This reviewed exception changes
 # only push admission; PR checks and every inventoried native assertion remain.
 DOCUMENTATION_PUSH_IGNORES = [
@@ -379,9 +380,8 @@ def verify(workflow, inventory, originals):
     require(worker['env'] == CI_STEP_LOG_ENV, 'Changed validation-only top-level CI diagnostic environment')
     require(worker['name'] == 'validation (${{ matrix.lane }})', 'Worker status label changed')
     require(worker['needs'] == 'svn-runtime' and worker['runs-on'] == 'macos-15-intel', 'Worker dependency/host changed')
-    lane_order = EARLY_LANES + [lane for lane in LANES if lane not in EARLY_LANES]
-    require(sorted(lane_order) == sorted(LANES), 'Matrix priority changes inventory coverage')
-    require(worker['strategy'] == {'fail-fast': False, 'max-parallel': 4, 'matrix': {'lane': lane_order}},
+    require(sorted(VALIDATION_LANE_ORDER) == sorted(LANES), 'Matrix priority changes inventory coverage')
+    require(worker['strategy'] == {'fail-fast': False, 'max-parallel': 4, 'matrix': {'lane': VALIDATION_LANE_ORDER}},
             'Matrix coverage, priority or failure policy changed')
     require(worker.get('timeout-minutes') == 300 and jobs['svn-runtime'].get('timeout-minutes') == 300, 'Unbounded/changed macOS timeout')
     actual = list(worker['steps'])
