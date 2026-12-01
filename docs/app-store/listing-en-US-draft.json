@@ -98,7 +98,22 @@
     "acceptance_tracker": "../RELEASE-BLOCKERS.md",
     "next_delivery": "Local owner testing before any later App Store distribution.",
     "account_or_submission_changes": false,
-    "hosted_validation": "The build 70 source run passed its unsigned universal distribution audit and recovery across four Git executables. The build 72 Pages deployment passed. Full hosted validation of build 72 and a distribution-signed Store export remain pending."
+    "hosted_validation": "The build 70 source run passed its unsigned universal distribution audit and recovery across four Git executables. The build 72 Pages deployment passed. Full hosted validation of build 72 and a distribution-signed Store export remain pending.",
+    "screenshot_drafts": {
+      "count": 4,
+      "locale": "en-US",
+      "size_pixels": [
+        2560,
+        1600
+      ],
+      "format": "opaque sRGB PNG",
+      "source_commit": "04a0724e4bd5a1a10c071def4fa24a7848c9466f",
+      "archive": "TurtleGit-build72-store-screenshot-drafts.zip",
+      "archive_sha256": "a897b5b75f82bec5890675e74e5cd09f151e25a64cfd76d82f422d432216826d",
+      "manifest_sha256": "676e33e52226819f98bb646d124aa35fbdf7b705c8254e5ded8a1876550f8199",
+      "scope": "Actual native Debug receivers using the local Build 72 source. Visually reviewed; Finder and final signed distribution-build verification remain open.",
+      "uploaded": false
+    }
   },
   "historical_preparation_reviews": [
     {

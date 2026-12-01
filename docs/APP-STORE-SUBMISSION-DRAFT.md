@@ -315,7 +315,7 @@ determine whether any override is appropriate, and record Apple's generated
 regional ratings. Do not publish a guessed “4+” or “all ages.” Apple generates
 ratings from the questionnaire. [Set an app age rating](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating).
 
-## Screenshot plan — source material, not upload-ready assets
+## App Store screenshot drafts and final capture plan
 
 Plan five final English screenshots: (1) history/graph, (2) Commit/staging and
 patch, (3) Finder entry points, (4) working-tree changes, (5) comparison/merge.
@@ -335,14 +335,33 @@ automatically suitable store marketing material.
 | Working Tree | `site/assets/workspace-report-status-light-2026-10-25.png` | JPEG despite suffix; 2200×1324 | Composition reference; refresh behavior has later evidence |
 | Embedded patch appearance | `qa/editor-appearance-2026-10-25/commit-populated-dark.png` | PNG, 2360×1700, RGBA | Viewed: diagnostic/custom high-contrast rendering and incomplete native control composition; **exclude from store assets** |
 
-Dimensions/formats were read without modifying images. None of these measurements
-is an approved current 16:10 store screenshot. Apple currently accepts Mac
+### Build 72 screenshot drafts
+
+`TurtleGit-build72-store-screenshot-drafts.zip` contains four English
+screenshots at 2560×1600 in opaque sRGB PNG. They show Log with a revision
+graph and file groups, staging with a patch preview, Working Tree with
+changelists, and the bottom comparison editor with block arrows. All four
+show actual native windows with synthetic Harbor example data. The only image
+processing is proportional downscaling where needed and a shared neutral
+background.
+
+The Build 72 source captures use isolated native Debug receivers. The first
+three windows were opened one at a time and closed after capture. The fourth
+uses the verified dark comparison capture from the current manual. All four
+were visually reviewed and checked for dimensions, color mode and absence of
+transparency. The archive SHA-256 is `a897b5b75f82bec5890675e74e5cd09f151e25a64cfd76d82f422d432216826d`. The accompanying
+manifest records the source capture and export hashes.
+
+The Finder shot still needs a clean Finder session with a disposable
+repository. Review the final series against the distribution-signed build
+before submitting.
+
+### Format requirements
+
+The table above records historical capture formats. Apple currently accepts Mac
 screenshots at 1280×800, 1440×900, 2560×1600 or 2880×1800, without alpha; one to ten
-screenshots may be provided. Proposed final target: **2560×1600**, consistently
-captured for the selected localization. Final PNG/JPEG files, visual review,
-opaque encoding, dimensions, checksums and matching build provenance remain
-pending. The October 31 manual refresh adds actual current Debug captures; no
-image was edited into a store asset or submitted.
+screenshots may be provided. The English draft series uses **2560×1600**.
+Use the same size for the final localized series.
 [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications),
 [upload requirements](https://developer.apple.com/help/app-store-connect/manage-app-information/upload-app-previews-and-screenshots/).
 
