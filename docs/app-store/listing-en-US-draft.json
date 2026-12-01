@@ -76,10 +76,10 @@
   "preparation_review": {
     "date": "2026-12-01",
     "latest_packaged_candidate": {
-      "build": "0.1.0 (70)",
-      "source_commit": "119f584e663c767a46fcdc102004e85d5b6873f3",
-      "evidence": "../RELEASE-BLOCKERS.md#build-70-installer--december-1-2026",
-      "scope": "Apple Development-signed universal app in an unsigned local installer. Installer, matching source and extracted app inventory verified. Installation and owner workflow acceptance for build 70 pending."
+      "build": "0.1.0 (71)",
+      "source_commit": "20516d7e4ec75cf9e946df739b01194bb2684ac0",
+      "evidence": "../RELEASE-BLOCKERS.md#build-71-installer--december-1-2026",
+      "scope": "Apple Development-signed universal app in an unsigned local installer. Installer, matching source, extracted app inventory and signed local-tools probe verified. Installation and owner workflow acceptance for build 71 pending."
     },
     "installed_state": {
       "build": "0.1.0 (65)",
@@ -98,7 +98,7 @@
     "acceptance_tracker": "../RELEASE-BLOCKERS.md",
     "next_delivery": "Local owner testing before any later App Store distribution.",
     "account_or_submission_changes": false,
-    "hosted_validation": "The build 70 source run produced the unsigned universal distribution audit. Full hosted validation and a distribution-signed Store export remain pending."
+    "hosted_validation": "The build 70 source run passed its unsigned universal distribution audit and recovery across four Git executables. Full hosted validation of build 71 and a distribution-signed Store export remain pending."
   },
   "historical_preparation_reviews": [
     {

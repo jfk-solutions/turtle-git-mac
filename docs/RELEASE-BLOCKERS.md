@@ -1,5 +1,28 @@
 # Local testing and release gates
 
+## Build 71 installer — December 1, 2026
+
+The local candidate `TurtleGit-for-Mac-0.1.0-build71.pkg` contains the exact
+source `20516d7e4ec75cf9e946df739b01194bb2684ac0`. It includes the shared
+Changelist menu and name sheet in Commit and Working Tree, and block-transfer
+buttons in the lower P4Merge-style comparison editor.
+
+The Apple Development-signed app, Finder extension and cache service are
+universal. The unsigned installer targets Applications on macOS 13 or later
+and shows Finder setup in English and German on its final screen. macOS
+Installer recognized the package. Its expanded app matched the signed app's
+complete file inventory and passed strict signature verification. The
+signed sandbox local-tools probe passed in a disposable copy using the
+packaged Core and Git. The source companion matches all 14,967 tracked blobs.
+
+The installer checksum is
+`46988cb087cfc9f74ae9786533ad4638a0bd456725b7e578b603239c0695603f`.
+The matching source archive checksum is
+`f24e25509f74bb330e783d2ca7510480faddbb72e9562de1901d2f9cae875173`.
+Build 65 remains installed. Build 71 still needs local owner acceptance and a
+hosted run on its exact source. The [preceding Changelist run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46720023554)
+uses an earlier source commit.
+
 ## Build 70 installer — December 1, 2026
 
 The current local test package is `TurtleGit-for-Mac-0.1.0-build70.pkg`. It
@@ -17,8 +40,10 @@ was verified against all 14,967 tracked files. The package checksum is
 Build 65 remains installed. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md)
 covers the installer, app and Finder acceptance for Build 70. Its
 [matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571)
-passed the SVN runtime producer and produced the unsigned universal distribution
-audit. The editor job reached the compiler time limit before launching the
+passed the SVN runtime producer and the [distribution job](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46692867571/job/142809409019).
+The distribution job passed its unsigned universal build and audit, both older
+Git runtime builds, and Cherry Pick and Rebase recovery across four Git
+executables. The editor job reached the compiler time limit before launching the
 fourth reference group. The follow-up gives the hosted compiler smaller
 fixture groups and reports compilation and cleanup failures separately.
 It preserves all 124 runtime cases and all 134 fixture compile checks.

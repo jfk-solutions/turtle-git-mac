@@ -80,10 +80,10 @@ has passed those checks.
 
 ## Local preparation — December 1, 2026
 
-The [Build 70 checkpoint](RELEASE-BLOCKERS.md#build-70-installer--december-1-2026)
+The [Build 71 checkpoint](RELEASE-BLOCKERS.md#build-71-installer--december-1-2026)
 records the Apple Development-signed universal app, local installer, matching
 source and remaining Finder acceptance. The installer itself is unsigned.
-Build 65 remains installed. Build 70's app metadata records the macOS 27.2 SDK
+Build 65 remains installed. Build 71's app metadata records the macOS 27.2 SDK
 and a macOS 13.0 deployment target. Apple lists Xcode 27.2 with the macOS 27.2 SDK among the
 toolchains accepted for Mac App Store uploads.
 [App Store Connect release notes](https://developer.apple.com/help/app-store-connect/release-notes/).
