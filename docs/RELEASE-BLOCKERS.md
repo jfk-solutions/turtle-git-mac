@@ -11,13 +11,16 @@ initial file preview in both layouts.
 | --- | --- |
 | Local package | The Apple Development-signed app and its Finder and cache peers report version 0.1.0, build 68. The app code occupies both Apple Silicon and Intel slices. The focused signed runtime check, strict signature checks and ZIP extraction/inventory comparison passed. The archive includes first-launch instructions, license and notices. |
 | Installed app | Build 65 remains installed. The existing Finder extension selection was observed after packaging. Build 68 still needs installation and the physical [local acceptance check](LOCAL-TESTING-CHECKLIST.md). |
-| macOS CI | The [Build 68 source run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46609786784) is pending. In the [preceding run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46564952911), Core, history, Commit, Replay, Finder and image jobs passed. Editors and distribution were in progress at this checkpoint. |
+| macOS CI | The [Build 68 source run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46609786784) has started. The [preceding run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46564952911) passed all eight validation lanes, the SVN producer and the aggregate check. Its [unsigned universal distribution audit](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46564952911/artifacts/15472979542) records both architecture slices for all eight code components at source `9f7e4289`. |
 | App Store | The [submission draft](APP-STORE-SUBMISSION-DRAFT.md) records the remaining account and signing setup, listing, privacy, and licensing review. A signed Store export and submission follow owner acceptance. |
 
 The local ZIP and its manifest are in
 `build/local-testing/TurtleGit-for-Mac-0.1.0-build68-signed`.
 The archive SHA-256 is
 `61ace85d62717df7b232e1e1c0eb8510f4d7bf83266685eb6c8d43e32dfbf850`.
+The matching offline source archive is verified against all 14,967 tracked
+files and has SHA-256
+`93a19428cc679e72d116fdf1bff8b29ba478a286b572b6f5430aaabd0595ec0c`.
 The [Commit measurements](COMMIT-REFRESH-PERFORMANCE.md#initial-load-and-repeated-row-projection)
 cover a private Ladybird checkout, and the [Finder setup guide](GETTING-STARTED.md#enable-finder-after-installation)
 is live in the public manual.

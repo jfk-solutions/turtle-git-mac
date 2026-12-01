@@ -110,8 +110,17 @@ Core; Commit/repository; history/references; replay/transport; text editors;
 Settings/Finder; images/documents; and distribution. At most four lanes run
 concurrently. Each lane has a 300-minute timeout and failure does not cancel its
 siblings. The SVN runtime remains a separate producer with its own 300-minute
-bound. This removes the full Core run from the critical path of native checks;
-actual hosted lane durations still need measurement.
+bound.
+
+The matrix lists Core, distribution, replay/transport and editors first so the
+longer jobs can start while Core provides early feedback. Distribution started
+3 hours 16 minutes and 3 hours 23 minutes after the first matrix jobs in two
+December 1 runs of the previous order. Its Store build and Git-version checks
+then ran in series on that lane. GitHub creates matrix jobs in configuration
+order. Runner availability determines their actual start times.
+[First run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46531023486).
+[Second run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46564952911).
+[GitHub matrix documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategymatrix).
 
 Every lane checks out the same source, restores or builds the exact runtime
 packages, downloads the SVN payload, validates its runtime inputs and builds its

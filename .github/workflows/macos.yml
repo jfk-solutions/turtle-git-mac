@@ -83,7 +83,8 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        lane: [core, commit-repository, history-references, replay-transport, editors, settings-finder, images-documents, distribution]
+        # Keep Core feedback early and give the longer lanes earlier runner slots.
+        lane: [core, distribution, replay-transport, editors, commit-repository, history-references, settings-finder, images-documents]
     steps:
       - uses: actions/checkout@v4
       - name: Check workflow lane contracts
