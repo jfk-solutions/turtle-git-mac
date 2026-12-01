@@ -4,10 +4,16 @@ import Combine
 import TurtleGitCore
 @testable import TurtleGitMac
 
-@MainActor func settle(_ model: RebaseWindowModel) async throws {
-    let deadline = Date().addingTimeInterval(30)
-    while model.busy && Date() < deadline { try await Task.sleep(nanoseconds: 10_000_000) }
-    precondition(!model.busy, "Native operation timed out")
+@MainActor func settle(_ model: RebaseWindowModel, file: StaticString = #fileID, line: UInt = #line) async throws {
+    let clock = ContinuousClock()
+    let deadline = clock.now + .seconds(30)
+    while model.busy && clock.now < deadline { try await Task.sleep(nanoseconds: 10_000_000) }
+    guard !model.busy else {
+        let progress = "\(model.logicalProgressCompleted)/\(model.logicalProgressTotal)"
+        let message = "Native replay timed out at \(file):\(line) (tab \(model.tab), progress \(progress), confirmation \(model.confirmation != nil), conflict recovery \(model.fileRecovery))."
+        FileHandle.standardError.write(Data((message + "\n").utf8))
+        throw NSError(domain: "TurtleGit.Native.Replay", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
+    }
     precondition(model.error == nil, model.error ?? "")
 }
 @MainActor func findTable(_ view: NSView) -> NSTableView? {
