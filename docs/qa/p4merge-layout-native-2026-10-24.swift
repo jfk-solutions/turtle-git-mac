@@ -90,9 +90,31 @@ import TurtleGitCore
                 }
             }
             try requireLineAlignment()
-            let button=allButtons.first{$0.accessibilityLabel()=="Theirs, chunk 1"}
-            try MergeConflictInspectionVerification.require(button?.isEnabled==true,"Inline source toggle unavailable")
-            button?.performClick(nil)
+            guard let chunkIndex = model.p4Chunks.firstIndex(where: { $0.id == chunk.id }) else {
+                throw MergeConflictInspectionVerification.Failure(description: "Conflict chunk was not in the displayed sequence")
+            }
+            let chunkNumber = chunkIndex + 1
+            @MainActor func clickSource(_ label: String, included: Bool = false) async throws -> NSButton {
+                var button: NSButton?
+                try await MergeConflictInspectionVerification.wait {
+                    window.contentView?.layoutSubtreeIfNeeded()
+                    guard model.nativeEditorReady else { return false }
+                    button = MergeConflictInspectionVerification.descendants(window.contentView, NSButton.self).first {
+                        $0.accessibilityLabel() == "\(label), chunk \(chunkNumber)" &&
+                            $0.window === window && $0.isEnabled && $0.state == (included ? .on : .off)
+                    }
+                    return button != nil
+                }
+                guard let button else { throw MergeConflictInspectionVerification.Failure(description: "Source button unavailable for \(label)") }
+                button.performClick(nil)
+                return button
+            }
+            _ = try await clickSource("Base")
+            try await MergeConflictInspectionVerification.wait { model.resultPresentation.selectedInputs(for: chunk) == [.base] }
+            try MergeConflictInspectionVerification.require(model.result.contains("refreshInterval = 30") && !model.result.contains("<<<<<<<"), "Middle Base button did not restore the common text")
+            model.undo()
+            try await MergeConflictInspectionVerification.wait { model.resultPresentation == initial && model.nativeEditorReady }
+            let button = try await clickSource("Theirs")
             try await MergeConflictInspectionVerification.wait {model.resultPresentation != initial}
             try MergeConflictInspectionVerification.require(model.result.contains("refreshInterval = 60") && !model.result.contains("<<<<<<<"),"Theirs chunk not applied")
             let selectedIndex=model.p4SelectedChunk
@@ -101,9 +123,9 @@ import TurtleGitCore
             try MergeConflictInspectionVerification.require(model.p4NavigationTarget(1) != nil,"Resolved differences disappeared from change navigation")
             model.p4SelectedChunk=selectedIndex
             let chosen=model.resultPresentation
-            button?.performClick(nil)
+            button.performClick(nil)
             try MergeConflictInspectionVerification.require(model.resultPresentation==chosen,"Stale source-button receipt mutated a newer result")
-            model.p4Toggle(.theirs,chunk:chunk,expected:model.resultPresentation)
+            _ = try await clickSource("Theirs", included: true)
             try await MergeConflictInspectionVerification.wait {model.resultPresentation.selectedInputs(for:chunk).isEmpty && model.nativeEditorReady}
             try MergeConflictInspectionVerification.require(!model.result.contains("refreshInterval = 60") && !model.result.contains("refreshInterval = 15"),"Excluded candidate text remained in result")
             window.contentView?.layoutSubtreeIfNeeded()
@@ -111,7 +133,7 @@ import TurtleGitCore
             if CommandLine.arguments.count>2 {try await MergeConflictInspectionVerification.capture(window,directory:URL(fileURLWithPath:CommandLine.arguments[2]).appendingPathComponent("none-selected"))}
             model.undo()
             try await MergeConflictInspectionVerification.wait {model.resultPresentation==chosen && model.nativeEditorReady}
-            model.p4Toggle(.mine,chunk:chunk,expected:model.resultPresentation)
+            _ = try await clickSource("Yours")
             try await MergeConflictInspectionVerification.wait {model.result.contains("refreshInterval = 15")}
             try MergeConflictInspectionVerification.require(model.result.contains("refreshInterval = 60"),"Combining inputs discarded first source")
             model.undo()
@@ -212,6 +234,37 @@ import TurtleGitCore
             return (bottom, bottom.documentView as! NSTextView)
         }
 
+        let board = NSPasteboard(name: .init("TurtleGit.P4Layout.\(UUID().uuidString)"))
+        defer { board.releaseGlobally() }
+        func transferOtherBlock(intoLeft: Bool, needle: String, expected: String) async throws {
+            let (_, editor) = try await panes(base: intoLeft)
+            guard let input = editor as? MergePaneInputTextView,
+                  let block = editor as? MergeBlockSelecting,
+                  let provider = editor as? ComparisonContextMenuProviding else {
+                throw Check.Failure(description: "Bottom editor does not provide comparison commands")
+            }
+            try await Check.wait { input.paneInputAllowed && model.canTransfer(toBase: intoLeft) }
+            let range = (editor.string as NSString).range(of: needle)
+            try Check.require(range.location != NSNotFound, "Changed line missing from bottom editor")
+            editor.setSelectedRange(NSRange(location: range.location, length: 0))
+            block.selectContextBlock(at: range.location)
+            let menu = provider.comparisonContextMenu(defaults: preferences, pasteboard: board)
+            let title = intoLeft ? "Use right block" : "Use other block"
+            guard let item = menu.items.first(where: { $0.title == title }), item.isEnabled, let action = item.action else {
+                throw Check.Failure(description: "Bottom editor could not choose the other block: \(title)")
+            }
+            try Check.require(NSApp.sendAction(action, to: item.target, from: item), "Block transfer did not dispatch")
+            try await Check.wait { model.draftText(base: intoLeft) == expected && model.canUndo }
+        }
+
+        try await transferOtherBlock(intoLeft: false, needle: "value = 2", expected: originalLeft)
+        model.undo()
+        try await Check.wait { model.draftText(base: false) == originalRight }
+        model.setSeparateEditor(true)
+        try await transferOtherBlock(intoLeft: true, needle: "value = 1", expected: originalRight)
+        model.undo()
+        try await Check.wait { model.draftText(base: true) == originalLeft }
+        model.setSeparateEditor(false)
         let (_, rightEditor) = try await panes(base: false)
         let (leftSource, rightSource) = model.comparisonSourceEditors()
         try Check.require([leftSource, rightSource].allSatisfy { ($0?.documentView as? NSTextView)?.isEditable == false }, "A top diff pane accepted editing")
@@ -244,6 +297,6 @@ import TurtleGitCore
         try Check.require(model.separateEditorBase == nil, "Read-only comparison opened an editable pane")
         owner.close()
         try await Check.wait { !model.mergeToolHasPendingWork && !window.isVisible && window.attachedSheet == nil }
-        print("PASS P4Merge two-file comparison: editable pane below both sources, focus and side selection, undo and redo, hide and reopen, save target, read-only gate and cleanup")
+        print("PASS P4Merge two-file comparison: editable pane below both sources, native block transfer in both directions, undo and redo, hide and reopen, save target, read-only gate and cleanup")
     }
 }

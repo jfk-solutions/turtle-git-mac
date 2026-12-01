@@ -21,12 +21,14 @@ In <strong>Two-pane view</strong>, choose <strong>Edit file</strong> and then <s
 <strong>Edit right file</strong> to edit a writable file in the lower pane. When editing is
 already enabled for the working file, that pane opens automatically. Drag the
 horizontal divider to resize it. The position is remembered. <strong>Edit file → Hide editor</strong> returns to the
-two source panes and keeps any unsaved changes. Save, Undo and Redo use the
+two source panes and keeps any unsaved changes. Right-click a changed block in
+the bottom editor and choose <strong>Use other block</strong> when editing the right file,
+or <strong>Use right block</strong> when editing the left file. Save, Undo and Redo use the
 same draft and history as the Classic view.</p>
 <p><img src="images/1149fa2bf0f2-p4-compare-bottom-editor-dark.png" alt="Two-file comparison above the working-file editor in P4Merge-style" /></p>
 <p><a href="https://github.com/jfk-solutions/turtle-git-mac/blob/main/docs/site/assets/p4-compare-bottom-editor-light.png">View the comparison in light appearance</a>.</p>
-<p>Three-way merge follows the four-pane P4Merge arrangement: <strong>Theirs / Base /
-Yours</strong> above an editable <strong>Merge result</strong>. Purple identifies Theirs, yellow the
+<p>Three-way merge puts <strong>Theirs</strong> on the left, <strong>Base</strong> in the middle and <strong>Yours</strong>
+on the right, with an editable <strong>Merge result</strong> beneath all three. Purple identifies Theirs, yellow the
 common Base, and green Yours. The source panes show their original lines, so
 insertions and deletions have different heights joined by curved ribbons.</p>
 <p>The compact toolbar and flat file headers leave more room for text. Unresolved
@@ -35,13 +37,15 @@ result by a colored flow gutter. This is a display projection: Git conflict
 markers remain in the underlying result, and Save still warns about unresolved
 conflicts. Typing within a candidate region resolves that region to its visible
 contents plus your edit; Undo restores its conflict state.</p>
-<p>The compact colored source buttons beside each result chunk are toggles. Select a source to
-include it; select it again to remove it. You can combine sources in click order.
+<p>The right edge of the bottom editor has colored <strong>Theirs</strong>, <strong>Base</strong> and
+<strong>Yours</strong> buttons for each result chunk. Click a source to include it and click
+again to remove it. You can combine sources in click order.
 Identical text is included once. The three <strong>Use whole file</strong> controls replace
 the result with that complete source. All choices and manual result edits support
 Undo/Redo. A gray result band identifies manually edited text. Save uses the same
 output target, encoding checks and conflict-resolution safeguards as Classic.
 The source/result divider position is saved independently of the classic layout.</p>
+<p><img src="images/7803219a915a-p4merge-style-unresolved-dark.png" alt="Three sources above the merge result with chunk selectors on the right" /></p>
 <p>Changing the interface preserves the current result. If an edit crosses several
 engine regions and destroys their exact result mapping, that region's source
 buttons are disabled; Undo or reload restores the mapping. P4Merge-style is a

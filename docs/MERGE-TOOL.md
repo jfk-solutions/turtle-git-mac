@@ -26,15 +26,17 @@ In **Two-pane view**, choose **Edit file** and then **Edit left file** or
 **Edit right file** to edit a writable file in the lower pane. When editing is
 already enabled for the working file, that pane opens automatically. Drag the
 horizontal divider to resize it. The position is remembered. **Edit file → Hide editor** returns to the
-two source panes and keeps any unsaved changes. Save, Undo and Redo use the
+two source panes and keeps any unsaved changes. Right-click a changed block in
+the bottom editor and choose **Use other block** when editing the right file,
+or **Use right block** when editing the left file. Save, Undo and Redo use the
 same draft and history as the Classic view.
 
 ![Two-file comparison above the working-file editor in P4Merge-style](site/assets/p4-compare-bottom-editor-dark.png)
 
 [View the comparison in light appearance](site/assets/p4-compare-bottom-editor-light.png).
 
-Three-way merge follows the four-pane P4Merge arrangement: **Theirs / Base /
-Yours** above an editable **Merge result**. Purple identifies Theirs, yellow the
+Three-way merge puts **Theirs** on the left, **Base** in the middle and **Yours**
+on the right, with an editable **Merge result** beneath all three. Purple identifies Theirs, yellow the
 common Base, and green Yours. The source panes show their original lines, so
 insertions and deletions have different heights joined by curved ribbons.
 
@@ -45,13 +47,16 @@ markers remain in the underlying result, and Save still warns about unresolved
 conflicts. Typing within a candidate region resolves that region to its visible
 contents plus your edit; Undo restores its conflict state.
 
-The compact colored source buttons beside each result chunk are toggles. Select a source to
-include it; select it again to remove it. You can combine sources in click order.
+The right edge of the bottom editor has colored **Theirs**, **Base** and
+**Yours** buttons for each result chunk. Click a source to include it and click
+again to remove it. You can combine sources in click order.
 Identical text is included once. The three **Use whole file** controls replace
 the result with that complete source. All choices and manual result edits support
 Undo/Redo. A gray result band identifies manually edited text. Save uses the same
 output target, encoding checks and conflict-resolution safeguards as Classic.
 The source/result divider position is saved independently of the classic layout.
+
+![Three sources above the merge result with chunk selectors on the right](site/assets/p4merge-style-unresolved-dark.png)
 
 Changing the interface preserves the current result. If an edit crosses several
 engine regions and destroys their exact result mapping, that region's source
