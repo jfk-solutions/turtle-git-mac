@@ -17,6 +17,10 @@ import Darwin
         while parent.path != "/" && parent.pathExtension != "app" { parent.deleteLastPathComponent() }
         let icon = NSImage(contentsOf: parent.appendingPathComponent("Contents/Frameworks/TurtleGitCore.framework/Resources/Icons/TurtleGitApplication.png"))
         if let icon { application.applicationIconImage = icon }
+        let presentation = GitAskpassPresentation(
+            application: application,
+            ownerApplication: parent.pathExtension == "app" ? parent : nil
+        )
         let ssh = URL(fileURLWithPath: CommandLine.arguments[0]).lastPathComponent == "TurtleGitOpenSSHAskpass"
         do {
             if CommandLine.arguments[1].hasPrefix(GitRemoteAuthenticationPrompt.prefix){
@@ -30,8 +34,8 @@ import Darwin
                 }
                 var cancellation:DispatchSourceTimer?
                 let timer=DispatchSource.makeTimerSource(queue:.main);timer.schedule(deadline:.now(),repeating:.milliseconds(20));timer.setEventHandler{MainActor.assumeIsolated{if FileManager.default.fileExists(atPath:marker){controller.abort()}}};timer.resume();cancellation=timer
-                controller.showWindow(nil);controller.window?.makeKeyAndOrderFront(nil);application.activate(ignoringOtherApps:true)
-                withExtendedLifetime((controller,cancellation)){application.run()};exit(1)
+                presentation.show(controller)
+                withExtendedLifetime((controller,cancellation,presentation)){application.run()};exit(1)
             }
             if let request = try GitSVNAuthenticationPrompt.decode(CommandLine.arguments[1], enabled: !ssh && ProcessInfo.processInfo.environment["TURTLEGIT_SVN_NATIVE_PROMPTS"] == "1") {
                 let certificateIcon = NSImage(contentsOf: parent.appendingPathComponent("Contents/Frameworks/TurtleGitCore.framework/Resources/Icons/certcheck.ico"))
@@ -40,8 +44,8 @@ import Darwin
                     do { let encoded = try answer.encoded(for: request); try FileHandle.standardOutput.write(contentsOf: Data((encoded + "\n").utf8)); exit(0) } catch { exit(1) }
                 }
                 if let directory = ProcessInfo.processInfo.environment["TURTLEGIT_SVN_CERT_DIRECTORY"] { controller.certificateDirectory = URL(fileURLWithPath: directory) }
-                controller.showWindow(nil); controller.window?.makeKeyAndOrderFront(nil); application.activate(ignoringOtherApps: true)
-                withExtendedLifetime(controller) { application.run() }; exit(1)
+                presentation.show(controller)
+                withExtendedLifetime((controller,presentation)) { application.run() }; exit(1)
             }
         } catch { exit(1) }
         let prompt = GitAskpassPrompt(CommandLine.arguments[1], ssh: ssh, hint: ProcessInfo.processInfo.environment["SSH_ASKPASS_PROMPT"], svn: !ssh && ProcessInfo.processInfo.environment["TURTLEGIT_SVN_NATIVE_PROMPTS"] == "1")
@@ -50,9 +54,8 @@ import Darwin
             do { try FileHandle.standardOutput.write(contentsOf: Data((answer + "\n").utf8)); exit(0) }
             catch { exit(1) }
         }
-        controller.showWindow(nil); controller.window?.makeKeyAndOrderFront(nil)
-        application.activate(ignoringOtherApps: true)
-        withExtendedLifetime(controller) { application.run() }
+        presentation.show(controller)
+        withExtendedLifetime((controller,presentation)) { application.run() }
         exit(1)
     }
     private static func remotePromptLock(marker:String)->Int32?{

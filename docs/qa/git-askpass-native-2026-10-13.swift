@@ -9,16 +9,37 @@ import TurtleGitCore
         defer { secret.close() }
         precondition(secret.field is NSSecureTextField && secret.window?.initialFirstResponder === secret.field)
         precondition(secret.accept.keyEquivalent == "\r" && secret.cancel.keyEquivalent == "\u{1b}")
-        secret.field.stringValue = "fixture-only response"; secret.submit(); secret.submit(); secret.abort()
+        let owner = URL(fileURLWithPath: "/private/tmp/Fixture TurtleGit.app", isDirectory: true)
+        let presentation = GitAskpassPresentation(application: NSApp, ownerApplication: owner)
+        precondition(presentation.isOwner(owner) && !presentation.isOwner(nil))
+        precondition(!presentation.isOwner(owner.deletingLastPathComponent().appendingPathComponent("Other.app")))
+        let paste = NSApp.mainMenu?.item(withTitle: "Edit")?.submenu?.item(withTitle: "Paste")
+        precondition(paste?.action == #selector(NSText.paste(_:)) && paste?.keyEquivalent == "v")
+        precondition(paste?.keyEquivalentModifierMask == .command && paste?.target == nil)
+        let pasteboard = NSPasteboard.withUniqueName()
+        defer { pasteboard.releaseGlobally() }
+        func pasteFixture(_ value: String, into field: NSTextField) {
+            pasteboard.clearContents()
+            precondition(pasteboard.setString(value, forType: .string))
+            field.selectText(nil)
+            guard let editor = field.currentEditor() as? NSTextView else {
+                preconditionFailure("Authentication input has no active field editor")
+            }
+            precondition(editor.readSelection(from: pasteboard))
+        }
+        pasteFixture("fixture-only response", into: secret.field)
+        secret.submit(); secret.submit(); secret.abort()
         precondition(answers.count == 1 && answers[0] == "fixture-only response" && secret.field.stringValue.isEmpty && !secret.field.isEnabled)
         let name = GitAskpassWindowController(prompt: GitAskpassPrompt("Username for 'https://fixture.invalid': ")) { answers.append($0) }
         defer { name.close() }
         precondition(!(name.field is NSSecureTextField))
-        name.field.stringValue = "fixture-user"; name.abort(); name.submit()
-        precondition(answers.count == 2 && answers[1] == nil && name.field.stringValue.isEmpty)
+        pasteFixture("fixture-user", into: name.field)
+        name.submit(); name.abort()
+        precondition(answers.count == 2 && answers[1] == "fixture-user" && name.field.stringValue.isEmpty)
         let forced = GitAskpassWindowController(prompt: GitAskpassPrompt("Token: ")) { answers.append($0) }
         defer { forced.close() }
-        forced.field.stringValue = "discarded"; forced.close(); forced.submit()
+        pasteFixture("discarded", into: forced.field)
+        forced.close(); forced.submit()
         precondition(answers.count == 3 && answers[2] == nil && forced.field.stringValue.isEmpty)
         let invalid = GitAskpassWindowController(prompt: GitAskpassPrompt("Password: ")) { answers.append($0) }
         defer { invalid.close() }
@@ -48,6 +69,6 @@ import TurtleGitCore
         sshPassword.field.stringValue = String(repeating: "雪", count: 342); sshPassword.submit(); precondition(!sshPassword.finished)
         sshPassword.field.stringValue = String(repeating: "雪", count: 341); sshPassword.submit(); precondition(hostAnswers.last!!.utf8.count == 1023)
         precondition(!NSApp.windows.contains { $0.isVisible })
-        print("PASS Git askpass native masking/plain username, Return/Escape, one-shot replies, field clearing and forced/invalid response fences")
+        print("PASS Git askpass native private pasteboard, Edit menu, owner identity, masking/plain username, Return/Escape, one-shot replies, field clearing and forced/invalid response fences")
     }
 }

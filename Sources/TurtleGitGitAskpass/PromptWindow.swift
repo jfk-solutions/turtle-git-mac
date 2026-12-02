@@ -1,6 +1,85 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import AppKit
 
+/// Reconnect the separate askpass process to the app that owns the Git progress window.
+@MainActor final class GitAskpassPresentation: NSObject {
+    private let application: NSApplication
+    private let ownerApplication: URL?
+    private weak var window: NSWindow?
+
+    init(application: NSApplication, ownerApplication: URL?) {
+        self.application = application
+        self.ownerApplication = ownerApplication?.resolvingSymlinksInPath()
+        super.init()
+        application.mainMenu = Self.editMenu()
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(frontmostApplicationChanged(_:)),
+            name: NSWorkspace.didActivateApplicationNotification, object: nil
+        )
+    }
+
+    static func editMenu() -> NSMenu {
+        let main = NSMenu()
+        let application = NSMenuItem()
+        main.addItem(application)
+        main.setSubmenu(NSMenu(), for: application)
+        let edit = NSMenu(title: "Edit")
+        let item = NSMenuItem(title: "Edit", action: nil, keyEquivalent: "")
+        main.addItem(item)
+        main.setSubmenu(edit, for: item)
+        // Nil targets let AppKit send the standard actions to the active editor.
+        edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
+        edit.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "Z")
+        edit.addItem(.separator())
+        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        return main
+    }
+
+    func show(_ controller: NSWindowController) {
+        guard let window = controller.window else { return }
+        self.window = window
+        let frontmost = NSWorkspace.shared.frontmostApplication
+        let ownerIsActive = isOwner(frontmost?.bundleURL)
+        window.level = ownerIsActive ? .floating : .normal
+        if ownerIsActive || ownerApplication == nil || application.isActive {
+            controller.showWindow(nil)
+            focus(window)
+        } else {
+            // A background Git request must wait without interrupting another app.
+            window.orderBack(nil)
+        }
+    }
+
+    func isOwner(_ url: URL?) -> Bool {
+        guard let ownerApplication, let url else { return false }
+        return url.resolvingSymlinksInPath() == ownerApplication
+    }
+
+    @objc private func frontmostApplicationChanged(_ notification: Notification) {
+        guard let window, window.isVisible else { return }
+        if application.isActive {
+            if ownerApplication != nil { window.level = .floating }
+        } else if isOwner(NSWorkspace.shared.frontmostApplication?.bundleURL) {
+            window.level = .floating
+            window.orderFrontRegardless()
+            focus(window)
+        } else {
+            window.level = .normal
+        }
+    }
+
+    private func focus(_ window: NSWindow) {
+        application.activate(ignoringOtherApps: true)
+        // Preserve the focus of a certificate/file sheet already attached to the prompt.
+        var target = window
+        while let sheet = target.attachedSheet { target = sheet }
+        target.makeKeyAndOrderFront(nil)
+    }
+}
+
 @MainActor private final class GitAskpassNativeWindow: NSWindow {
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         if event.keyCode == 53, event.modifierFlags.intersection([.command,.option,.shift,.control]).isEmpty {
@@ -63,7 +142,8 @@ import AppKit
     }
     @objc func submit() {
         guard !finished, !prompt.notification else { return }
-        let value = prompt.confirmation && field.stringValue.isEmpty ? "yes" : field.stringValue
+        let response = field.currentEditor()?.string ?? field.stringValue
+        let value = prompt.confirmation && response.isEmpty ? "yes" : response
         guard prompt.accepts(value) else { return }
         finish(value)
     }
