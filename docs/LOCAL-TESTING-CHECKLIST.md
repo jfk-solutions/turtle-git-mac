@@ -42,6 +42,21 @@ merge conflict. Its README describes the initial state and reset procedure.
   check the **Theirs**, **Base** and **Yours** buttons beside a result chunk.
   [Merge editor guide](MERGE-TOOL.md#choose-a-comparison-interface)
 
+## Git authentication while cloning
+
+- Start an HTTPS clone in a disposable destination using a test remote that
+  requires authentication. A credential helper can satisfy the request before
+  TurtleGit's prompt appears. Use a test login that triggers the prompt without
+  changing your regular credential settings.
+- Paste a disposable value into the username field with **⌘V**. Check that the
+  field shows the pasted text. Proceed to the password prompt with the test
+  username, then check that **⌘V** updates the masked field. Use the test
+  credentials only with the intended test remote.
+- While the password prompt is waiting, switch to another app and return to
+  TurtleGit using the Dock or **⌘Tab**. The prompt should appear in front of Clone
+  progress with the field ready to use. Check **Cancel** while the prompt is in
+  front. Use the Clone progress controls to close any result window.
+
 ## Finder and standalone windows
 
 - If using the local `.pkg`, check that Installer's final screen shows the
@@ -56,6 +71,11 @@ merge conflict. Its README describes the initial state and reset procedure.
   TurtleGit…** on a disposable existing repository. If access is required, the
   chooser should start at that folder. Allow access. Registration should enable
   the repository menu and status badges without opening a workspace.
+- In the test repository, have a clean tracked file, a modified tracked file
+  and an untracked file. Open the folder while status is loading and keep it open
+  until the three badges appear. Modify and restore the tracked test file while
+  the folder remains visible to check live updates. Then reopen the folder and
+  check the same states in list and icon view.
 - With the app closed again, invoke **Commit…** from that folder. The Commit
   dialog should open directly. Note separately the time until the window appears
   and until its changed-file list is ready; use the owner's large repository for
