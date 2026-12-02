@@ -78,6 +78,15 @@ The test app's signing, entitlements and Finder integration still need their own
 measured acceptance; an account answer is not evidence that a particular build
 has passed those checks.
 
+## Hosted distribution check — December 2, 2026
+
+The [Build 74 source run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46857148066/job/143377482008)
+passed the unsigned App Store build and bundle audit for
+`8a1081450b3980efa74525637b853fea79dd0025`. The downloaded audit identifies that
+exact commit and records both Intel and Apple Silicon slices in the app, Finder
+extension, cache service and bundled authentication tools. Its default CI build
+number is 2. Distribution signing, App Store Connect and review remain open.
+
 ## Local preparation — December 1, 2026
 
 The [Build 73 checkpoint](RELEASE-BLOCKERS.md#build-73-installer--december-1-2026)
