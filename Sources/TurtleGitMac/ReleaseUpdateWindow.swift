@@ -85,7 +85,7 @@ import TurtleGitCore
     var openStore:(URL)->Bool = {NSWorkspace.shared.open($0)}
     var onResult: () -> Void = {}
     init(preferences: UserDefaults = .standard,
-         installed: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0",
+         installed: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0",
          repository: String = ReleaseUpdateFeed.repository(), appStore: Bool = GitRuntime.isAppStoreBuild,appStoreListing:URL? = GitRuntime.appStoreListingURL(bundle:SubversionMergeDiff.applicationBundle())) {
         self.preferences = preferences; self.installed = installed; self.repository = repository; self.appStore = appStore
         distribution=ApplicationDistribution(appStoreBuild:appStore,appStoreListing:appStoreListing)
