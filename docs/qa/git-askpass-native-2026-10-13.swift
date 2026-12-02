@@ -18,22 +18,28 @@ import TurtleGitCore
         precondition(paste?.keyEquivalentModifierMask == .command && paste?.target == nil)
         let pasteboard = NSPasteboard.withUniqueName()
         defer { pasteboard.releaseGlobally() }
-        precondition(pasteboard.setString("fixture-only response", forType: .string))
-        secret.field.selectText(nil)
-        guard let editor = secret.field.currentEditor() as? NSTextView else {
-            preconditionFailure("Authentication password has no active field editor")
+        func pasteFixture(_ value: String, into field: NSTextField) {
+            pasteboard.clearContents()
+            precondition(pasteboard.setString(value, forType: .string))
+            field.selectText(nil)
+            guard let editor = field.currentEditor() as? NSTextView else {
+                preconditionFailure("Authentication input has no active field editor")
+            }
+            precondition(editor.readSelection(from: pasteboard))
         }
-        precondition(editor.readSelection(from: pasteboard))
+        pasteFixture("fixture-only response", into: secret.field)
         secret.submit(); secret.submit(); secret.abort()
         precondition(answers.count == 1 && answers[0] == "fixture-only response" && secret.field.stringValue.isEmpty && !secret.field.isEnabled)
         let name = GitAskpassWindowController(prompt: GitAskpassPrompt("Username for 'https://fixture.invalid': ")) { answers.append($0) }
         defer { name.close() }
         precondition(!(name.field is NSSecureTextField))
-        name.field.stringValue = "fixture-user"; name.abort(); name.submit()
-        precondition(answers.count == 2 && answers[1] == nil && name.field.stringValue.isEmpty)
+        pasteFixture("fixture-user", into: name.field)
+        name.submit(); name.abort()
+        precondition(answers.count == 2 && answers[1] == "fixture-user" && name.field.stringValue.isEmpty)
         let forced = GitAskpassWindowController(prompt: GitAskpassPrompt("Token: ")) { answers.append($0) }
         defer { forced.close() }
-        forced.field.stringValue = "discarded"; forced.close(); forced.submit()
+        pasteFixture("discarded", into: forced.field)
+        forced.close(); forced.submit()
         precondition(answers.count == 3 && answers[2] == nil && forced.field.stringValue.isEmpty)
         let invalid = GitAskpassWindowController(prompt: GitAskpassPrompt("Password: ")) { answers.append($0) }
         defer { invalid.close() }
