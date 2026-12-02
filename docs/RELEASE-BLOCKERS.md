@@ -1,5 +1,28 @@
 # Local testing and release gates
 
+## Build 74 installer — December 2, 2026
+
+Build 74 packages commit `8a1081450b3980efa74525637b853fea79dd0025`. The
+native Git authentication helper adds standard editing commands for the
+username and password fields. It brings a pending prompt forward when
+TurtleGit is reactivated during a Git operation. Both field editors accepted
+input from a private test pasteboard. The grouped Clone and SVN checks passed
+with system and bundled Git. The window order during a real signed Clone
+remains to be verified.
+
+The local installer contains the universal Apple Development-signed app and
+its Finder and cache components. Package round-trip inventory and signature
+verification passed. The bundled Git authentication helper, signed sandbox
+local-tools probe and matching 14,967-file source archive passed their checks.
+The installer ends with Finder setup instructions in English and German.
+
+Installer SHA-256 `42194a8da7fd93e982b2b37d0bc1cf27978ee284b7353c314650a670f7283fca`.
+Matching source archive SHA-256 `f4d72957e6df5b2a93d165c3314618d2e53a188d6bcc469d9c8fdb4b60eba9b2`.
+
+Build 73 remains installed on the test Mac. The
+[matching-source GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46857148066)
+passed its SVN runtime producer and admitted the validation matrix.
+
 ## Build 73 installer — December 1, 2026
 
 The local test installer `TurtleGit-for-Mac-0.1.0-build73.pkg` contains source
@@ -1778,7 +1801,7 @@ signed candidate was replaced by this source checkpoint.
 | --- | --- |
 | Source behavior and layout | [Family records](PORTING.md#current-component-and-workflow-state--october-25-2026) describe connected implementations. The [resource ledger](DIALOG-COVERAGE.md) keeps partial controls and unmapped platform/example resources explicit. Complete dialog states, command eligibility, layout, keyboard and accessibility acceptance must be established from their actual consumers, rather than counting screens. |
 | Connected workflow evidence | Commit cross-presentation workflows have a [grouped checkpoint](qa/commit-presentation-workflows-2026-10-29.json). Explicit working-file Compare/conflict intent, captured requesting-repository routing, and Browser read-to-panel/launch ownership now pass their [connected native checkpoint](qa/file-comparison-browser-ownership-2026-10-29.json) with both Git engines and affected regressions. Explicit unchanged-file, copy/rename, Amend first-parent and added/deleted gitlink comparisons pass their [content checkpoint](qa/working-file-content-selection-2026-10-29.json), including read-only index preservation. The later [Log file inspection checkpoint](qa/log-streamed-file-navigation-2026-10-29.json) covers historical navigation and delivery during streamed history; its shared list-control regression is recorded separately. Current Commit screenshots cover both layouts and appearances; signed workflow acceptance remains separate. |
-| Current hosted integration | The [Build 73 GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46738727240) checks the source packaged in the current test installer. A complete green run is outstanding. The [Pages deployment](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46741881088) already passed for the Build 73 installer notes and checklist. |
+| Current hosted integration | The [Build 74 GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46857148066) checks the source in the current test installer. The SVN runtime producer passed and the full result is outstanding. |
 | Installed workflow acceptance | Build 73 is installed. Finder registration and opening Commit from Finder with the app running passed in a private repository. Finder badge coverage and Commit with the app closed remain open. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md) covers both Commit layouts, Log, Settings and Finder. |
 | Finder and permissions | [Build18 cold registration](qa/signed-consolidation-build18-2026-10-27.json) records badges and menus without an unwanted workspace. Current-version first-use grants, persisted watched folders, background refresh, multiple repositories, external file grants and the complete command set still need scoped physical acceptance. Finder Sync's native badge placement is the macOS integration. |
 | Startup and large repositories | The [connected readiness batch](qa/finder-readiness-publication-2026-11-03.json) separates usable workspace facts from optional Finder publication. Installed52 first shows usable commands at1.225s while publication continues, and correct Commit rows at the first successful5.569s observation. These include automation overhead and warm filesystem/cache state; cold Finder delivery and every-repository latency remain unproven. |
