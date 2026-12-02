@@ -1,5 +1,28 @@
 # Local testing and release gates
 
+## Build 75 local candidate — December 2, 2026
+
+Build 75 contains the Build 74 authentication changes and the Finder badge
+refresh fix. The Finder extension updates items that it has been asked to badge,
+including items seen while the cache is loading. Badge projection can abandon
+superseded cache work.
+
+The signed universal build, the unsigned local installer's round-trip and
+the corresponding 14,967-file source archive passed verification. The signed
+sandbox local-tools probe passed. The focused Finder batch passed 35 Core
+tests and a native extension build. The matching source snapshot
+`e828b86005fafafd4d533f19712032db8c7930e9` is local. The Build 74 GitHub run
+covers the published authentication changes.
+
+The installer checksum is
+`9ae5da07539f975eff57cd7967c688b424d67ed3e871f13508a9b081db207c55`.
+The matching source archive checksum is
+`a0dc2ad8ab8153433ba3bcc5a5d54646c684b5ece5d846334e3a09b6fdd1ccb8`.
+
+The test Mac still runs Build 73. The
+[local acceptance checklist](LOCAL-TESTING-CHECKLIST.md) covers the outstanding
+signed Clone authentication and physical Finder checks.
+
 ## Build 74 installer — December 2, 2026
 
 Build 74 packages commit `8a1081450b3980efa74525637b853fea79dd0025`. The
@@ -1801,7 +1824,7 @@ signed candidate was replaced by this source checkpoint.
 | --- | --- |
 | Source behavior and layout | [Family records](PORTING.md#current-component-and-workflow-state--october-25-2026) describe connected implementations. The [resource ledger](DIALOG-COVERAGE.md) keeps partial controls and unmapped platform/example resources explicit. Complete dialog states, command eligibility, layout, keyboard and accessibility acceptance must be established from their actual consumers, rather than counting screens. |
 | Connected workflow evidence | Commit cross-presentation workflows have a [grouped checkpoint](qa/commit-presentation-workflows-2026-10-29.json). Explicit working-file Compare/conflict intent, captured requesting-repository routing, and Browser read-to-panel/launch ownership now pass their [connected native checkpoint](qa/file-comparison-browser-ownership-2026-10-29.json) with both Git engines and affected regressions. Explicit unchanged-file, copy/rename, Amend first-parent and added/deleted gitlink comparisons pass their [content checkpoint](qa/working-file-content-selection-2026-10-29.json), including read-only index preservation. The later [Log file inspection checkpoint](qa/log-streamed-file-navigation-2026-10-29.json) covers historical navigation and delivery during streamed history; its shared list-control regression is recorded separately. Current Commit screenshots cover both layouts and appearances; signed workflow acceptance remains separate. |
-| Current hosted integration | The [Build 74 GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46857148066) checks the source in the current test installer. The SVN runtime producer passed and the full result is outstanding. |
+| Current hosted integration | The [Build 74 GitHub run](https://github.com/jfk-solutions/turtle-git-mac/actions/runs/46857148066) checks the published authentication changes. The SVN runtime producer passed and the full result is outstanding. Build 75 additionally carries the Finder change from its local source snapshot. |
 | Installed workflow acceptance | Build 73 is installed. Finder registration and opening Commit from Finder with the app running passed in a private repository. Finder badge coverage and Commit with the app closed remain open. The [local acceptance checklist](LOCAL-TESTING-CHECKLIST.md) covers both Commit layouts, Log, Settings and Finder. |
 | Finder and permissions | [Build18 cold registration](qa/signed-consolidation-build18-2026-10-27.json) records badges and menus without an unwanted workspace. Current-version first-use grants, persisted watched folders, background refresh, multiple repositories, external file grants and the complete command set still need scoped physical acceptance. Finder Sync's native badge placement is the macOS integration. |
 | Startup and large repositories | The [connected readiness batch](qa/finder-readiness-publication-2026-11-03.json) separates usable workspace facts from optional Finder publication. Installed52 first shows usable commands at1.225s while publication continues, and correct Commit rows at the first successful5.569s observation. These include automation overhead and warm filesystem/cache state; cold Finder delivery and every-repository latency remain unproven. |
