@@ -97,6 +97,7 @@ for asset in completion_manifest['assets']:
 extension = app / 'Contents/PlugIns/TurtleGitFinder.appex'
 with (extension / 'Contents/Info.plist').open('rb') as stream:
     finder = plistlib.load(stream)
+assert finder.get('LSUIElement') is True, 'Finder Sync must be packaged as a UI element agent.'
 assert finder['NSExtension']['NSExtensionPointIdentifier'] == 'com.apple.FinderSync'
 assert (extension / 'Contents/MacOS' / finder['CFBundleExecutable']).is_file()
 print(f'App, embedded Finder extension, licenses and all {len(manifest["assets"])} upstream icon resources verified.')
