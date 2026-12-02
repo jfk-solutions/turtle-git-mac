@@ -191,16 +191,20 @@ public struct FinderOverlaySettings: Codable, Equatable, Sendable {
     /// Badge projection stays independent of the snapshot used for context-menu
     /// eligibility. No Git command runs in the extension.
     public func badges(snapshot: FinderSnapshot, volume: (String) -> FinderVolumeKind, isDirectory: (String) -> Bool, caseSensitive: (String) -> Bool = { _ in true },statusPolicy:FinderStatusPolicy? = nil) -> GitPathMap<FileState> {
-        projectedBadges(snapshot: snapshot, volume: volume, isDirectory: isDirectory, caseSensitive: caseSensitive, policy: pathPolicy,statusPolicy:statusPolicy)
+        projectedBadges(snapshot: snapshot, volume: volume, isDirectory: isDirectory, caseSensitive: caseSensitive,
+                        policy: pathPolicy, statusPolicy: statusPolicy, checkpoint: {})
     }
-    private func projectedBadges(snapshot: FinderSnapshot, volume: (String) -> FinderVolumeKind, isDirectory: (String) -> Bool, caseSensitive: (String) -> Bool, policy: FinderOverlayPathPolicy,statusPolicy:FinderStatusPolicy?) -> GitPathMap<FileState> {
+    private func projectedBadges(snapshot: FinderSnapshot, volume: (String) -> FinderVolumeKind, isDirectory: (String) -> Bool, caseSensitive: (String) -> Bool, policy: FinderOverlayPathPolicy, statusPolicy: FinderStatusPolicy?,
+                                 checkpoint: () throws -> Void) rethrows -> GitPathMap<FileState> {
+        try checkpoint()
         let roots = snapshot.roots.filter {root in statusPolicy == nil || cacheMode == .none || snapshot.overlayPolicies[root]?.identity==statusPolicy?.identity}.sorted { $0.count > $1.count }
         let accepted=GitPathSet(roots)
         func effectiveCase(_ path:String)->Bool {snapshot.overlayCaseSensitive(for:path,fallback:caseSensitive(path))}
         let priority: [FileState: Int] = [.normal: 0, .ignored: 1, .untracked: 2, .added: 3, .deleted: 4, .modified: 5, .conflicted: 6]
         var badges: GitPathMap<FileState> = [:], folders = GitPathSet(roots)
         if cacheMode == .none {
-            for path in (snapshot.overlayEntries ?? snapshot.states).keys {
+            for (index, path) in (snapshot.overlayEntries ?? snapshot.states).keys.enumerated() {
+                if index & 1023 == 0 { try checkpoint() }
                 guard let root = snapshot.exactRepositoryRoot(for:path),accepted.contains(root) else { continue }
                 if isDirectory(path) { folders.insert(path) }
                 var parent = FileTransferPaths.fileURL(FinderSnapshot.parentPath(path))
@@ -211,7 +215,9 @@ public struct FinderOverlaySettings: Codable, Equatable, Sendable {
             badges = GitPathMap(uniqueKeysWithValues: folders.map { ($0, .normal) })
         }
         else {
-            for (path, state) in snapshot.overlayEntries ?? snapshot.states {
+            for (index, entry) in (snapshot.overlayEntries ?? snapshot.states).enumerated() {
+                if index & 1023 == 0 { try checkpoint() }
+                let (path, state) = entry
                 guard let root = snapshot.exactRepositoryRoot(for:path),accepted.contains(root) else { continue }
                 if priority[state, default: 0] >= priority[badges[path] ?? .normal, default: 0] { badges[path] = state }
                 var parent = FileTransferPaths.fileURL(FinderSnapshot.parentPath(path))
@@ -236,7 +242,9 @@ public struct FinderOverlaySettings: Codable, Equatable, Sendable {
                 }
             }
         }
-        return badges.reduce(into: GitPathMap<FileState>()) { result, entry in
+        return try badges.enumerated().reduce(into: GitPathMap<FileState>()) { result, item in
+            if item.offset & 1023 == 0 { try checkpoint() }
+            let entry = item.element
             guard !entry.key.split(separator: "/").contains(".git") else { return }
             if policy.allows(entry.key, fallback: volumes.contains(volume(entry.key)), caseSensitive: effectiveCase(entry.key)) {
                 if !hiddenStates.contains(entry.value) { result[entry.key] = entry.value }
@@ -244,11 +252,28 @@ public struct FinderOverlaySettings: Codable, Equatable, Sendable {
         }
     }
     public func overlayBadges(snapshot: FinderSnapshot, volume: (String) -> FinderVolumeKind, isDirectory: (String) -> Bool, caseSensitive: (String) -> Bool = { _ in true },statusPolicy:FinderStatusPolicy? = nil) -> GitPathMap<FinderOverlayBadge> {
+        overlayBadges(snapshot: snapshot, volume: volume, isDirectory: isDirectory, caseSensitive: caseSensitive,
+                      statusPolicy: statusPolicy, checkpoint: {})
+    }
+
+    public func overlayBadges(snapshot: FinderSnapshot, volume: (String) -> FinderVolumeKind, isDirectory: (String) -> Bool,
+                              caseSensitive: (String) -> Bool, statusPolicy: FinderStatusPolicy?,
+                              cancellation: OperationCancellation) throws -> GitPathMap<FinderOverlayBadge> {
+        try overlayBadges(snapshot: snapshot, volume: volume, isDirectory: isDirectory, caseSensitive: caseSensitive,
+                          statusPolicy: statusPolicy, checkpoint: cancellation.check)
+    }
+
+    private func overlayBadges(snapshot: FinderSnapshot, volume: (String) -> FinderVolumeKind, isDirectory: (String) -> Bool,
+                               caseSensitive: (String) -> Bool, statusPolicy: FinderStatusPolicy?,
+                               checkpoint: () throws -> Void) rethrows -> GitPathMap<FinderOverlayBadge> {
         let policy = pathPolicy
-        func effectiveCase(_ path:String)->Bool {snapshot.overlayCaseSensitive(for:path,fallback:caseSensitive(path))}
-        let states = projectedBadges(snapshot: snapshot, volume: volume, isDirectory: isDirectory, caseSensitive: caseSensitive, policy: policy,statusPolicy:statusPolicy)
-        return states.mapValues { FinderOverlayBadge(rawValue: $0.rawValue)! }.reduce(into: GitPathMap<FinderOverlayBadge>()) { result, entry in
-            var badge = entry.value
+        func effectiveCase(_ path: String) -> Bool { snapshot.overlayCaseSensitive(for: path, fallback: caseSensitive(path)) }
+        let states = try projectedBadges(snapshot: snapshot, volume: volume, isDirectory: isDirectory, caseSensitive: caseSensitive,
+                                         policy: policy, statusPolicy: statusPolicy, checkpoint: checkpoint)
+        return try states.enumerated().reduce(into: GitPathMap<FinderOverlayBadge>()) { result, item in
+            if item.offset & 1023 == 0 { try checkpoint() }
+            let entry = item.element
+            var badge = FinderOverlayBadge(rawValue: entry.value.rawValue)!
             if cacheMode != .none, badge == .normal, let flags = snapshot.indexFlags?[entry.key] {
                 guard policy.allows(entry.key, fallback: volumes.contains(volume(entry.key)), caseSensitive: effectiveCase(entry.key)) else { result[entry.key] = badge; return }
                 if flags.skipWorktree && showSkipWorktree { badge = .skipWorktree }
@@ -346,19 +371,16 @@ public final class FinderOverlayFileSystem {
     private var directories: [GitReferenceName: Bool] = [:]
     private var volumes: [GitReferenceName: FinderOverlayVolume] = [:]
     public init(readVolume: @escaping (URL) -> FinderOverlayVolume? = FinderOverlayFileSystem.systemVolume,
-                readDirectory: @escaping (URL) -> Bool? = { url in
-                    guard let type = try? FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType else { return nil }
-                    return type == .typeDirectory
-                }) {
+                readDirectory: @escaping (URL) -> Bool? = FinderOverlayFileSystem.systemDirectory) {
         self.readVolume = readVolume; self.readDirectory = readDirectory
     }
     public func isDirectory(_ path: String) -> Bool {
         let key = GitReferenceName(path)
         if let result = directories[key] { return result }
-        let result = readDirectory(URL(fileURLWithPath: path)) ?? false; directories[key] = result; return result
+        let result = readDirectory(URL(fileURLWithPath: path, isDirectory: false)) ?? false; directories[key] = result; return result
     }
     public func volume(_ path: String) -> FinderOverlayVolume {
-        var directory = URL(fileURLWithPath: path)
+        var directory = URL(fileURLWithPath: path, isDirectory: false)
         if !isDirectory(path) { directory.deleteLastPathComponent() }
         var visited: [GitReferenceName] = []
         while true {
@@ -370,6 +392,11 @@ public final class FinderOverlayFileSystem {
         }
         let unknown = FinderOverlayVolume(kind: .unknown, caseSensitive: true)
         for key in visited { volumes[key] = unknown }; return unknown
+    }
+    public static func systemDirectory(_ url: URL) -> Bool? {
+        var info = stat()
+        guard lstat(url.path, &info) == 0 else { return nil }
+        return info.st_mode & S_IFMT == S_IFDIR
     }
     public static func systemVolume(_ url: URL) -> FinderOverlayVolume? {
         var info = statfs(); guard statfs(url.path, &info) == 0 else { return nil }
@@ -384,8 +411,21 @@ public struct FinderOverlayBadgeLookup {
     private var exact: [GitReferenceName: FinderOverlayBadge] = [:]
     private var folded: [GitReferenceName: FinderOverlayBadge] = [:]
     public init(badges: GitPathMap<FinderOverlayBadge>, caseSensitive: (String) -> Bool) {
+        self.init(badges: badges, caseSensitive: caseSensitive, checkpoint: {})
+    }
+
+    public init(badges: GitPathMap<FinderOverlayBadge>, caseSensitive: (String) -> Bool,
+                cancellation: OperationCancellation) throws {
+        try self.init(badges: badges, caseSensitive: caseSensitive, checkpoint: cancellation.check)
+    }
+
+    private init(badges: GitPathMap<FinderOverlayBadge>, caseSensitive: (String) -> Bool,
+                 checkpoint: () throws -> Void) rethrows {
+        try checkpoint()
         let rank: [FinderOverlayBadge: Int] = [.normal: 0, .assumeUnchanged: 1, .skipWorktree: 2, .ignored: 3, .untracked: 4, .added: 5, .deleted: 6, .modified: 7, .conflicted: 8]
-        for (path, badge) in badges {
+        for (index, entry) in badges.enumerated() {
+            if index & 1023 == 0 { try checkpoint() }
+            let (path, badge) = entry
             exact[GitReferenceName(path)] = badge
             if !caseSensitive(path) {
                 let key = GitReferenceName(FinderOverlayPathPolicy.folded(path))
@@ -398,5 +438,78 @@ public struct FinderOverlayBadgeLookup {
         guard let alias = folded[GitReferenceName(FinderOverlayPathPolicy.folded(path))] else { return literal }
         // Unbadged paths and known sensitive names need no filesystem query.
         return caseSensitive() ? literal : alias
+    }
+}
+
+
+/// The Finder asks for a badge as each item becomes visible. Only those
+/// requests are kept for future updates, including items first seen before the
+/// cache or repository registration is ready.
+public struct FinderBadgeRequests {
+    private struct Entry {
+        let slot: Int
+        var sent: String?
+    }
+
+    private let capacity: Int
+    private var slots: [String?] = []
+    private var nextSlot = 0
+    private var entries: GitPathMap<Entry> = [:]
+    public private(set) var directories = GitPathSet()
+
+    public init(capacity: Int = 8192) {
+        self.capacity = max(1, capacity)
+    }
+
+    public var paths: [String] { Array(entries.keys) }
+
+    public func contains(_ path: String) -> Bool { entries[path] != nil }
+
+    public mutating func beginObserving(_ directory: String) {
+        if directories.count < 4096 { directories.insert(directory) }
+    }
+
+    public mutating func endObserving(_ directory: String) {
+        directories.remove(directory)
+        for (path, entry) in entries where FinderSnapshot.contains(path, root: directory) {
+            guard !isInObservedDirectory(path) else { continue }
+            entries.removeValue(forKey: path)
+            slots[entry.slot] = nil
+        }
+    }
+
+    private func isInObservedDirectory(_ path: String) -> Bool {
+        guard !directories.isEmpty else { return false }
+        var ancestor = path
+        while !directories.contains(ancestor) {
+            if ancestor == "/" { return false }
+            ancestor = FinderSnapshot.parentPath(ancestor)
+        }
+        return true
+    }
+
+    /// Returns an evicted item that still has a badge to clear.
+    @discardableResult public mutating func request(_ path: String) -> String? {
+        guard entries[path] == nil else { return nil }
+        var clear: String?
+        if slots.count == capacity {
+            if let displaced = slots[nextSlot], let entry = entries.removeValue(forKey: displaced),
+               let sent = entry.sent, !sent.isEmpty {
+                clear = displaced
+            }
+            slots[nextSlot] = path
+        } else {
+            slots.append(path)
+        }
+        entries[path] = Entry(slot: nextSlot)
+        nextSlot = (nextSlot + 1) % capacity
+        return clear
+    }
+
+    public mutating func recordDelivery(_ identifier: String, for path: String, force: Bool = false) -> Bool {
+        guard var entry = entries[path], force || entry.sent != identifier else { return false }
+        entry.sent = identifier
+        entries[path] = entry
+        return true
     }
 }

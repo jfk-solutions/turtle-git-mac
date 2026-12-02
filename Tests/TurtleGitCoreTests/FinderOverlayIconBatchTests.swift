@@ -113,6 +113,90 @@ final class FinderOverlayIconBatchTests: XCTestCase {
         XCTAssertEqual(fs.volume("/repo/mount/missing/other").kind, .network)
         XCTAssertEqual(reads.filter { $0 == "/repo/mount/missing" }.count, 1)
     }
+    func testBadgeRequestsRetainPendingItemsAndOnlyRefreshRequestedPaths() {
+        var requests = FinderBadgeRequests()
+        let paths = ["/repo/changed.md", "/repo/unchanged.txt", "/repo/untracked.txt"]
+        requests.beginObserving("/repo")
+        for path in paths {
+            requests.request(path)
+            XCTAssertTrue(requests.recordDelivery("", for: path))
+        }
+        XCTAssertEqual(GitPathSet(requests.paths), GitPathSet(paths))
+        XCTAssertFalse(requests.recordDelivery("normal", for: "/repo/never-shown"))
+        for (path, status) in zip(paths, ["modified", "normal", "untracked"]) {
+            XCTAssertTrue(requests.recordDelivery(status, for: path))
+            XCTAssertFalse(requests.recordDelivery(status, for: path))
+            XCTAssertTrue(requests.recordDelivery(status, for: path, force: true))
+            XCTAssertTrue(requests.recordDelivery("", for: path))
+        }
+        requests.endObserving("/repo")
+        XCTAssertTrue(requests.paths.isEmpty)
+    }
+
+    func testBadgeRequestRetirementPreservesNestedViewsAndExactNames() {
+        var requests = FinderBadgeRequests(capacity: 3)
+        requests.beginObserving("/repo")
+        requests.beginObserving("/repo/nested")
+        let composed = "/repo/nested/café"
+        let decomposed = "/repo/nested/cafe\u{301}"
+        requests.request("/repo/file")
+        requests.request(composed)
+        requests.request(decomposed)
+        XCTAssertTrue(requests.recordDelivery("modified", for: composed))
+        XCTAssertTrue(requests.recordDelivery("untracked", for: decomposed))
+        requests.endObserving("/repo")
+        XCTAssertFalse(requests.contains("/repo/file"))
+        XCTAssertTrue(requests.contains(composed))
+        XCTAssertTrue(requests.contains(decomposed))
+
+        XCTAssertNil(requests.request("/elsewhere/A"))
+        XCTAssertEqual(requests.request("/elsewhere/B"), composed)
+        XCTAssertFalse(requests.contains(composed))
+        XCTAssertTrue(requests.contains(decomposed))
+        requests.endObserving("/repo/nested")
+        XCTAssertEqual(GitPathSet(requests.paths), ["/elsewhere/A", "/elsewhere/B"])
+    }
+
+    func testDefaultDirectoryProbeTreatsSymlinksAsFilesAndMissingPathsAsUnknown() throws {
+        let fs = FileManager.default
+        let root = fs.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try fs.createDirectory(at: root, withIntermediateDirectories: false)
+        defer { try? fs.removeItem(at: root) }
+        let file = root.appendingPathComponent("file")
+        try Data().write(to: file)
+        let link = root.appendingPathComponent("directory link")
+        try fs.createSymbolicLink(at: link, withDestinationURL: root)
+        XCTAssertEqual(FinderOverlayFileSystem.systemDirectory(root), true)
+        XCTAssertEqual(FinderOverlayFileSystem.systemDirectory(file), false)
+        XCTAssertEqual(FinderOverlayFileSystem.systemDirectory(link), false)
+        XCTAssertNil(FinderOverlayFileSystem.systemDirectory(root.appendingPathComponent("missing")))
+    }
+
+    func testSupersededBadgeProjectionAndLookupStopBeforeScanningTheRepository() {
+        let paths = (0..<8192).map { "/repo/\($0)" }
+        let entries = GitPathMap(uniqueKeysWithValues: paths.map { ($0, FileState.modified) })
+        let snapshot = FinderSnapshot(roots: ["/repo"], states: entries, overlayEntries: entries)
+        let projection = OperationCancellation()
+        var volumeReads = 0
+        XCTAssertThrowsError(try FinderOverlaySettings().overlayBadges(snapshot: snapshot, volume: { _ in
+            volumeReads += 1
+            projection.cancel()
+            return .fixed
+        }, isDirectory: { _ in false }, caseSensitive: { _ in true }, statusPolicy: nil, cancellation: projection))
+        XCTAssertGreaterThan(volumeReads, 0)
+        XCTAssertLessThanOrEqual(volumeReads, 1024)
+
+        let lookup = OperationCancellation()
+        var caseReads = 0
+        XCTAssertThrowsError(try FinderOverlayBadgeLookup(badges: entries.mapValues { _ in .modified }, caseSensitive: { _ in
+            caseReads += 1
+            lookup.cancel()
+            return true
+        }, cancellation: lookup))
+        XCTAssertGreaterThan(caseReads, 0)
+        XCTAssertLessThanOrEqual(caseReads, 1024)
+    }
+
     func testFinderBadgeLookupHandlesAliasesWithoutCollapsingSensitiveNames() {
         let lookup = FinderOverlayBadgeLookup(badges: ["/Repo/Café": .modified, "/Repo/café": .conflicted, "/sensitive/File": .added], caseSensitive: { $0.hasPrefix("/sensitive") })
         XCTAssertEqual(lookup.badge(for: "/REPO/Cafe\u{301}", caseSensitive: false), .conflicted)

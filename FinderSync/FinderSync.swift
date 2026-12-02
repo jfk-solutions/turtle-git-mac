@@ -7,13 +7,13 @@ import os
 @objc(FinderSync) final class FinderSync: FIFinderSync {
     private let menuDispatch = FinderMenuDispatch()
     private let statusQueries = FinderObservedStatusQueries()
-    private var observedDirectories=GitPathSet()
+    private var badgeRequests = FinderBadgeRequests()
     private var statusPolicy:FinderStatusPolicy?
     private static let handoffLog = Logger(subsystem: "org.turtlegit.macos.finder", category: "handoff")
     private let liveReader = FinderIntegration.snapshotURL.map { FinderSnapshotLiveReader(url:$0) }
     private var snapshot: FinderSnapshot?
     private var contextDiscovery=FinderContextDiscovery(snapshot:nil)
-    private var badges: GitPathMap<FinderOverlayBadge> = [:]
+    private var overlaySettings: FinderOverlaySettings?
     private var iconSet: FinderOverlayIconSet?
     private var badgeLanguage: String?
     private var fileSystem = FinderOverlayFileSystem()
@@ -30,40 +30,34 @@ import os
     }
     deinit { refreshCancellation?.cancel();statusQueries.retire();DistributedNotificationCenter.default().removeObserver(self); NSWorkspace.shared.notificationCenter.removeObserver(self) }
     private final class Publication: @unchecked Sendable {
-        let snapshot: FinderSnapshot?
+        let snapshot: FinderSnapshot
         let settings: FinderOverlaySettings
         let policy: FinderStatusPolicy?
         let fileSystem: FinderOverlayFileSystem
-        let badges: GitPathMap<FinderOverlayBadge>
         let lookup: FinderOverlayBadgeLookup
-        let paths: [String], currentPaths: [String]
-        init(snapshot: FinderSnapshot?, debt: [ArraySlice<String>], cancellation: OperationCancellation) throws {
+        init(snapshot: FinderSnapshot, cancellation: OperationCancellation) throws {
             try cancellation.check()
             self.snapshot = snapshot
-            try snapshot?.prepareFinderMenuQueries(cancellation: cancellation)
+            try snapshot.prepareFinderMenuQueries(cancellation: cancellation)
             settings = FinderOverlaySettings.read(); policy = try? FinderStatusPolicy.read()
             let fs = FinderOverlayFileSystem(); fileSystem = fs
-            if let snapshot, let policy,
+            let badges: GitPathMap<FinderOverlayBadge>
+            if let policy,
                !((policy.cacheMode == .shell || policy.cacheMode == .shellExtended) && policy.blockStatus && FinderStatusOperationLease.isBlocked()) {
-                badges = settings.overlayBadges(snapshot: snapshot, volume: { fs.volume($0).kind },
-                    isDirectory: fs.isDirectory, caseSensitive: { fs.volume($0).caseSensitive }, statusPolicy: policy)
+                badges = try settings.overlayBadges(snapshot: snapshot, volume: { fs.volume($0).kind },
+                    isDirectory: fs.isDirectory, caseSensitive: { fs.volume($0).caseSensitive },
+                    statusPolicy: policy, cancellation: cancellation)
             } else { badges = [:] }
-            try cancellation.check()
-            lookup = FinderOverlayBadgeLookup(badges: badges, caseSensitive: {
-                snapshot?.overlayCaseSensitive(for: $0, fallback: fs.volume($0).caseSensitive) ?? fs.volume($0).caseSensitive
-            })
-            currentPaths = Array(badges.keys)
-            var pending = GitPathSet(currentPaths)
-            for batch in debt { for path in batch { pending.insert(path) } }
-            paths = Array(pending)
+            lookup = try FinderOverlayBadgeLookup(badges: badges, caseSensitive: {
+                snapshot.overlayCaseSensitive(for: $0, fallback: fs.volume($0).caseSensitive)
+            }, cancellation: cancellation)
             try cancellation.check()
         }
     }
     private var refreshGeneration = UUID()
     private var refreshInFlight = false, refreshAgain = false
     private var refreshCancellation: OperationCancellation?
-    private var knownBadgePaths: [String] = []
-    private var badgeUpdateBatches: [ArraySlice<String>] = []
+    private var pendingBadgePaths: ArraySlice<String> = []
     private var badgeBatchGeneration = UUID()
     private var badgeBatchScheduled = false
     private var badgeImagesChanged = false
@@ -76,7 +70,7 @@ import os
         if refreshInFlight { refreshAgain = true; refreshCancellation?.cancel() }
         else { scheduleLiveRefresh() }
     }
-    @objc private func statusPolicyChanged() { reload(); for path in observedDirectories { requestStatus(path, force: true) } }
+    @objc private func statusPolicyChanged() { reload(); for path in badgeRequests.directories { requestStatus(path, force: true) } }
     private func requestStatus(_ path: String, force: Bool = false) {
         guard contextDiscovery.permitsStatus(path) else { return }
         guard let policy = statusPolicy, policy.cacheMode == .shell || policy.cacheMode == .shellExtended else { return }
@@ -84,10 +78,10 @@ import os
         statusQueries.request(path, force: force)
     }
     override func beginObservingDirectory(at url: URL) {
-        guard contextDiscovery.permitsStatus(url.path) else { return }
-        if observedDirectories.count < 4096 { observedDirectories.insert(url.path) }; requestStatus(url.path, force: true)
+        badgeRequests.beginObserving(url.path)
+        requestStatus(url.path, force: true)
     }
-    override func endObservingDirectory(at url: URL) { observedDirectories.remove(url.path) }
+    override func endObservingDirectory(at url: URL) { badgeRequests.endObserving(url.path) }
     private func revalidateLivePublication() {
         guard let live = liveReader?.cachedLiveIfCurrent() else {
             clearUnsafePublication(); scheduleLiveRefresh(); return
@@ -99,38 +93,41 @@ import os
     private func clearUnsafePublication() {
         guard snapshot != nil else { return }
         snapshot = nil; contextDiscovery = FinderContextDiscovery(snapshot: nil)
-        badges = [:]; badgeLookup = FinderOverlayBadgeLookup(badges: [:], caseSensitive: { _ in true })
-        // Keep unfinished IPC paths plus the last installed namespace. Copying
-        // these immutable slices is constant in the number of file paths.
-        if !knownBadgePaths.isEmpty { badgeUpdateBatches.append(knownBadgePaths[...]) }
-        startBadgeBatches()
+        overlaySettings = nil
+        badgeLookup = FinderOverlayBadgeLookup(badges: [:], caseSensitive: { _ in true })
+        restartBadgeUpdates()
     }
-    private func scheduleLiveRefresh() {
+    private func scheduleLiveRefresh(retryAfterDisplacement: Bool = true) {
         guard !refreshInFlight, let reader = liveReader else { return }
         refreshInFlight = true
         let generation = refreshGeneration, cancellation = OperationCancellation()
         refreshCancellation = cancellation
-        let debt = badgeUpdateBatches + (knownBadgePaths.isEmpty ? [] : [knownBadgePaths[...]])
         DispatchQueue.global(qos: .utility).async { [weak self] in
             let publication: Publication?
-            do { publication = try Publication(snapshot: reader.read(cancellation: cancellation), debt: debt, cancellation: cancellation) }
+            do { publication = try Publication(snapshot: reader.read(cancellation: cancellation), cancellation: cancellation) }
             catch { publication = nil }
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
                 self.refreshInFlight = false; self.refreshCancellation = nil
                 let repeatRead = self.refreshAgain; self.refreshAgain = false
-                if generation == self.refreshGeneration, !cancellation.isCancelled, let publication,
-                   let current = reader.cachedLiveIfCurrent(), current.liveRevision == publication.snapshot?.liveRevision {
-                    self.install(publication)
+                if repeatRead {
+                    self.scheduleLiveRefresh()
+                } else if generation == self.refreshGeneration, !cancellation.isCancelled, let publication {
+                    if let current = reader.cachedLiveIfCurrent(), current.liveRevision == publication.snapshot.liveRevision {
+                        self.install(publication)
+                    } else if retryAfterDisplacement {
+                        // A writer can exit or replace its receipt while we project it.
+                        // Retry once even if Finder makes no further badge requests.
+                        self.scheduleLiveRefresh(retryAfterDisplacement: false)
+                    }
                 }
-                if repeatRead { self.scheduleLiveRefresh() }
             }
         }
     }
     private func install(_ publication: Publication) {
         snapshot = publication.snapshot; contextDiscovery = FinderContextDiscovery(snapshot: publication.snapshot)
         statusPolicy = publication.policy; fileSystem = publication.fileSystem
-        badges = publication.badges; badgeLookup = publication.lookup
+        overlaySettings = publication.settings; badgeLookup = publication.lookup
         let settings = publication.settings, controller = FIFinderSyncController.default()
         let menuSettings = FinderMenuSettings.read()
         let captions = FinderMenuCaptions(language: menuSettings.language, bundle: Bundle(for: FinderSync.self))
@@ -143,20 +140,18 @@ import os
             iconSet = settings.iconSet; badgeLanguage = menuSettings.language
         }
         controller.directoryURLs = FinderContextDiscovery.commandDirectories
-        observedDirectories = GitPathSet(observedDirectories.filter { contextDiscovery.permitsStatus($0) })
-        knownBadgePaths = publication.currentPaths
-        badgeUpdateBatches = publication.paths.isEmpty ? [] : [publication.paths[...]]
-        startBadgeBatches()
-        for path in observedDirectories { requestStatus(path, force: true) }
+        restartBadgeUpdates()
+        for path in badgeRequests.directories { requestStatus(path, force: true) }
     }
-    private func startBadgeBatches() {
-        // Retire a queued old batch; unfinished paths remain in the current
-        // slices and are interpreted against the latest validated lookup.
-        badgeBatchGeneration = UUID(); badgeBatchScheduled = false
+    private func restartBadgeUpdates() {
+        badgeBatchGeneration = UUID()
+        badgeBatchScheduled = false
+        pendingBadgePaths = badgeRequests.paths[...]
         scheduleBadgeBatch()
     }
+
     private func scheduleBadgeBatch() {
-        guard !badgeBatchScheduled, !badgeUpdateBatches.isEmpty else { return }
+        guard !badgeBatchScheduled, !pendingBadgePaths.isEmpty else { return }
         badgeBatchScheduled = true
         let generation = badgeBatchGeneration
         DispatchQueue.main.async { [weak self] in
@@ -164,41 +159,61 @@ import os
             self.badgeBatchScheduled = false
             self.revalidateLivePublication()
             guard self.badgeBatchGeneration == generation else { return }
-            let controller = FIFinderSyncController.default()
-            let blocked = self.statusPolicy.map { ($0.cacheMode == .shell || $0.cacheMode == .shellExtended) && $0.blockStatus && FinderStatusOperationLease.isBlocked() } ?? true
+            let blocked = self.badgeStatusIsBlocked()
             for _ in 0..<128 {
-                while self.badgeUpdateBatches.first?.isEmpty == true { self.badgeUpdateBatches.removeFirst() }
-                guard let path = self.badgeUpdateBatches.first?.first else { break }
-                self.badgeUpdateBatches[0] = self.badgeUpdateBatches[0].dropFirst()
-                let identifier: String
-                if !blocked, self.contextDiscovery.permitsStatus(path) {
-                    identifier = self.badgeLookup.badge(for: path, caseSensitive: self.snapshot?.overlayCaseSensitive(for: path, fallback: self.fileSystem.volume(path).caseSensitive) ?? self.fileSystem.volume(path).caseSensitive)?.rawValue ?? ""
-                } else { identifier = "" }
-                let url = FileTransferPaths.fileURL(path)
-                if self.badgeImagesChanged, !identifier.isEmpty { controller.setBadgeIdentifier("", for: url) }
-                controller.setBadgeIdentifier(identifier, for: url)
+                guard let path = self.pendingBadgePaths.popFirst() else { break }
+                self.sendBadge(for: path, blocked: blocked, resetImage: self.badgeImagesChanged)
             }
-            while self.badgeUpdateBatches.first?.isEmpty == true { self.badgeUpdateBatches.removeFirst() }
-            if self.badgeUpdateBatches.isEmpty { self.badgeImagesChanged = false }
+            if self.pendingBadgePaths.isEmpty { self.badgeImagesChanged = false }
             self.scheduleBadgeBatch()
         }
     }
+
+    private func badgeStatusIsBlocked() -> Bool {
+        guard let statusPolicy else { return true }
+        return (statusPolicy.cacheMode == .shell || statusPolicy.cacheMode == .shellExtended)
+            && statusPolicy.blockStatus && FinderStatusOperationLease.isBlocked()
+    }
+
+    private func badgeIdentifier(for path: String, blocked: Bool) -> String {
+        guard !blocked, contextDiscovery.permitsStatus(path) else { return "" }
+        func caseSensitive() -> Bool {
+            snapshot?.overlayCaseSensitive(for: path, fallback: fileSystem.volume(path).caseSensitive)
+                ?? fileSystem.volume(path).caseSensitive
+        }
+        let badge = badgeLookup.badge(for: path, caseSensitive: caseSensitive())
+        if statusPolicy?.cacheMode == FinderOverlayCacheMode.none, let settings = overlaySettings,
+           snapshot?.overlayRepositoryRoot(for: path) != nil,
+           !path.split(separator: "/").contains(".git"), fileSystem.isDirectory(path) {
+            let allowed = settings.pathPolicy.allows(path, fallback: settings.volumes.contains(fileSystem.volume(path).kind),
+                                                     caseSensitive: caseSensitive())
+            if (allowed && !settings.hiddenStates.contains(.normal)) || (!allowed && settings.showExcludedAsNormal) {
+                return FinderOverlayBadge.normal.rawValue
+            }
+        }
+        return badge?.rawValue ?? ""
+    }
+
+    private func sendBadge(for path: String, requestedURL: URL? = nil, blocked: Bool, resetImage: Bool = false) {
+        guard badgeRequests.contains(path) else { return }
+        let identifier = badgeIdentifier(for: path, blocked: blocked)
+        guard badgeRequests.recordDelivery(identifier, for: path, force: requestedURL != nil || resetImage) else { return }
+        let url = requestedURL ?? FileTransferPaths.fileURL(path)
+        let controller = FIFinderSyncController.default()
+        if resetImage && !identifier.isEmpty { controller.setBadgeIdentifier("", for: url) }
+        controller.setBadgeIdentifier(identifier, for: url)
+    }
+
     override func requestBadgeIdentifier(for url: URL) {
-        // A publisher can exit without a distributed notification. Revalidate
-        // process leases before serving a previously cached badge.
+        // Remember requests made while a new repository/cache is still loading.
+        // A publisher can exit without a notification, so revalidate before serving a badge.
+        let path = url.path
+        if let evicted = badgeRequests.request(path) {
+            FIFinderSyncController.default().setBadgeIdentifier("", for: FileTransferPaths.fileURL(evicted))
+        }
         revalidateLivePublication()
-        guard contextDiscovery.permitsStatus(url.path) else {
-            FIFinderSyncController.default().setBadgeIdentifier("",for:url);return
-        }
-        requestStatus(url.path)
-        let blocked=statusPolicy.map {($0.cacheMode == .shell || $0.cacheMode == .shellExtended) && $0.blockStatus && FinderStatusOperationLease.isBlocked()} ?? true
-        let sensitive=snapshot?.overlayCaseSensitive(for:url.path,fallback:fileSystem.volume(url.path).caseSensitive) ?? fileSystem.volume(url.path).caseSensitive
-        var badge=blocked ? nil:badgeLookup.badge(for:url.path,caseSensitive:sensitive)
-        if statusPolicy?.cacheMode == FinderOverlayCacheMode.none,snapshot?.overlayRepositoryRoot(for:url.path) != nil,!url.path.split(separator:"/").contains(".git"),fileSystem.isDirectory(url.path) {
-            let settings=FinderOverlaySettings.read(),allowed=settings.pathPolicy.allows(url.path,fallback:settings.volumes.contains(fileSystem.volume(url.path).kind),caseSensitive:sensitive)
-            if (allowed && !settings.hiddenStates.contains(.normal)) || (!allowed && settings.showExcludedAsNormal) {badge = .normal}
-        }
-        FIFinderSyncController.default().setBadgeIdentifier(badge?.rawValue ?? "",for:url)
+        requestStatus(path)
+        sendBadge(for: path, requestedURL: url, blocked: badgeStatusIsBlocked())
     }
     override var toolbarItemName: String { "TurtleGit" }
     override var toolbarItemToolTip: String { "TurtleGit for Mac" }

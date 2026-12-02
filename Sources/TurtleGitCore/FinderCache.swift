@@ -921,9 +921,9 @@ extension FinderSnapshot {
         for root in roots {overlayPolicies[root] = .init(identity:policy.identity,caseSensitive:caseSensitive)}
     }
     public func overlayRepositoryRoot(for path:String) -> String? {exactRepositoryRoot(for:path)}
-    public func overlayCaseSensitive(for path: String, fallback: Bool) -> Bool {
-        guard let root=exactRepositoryRoot(for:path) else{return fallback}
-        return overlayPolicies[root]?.caseSensitive ?? fallback
+    public func overlayCaseSensitive(for path: String, fallback: @autoclosure () -> Bool) -> Bool {
+        guard let root = exactRepositoryRoot(for: path) else { return fallback() }
+        return overlayPolicies[root]?.caseSensitive ?? fallback()
     }
     public func subtree(root: URL) -> FinderSnapshot {
         var work=FinderSubtreeReplacementWork()

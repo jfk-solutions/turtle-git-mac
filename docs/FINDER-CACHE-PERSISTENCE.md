@@ -35,6 +35,15 @@ An unreadable or invalid publication clears its current state rather than granti
 operations from stale cached metadata. Git commands still reacquire permission
 and revalidate their targets in the main app.
 
+The extension answers Finder's visible-item badge requests and keeps those paths
+for later refreshes. If a folder is already visible while its status loads, the
+next accepted snapshot updates those same items. Closing a folder retires its
+badge requests, while a separately observed nested folder keeps its requests.
+Each extension process bounds its request history and clears a still-set badge
+when that entry is evicted. Badge projection checks for cancellation between
+batches of entries so a new cache update can replace superseded work.
+[Finder Sync badge delivery](https://developer.apple.com/documentation/findersync/fifindersynccontroller/setbadgeidentifier%28_%3Afor%3A%29).
+
 With persistence enabled, a newly claimed, authorized root may receive its saved
 warm status before its fresh scan completes. Saved data is not an access grant and
 does not register arbitrary historical roots with Finder. With persistence
