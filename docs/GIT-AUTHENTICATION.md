@@ -4,8 +4,10 @@ The Xcode app bundle includes a native Git askpass helper. When a network comman
 needs an HTTPS username or password and configured credential helpers have not
 supplied it, Git opens **Authentication – TurtleGit** with its original request,
 one response field, OK and Cancel. Recognized username requests are visible;
-password and unfamiliar authentication requests are masked. Return accepts and
-Escape cancels. Closing the window returns no response and clears its field.
+password and unfamiliar authentication requests are masked. Use **⌘V** to paste
+into the focused response field. When you return to TurtleGit, an outstanding
+authentication prompt comes to the front of the Git progress window. Return
+accepts and Escape cancels. Closing the window clears the field.
 
 The helper writes an accepted single-line response only to Git’s private pipe,
 then exits. It does not save passwords or create a credential file. Git’s

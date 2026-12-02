@@ -153,19 +153,17 @@ private final class GitCredentialPasswordFormatter:Formatter {
     }
     @objc func submit() {
         guard !finished, panel == nil else { return }
-        if isGit,prompt.kind == .credentials {
-            if let editor=username.currentEditor() {username.stringValue=editor.string}
-            if let editor=password.currentEditor() {password.stringValue=editor.string}
-        }
-        if isGit,prompt.kind == .credentials,username.stringValue.isEmpty {
+        let enteredUsername = username.currentEditor()?.string ?? username.stringValue
+        let enteredPassword = password.currentEditor()?.string ?? password.stringValue
+        if isGit,prompt.kind == .credentials,enteredUsername.isEmpty {
             errorLabel.stringValue="This field is required and must not be empty."
             window?.makeFirstResponder(username);username.selectText(nil);return
         }
-        if isGit,prompt.kind == .credentials,password.stringValue.utf16.count>255 {
+        if isGit,prompt.kind == .credentials,enteredPassword.utf16.count>255 {
             errorLabel.stringValue="The password must not exceed 255 UTF-16 code units."
             window?.makeFirstResponder(password);password.selectText(nil);return
         }
-        let result = GitSVNAuthenticationResponse(username: prompt.kind == .secret ? nil : username.stringValue, password: prompt.kind == .username ? nil : password.stringValue, save: !isGit && prompt.maySave && save.state == .on)
+        let result = GitSVNAuthenticationResponse(username: prompt.kind == .secret ? nil : enteredUsername, password: prompt.kind == .username ? nil : enteredPassword, save: !isGit && prompt.maySave && save.state == .on)
         do { _ = try result.encoded(for: prompt); finish(result) } catch { errorLabel.stringValue = error.localizedDescription }
     }
     func controlTextDidChange(_ notification:Notification) {if isGit,!finished {errorLabel.stringValue=""}}
