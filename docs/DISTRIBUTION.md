@@ -381,13 +381,15 @@ command.
 
 ### Shared version and offline build identity
 
-The XcodeGen project defines marketing version `0.1.0` and default build `2` once
-at the shared settings level. App, Finder extension and cache service Info.plists
-use `$(MARKETING_VERSION)` and `$(CURRENT_PROJECT_VERSION)`, so all three peers
-receive the same values. The installed52 candidate used an explicit build-number
-override; the project default is not the current installed build. Their measured
-bundle identifiers must also retain the application's `.finder` and `.cache`
-relationship.
+The XcodeGen project defines the marketing version and default build number in
+`project.yml`. App, Finder extension and cache service Info.plists use
+`$(MARKETING_VERSION)` and `$(CURRENT_PROJECT_VERSION)`, so all three peers
+receive the same values. Read the actual version and build from the archive when
+preparing an upload. Their measured bundle identifiers must also retain the
+application's `.finder` and `.cache` relationship.
+
+Use the [Mac App Store release history](APP-STORE-RELEASES.md) to record the
+source commit for each Store build and prepare bilingual update notes.
 
 Both `build-distribution.py` and `archive-distribution.py` accept optional
 `--build-number` and `--jobs` arguments. For example, `--build-number 2 --jobs 4`
