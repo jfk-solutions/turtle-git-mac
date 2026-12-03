@@ -91,3 +91,11 @@ batch app build. Run `scripts/build-help.py --check` before committing. Use the
 site Python environment when the system Python lacks the renderer dependency.
 Keep the generated HTML, Info.plist and help manifest together; the Pages workflow
 checks them before rendering the website.
+
+## Mac App Store releases
+
+Follow [the App Store release workflow](docs/APP-STORE-RELEASES.md). Tag the exact
+source commit for every upload and tag the shipped commit for each published
+version. For every update, review the changes since the previous published tag,
+record the user-visible changes in Git, and use the English (U.S.) and German
+notes in App Store Connect's What's New fields before submitting.
