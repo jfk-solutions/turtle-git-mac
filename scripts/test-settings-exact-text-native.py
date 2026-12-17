@@ -9,9 +9,12 @@ from native_receiver import build_receiver, run_receiver
 CASES = {
     'identity': 'try await SettingsExactTextVerification.identity()',
     'credentials': 'try await SettingsExactTextVerification.credentials()',
+    'browser-sign-in': 'try await SettingsExactTextVerification.browserSignIn()',
+    'push-progress': 'try await PushProgressVerification.main()',
     'network': 'try await SettingsExactTextVerification.network()',
 }
 FILES = ['settings-exact-text-native-2026-10-19.swift']
+PUSH_FILE = 'push-progress-native-2026-10-08.swift'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--git', type=Path, action='append')
 parser.add_argument('--only', choices=CASES, action='append')
@@ -20,7 +23,7 @@ root = Path(__file__).resolve().parent.parent
 sources = root/'build/qa/settings-exact-text-native-sources'
 sources.mkdir(parents=True, exist_ok=True)
 fixtures = []
-for filename in FILES:
+for filename in FILES + ([PUSH_FILE] if not args.only or 'push-progress' in args.only else []):
     target = sources/filename
     contents = (root/'docs/qa'/filename).read_text().replace('@main ', '', 1)
     if not target.is_file() or target.read_text() != contents:
@@ -54,7 +57,7 @@ private extension NSWindow {
   method_exchangeImplementations(normal,hidden);defer{method_exchangeImplementations(normal,hidden)}
   do {
   switch ProcessInfo.processInfo.environment["TURTLEGIT_SETTINGS_EXACT_TEXT_CASE"]! {
-''' + '\n'.join('case "'+key+'": '+call for key, call in CASES.items()) + '''
+''' + '\n'.join('case "'+key+'": '+call for key, call in CASES.items() if key != 'push-progress' or not args.only or key in args.only) + '''
   default:fatalError("Unknown Exact-text settings case")
   }
   } catch {

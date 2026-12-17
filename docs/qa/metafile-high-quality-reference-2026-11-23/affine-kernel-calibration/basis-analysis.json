@@ -1,0 +1,5646 @@
+{
+  "schema": 1,
+  "observations": 64,
+  "verifiedOutputFiles": 289,
+  "equivalence": [
+    {
+      "name": "impulse-p0-affine-api6",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p0-affine-api7",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p4-affine-api6",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p4-affine-api7",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p0-minify-affine-api6",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p0-minify-affine-api7",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p4-minify-affine-api6",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p4-minify-affine-api7",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "step-p0-affine-api6",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "step-p0-affine-api7",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "step-p4-affine-api6",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "step-p4-affine-api7",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "step-p0-minify-affine-api6",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "step-p0-minify-affine-api7",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "step-p4-minify-affine-api6",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "step-p4-minify-affine-api7",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p0-affine-api6",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p0-affine-api7",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p4-affine-api6",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p4-affine-api7",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p0-minify-affine-api6",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p0-minify-affine-api7",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p4-minify-affine-api6",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p4-minify-affine-api7",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p0-axis-integer-api6",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p0-axis-integer-api7",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "impulse-p4-axis-integer-api6",
+      "directNatural": false,
+      "naturalPicture": true
+    },
+    {
+      "name": "impulse-p4-axis-integer-api7",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p0-axis-integer-api6",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p0-axis-integer-api7",
+      "directNatural": true,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p4-axis-integer-api6",
+      "directNatural": false,
+      "naturalPicture": false
+    },
+    {
+      "name": "constant-p4-axis-integer-api7",
+      "directNatural": false,
+      "naturalPicture": false
+    }
+  ],
+  "factorizations": [
+    {
+      "name": "impulse-p0-affine-api6",
+      "positiveInteriorPixels": 41,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p0-affine-api7",
+      "positiveInteriorPixels": 23,
+      "maxProductError": 2,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p4-affine-api6",
+      "positiveInteriorPixels": 44,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p4-affine-api7",
+      "positiveInteriorPixels": 23,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p0-minify-affine-api6",
+      "positiveInteriorPixels": 5,
+      "maxProductError": 0,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p0-minify-affine-api7",
+      "positiveInteriorPixels": 5,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p4-minify-affine-api6",
+      "positiveInteriorPixels": 10,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p4-minify-affine-api7",
+      "positiveInteriorPixels": 5,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p0-axis-integer-api6",
+      "positiveInteriorPixels": 25,
+      "maxProductError": 0,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p0-axis-integer-api7",
+      "positiveInteriorPixels": 25,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p4-axis-integer-api6",
+      "positiveInteriorPixels": 36,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    },
+    {
+      "name": "impulse-p4-axis-integer-api7",
+      "positiveInteriorPixels": 16,
+      "maxProductError": 1,
+      "beyondTwo": 0,
+      "jointNegativeLobeRed": 0
+    }
+  ],
+  "pairedFits": [
+    {
+      "name": "impulse-p0-affine-api6",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4.0,
+          5.0
+        ],
+        "matrix": [
+          2.0,
+          0.25,
+          0.5,
+          2.0
+        ],
+        "determinant": 3.875,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "count": 57,
+          "medianScale": 1.1276224511079043,
+          "scaleRange": [
+            1.0124782344239258,
+            1.349606686848347
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              0.5547919884218233,
+              -0.13862693329505088,
+              -2.1150681412371792
+            ],
+            "count": 57,
+            "maximumResidual": 0.029646811766628645,
+            "rms": 0.01586935089800228
+          },
+          "medianCoordinateDelta": 0.0015405710784568427
+        },
+        "y": {
+          "count": 57,
+          "medianScale": 1.1274210349139797,
+          "scaleRange": [
+            1.0124782344239258,
+            1.349606686848347
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              -0.06901142131461198,
+              0.551300525428906,
+              -3.0135413256537236
+            ],
+            "count": 57,
+            "maximumResidual": 0.033936168343957185,
+            "rms": 0.014632108017249896
+          },
+          "medianCoordinateDelta": 0.0014463923792540356
+        }
+      },
+      "solvedPairs": [
+        {
+          "x": 19,
+          "y": 8,
+          "axis": "x",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "axis": "x",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 19,
+          "y": 9,
+          "axis": "x",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 20,
+          "y": 9,
+          "axis": "x",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 20,
+          "y": 10,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 21,
+          "y": 10,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 20,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 21,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 20,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 21,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 20,
+          "y": 13,
+          "axis": "x",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 21,
+          "y": 13,
+          "axis": "x",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 21,
+          "y": 14,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 22,
+          "y": 14,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 21,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 22,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 21,
+          "y": 16,
+          "axis": "x",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 22,
+          "y": 16,
+          "axis": "x",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 21,
+          "y": 17,
+          "axis": "x",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 22,
+          "y": 17,
+          "axis": "x",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 22,
+          "y": 18,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 23,
+          "y": 18,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 22,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 23,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 9,
+          "y": 20,
+          "axis": "y",
+          "nativeCDF": 109,
+          "nativeImpulse": 106,
+          "fullInverseCoordinate": 7.419354838709677,
+          "coordinate": 7.402244110549049,
+          "scale": 1.2966534490934858,
+          "modelResidualByte": 1.711480124289011e-09
+        },
+        {
+          "x": 10,
+          "y": 20,
+          "axis": "y",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 11,
+          "y": 20,
+          "axis": "y",
+          "nativeCDF": 80,
+          "nativeImpulse": 80,
+          "fullInverseCoordinate": 7.290322580645161,
+          "coordinate": 7.237561303829953,
+          "scale": 1.2624409019204672,
+          "modelResidualByte": 6.173853095425841e-10
+        },
+        {
+          "x": 12,
+          "y": 20,
+          "axis": "y",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 22,
+          "y": 20,
+          "axis": "x",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 23,
+          "y": 20,
+          "axis": "x",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 9,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 208,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.940480610328697,
+          "scale": 1.1212351283833495,
+          "modelResidualByte": 2.420818545623149e-09
+        },
+        {
+          "x": 10,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 11,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 191,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.807332351190646,
+          "scale": 1.054284117939026,
+          "modelResidualByte": 3.496369860300774e-11
+        },
+        {
+          "x": 12,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 13,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 167,
+          "nativeImpulse": 159,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.684188629077997,
+          "scale": 1.088459209796764,
+          "modelResidualByte": 1.0160606522813254e-07
+        },
+        {
+          "x": 14,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 15,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 138,
+          "nativeImpulse": 133,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.549833489153448,
+          "scale": 1.1847898657670797,
+          "modelResidualByte": 5.834549510197462e-10
+        },
+        {
+          "x": 16,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 17,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 109,
+          "nativeImpulse": 106,
+          "fullInverseCoordinate": 7.419354838709677,
+          "coordinate": 7.402244110549049,
+          "scale": 1.2966534490934858,
+          "modelResidualByte": 1.711480124289011e-09
+        },
+        {
+          "x": 18,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 19,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 80,
+          "nativeImpulse": 80,
+          "fullInverseCoordinate": 7.290322580645161,
+          "coordinate": 7.237561303829953,
+          "scale": 1.2624409019204672,
+          "modelResidualByte": 6.173853095425841e-10
+        },
+        {
+          "x": 20,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 22,
+          "y": 21,
+          "axis": "x",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 23,
+          "y": 21,
+          "axis": "x",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 13,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 241,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 8.20445008842447,
+          "scale": 1.0535672373362337,
+          "modelResidualByte": 3.180985974626793e-08
+        },
+        {
+          "x": 14,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 15,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 224,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 8.071501560641282,
+          "scale": 1.1274210349139797,
+          "modelResidualByte": 3.773814594154601e-10
+        },
+        {
+          "x": 16,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 17,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 208,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.940480610328697,
+          "scale": 1.1212351283833495,
+          "modelResidualByte": 2.420818545623149e-09
+        },
+        {
+          "x": 18,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 19,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 191,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.807332351190646,
+          "scale": 1.054284117939026,
+          "modelResidualByte": 3.496369860300774e-11
+        },
+        {
+          "x": 20,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 21,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 167,
+          "nativeImpulse": 159,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.684188629077997,
+          "scale": 1.088459209796764,
+          "modelResidualByte": 1.0160606522813254e-07
+        },
+        {
+          "x": 22,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 23,
+          "y": 22,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 23,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 138,
+          "nativeImpulse": 133,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.549833489153448,
+          "scale": 1.1847898657670797,
+          "modelResidualByte": 5.834549510197462e-10
+        },
+        {
+          "x": 24,
+          "y": 22,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 24,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 25,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 109,
+          "nativeImpulse": 106,
+          "fullInverseCoordinate": 7.419354838709677,
+          "coordinate": 7.402244110549049,
+          "scale": 1.2966534490934858,
+          "modelResidualByte": 1.711480124289011e-09
+        },
+        {
+          "x": 26,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 27,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 80,
+          "nativeImpulse": 80,
+          "fullInverseCoordinate": 7.290322580645161,
+          "coordinate": 7.237561303829953,
+          "scale": 1.2624409019204672,
+          "modelResidualByte": 6.173853095425841e-10
+        },
+        {
+          "x": 28,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 21,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 241,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 8.20445008842447,
+          "scale": 1.0535672373362337,
+          "modelResidualByte": 3.180985974626793e-08
+        },
+        {
+          "x": 22,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 23,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 23,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 224,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 8.071501560641282,
+          "scale": 1.1274210349139797,
+          "modelResidualByte": 3.773814594154601e-10
+        },
+        {
+          "x": 24,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 24,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 25,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 208,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.940480610328697,
+          "scale": 1.1212351283833495,
+          "modelResidualByte": 2.420818545623149e-09
+        },
+        {
+          "x": 26,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 27,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 191,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.807332351190646,
+          "scale": 1.054284117939026,
+          "modelResidualByte": 3.496369860300774e-11
+        },
+        {
+          "x": 28,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 29,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 167,
+          "nativeImpulse": 159,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.684188629077997,
+          "scale": 1.088459209796764,
+          "modelResidualByte": 1.0160606522813254e-07
+        },
+        {
+          "x": 30,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 31,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 138,
+          "nativeImpulse": 133,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.549833489153448,
+          "scale": 1.1847898657670797,
+          "modelResidualByte": 5.834549510197462e-10
+        },
+        {
+          "x": 32,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 33,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 109,
+          "nativeImpulse": 106,
+          "fullInverseCoordinate": 7.419354838709677,
+          "coordinate": 7.402244110549049,
+          "scale": 1.2966534490934858,
+          "modelResidualByte": 1.711480124289011e-09
+        },
+        {
+          "x": 34,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 35,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 80,
+          "nativeImpulse": 80,
+          "fullInverseCoordinate": 7.290322580645161,
+          "coordinate": 7.237561303829953,
+          "scale": 1.2624409019204672,
+          "modelResidualByte": 6.173853095425841e-10
+        },
+        {
+          "x": 36,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 23,
+          "y": 24,
+          "axis": "x",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 24,
+          "y": 24,
+          "axis": "x",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 29,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 241,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 8.20445008842447,
+          "scale": 1.0535672373362337,
+          "modelResidualByte": 3.180985974626793e-08
+        },
+        {
+          "x": 30,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 31,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 224,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 8.071501560641282,
+          "scale": 1.1274210349139797,
+          "modelResidualByte": 3.773814594154601e-10
+        },
+        {
+          "x": 32,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 33,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 208,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.940480610328697,
+          "scale": 1.1212351283833495,
+          "modelResidualByte": 2.420818545623149e-09
+        },
+        {
+          "x": 34,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 35,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 191,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.807332351190646,
+          "scale": 1.054284117939026,
+          "modelResidualByte": 3.496369860300774e-11
+        },
+        {
+          "x": 36,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 23,
+          "y": 25,
+          "axis": "x",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 24,
+          "y": 25,
+          "axis": "x",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 37,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 241,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 8.20445008842447,
+          "scale": 1.0535672373362337,
+          "modelResidualByte": 3.180985974626793e-08
+        },
+        {
+          "x": 24,
+          "y": 26,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 25,
+          "y": 26,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 24,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 25,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 24,
+          "y": 28,
+          "axis": "x",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 25,
+          "y": 28,
+          "axis": "x",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 24,
+          "y": 29,
+          "axis": "x",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 25,
+          "y": 29,
+          "axis": "x",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 25,
+          "y": 30,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 26,
+          "y": 30,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 25,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 26,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 25,
+          "y": 32,
+          "axis": "x",
+          "nativeCDF": 94,
+          "nativeImpulse": 93,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.3164273673299345,
+          "scale": 1.298576500813552,
+          "modelResidualByte": 2.1395122340450712e-08
+        },
+        {
+          "x": 26,
+          "y": 32,
+          "axis": "x",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        },
+        {
+          "x": 25,
+          "y": 33,
+          "axis": "x",
+          "nativeCDF": 70,
+          "nativeImpulse": 70,
+          "fullInverseCoordinate": 7.225806451612903,
+          "coordinate": 7.150395958805095,
+          "scale": 1.349606686848347,
+          "modelResidualByte": 7.555839287576305e-10
+        },
+        {
+          "x": 26,
+          "y": 33,
+          "axis": "x",
+          "nativeCDF": 181,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.741137151983399,
+          "scale": 1.0124782344239258,
+          "modelResidualByte": 1.1439270031221582e-07
+        },
+        {
+          "x": 26,
+          "y": 34,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.614443796884909,
+          "scale": 1.1308781091131206,
+          "modelResidualByte": 3.9825492903489135e-09
+        },
+        {
+          "x": 27,
+          "y": 34,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 8.134505457744146,
+          "scale": 1.1029621260223972,
+          "modelResidualByte": 1.7943030394818038e-09
+        },
+        {
+          "x": 26,
+          "y": 35,
+          "axis": "x",
+          "nativeCDF": 123,
+          "nativeImpulse": 120,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.478516472560443,
+          "scale": 1.2065616336502534,
+          "modelResidualByte": 8.163655584869645e-09
+        },
+        {
+          "x": 27,
+          "y": 35,
+          "axis": "x",
+          "nativeCDF": 216,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 8.003972453127997,
+          "scale": 1.1276224511079043,
+          "modelResidualByte": 5.067612995901527e-11
+        },
+        {
+          "x": 27,
+          "y": 36,
+          "axis": "x",
+          "nativeCDF": 200,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.877424103657983,
+          "scale": 1.0996871858814226,
+          "modelResidualByte": 3.1775858611027274e-08
+        }
+      ]
+    },
+    {
+      "name": "impulse-p0-affine-api7",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4.0,
+          5.0
+        ],
+        "matrix": [
+          2.0,
+          0.25,
+          0.5,
+          2.0
+        ],
+        "determinant": 3.875,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "count": 47,
+          "medianScale": 1.0156804115013114,
+          "scaleRange": [
+            0.9440688503656512,
+            1.5048203543933478
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              0.48443310441127396,
+              -0.12116611773509045,
+              -0.8850027227364385
+            ],
+            "count": 47,
+            "maximumResidual": 0.09263381987004582,
+            "rms": 0.0385875310287971
+          },
+          "medianCoordinateDelta": -0.018797937426290545
+        },
+        "y": {
+          "count": 49,
+          "medianScale": 1.0174385307362626,
+          "scaleRange": [
+            0.9440688503656512,
+            1.6908783068145854
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              -0.06261961363313355,
+              0.49367686103780073,
+              -1.8925923940496474
+            ],
+            "count": 49,
+            "maximumResidual": 0.15003851708866822,
+            "rms": 0.04600871905940554
+          },
+          "medianCoordinateDelta": -0.012732114408984252
+        }
+      },
+      "solvedPairs": [
+        {
+          "x": 19,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 20,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 21,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 20,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 87,
+          "nativeImpulse": 104,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.257032132797908,
+          "scale": 1.5048203543933478,
+          "modelResidualByte": 2.577988156282629e-08
+        },
+        {
+          "x": 21,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 21,
+          "y": 13,
+          "axis": "x",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 20,
+          "y": 14,
+          "axis": "x",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        },
+        {
+          "x": 21,
+          "y": 14,
+          "axis": "x",
+          "nativeCDF": 155,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.6136937256605615,
+          "scale": 1.046290164917541,
+          "modelResidualByte": 8.563416642459742e-10
+        },
+        {
+          "x": 20,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 21,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 22,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 21,
+          "y": 16,
+          "axis": "x",
+          "nativeCDF": 87,
+          "nativeImpulse": 104,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.257032132797908,
+          "scale": 1.5048203543933478,
+          "modelResidualByte": 2.577988156282629e-08
+        },
+        {
+          "x": 22,
+          "y": 16,
+          "axis": "x",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 22,
+          "y": 17,
+          "axis": "x",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 21,
+          "y": 18,
+          "axis": "x",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        },
+        {
+          "x": 22,
+          "y": 18,
+          "axis": "x",
+          "nativeCDF": 155,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.6136937256605615,
+          "scale": 1.046290164917541,
+          "modelResidualByte": 8.563416642459742e-10
+        },
+        {
+          "x": 21,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 22,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 23,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 13,
+          "y": 20,
+          "axis": "y",
+          "nativeCDF": 49,
+          "nativeImpulse": 62,
+          "fullInverseCoordinate": 7.161290322580645,
+          "coordinate": 7.169426856500581,
+          "scale": 1.0060693314254638,
+          "modelResidualByte": 8.949397473090315e-09
+        },
+        {
+          "x": 14,
+          "y": 20,
+          "axis": "y",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        },
+        {
+          "x": 15,
+          "y": 20,
+          "axis": "y",
+          "nativeCDF": 28,
+          "nativeImpulse": 36,
+          "fullInverseCoordinate": 7.032258064516129,
+          "coordinate": 7.07295054682772,
+          "scale": 0.9781407398884255,
+          "modelResidualByte": 6.25666185527507e-12
+        },
+        {
+          "x": 16,
+          "y": 20,
+          "axis": "y",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 22,
+          "y": 20,
+          "axis": "x",
+          "nativeCDF": 87,
+          "nativeImpulse": 104,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.257032132797908,
+          "scale": 1.5048203543933478,
+          "modelResidualByte": 2.577988156282629e-08
+        },
+        {
+          "x": 23,
+          "y": 20,
+          "axis": "x",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 12,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 13,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 172,
+          "nativeImpulse": 188,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.680656561078278,
+          "scale": 1.0148115396765012,
+          "modelResidualByte": 5.044964446199174e-11
+        },
+        {
+          "x": 14,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 155,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.6136937256605615,
+          "scale": 1.046290164917541,
+          "modelResidualByte": 8.563416642459742e-10
+        },
+        {
+          "x": 15,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 139,
+          "nativeImpulse": 158,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.549237133880213,
+          "scale": 1.0903207638308463,
+          "modelResidualByte": 1.928750492652398e-09
+        },
+        {
+          "x": 16,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 17,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 104,
+          "nativeImpulse": 122,
+          "fullInverseCoordinate": 7.419354838709677,
+          "coordinate": 7.377166139511565,
+          "scale": 1.3255124772191889,
+          "modelResidualByte": 9.178452164970707e-09
+        },
+        {
+          "x": 18,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 87,
+          "nativeImpulse": 104,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.257032132797908,
+          "scale": 1.5048203543933478,
+          "modelResidualByte": 2.577988156282629e-08
+        },
+        {
+          "x": 19,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 74,
+          "nativeImpulse": 90,
+          "fullInverseCoordinate": 7.290322580645161,
+          "coordinate": 7.134810511625961,
+          "scale": 1.6908783068145854,
+          "modelResidualByte": 3.7648259509914794e-09
+        },
+        {
+          "x": 21,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 49,
+          "nativeImpulse": 62,
+          "fullInverseCoordinate": 7.161290322580645,
+          "coordinate": 7.169426856500581,
+          "scale": 1.0060693314254638,
+          "modelResidualByte": 8.949397473090315e-09
+        },
+        {
+          "x": 22,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        },
+        {
+          "x": 23,
+          "y": 21,
+          "axis": "x",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 23,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 28,
+          "nativeImpulse": 36,
+          "fullInverseCoordinate": 7.032258064516129,
+          "coordinate": 7.07295054682772,
+          "scale": 0.9781407398884255,
+          "modelResidualByte": 6.25666185527507e-12
+        },
+        {
+          "x": 24,
+          "y": 21,
+          "axis": "y",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 15,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 237,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 8.012566430549265,
+          "scale": 1.0346241513706247,
+          "modelResidualByte": 3.99180688503975e-12
+        },
+        {
+          "x": 16,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 17,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 220,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.905625323502606,
+          "scale": 1.0174385307362626,
+          "modelResidualByte": 1.1805556532351602e-11
+        },
+        {
+          "x": 18,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 19,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 198,
+          "nativeImpulse": 206,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.793719498494242,
+          "scale": 1.0089156969242907,
+          "modelResidualByte": 1.4155343563970746e-12
+        },
+        {
+          "x": 20,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 21,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 172,
+          "nativeImpulse": 188,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.680656561078278,
+          "scale": 1.0148115396765012,
+          "modelResidualByte": 5.044964446199174e-11
+        },
+        {
+          "x": 22,
+          "y": 22,
+          "axis": "x",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        },
+        {
+          "x": 22,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 155,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.6136937256605615,
+          "scale": 1.046290164917541,
+          "modelResidualByte": 8.563416642459742e-10
+        },
+        {
+          "x": 23,
+          "y": 22,
+          "axis": "x",
+          "nativeCDF": 155,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.6136937256605615,
+          "scale": 1.046290164917541,
+          "modelResidualByte": 8.563416642459742e-10
+        },
+        {
+          "x": 23,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 139,
+          "nativeImpulse": 158,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.549237133880213,
+          "scale": 1.0903207638308463,
+          "modelResidualByte": 1.928750492652398e-09
+        },
+        {
+          "x": 24,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 25,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 104,
+          "nativeImpulse": 122,
+          "fullInverseCoordinate": 7.419354838709677,
+          "coordinate": 7.377166139511565,
+          "scale": 1.3255124772191889,
+          "modelResidualByte": 9.178452164970707e-09
+        },
+        {
+          "x": 26,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 87,
+          "nativeImpulse": 104,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.257032132797908,
+          "scale": 1.5048203543933478,
+          "modelResidualByte": 2.577988156282629e-08
+        },
+        {
+          "x": 27,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 74,
+          "nativeImpulse": 90,
+          "fullInverseCoordinate": 7.290322580645161,
+          "coordinate": 7.134810511625961,
+          "scale": 1.6908783068145854,
+          "modelResidualByte": 3.7648259509914794e-09
+        },
+        {
+          "x": 29,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 49,
+          "nativeImpulse": 62,
+          "fullInverseCoordinate": 7.161290322580645,
+          "coordinate": 7.169426856500581,
+          "scale": 1.0060693314254638,
+          "modelResidualByte": 8.949397473090315e-09
+        },
+        {
+          "x": 30,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        },
+        {
+          "x": 31,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 28,
+          "nativeImpulse": 36,
+          "fullInverseCoordinate": 7.032258064516129,
+          "coordinate": 7.07295054682772,
+          "scale": 0.9781407398884255,
+          "modelResidualByte": 6.25666185527507e-12
+        },
+        {
+          "x": 32,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 22,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 23,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 23,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 237,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 8.012566430549265,
+          "scale": 1.0346241513706247,
+          "modelResidualByte": 3.99180688503975e-12
+        },
+        {
+          "x": 24,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 24,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 25,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 220,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.905625323502606,
+          "scale": 1.0174385307362626,
+          "modelResidualByte": 1.1805556532351602e-11
+        },
+        {
+          "x": 26,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 27,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 198,
+          "nativeImpulse": 206,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.793719498494242,
+          "scale": 1.0089156969242907,
+          "modelResidualByte": 1.4155343563970746e-12
+        },
+        {
+          "x": 28,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 29,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 172,
+          "nativeImpulse": 188,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.680656561078278,
+          "scale": 1.0148115396765012,
+          "modelResidualByte": 5.044964446199174e-11
+        },
+        {
+          "x": 30,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 155,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.6136937256605615,
+          "scale": 1.046290164917541,
+          "modelResidualByte": 8.563416642459742e-10
+        },
+        {
+          "x": 31,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 139,
+          "nativeImpulse": 158,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.549237133880213,
+          "scale": 1.0903207638308463,
+          "modelResidualByte": 1.928750492652398e-09
+        },
+        {
+          "x": 32,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 33,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 104,
+          "nativeImpulse": 122,
+          "fullInverseCoordinate": 7.419354838709677,
+          "coordinate": 7.377166139511565,
+          "scale": 1.3255124772191889,
+          "modelResidualByte": 9.178452164970707e-09
+        },
+        {
+          "x": 35,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 74,
+          "nativeImpulse": 90,
+          "fullInverseCoordinate": 7.290322580645161,
+          "coordinate": 7.134810511625961,
+          "scale": 1.6908783068145854,
+          "modelResidualByte": 3.7648259509914794e-09
+        },
+        {
+          "x": 23,
+          "y": 24,
+          "axis": "x",
+          "nativeCDF": 87,
+          "nativeImpulse": 104,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.257032132797908,
+          "scale": 1.5048203543933478,
+          "modelResidualByte": 2.577988156282629e-08
+        },
+        {
+          "x": 24,
+          "y": 24,
+          "axis": "x",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 31,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 237,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 8.012566430549265,
+          "scale": 1.0346241513706247,
+          "modelResidualByte": 3.99180688503975e-12
+        },
+        {
+          "x": 32,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 33,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 220,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.905625323502606,
+          "scale": 1.0174385307362626,
+          "modelResidualByte": 1.1805556532351602e-11
+        },
+        {
+          "x": 34,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 24,
+          "y": 25,
+          "axis": "x",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 23,
+          "y": 26,
+          "axis": "x",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        },
+        {
+          "x": 24,
+          "y": 26,
+          "axis": "x",
+          "nativeCDF": 155,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.6136937256605615,
+          "scale": 1.046290164917541,
+          "modelResidualByte": 8.563416642459742e-10
+        },
+        {
+          "x": 23,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 24,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 25,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 24,
+          "y": 28,
+          "axis": "x",
+          "nativeCDF": 87,
+          "nativeImpulse": 104,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.257032132797908,
+          "scale": 1.5048203543933478,
+          "modelResidualByte": 2.577988156282629e-08
+        },
+        {
+          "x": 25,
+          "y": 28,
+          "axis": "x",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 25,
+          "y": 29,
+          "axis": "x",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 24,
+          "y": 30,
+          "axis": "x",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        },
+        {
+          "x": 25,
+          "y": 30,
+          "axis": "x",
+          "nativeCDF": 155,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.6136937256605615,
+          "scale": 1.046290164917541,
+          "modelResidualByte": 8.563416642459742e-10
+        },
+        {
+          "x": 24,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 23,
+          "fullInverseCoordinate": 6.967741935483871,
+          "coordinate": 7.032295858108564,
+          "scale": 0.9440688503656512,
+          "modelResidualByte": 2.954741472327438e-08
+        },
+        {
+          "x": 25,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 120,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.483870967741935,
+          "coordinate": 7.4650730303156445,
+          "scale": 1.186838910343672,
+          "modelResidualByte": 1.9590995492535512e-11
+        },
+        {
+          "x": 26,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 25,
+          "y": 32,
+          "axis": "x",
+          "nativeCDF": 87,
+          "nativeImpulse": 104,
+          "fullInverseCoordinate": 7.354838709677419,
+          "coordinate": 7.257032132797908,
+          "scale": 1.5048203543933478,
+          "modelResidualByte": 2.577988156282629e-08
+        },
+        {
+          "x": 26,
+          "y": 32,
+          "axis": "x",
+          "nativeCDF": 209,
+          "nativeImpulse": 211,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.848441371644056,
+          "scale": 1.0156804115013114,
+          "modelResidualByte": 1.1833867219479544e-11
+        },
+        {
+          "x": 26,
+          "y": 33,
+          "axis": "x",
+          "nativeCDF": 185,
+          "nativeImpulse": 199,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.731275546789493,
+          "scale": 0.9917219180969875,
+          "modelResidualByte": 3.252048630386639e-10
+        },
+        {
+          "x": 25,
+          "y": 34,
+          "axis": "x",
+          "nativeCDF": 37,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 7.096774193548387,
+          "coordinate": 7.106821040029503,
+          "scale": 1.0127383768063243,
+          "modelResidualByte": 2.7107482925003978e-11
+        }
+      ]
+    },
+    {
+      "name": "impulse-p4-affine-api6",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4.0,
+          5.0
+        ],
+        "matrix": [
+          2.0,
+          0.25,
+          0.5,
+          2.0
+        ],
+        "determinant": 3.875,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "count": 56,
+          "medianScale": 1.1199845699699553,
+          "scaleRange": [
+            1.001278295252092,
+            1.3693101055114085
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              0.5529910312271633,
+              -0.13829649046255593,
+              -3.1984167523234075
+            ],
+            "count": 56,
+            "maximumResidual": 0.03883895349609112,
+            "rms": 0.020271192867139104
+          },
+          "medianCoordinateDelta": -0.2369195582843937
+        },
+        "y": {
+          "count": 52,
+          "medianScale": 1.115875866530733,
+          "scaleRange": [
+            1.0243424923614706,
+            1.364770420195797
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              -0.06815716347720414,
+              0.5455216690384707,
+              -3.9719282093490254
+            ],
+            "count": 52,
+            "maximumResidual": 0.04318308807924964,
+            "rms": 0.01848422966926901
+          },
+          "medianCoordinateDelta": -0.2356703912104834
+        }
+      },
+      "solvedPairs": [
+        {
+          "x": 22,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 122,
+          "nativeImpulse": 119,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.473561626536229,
+          "scale": 1.212414226324447,
+          "modelResidualByte": 5.171980343998683e-09
+        },
+        {
+          "x": 23,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 214,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.988083127862725,
+          "scale": 1.127395581205655,
+          "modelResidualByte": 2.2138957334050247e-11
+        },
+        {
+          "x": 22,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 93,
+          "nativeImpulse": 92,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.309346875222197,
+          "scale": 1.3063449810767176,
+          "modelResidualByte": 4.726019076084498e-08
+        },
+        {
+          "x": 23,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 197,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.857674419254729,
+          "scale": 1.0987253081584356,
+          "modelResidualByte": 1.5499619920866792e-08
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "axis": "x",
+          "nativeCDF": 68,
+          "nativeImpulse": 68,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.130692605164867,
+          "scale": 1.3693101055114085,
+          "modelResidualByte": 7.119146938627807e-10
+        },
+        {
+          "x": 23,
+          "y": 13,
+          "axis": "x",
+          "nativeCDF": 180,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.73333289870089,
+          "scale": 1.001278295252092,
+          "modelResidualByte": 3.816280624846513e-11
+        },
+        {
+          "x": 23,
+          "y": 14,
+          "axis": "x",
+          "nativeCDF": 151,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.607748836798886,
+          "scale": 1.1125735587342553,
+          "modelResidualByte": 1.8376042354439903e-08
+        },
+        {
+          "x": 24,
+          "y": 14,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.35483870967742,
+          "coordinate": 8.122265894006887,
+          "scale": 1.0816860675280024,
+          "modelResidualByte": 3.158340255993153e-10
+        },
+        {
+          "x": 23,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 122,
+          "nativeImpulse": 119,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.473561626536229,
+          "scale": 1.212414226324447,
+          "modelResidualByte": 5.171980343998683e-09
+        },
+        {
+          "x": 24,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 214,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.988083127862725,
+          "scale": 1.127395581205655,
+          "modelResidualByte": 2.2138957334050247e-11
+        },
+        {
+          "x": 23,
+          "y": 16,
+          "axis": "x",
+          "nativeCDF": 93,
+          "nativeImpulse": 92,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.309346875222197,
+          "scale": 1.3063449810767176,
+          "modelResidualByte": 4.726019076084498e-08
+        },
+        {
+          "x": 24,
+          "y": 16,
+          "axis": "x",
+          "nativeCDF": 197,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.857674419254729,
+          "scale": 1.0987253081584356,
+          "modelResidualByte": 1.5499619920866792e-08
+        },
+        {
+          "x": 23,
+          "y": 17,
+          "axis": "x",
+          "nativeCDF": 68,
+          "nativeImpulse": 68,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.130692605164867,
+          "scale": 1.3693101055114085,
+          "modelResidualByte": 7.119146938627807e-10
+        },
+        {
+          "x": 24,
+          "y": 17,
+          "axis": "x",
+          "nativeCDF": 180,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.73333289870089,
+          "scale": 1.001278295252092,
+          "modelResidualByte": 3.816280624846513e-11
+        },
+        {
+          "x": 24,
+          "y": 18,
+          "axis": "x",
+          "nativeCDF": 151,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.607748836798886,
+          "scale": 1.1125735587342553,
+          "modelResidualByte": 1.8376042354439903e-08
+        },
+        {
+          "x": 25,
+          "y": 18,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.35483870967742,
+          "coordinate": 8.122265894006887,
+          "scale": 1.0816860675280024,
+          "modelResidualByte": 3.158340255993153e-10
+        },
+        {
+          "x": 24,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 122,
+          "nativeImpulse": 119,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.473561626536229,
+          "scale": 1.212414226324447,
+          "modelResidualByte": 5.171980343998683e-09
+        },
+        {
+          "x": 25,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 214,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.988083127862725,
+          "scale": 1.127395581205655,
+          "modelResidualByte": 2.2138957334050247e-11
+        },
+        {
+          "x": 24,
+          "y": 20,
+          "axis": "x",
+          "nativeCDF": 93,
+          "nativeImpulse": 92,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.309346875222197,
+          "scale": 1.3063449810767176,
+          "modelResidualByte": 4.726019076084498e-08
+        },
+        {
+          "x": 25,
+          "y": 20,
+          "axis": "x",
+          "nativeCDF": 197,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.857674419254729,
+          "scale": 1.0987253081584356,
+          "modelResidualByte": 1.5499619920866792e-08
+        },
+        {
+          "x": 24,
+          "y": 21,
+          "axis": "x",
+          "nativeCDF": 68,
+          "nativeImpulse": 68,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.130692605164867,
+          "scale": 1.3693101055114085,
+          "modelResidualByte": 7.119146938627807e-10
+        },
+        {
+          "x": 25,
+          "y": 21,
+          "axis": "x",
+          "nativeCDF": 180,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.73333289870089,
+          "scale": 1.001278295252092,
+          "modelResidualByte": 3.816280624846513e-11
+        },
+        {
+          "x": 12,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 72,
+          "nativeImpulse": 72,
+          "fullInverseCoordinate": 7.483870967741936,
+          "coordinate": 7.1692725433541415,
+          "scale": 1.3307299907248447,
+          "modelResidualByte": 7.373801569343641e-10
+        },
+        {
+          "x": 25,
+          "y": 22,
+          "axis": "x",
+          "nativeCDF": 151,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.607748836798886,
+          "scale": 1.1125735587342553,
+          "modelResidualByte": 1.8376042354439903e-08
+        },
+        {
+          "x": 26,
+          "y": 22,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.35483870967742,
+          "coordinate": 8.122265894006887,
+          "scale": 1.0816860675280024,
+          "modelResidualByte": 3.158340255993153e-10
+        },
+        {
+          "x": 12,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 184,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.764329608789517,
+          "scale": 1.0416206564386024,
+          "modelResidualByte": 3.380296043076214e-11
+        },
+        {
+          "x": 13,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 172,
+          "nativeImpulse": 166,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.697868593469628,
+          "scale": 1.0243424923614706,
+          "modelResidualByte": 3.567146578120628e-12
+        },
+        {
+          "x": 14,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 158,
+          "nativeImpulse": 152,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.640277642218426,
+          "scale": 1.0978876225119911,
+          "modelResidualByte": 1.4892242439223935e-08
+        },
+        {
+          "x": 15,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 144,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.577046250366688,
+          "scale": 1.1508574936560774,
+          "modelResidualByte": 4.3851555719953694e-09
+        },
+        {
+          "x": 16,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 129,
+          "nativeImpulse": 126,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.5069204806536245,
+          "scale": 1.1730112308549732,
+          "modelResidualByte": 7.659302109219723e-08
+        },
+        {
+          "x": 17,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 115,
+          "nativeImpulse": 112,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.4368549823414725,
+          "scale": 1.2557715857055212,
+          "modelResidualByte": 8.678641139070464e-11
+        },
+        {
+          "x": 18,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 101,
+          "nativeImpulse": 99,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.356210889175862,
+          "scale": 1.3075534584049673,
+          "modelResidualByte": 1.40456679620371e-08
+        },
+        {
+          "x": 19,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 86,
+          "nativeImpulse": 85,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.256095679751357,
+          "scale": 1.364770420195797,
+          "modelResidualByte": 4.416467191958873e-12
+        },
+        {
+          "x": 20,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 72,
+          "nativeImpulse": 72,
+          "fullInverseCoordinate": 7.483870967741936,
+          "coordinate": 7.1692725433541415,
+          "scale": 1.3307299907248447,
+          "modelResidualByte": 7.373801569343641e-10
+        },
+        {
+          "x": 25,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 122,
+          "nativeImpulse": 119,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.473561626536229,
+          "scale": 1.212414226324447,
+          "modelResidualByte": 5.171980343998683e-09
+        },
+        {
+          "x": 26,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 214,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.988083127862725,
+          "scale": 1.127395581205655,
+          "modelResidualByte": 2.2138957334050247e-11
+        },
+        {
+          "x": 14,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 236,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.387096774193548,
+          "coordinate": 8.153502938682161,
+          "scale": 1.0643900432200348,
+          "modelResidualByte": 2.9261360001697767e-09
+        },
+        {
+          "x": 15,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 227,
+          "nativeImpulse": 177,
+          "fullInverseCoordinate": 8.32258064516129,
+          "coordinate": 8.087057687272084,
+          "scale": 1.104786380923969,
+          "modelResidualByte": 2.737360338400663e-10
+        },
+        {
+          "x": 16,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 219,
+          "nativeImpulse": 177,
+          "fullInverseCoordinate": 8.258064516129032,
+          "coordinate": 8.023793299023254,
+          "scale": 1.1177092899612224,
+          "modelResidualByte": 7.808087509886263e-11
+        },
+        {
+          "x": 17,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 210,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 7.956329651405386,
+          "scale": 1.1242097836122609,
+          "modelResidualByte": 2.1803594596470077e-07
+        },
+        {
+          "x": 18,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 201,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 7.889033231729988,
+          "scale": 1.1140424431002436,
+          "modelResidualByte": 6.216718306806257e-08
+        },
+        {
+          "x": 19,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 193,
+          "nativeImpulse": 174,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 7.830192449478604,
+          "scale": 1.0909461082239431,
+          "modelResidualByte": 3.6520786395044524e-12
+        },
+        {
+          "x": 20,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 184,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.764329608789517,
+          "scale": 1.0416206564386024,
+          "modelResidualByte": 3.380296043076214e-11
+        },
+        {
+          "x": 21,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 172,
+          "nativeImpulse": 166,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.697868593469628,
+          "scale": 1.0243424923614706,
+          "modelResidualByte": 3.567146578120628e-12
+        },
+        {
+          "x": 22,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 158,
+          "nativeImpulse": 152,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.640277642218426,
+          "scale": 1.0978876225119911,
+          "modelResidualByte": 1.4892242439223935e-08
+        },
+        {
+          "x": 23,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 144,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.577046250366688,
+          "scale": 1.1508574936560774,
+          "modelResidualByte": 4.3851555719953694e-09
+        },
+        {
+          "x": 24,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 129,
+          "nativeImpulse": 126,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.5069204806536245,
+          "scale": 1.1730112308549732,
+          "modelResidualByte": 7.659302109219723e-08
+        },
+        {
+          "x": 25,
+          "y": 24,
+          "axis": "x",
+          "nativeCDF": 93,
+          "nativeImpulse": 92,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.309346875222197,
+          "scale": 1.3063449810767176,
+          "modelResidualByte": 4.726019076084498e-08
+        },
+        {
+          "x": 25,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 115,
+          "nativeImpulse": 112,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.4368549823414725,
+          "scale": 1.2557715857055212,
+          "modelResidualByte": 8.678641139070464e-11
+        },
+        {
+          "x": 26,
+          "y": 24,
+          "axis": "x",
+          "nativeCDF": 197,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.857674419254729,
+          "scale": 1.0987253081584356,
+          "modelResidualByte": 1.5499619920866792e-08
+        },
+        {
+          "x": 26,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 101,
+          "nativeImpulse": 99,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.356210889175862,
+          "scale": 1.3075534584049673,
+          "modelResidualByte": 1.40456679620371e-08
+        },
+        {
+          "x": 27,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 86,
+          "nativeImpulse": 85,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.256095679751357,
+          "scale": 1.364770420195797,
+          "modelResidualByte": 4.416467191958873e-12
+        },
+        {
+          "x": 28,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 72,
+          "nativeImpulse": 72,
+          "fullInverseCoordinate": 7.483870967741936,
+          "coordinate": 7.1692725433541415,
+          "scale": 1.3307299907248447,
+          "modelResidualByte": 7.373801569343641e-10
+        },
+        {
+          "x": 22,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 236,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.387096774193548,
+          "coordinate": 8.153502938682161,
+          "scale": 1.0643900432200348,
+          "modelResidualByte": 2.9261360001697767e-09
+        },
+        {
+          "x": 23,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 227,
+          "nativeImpulse": 177,
+          "fullInverseCoordinate": 8.32258064516129,
+          "coordinate": 8.087057687272084,
+          "scale": 1.104786380923969,
+          "modelResidualByte": 2.737360338400663e-10
+        },
+        {
+          "x": 24,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 219,
+          "nativeImpulse": 177,
+          "fullInverseCoordinate": 8.258064516129032,
+          "coordinate": 8.023793299023254,
+          "scale": 1.1177092899612224,
+          "modelResidualByte": 7.808087509886263e-11
+        },
+        {
+          "x": 25,
+          "y": 25,
+          "axis": "x",
+          "nativeCDF": 68,
+          "nativeImpulse": 68,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.130692605164867,
+          "scale": 1.3693101055114085,
+          "modelResidualByte": 7.119146938627807e-10
+        },
+        {
+          "x": 25,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 210,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 7.956329651405386,
+          "scale": 1.1242097836122609,
+          "modelResidualByte": 2.1803594596470077e-07
+        },
+        {
+          "x": 26,
+          "y": 25,
+          "axis": "x",
+          "nativeCDF": 180,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.73333289870089,
+          "scale": 1.001278295252092,
+          "modelResidualByte": 3.816280624846513e-11
+        },
+        {
+          "x": 26,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 201,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 7.889033231729988,
+          "scale": 1.1140424431002436,
+          "modelResidualByte": 6.216718306806257e-08
+        },
+        {
+          "x": 27,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 193,
+          "nativeImpulse": 174,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 7.830192449478604,
+          "scale": 1.0909461082239431,
+          "modelResidualByte": 3.6520786395044524e-12
+        },
+        {
+          "x": 28,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 184,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.764329608789517,
+          "scale": 1.0416206564386024,
+          "modelResidualByte": 3.380296043076214e-11
+        },
+        {
+          "x": 29,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 172,
+          "nativeImpulse": 166,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.697868593469628,
+          "scale": 1.0243424923614706,
+          "modelResidualByte": 3.567146578120628e-12
+        },
+        {
+          "x": 30,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 158,
+          "nativeImpulse": 152,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.640277642218426,
+          "scale": 1.0978876225119911,
+          "modelResidualByte": 1.4892242439223935e-08
+        },
+        {
+          "x": 31,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 144,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.577046250366688,
+          "scale": 1.1508574936560774,
+          "modelResidualByte": 4.3851555719953694e-09
+        },
+        {
+          "x": 32,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 129,
+          "nativeImpulse": 126,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.5069204806536245,
+          "scale": 1.1730112308549732,
+          "modelResidualByte": 7.659302109219723e-08
+        },
+        {
+          "x": 33,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 115,
+          "nativeImpulse": 112,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.4368549823414725,
+          "scale": 1.2557715857055212,
+          "modelResidualByte": 8.678641139070464e-11
+        },
+        {
+          "x": 34,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 101,
+          "nativeImpulse": 99,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.356210889175862,
+          "scale": 1.3075534584049673,
+          "modelResidualByte": 1.40456679620371e-08
+        },
+        {
+          "x": 35,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 86,
+          "nativeImpulse": 85,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.256095679751357,
+          "scale": 1.364770420195797,
+          "modelResidualByte": 4.416467191958873e-12
+        },
+        {
+          "x": 36,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 72,
+          "nativeImpulse": 72,
+          "fullInverseCoordinate": 7.483870967741936,
+          "coordinate": 7.1692725433541415,
+          "scale": 1.3307299907248447,
+          "modelResidualByte": 7.373801569343641e-10
+        },
+        {
+          "x": 26,
+          "y": 26,
+          "axis": "x",
+          "nativeCDF": 151,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.607748836798886,
+          "scale": 1.1125735587342553,
+          "modelResidualByte": 1.8376042354439903e-08
+        },
+        {
+          "x": 27,
+          "y": 26,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.35483870967742,
+          "coordinate": 8.122265894006887,
+          "scale": 1.0816860675280024,
+          "modelResidualByte": 3.158340255993153e-10
+        },
+        {
+          "x": 30,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 236,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.387096774193548,
+          "coordinate": 8.153502938682161,
+          "scale": 1.0643900432200348,
+          "modelResidualByte": 2.9261360001697767e-09
+        },
+        {
+          "x": 31,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 227,
+          "nativeImpulse": 177,
+          "fullInverseCoordinate": 8.32258064516129,
+          "coordinate": 8.087057687272084,
+          "scale": 1.104786380923969,
+          "modelResidualByte": 2.737360338400663e-10
+        },
+        {
+          "x": 32,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 219,
+          "nativeImpulse": 177,
+          "fullInverseCoordinate": 8.258064516129032,
+          "coordinate": 8.023793299023254,
+          "scale": 1.1177092899612224,
+          "modelResidualByte": 7.808087509886263e-11
+        },
+        {
+          "x": 33,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 210,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 7.956329651405386,
+          "scale": 1.1242097836122609,
+          "modelResidualByte": 2.1803594596470077e-07
+        },
+        {
+          "x": 34,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 201,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 7.889033231729988,
+          "scale": 1.1140424431002436,
+          "modelResidualByte": 6.216718306806257e-08
+        },
+        {
+          "x": 35,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 193,
+          "nativeImpulse": 174,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 7.830192449478604,
+          "scale": 1.0909461082239431,
+          "modelResidualByte": 3.6520786395044524e-12
+        },
+        {
+          "x": 36,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 184,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.764329608789517,
+          "scale": 1.0416206564386024,
+          "modelResidualByte": 3.380296043076214e-11
+        },
+        {
+          "x": 37,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 172,
+          "nativeImpulse": 166,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.697868593469628,
+          "scale": 1.0243424923614706,
+          "modelResidualByte": 3.567146578120628e-12
+        },
+        {
+          "x": 38,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 158,
+          "nativeImpulse": 152,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.640277642218426,
+          "scale": 1.0978876225119911,
+          "modelResidualByte": 1.4892242439223935e-08
+        },
+        {
+          "x": 39,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 144,
+          "nativeImpulse": 139,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.577046250366688,
+          "scale": 1.1508574936560774,
+          "modelResidualByte": 4.3851555719953694e-09
+        },
+        {
+          "x": 26,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 122,
+          "nativeImpulse": 119,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.473561626536229,
+          "scale": 1.212414226324447,
+          "modelResidualByte": 5.171980343998683e-09
+        },
+        {
+          "x": 27,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 214,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.988083127862725,
+          "scale": 1.127395581205655,
+          "modelResidualByte": 2.2138957334050247e-11
+        },
+        {
+          "x": 38,
+          "y": 27,
+          "axis": "y",
+          "nativeCDF": 236,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.387096774193548,
+          "coordinate": 8.153502938682161,
+          "scale": 1.0643900432200348,
+          "modelResidualByte": 2.9261360001697767e-09
+        },
+        {
+          "x": 39,
+          "y": 27,
+          "axis": "y",
+          "nativeCDF": 227,
+          "nativeImpulse": 177,
+          "fullInverseCoordinate": 8.32258064516129,
+          "coordinate": 8.087057687272084,
+          "scale": 1.104786380923969,
+          "modelResidualByte": 2.737360338400663e-10
+        },
+        {
+          "x": 26,
+          "y": 28,
+          "axis": "x",
+          "nativeCDF": 93,
+          "nativeImpulse": 92,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.309346875222197,
+          "scale": 1.3063449810767176,
+          "modelResidualByte": 4.726019076084498e-08
+        },
+        {
+          "x": 27,
+          "y": 28,
+          "axis": "x",
+          "nativeCDF": 197,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.857674419254729,
+          "scale": 1.0987253081584356,
+          "modelResidualByte": 1.5499619920866792e-08
+        },
+        {
+          "x": 26,
+          "y": 29,
+          "axis": "x",
+          "nativeCDF": 68,
+          "nativeImpulse": 68,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.130692605164867,
+          "scale": 1.3693101055114085,
+          "modelResidualByte": 7.119146938627807e-10
+        },
+        {
+          "x": 27,
+          "y": 29,
+          "axis": "x",
+          "nativeCDF": 180,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.73333289870089,
+          "scale": 1.001278295252092,
+          "modelResidualByte": 3.816280624846513e-11
+        },
+        {
+          "x": 27,
+          "y": 30,
+          "axis": "x",
+          "nativeCDF": 151,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.607748836798886,
+          "scale": 1.1125735587342553,
+          "modelResidualByte": 1.8376042354439903e-08
+        },
+        {
+          "x": 28,
+          "y": 30,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.35483870967742,
+          "coordinate": 8.122265894006887,
+          "scale": 1.0816860675280024,
+          "modelResidualByte": 3.158340255993153e-10
+        },
+        {
+          "x": 27,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 122,
+          "nativeImpulse": 119,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.473561626536229,
+          "scale": 1.212414226324447,
+          "modelResidualByte": 5.171980343998683e-09
+        },
+        {
+          "x": 28,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 214,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.988083127862725,
+          "scale": 1.127395581205655,
+          "modelResidualByte": 2.2138957334050247e-11
+        },
+        {
+          "x": 27,
+          "y": 32,
+          "axis": "x",
+          "nativeCDF": 93,
+          "nativeImpulse": 92,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.309346875222197,
+          "scale": 1.3063449810767176,
+          "modelResidualByte": 4.726019076084498e-08
+        },
+        {
+          "x": 28,
+          "y": 32,
+          "axis": "x",
+          "nativeCDF": 197,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.857674419254729,
+          "scale": 1.0987253081584356,
+          "modelResidualByte": 1.5499619920866792e-08
+        },
+        {
+          "x": 27,
+          "y": 33,
+          "axis": "x",
+          "nativeCDF": 68,
+          "nativeImpulse": 68,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.130692605164867,
+          "scale": 1.3693101055114085,
+          "modelResidualByte": 7.119146938627807e-10
+        },
+        {
+          "x": 28,
+          "y": 33,
+          "axis": "x",
+          "nativeCDF": 180,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.73333289870089,
+          "scale": 1.001278295252092,
+          "modelResidualByte": 3.816280624846513e-11
+        },
+        {
+          "x": 28,
+          "y": 34,
+          "axis": "x",
+          "nativeCDF": 151,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.607748836798886,
+          "scale": 1.1125735587342553,
+          "modelResidualByte": 1.8376042354439903e-08
+        },
+        {
+          "x": 29,
+          "y": 34,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.35483870967742,
+          "coordinate": 8.122265894006887,
+          "scale": 1.0816860675280024,
+          "modelResidualByte": 3.158340255993153e-10
+        },
+        {
+          "x": 28,
+          "y": 35,
+          "axis": "x",
+          "nativeCDF": 122,
+          "nativeImpulse": 119,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.473561626536229,
+          "scale": 1.212414226324447,
+          "modelResidualByte": 5.171980343998683e-09
+        },
+        {
+          "x": 29,
+          "y": 35,
+          "axis": "x",
+          "nativeCDF": 214,
+          "nativeImpulse": 176,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.988083127862725,
+          "scale": 1.127395581205655,
+          "modelResidualByte": 2.2138957334050247e-11
+        },
+        {
+          "x": 28,
+          "y": 36,
+          "axis": "x",
+          "nativeCDF": 93,
+          "nativeImpulse": 92,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.309346875222197,
+          "scale": 1.3063449810767176,
+          "modelResidualByte": 4.726019076084498e-08
+        },
+        {
+          "x": 29,
+          "y": 36,
+          "axis": "x",
+          "nativeCDF": 197,
+          "nativeImpulse": 175,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.857674419254729,
+          "scale": 1.0987253081584356,
+          "modelResidualByte": 1.5499619920866792e-08
+        },
+        {
+          "x": 28,
+          "y": 37,
+          "axis": "x",
+          "nativeCDF": 68,
+          "nativeImpulse": 68,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.130692605164867,
+          "scale": 1.3693101055114085,
+          "modelResidualByte": 7.119146938627807e-10
+        },
+        {
+          "x": 29,
+          "y": 37,
+          "axis": "x",
+          "nativeCDF": 180,
+          "nativeImpulse": 173,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.73333289870089,
+          "scale": 1.001278295252092,
+          "modelResidualByte": 3.816280624846513e-11
+        },
+        {
+          "x": 29,
+          "y": 38,
+          "axis": "x",
+          "nativeCDF": 151,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.607748836798886,
+          "scale": 1.1125735587342553,
+          "modelResidualByte": 1.8376042354439903e-08
+        },
+        {
+          "x": 30,
+          "y": 38,
+          "axis": "x",
+          "nativeCDF": 232,
+          "nativeImpulse": 178,
+          "fullInverseCoordinate": 8.35483870967742,
+          "coordinate": 8.122265894006887,
+          "scale": 1.0816860675280024,
+          "modelResidualByte": 3.158340255993153e-10
+        }
+      ]
+    },
+    {
+      "name": "impulse-p4-affine-api7",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4.0,
+          5.0
+        ],
+        "matrix": [
+          2.0,
+          0.25,
+          0.5,
+          2.0
+        ],
+        "determinant": 3.875,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "count": 52,
+          "medianScale": 1.0241429554378756,
+          "scaleRange": [
+            0.9754978708594975,
+            1.485375162566117
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              0.48903474825157867,
+              -0.1220839324330992,
+              -1.9600540480638702
+            ],
+            "count": 52,
+            "maximumResidual": 0.09545092260773647,
+            "rms": 0.03545689340817419
+          },
+          "medianCoordinateDelta": -0.257466943200404
+        },
+        "y": {
+          "count": 55,
+          "medianScale": 1.0279701993846406,
+          "scaleRange": [
+            0.9673731250881111,
+            1.8402905301120827
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              -0.06443645806187305,
+              0.5050748906197066,
+              -3.099496457412971
+            ],
+            "count": 55,
+            "maximumResidual": 0.2143195158875475,
+            "rms": 0.06374767776518989
+          },
+          "medianCoordinateDelta": -0.25212833650822564
+        }
+      },
+      "solvedPairs": [
+        {
+          "x": 23,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 206,
+          "nativeImpulse": 210,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.832444886077962,
+          "scale": 1.0117658082113488,
+          "modelResidualByte": 1.0925951976492598e-07
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "axis": "x",
+          "nativeCDF": 57,
+          "nativeImpulse": 73,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.193597562775502,
+          "scale": 1.0524811274502135,
+          "modelResidualByte": 1.996293280681627e-07
+        },
+        {
+          "x": 22,
+          "y": 14,
+          "axis": "x",
+          "nativeCDF": 36,
+          "nativeImpulse": 47,
+          "fullInverseCoordinate": 7.32258064516129,
+          "coordinate": 7.099445865679854,
+          "scale": 1.018099584744497,
+          "modelResidualByte": 1.9038937093540653e-11
+        },
+        {
+          "x": 23,
+          "y": 14,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 171,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.5997857882630475,
+          "scale": 1.032352316572502,
+          "modelResidualByte": 1.3736062287605932e-08
+        },
+        {
+          "x": 22,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 24,
+          "fullInverseCoordinate": 7.193548387096774,
+          "coordinate": 7.016725507421845,
+          "scale": 0.9754978708594975,
+          "modelResidualByte": 1.4002812659397179e-08
+        },
+        {
+          "x": 23,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 117,
+          "nativeImpulse": 137,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.452210476154434,
+          "scale": 1.1593082461122917,
+          "modelResidualByte": 2.135333576624987e-09
+        },
+        {
+          "x": 24,
+          "y": 15,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 23,
+          "y": 16,
+          "axis": "x",
+          "nativeCDF": 84,
+          "nativeImpulse": 102,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.241747394261842,
+          "scale": 1.485375162566117,
+          "modelResidualByte": 4.348521542851813e-11
+        },
+        {
+          "x": 24,
+          "y": 16,
+          "axis": "x",
+          "nativeCDF": 206,
+          "nativeImpulse": 210,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.832444886077962,
+          "scale": 1.0117658082113488,
+          "modelResidualByte": 1.0925951976492598e-07
+        },
+        {
+          "x": 23,
+          "y": 17,
+          "axis": "x",
+          "nativeCDF": 57,
+          "nativeImpulse": 73,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.193597562775502,
+          "scale": 1.0524811274502135,
+          "modelResidualByte": 1.996293280681627e-07
+        },
+        {
+          "x": 24,
+          "y": 17,
+          "axis": "x",
+          "nativeCDF": 182,
+          "nativeImpulse": 196,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.721278431851819,
+          "scale": 1.0046190725392694,
+          "modelResidualByte": 9.653944310628049e-12
+        },
+        {
+          "x": 23,
+          "y": 18,
+          "axis": "x",
+          "nativeCDF": 36,
+          "nativeImpulse": 47,
+          "fullInverseCoordinate": 7.32258064516129,
+          "coordinate": 7.099445865679854,
+          "scale": 1.018099584744497,
+          "modelResidualByte": 1.9038937093540653e-11
+        },
+        {
+          "x": 24,
+          "y": 18,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 171,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.5997857882630475,
+          "scale": 1.032352316572502,
+          "modelResidualByte": 1.3736062287605932e-08
+        },
+        {
+          "x": 23,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 24,
+          "fullInverseCoordinate": 7.193548387096774,
+          "coordinate": 7.016725507421845,
+          "scale": 0.9754978708594975,
+          "modelResidualByte": 1.4002812659397179e-08
+        },
+        {
+          "x": 24,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 117,
+          "nativeImpulse": 137,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.452210476154434,
+          "scale": 1.1593082461122917,
+          "modelResidualByte": 2.135333576624987e-09
+        },
+        {
+          "x": 25,
+          "y": 19,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 24,
+          "y": 20,
+          "axis": "x",
+          "nativeCDF": 84,
+          "nativeImpulse": 102,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.241747394261842,
+          "scale": 1.485375162566117,
+          "modelResidualByte": 4.348521542851813e-11
+        },
+        {
+          "x": 25,
+          "y": 20,
+          "axis": "x",
+          "nativeCDF": 206,
+          "nativeImpulse": 210,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.832444886077962,
+          "scale": 1.0117658082113488,
+          "modelResidualByte": 1.0925951976492598e-07
+        },
+        {
+          "x": 24,
+          "y": 21,
+          "axis": "x",
+          "nativeCDF": 57,
+          "nativeImpulse": 73,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.193597562775502,
+          "scale": 1.0524811274502135,
+          "modelResidualByte": 1.996293280681627e-07
+        },
+        {
+          "x": 25,
+          "y": 21,
+          "axis": "x",
+          "nativeCDF": 182,
+          "nativeImpulse": 196,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.721278431851819,
+          "scale": 1.0046190725392694,
+          "modelResidualByte": 9.653944310628049e-12
+        },
+        {
+          "x": 13,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 52,
+          "nativeImpulse": 67,
+          "fullInverseCoordinate": 7.419354838709678,
+          "coordinate": 7.170716856317063,
+          "scale": 1.0475215912925306,
+          "modelResidualByte": 2.3054100295460955e-09
+        },
+        {
+          "x": 14,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 40,
+          "nativeImpulse": 53,
+          "fullInverseCoordinate": 7.35483870967742,
+          "coordinate": 7.107380217421074,
+          "scale": 1.0529838666753693,
+          "modelResidualByte": 1.910263613957852e-11
+        },
+        {
+          "x": 15,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 31,
+          "nativeImpulse": 41,
+          "fullInverseCoordinate": 7.290322580645162,
+          "coordinate": 7.072504957314349,
+          "scale": 1.0176970740112405,
+          "modelResidualByte": 9.052342209159292e-12
+        },
+        {
+          "x": 16,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 22,
+          "nativeImpulse": 29,
+          "fullInverseCoordinate": 7.225806451612904,
+          "coordinate": 7.037084520825459,
+          "scale": 0.9825821719883615,
+          "modelResidualByte": 1.087970894625423e-07
+        },
+        {
+          "x": 17,
+          "y": 22,
+          "axis": "y",
+          "nativeCDF": 14,
+          "nativeImpulse": 19,
+          "fullInverseCoordinate": 7.161290322580646,
+          "coordinate": 6.9960656820941205,
+          "scale": 0.9673731250881111,
+          "modelResidualByte": 5.7269370495882654e-08
+        },
+        {
+          "x": 24,
+          "y": 22,
+          "axis": "x",
+          "nativeCDF": 36,
+          "nativeImpulse": 47,
+          "fullInverseCoordinate": 7.32258064516129,
+          "coordinate": 7.099445865679854,
+          "scale": 1.018099584744497,
+          "modelResidualByte": 1.9038937093540653e-11
+        },
+        {
+          "x": 25,
+          "y": 22,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 171,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.5997857882630475,
+          "scale": 1.032352316572502,
+          "modelResidualByte": 1.3736062287605932e-08
+        },
+        {
+          "x": 15,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 144,
+          "nativeImpulse": 164,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.566980763351977,
+          "scale": 1.0323226851625096,
+          "modelResidualByte": 2.0072277173710518e-11
+        },
+        {
+          "x": 16,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 126,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.493448785397952,
+          "scale": 1.1136808467044452,
+          "modelResidualByte": 1.9871356227163517e-08
+        },
+        {
+          "x": 17,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 109,
+          "nativeImpulse": 129,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.412396353359483,
+          "scale": 1.2033598802650747,
+          "modelResidualByte": 1.695527052092416e-10
+        },
+        {
+          "x": 18,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 92,
+          "nativeImpulse": 110,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.300335166851876,
+          "scale": 1.4162119263231236,
+          "modelResidualByte": 4.089761862502428e-10
+        },
+        {
+          "x": 19,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 77,
+          "nativeImpulse": 94,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.1737119229319335,
+          "scale": 1.6056933932515631,
+          "modelResidualByte": 5.446693096544664e-10
+        },
+        {
+          "x": 20,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 63,
+          "nativeImpulse": 79,
+          "fullInverseCoordinate": 7.483870967741936,
+          "coordinate": 7.014177349715271,
+          "scale": 1.8402905301120827,
+          "modelResidualByte": 4.0809487455995e-08
+        },
+        {
+          "x": 21,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 52,
+          "nativeImpulse": 67,
+          "fullInverseCoordinate": 7.419354838709678,
+          "coordinate": 7.170716856317063,
+          "scale": 1.0475215912925306,
+          "modelResidualByte": 2.3054100295460955e-09
+        },
+        {
+          "x": 22,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 40,
+          "nativeImpulse": 53,
+          "fullInverseCoordinate": 7.35483870967742,
+          "coordinate": 7.107380217421074,
+          "scale": 1.0529838666753693,
+          "modelResidualByte": 1.910263613957852e-11
+        },
+        {
+          "x": 23,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 31,
+          "nativeImpulse": 41,
+          "fullInverseCoordinate": 7.290322580645162,
+          "coordinate": 7.072504957314349,
+          "scale": 1.0176970740112405,
+          "modelResidualByte": 9.052342209159292e-12
+        },
+        {
+          "x": 24,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 24,
+          "fullInverseCoordinate": 7.193548387096774,
+          "coordinate": 7.016725507421845,
+          "scale": 0.9754978708594975,
+          "modelResidualByte": 1.4002812659397179e-08
+        },
+        {
+          "x": 24,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 22,
+          "nativeImpulse": 29,
+          "fullInverseCoordinate": 7.225806451612904,
+          "coordinate": 7.037084520825459,
+          "scale": 0.9825821719883615,
+          "modelResidualByte": 1.087970894625423e-07
+        },
+        {
+          "x": 25,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 117,
+          "nativeImpulse": 137,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.452210476154434,
+          "scale": 1.1593082461122917,
+          "modelResidualByte": 2.135333576624987e-09
+        },
+        {
+          "x": 25,
+          "y": 23,
+          "axis": "y",
+          "nativeCDF": 14,
+          "nativeImpulse": 19,
+          "fullInverseCoordinate": 7.161290322580646,
+          "coordinate": 6.9960656820941205,
+          "scale": 0.9673731250881111,
+          "modelResidualByte": 5.7269370495882654e-08
+        },
+        {
+          "x": 26,
+          "y": 23,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 15,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 241,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.32258064516129,
+          "coordinate": 8.037705301737677,
+          "scale": 1.0322013007913777,
+          "modelResidualByte": 1.3717462166162875e-08
+        },
+        {
+          "x": 16,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 233,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.258064516129032,
+          "coordinate": 7.984298750334738,
+          "scale": 1.0279701993846406,
+          "modelResidualByte": 3.620936883663717e-11
+        },
+        {
+          "x": 17,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 223,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 7.924542483913579,
+          "scale": 1.023864606835226,
+          "modelResidualByte": 4.804323605611671e-11
+        },
+        {
+          "x": 18,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 213,
+          "nativeImpulse": 213,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 7.867589853586796,
+          "scale": 1.013208411122443,
+          "modelResidualByte": 2.1968068364408566e-07
+        },
+        {
+          "x": 19,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 201,
+          "nativeImpulse": 207,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 7.809877905832484,
+          "scale": 1.0160446862458057,
+          "modelResidualByte": 1.8175461136138438e-11
+        },
+        {
+          "x": 20,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 188,
+          "nativeImpulse": 200,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.747871663491774,
+          "scale": 1.006400028780747,
+          "modelResidualByte": 3.1424862712015056e-12
+        },
+        {
+          "x": 21,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 176,
+          "nativeImpulse": 192,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.69434437587285,
+          "scale": 0.9978582674048502,
+          "modelResidualByte": 1.6918466627657835e-10
+        },
+        {
+          "x": 22,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 160,
+          "nativeImpulse": 179,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.628702651881257,
+          "scale": 0.9991908866193475,
+          "modelResidualByte": 3.462337583304276e-08
+        },
+        {
+          "x": 23,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 144,
+          "nativeImpulse": 164,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.566980763351977,
+          "scale": 1.0323226851625096,
+          "modelResidualByte": 2.0072277173710518e-11
+        },
+        {
+          "x": 24,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 126,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.493448785397952,
+          "scale": 1.1136808467044452,
+          "modelResidualByte": 1.9871356227163517e-08
+        },
+        {
+          "x": 25,
+          "y": 24,
+          "axis": "x",
+          "nativeCDF": 84,
+          "nativeImpulse": 102,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.241747394261842,
+          "scale": 1.485375162566117,
+          "modelResidualByte": 4.348521542851813e-11
+        },
+        {
+          "x": 25,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 109,
+          "nativeImpulse": 129,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.412396353359483,
+          "scale": 1.2033598802650747,
+          "modelResidualByte": 1.695527052092416e-10
+        },
+        {
+          "x": 26,
+          "y": 24,
+          "axis": "x",
+          "nativeCDF": 206,
+          "nativeImpulse": 210,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.832444886077962,
+          "scale": 1.0117658082113488,
+          "modelResidualByte": 1.0925951976492598e-07
+        },
+        {
+          "x": 26,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 92,
+          "nativeImpulse": 110,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.300335166851876,
+          "scale": 1.4162119263231236,
+          "modelResidualByte": 4.089761862502428e-10
+        },
+        {
+          "x": 27,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 77,
+          "nativeImpulse": 94,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.1737119229319335,
+          "scale": 1.6056933932515631,
+          "modelResidualByte": 5.446693096544664e-10
+        },
+        {
+          "x": 28,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 63,
+          "nativeImpulse": 79,
+          "fullInverseCoordinate": 7.483870967741936,
+          "coordinate": 7.014177349715271,
+          "scale": 1.8402905301120827,
+          "modelResidualByte": 4.0809487455995e-08
+        },
+        {
+          "x": 29,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 52,
+          "nativeImpulse": 67,
+          "fullInverseCoordinate": 7.419354838709678,
+          "coordinate": 7.170716856317063,
+          "scale": 1.0475215912925306,
+          "modelResidualByte": 2.3054100295460955e-09
+        },
+        {
+          "x": 30,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 40,
+          "nativeImpulse": 53,
+          "fullInverseCoordinate": 7.35483870967742,
+          "coordinate": 7.107380217421074,
+          "scale": 1.0529838666753693,
+          "modelResidualByte": 1.910263613957852e-11
+        },
+        {
+          "x": 31,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 31,
+          "nativeImpulse": 41,
+          "fullInverseCoordinate": 7.290322580645162,
+          "coordinate": 7.072504957314349,
+          "scale": 1.0176970740112405,
+          "modelResidualByte": 9.052342209159292e-12
+        },
+        {
+          "x": 32,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 22,
+          "nativeImpulse": 29,
+          "fullInverseCoordinate": 7.225806451612904,
+          "coordinate": 7.037084520825459,
+          "scale": 0.9825821719883615,
+          "modelResidualByte": 1.087970894625423e-07
+        },
+        {
+          "x": 33,
+          "y": 24,
+          "axis": "y",
+          "nativeCDF": 14,
+          "nativeImpulse": 19,
+          "fullInverseCoordinate": 7.161290322580646,
+          "coordinate": 6.9960656820941205,
+          "scale": 0.9673731250881111,
+          "modelResidualByte": 5.7269370495882654e-08
+        },
+        {
+          "x": 23,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 241,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.32258064516129,
+          "coordinate": 8.037705301737677,
+          "scale": 1.0322013007913777,
+          "modelResidualByte": 1.3717462166162875e-08
+        },
+        {
+          "x": 24,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 233,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.258064516129032,
+          "coordinate": 7.984298750334738,
+          "scale": 1.0279701993846406,
+          "modelResidualByte": 3.620936883663717e-11
+        },
+        {
+          "x": 25,
+          "y": 25,
+          "axis": "x",
+          "nativeCDF": 57,
+          "nativeImpulse": 73,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.193597562775502,
+          "scale": 1.0524811274502135,
+          "modelResidualByte": 1.996293280681627e-07
+        },
+        {
+          "x": 25,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 223,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 7.924542483913579,
+          "scale": 1.023864606835226,
+          "modelResidualByte": 4.804323605611671e-11
+        },
+        {
+          "x": 26,
+          "y": 25,
+          "axis": "x",
+          "nativeCDF": 182,
+          "nativeImpulse": 196,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.721278431851819,
+          "scale": 1.0046190725392694,
+          "modelResidualByte": 9.653944310628049e-12
+        },
+        {
+          "x": 26,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 213,
+          "nativeImpulse": 213,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 7.867589853586796,
+          "scale": 1.013208411122443,
+          "modelResidualByte": 2.1968068364408566e-07
+        },
+        {
+          "x": 27,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 201,
+          "nativeImpulse": 207,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 7.809877905832484,
+          "scale": 1.0160446862458057,
+          "modelResidualByte": 1.8175461136138438e-11
+        },
+        {
+          "x": 28,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 188,
+          "nativeImpulse": 200,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.747871663491774,
+          "scale": 1.006400028780747,
+          "modelResidualByte": 3.1424862712015056e-12
+        },
+        {
+          "x": 29,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 176,
+          "nativeImpulse": 192,
+          "fullInverseCoordinate": 7.935483870967742,
+          "coordinate": 7.69434437587285,
+          "scale": 0.9978582674048502,
+          "modelResidualByte": 1.6918466627657835e-10
+        },
+        {
+          "x": 30,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 160,
+          "nativeImpulse": 179,
+          "fullInverseCoordinate": 7.870967741935484,
+          "coordinate": 7.628702651881257,
+          "scale": 0.9991908866193475,
+          "modelResidualByte": 3.462337583304276e-08
+        },
+        {
+          "x": 31,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 144,
+          "nativeImpulse": 164,
+          "fullInverseCoordinate": 7.806451612903226,
+          "coordinate": 7.566980763351977,
+          "scale": 1.0323226851625096,
+          "modelResidualByte": 2.0072277173710518e-11
+        },
+        {
+          "x": 32,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 126,
+          "nativeImpulse": 146,
+          "fullInverseCoordinate": 7.741935483870968,
+          "coordinate": 7.493448785397952,
+          "scale": 1.1136808467044452,
+          "modelResidualByte": 1.9871356227163517e-08
+        },
+        {
+          "x": 33,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 109,
+          "nativeImpulse": 129,
+          "fullInverseCoordinate": 7.67741935483871,
+          "coordinate": 7.412396353359483,
+          "scale": 1.2033598802650747,
+          "modelResidualByte": 1.695527052092416e-10
+        },
+        {
+          "x": 34,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 92,
+          "nativeImpulse": 110,
+          "fullInverseCoordinate": 7.612903225806452,
+          "coordinate": 7.300335166851876,
+          "scale": 1.4162119263231236,
+          "modelResidualByte": 4.089761862502428e-10
+        },
+        {
+          "x": 35,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 77,
+          "nativeImpulse": 94,
+          "fullInverseCoordinate": 7.548387096774194,
+          "coordinate": 7.1737119229319335,
+          "scale": 1.6056933932515631,
+          "modelResidualByte": 5.446693096544664e-10
+        },
+        {
+          "x": 36,
+          "y": 25,
+          "axis": "y",
+          "nativeCDF": 63,
+          "nativeImpulse": 79,
+          "fullInverseCoordinate": 7.483870967741936,
+          "coordinate": 7.014177349715271,
+          "scale": 1.8402905301120827,
+          "modelResidualByte": 4.0809487455995e-08
+        },
+        {
+          "x": 25,
+          "y": 26,
+          "axis": "x",
+          "nativeCDF": 36,
+          "nativeImpulse": 47,
+          "fullInverseCoordinate": 7.32258064516129,
+          "coordinate": 7.099445865679854,
+          "scale": 1.018099584744497,
+          "modelResidualByte": 1.9038937093540653e-11
+        },
+        {
+          "x": 26,
+          "y": 26,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 171,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.5997857882630475,
+          "scale": 1.032352316572502,
+          "modelResidualByte": 1.3736062287605932e-08
+        },
+        {
+          "x": 31,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 241,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.32258064516129,
+          "coordinate": 8.037705301737677,
+          "scale": 1.0322013007913777,
+          "modelResidualByte": 1.3717462166162875e-08
+        },
+        {
+          "x": 32,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 233,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.258064516129032,
+          "coordinate": 7.984298750334738,
+          "scale": 1.0279701993846406,
+          "modelResidualByte": 3.620936883663717e-11
+        },
+        {
+          "x": 33,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 223,
+          "nativeImpulse": 215,
+          "fullInverseCoordinate": 8.193548387096774,
+          "coordinate": 7.924542483913579,
+          "scale": 1.023864606835226,
+          "modelResidualByte": 4.804323605611671e-11
+        },
+        {
+          "x": 34,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 213,
+          "nativeImpulse": 213,
+          "fullInverseCoordinate": 8.129032258064516,
+          "coordinate": 7.867589853586796,
+          "scale": 1.013208411122443,
+          "modelResidualByte": 2.1968068364408566e-07
+        },
+        {
+          "x": 35,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 201,
+          "nativeImpulse": 207,
+          "fullInverseCoordinate": 8.064516129032258,
+          "coordinate": 7.809877905832484,
+          "scale": 1.0160446862458057,
+          "modelResidualByte": 1.8175461136138438e-11
+        },
+        {
+          "x": 36,
+          "y": 26,
+          "axis": "y",
+          "nativeCDF": 188,
+          "nativeImpulse": 200,
+          "fullInverseCoordinate": 8.0,
+          "coordinate": 7.747871663491774,
+          "scale": 1.006400028780747,
+          "modelResidualByte": 3.1424862712015056e-12
+        },
+        {
+          "x": 25,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 24,
+          "fullInverseCoordinate": 7.193548387096774,
+          "coordinate": 7.016725507421845,
+          "scale": 0.9754978708594975,
+          "modelResidualByte": 1.4002812659397179e-08
+        },
+        {
+          "x": 26,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 117,
+          "nativeImpulse": 137,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.452210476154434,
+          "scale": 1.1593082461122917,
+          "modelResidualByte": 2.135333576624987e-09
+        },
+        {
+          "x": 27,
+          "y": 27,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 26,
+          "y": 28,
+          "axis": "x",
+          "nativeCDF": 84,
+          "nativeImpulse": 102,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.241747394261842,
+          "scale": 1.485375162566117,
+          "modelResidualByte": 4.348521542851813e-11
+        },
+        {
+          "x": 27,
+          "y": 28,
+          "axis": "x",
+          "nativeCDF": 206,
+          "nativeImpulse": 210,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.832444886077962,
+          "scale": 1.0117658082113488,
+          "modelResidualByte": 1.0925951976492598e-07
+        },
+        {
+          "x": 26,
+          "y": 29,
+          "axis": "x",
+          "nativeCDF": 57,
+          "nativeImpulse": 73,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.193597562775502,
+          "scale": 1.0524811274502135,
+          "modelResidualByte": 1.996293280681627e-07
+        },
+        {
+          "x": 27,
+          "y": 29,
+          "axis": "x",
+          "nativeCDF": 182,
+          "nativeImpulse": 196,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.721278431851819,
+          "scale": 1.0046190725392694,
+          "modelResidualByte": 9.653944310628049e-12
+        },
+        {
+          "x": 26,
+          "y": 30,
+          "axis": "x",
+          "nativeCDF": 36,
+          "nativeImpulse": 47,
+          "fullInverseCoordinate": 7.32258064516129,
+          "coordinate": 7.099445865679854,
+          "scale": 1.018099584744497,
+          "modelResidualByte": 1.9038937093540653e-11
+        },
+        {
+          "x": 27,
+          "y": 30,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 171,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.5997857882630475,
+          "scale": 1.032352316572502,
+          "modelResidualByte": 1.3736062287605932e-08
+        },
+        {
+          "x": 26,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 24,
+          "fullInverseCoordinate": 7.193548387096774,
+          "coordinate": 7.016725507421845,
+          "scale": 0.9754978708594975,
+          "modelResidualByte": 1.4002812659397179e-08
+        },
+        {
+          "x": 27,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 117,
+          "nativeImpulse": 137,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.452210476154434,
+          "scale": 1.1593082461122917,
+          "modelResidualByte": 2.135333576624987e-09
+        },
+        {
+          "x": 28,
+          "y": 31,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        },
+        {
+          "x": 27,
+          "y": 32,
+          "axis": "x",
+          "nativeCDF": 84,
+          "nativeImpulse": 102,
+          "fullInverseCoordinate": 7.580645161290322,
+          "coordinate": 7.241747394261842,
+          "scale": 1.485375162566117,
+          "modelResidualByte": 4.348521542851813e-11
+        },
+        {
+          "x": 28,
+          "y": 32,
+          "axis": "x",
+          "nativeCDF": 206,
+          "nativeImpulse": 210,
+          "fullInverseCoordinate": 8.096774193548388,
+          "coordinate": 7.832444886077962,
+          "scale": 1.0117658082113488,
+          "modelResidualByte": 1.0925951976492598e-07
+        },
+        {
+          "x": 27,
+          "y": 33,
+          "axis": "x",
+          "nativeCDF": 57,
+          "nativeImpulse": 73,
+          "fullInverseCoordinate": 7.451612903225806,
+          "coordinate": 7.193597562775502,
+          "scale": 1.0524811274502135,
+          "modelResidualByte": 1.996293280681627e-07
+        },
+        {
+          "x": 28,
+          "y": 33,
+          "axis": "x",
+          "nativeCDF": 182,
+          "nativeImpulse": 196,
+          "fullInverseCoordinate": 7.96774193548387,
+          "coordinate": 7.721278431851819,
+          "scale": 1.0046190725392694,
+          "modelResidualByte": 9.653944310628049e-12
+        },
+        {
+          "x": 27,
+          "y": 34,
+          "axis": "x",
+          "nativeCDF": 36,
+          "nativeImpulse": 47,
+          "fullInverseCoordinate": 7.32258064516129,
+          "coordinate": 7.099445865679854,
+          "scale": 1.018099584744497,
+          "modelResidualByte": 1.9038937093540653e-11
+        },
+        {
+          "x": 28,
+          "y": 34,
+          "axis": "x",
+          "nativeCDF": 152,
+          "nativeImpulse": 171,
+          "fullInverseCoordinate": 7.838709677419354,
+          "coordinate": 7.5997857882630475,
+          "scale": 1.032352316572502,
+          "modelResidualByte": 1.3736062287605932e-08
+        },
+        {
+          "x": 27,
+          "y": 35,
+          "axis": "x",
+          "nativeCDF": 18,
+          "nativeImpulse": 24,
+          "fullInverseCoordinate": 7.193548387096774,
+          "coordinate": 7.016725507421845,
+          "scale": 0.9754978708594975,
+          "modelResidualByte": 1.4002812659397179e-08
+        },
+        {
+          "x": 28,
+          "y": 35,
+          "axis": "x",
+          "nativeCDF": 117,
+          "nativeImpulse": 137,
+          "fullInverseCoordinate": 7.709677419354838,
+          "coordinate": 7.452210476154434,
+          "scale": 1.1593082461122917,
+          "modelResidualByte": 2.135333576624987e-09
+        },
+        {
+          "x": 29,
+          "y": 35,
+          "axis": "x",
+          "nativeCDF": 228,
+          "nativeImpulse": 216,
+          "fullInverseCoordinate": 8.225806451612904,
+          "coordinate": 7.952881952629275,
+          "scale": 1.0241429554378756,
+          "modelResidualByte": 3.7455039070266594e-11
+        }
+      ]
+    },
+    {
+      "name": "impulse-p0-minify-affine-api6",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          5.875,
+          7.65625
+        ],
+        "matrix": [
+          0.40625,
+          0.05078125,
+          0.0859375,
+          0.34375
+        ],
+        "determinant": 0.135284423828125,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "count": 5,
+          "medianScale": 2.8746103667813716,
+          "scaleRange": [
+            2.461236382250688,
+            3.9713282349625674
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              2.4745011038744087,
+              -0.47301437333767715,
+              -10.96639631192219
+            ],
+            "count": 5,
+            "maximumResidual": 0.08130813169325624,
+            "rms": 0.06536344831601432
+          },
+          "medianCoordinateDelta": 0.15047446809078302
+        },
+        "y": {
+          "count": 5,
+          "medianScale": 3.435211076809245,
+          "scaleRange": [
+            2.787128552601443,
+            4.536882996327391
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              -0.3259841161391994,
+              2.904457384142696,
+              -20.30986178456935
+            ],
+            "count": 5,
+            "maximumResidual": 0.04673076420468192,
+            "rms": 0.037366049910888474
+          },
+          "medianCoordinateDelta": -0.14981195853170348
+        }
+      },
+      "solvedPairs": [
+        {
+          "x": 9,
+          "y": 9,
+          "axis": "x",
+          "nativeCDF": 85,
+          "nativeImpulse": 57,
+          "fullInverseCoordinate": 7.086848635235732,
+          "coordinate": 6.972499170681172,
+          "scale": 2.8746103667813716,
+          "modelResidualByte": 1.0764166308296907e-07
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "axis": "y",
+          "nativeCDF": 62,
+          "nativeImpulse": 33,
+          "fullInverseCoordinate": 6.2404692082111435,
+          "coordinate": 6.126839127744197,
+          "scale": 4.536882996327391,
+          "modelResidualByte": 8.499576042986234e-11
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "axis": "x",
+          "nativeCDF": 55,
+          "nativeImpulse": 47,
+          "fullInverseCoordinate": 6.451612903225806,
+          "coordinate": 6.655278021263974,
+          "scale": 2.461236382250688,
+          "modelResidualByte": 4.279882281910119e-09
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "axis": "x",
+          "nativeCDF": 233,
+          "nativeImpulse": 55,
+          "fullInverseCoordinate": 8.99255583126551,
+          "coordinate": 9.116133046206299,
+          "scale": 2.764464518245744,
+          "modelResidualByte": 1.7990432393810707e-07
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "axis": "y",
+          "nativeCDF": 211,
+          "nativeImpulse": 48,
+          "fullInverseCoordinate": 9.243401759530792,
+          "coordinate": 9.07460756016935,
+          "scale": 3.8167720367493114,
+          "modelResidualByte": 4.3478845523914345e-09
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 36,
+          "nativeImpulse": 31,
+          "fullInverseCoordinate": 5.816377171215881,
+          "coordinate": 6.0941324767669105,
+          "scale": 2.9999451963059984,
+          "modelResidualByte": 3.6608691078576783e-09
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "axis": "y",
+          "nativeCDF": 199,
+          "nativeImpulse": 60,
+          "fullInverseCoordinate": 8.868035190615835,
+          "coordinate": 8.65858163154283,
+          "scale": 3.435211076809245,
+          "modelResidualByte": 7.592501627406989e-10
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 184,
+          "nativeImpulse": 56,
+          "fullInverseCoordinate": 8.357320099255583,
+          "coordinate": 8.507794567346366,
+          "scale": 3.9713282349625674,
+          "modelResidualByte": 3.3428126933188196e-09
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "axis": "y",
+          "nativeCDF": 187,
+          "nativeImpulse": 72,
+          "fullInverseCoordinate": 8.49266862170088,
+          "coordinate": 8.342856663169176,
+          "scale": 3.1251260129688303,
+          "modelResidualByte": 5.0973392173858656e-11
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "axis": "y",
+          "nativeCDF": 176,
+          "nativeImpulse": 83,
+          "fullInverseCoordinate": 8.117302052785924,
+          "coordinate": 8.093235495830132,
+          "scale": 2.787128552601443,
+          "modelResidualByte": 8.663070261150096e-11
+        }
+      ]
+    },
+    {
+      "name": "impulse-p0-minify-affine-api7",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          5.875,
+          7.65625
+        ],
+        "matrix": [
+          0.40625,
+          0.05078125,
+          0.0859375,
+          0.34375
+        ],
+        "determinant": 0.135284423828125,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "count": 0
+        },
+        "y": {
+          "count": 0
+        }
+      },
+      "solvedPairs": []
+    },
+    {
+      "name": "impulse-p4-minify-affine-api6",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          5.875,
+          7.65625
+        ],
+        "matrix": [
+          0.40625,
+          0.05078125,
+          0.0859375,
+          0.34375
+        ],
+        "determinant": 0.135284423828125,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "count": 5,
+          "medianScale": 3.324019709591823,
+          "scaleRange": [
+            2.717202907898593,
+            4.027176755998366
+          ],
+          "coordinatePlane": {
+            "coefficients": [
+              2.643980718576255,
+              -0.8456468829865837,
+              -9.948760320407871
+            ],
+            "count": 5,
+            "maximumResidual": 0.13016885874789885,
+            "rms": 0.0982932994362654
+          },
+          "medianCoordinateDelta": -1.0237613724765522
+        },
+        "y": {
+          "count": 4,
+          "medianScale": 3.290379399094206,
+          "scaleRange": [
+            2.7644645216849675,
+            4.446853260348135
+          ],
+          "coordinatePlane": null,
+          "medianCoordinateDelta": -1.419821638658529
+        }
+      },
+      "solvedPairs": [
+        {
+          "x": 10,
+          "y": 10,
+          "axis": "x",
+          "nativeCDF": 164,
+          "nativeImpulse": 85,
+          "fullInverseCoordinate": 8.945409429280398,
+          "coordinate": 7.921648056803845,
+          "scale": 2.717202907898593,
+          "modelResidualByte": 1.3323009362409266e-10
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "axis": "y",
+          "nativeCDF": 139,
+          "nativeImpulse": 53,
+          "fullInverseCoordinate": 9.181818181818182,
+          "coordinate": 7.705282654458422,
+          "scale": 4.446853260348135,
+          "modelResidualByte": 1.855187932442437e-07
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 114,
+          "nativeImpulse": 61,
+          "fullInverseCoordinate": 8.310173697270471,
+          "coordinate": 7.319100011250155,
+          "scale": 3.324019709591823,
+          "modelResidualByte": 3.121961023033748e-11
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "axis": "y",
+          "nativeCDF": 115,
+          "nativeImpulse": 56,
+          "fullInverseCoordinate": 8.806451612903226,
+          "coordinate": 7.31339203840534,
+          "scale": 3.7110920944669785,
+          "modelResidualByte": 1.1536605004636158e-12
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "axis": "x",
+          "nativeCDF": 235,
+          "nativeImpulse": 33,
+          "fullInverseCoordinate": 10.851116625310175,
+          "coordinate": 9.928602969700574,
+          "scale": 4.021258763403309,
+          "modelResidualByte": 3.737010700888277e-12
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "axis": "y",
+          "nativeCDF": 92,
+          "nativeImpulse": 60,
+          "fullInverseCoordinate": 8.43108504398827,
+          "coordinate": 7.067977294030972,
+          "scale": 2.869666703721433,
+          "modelResidualByte": 6.954520292978827e-11
+        },
+        {
+          "x": 12,
+          "y": 11,
+          "axis": "y",
+          "nativeCDF": 77,
+          "nativeImpulse": 55,
+          "fullInverseCoordinate": 8.055718475073315,
+          "coordinate": 6.883866952576993,
+          "scale": 2.7644645216849675,
+          "modelResidualByte": 1.1721403014863796e-07
+        },
+        {
+          "x": 10,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 64,
+          "nativeImpulse": 37,
+          "fullInverseCoordinate": 7.674937965260545,
+          "coordinate": 6.3260453894527515,
+          "scale": 4.027176755998366,
+          "modelResidualByte": 2.410655008944218e-11
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "axis": "x",
+          "nativeCDF": 217,
+          "nativeImpulse": 59,
+          "fullInverseCoordinate": 10.215880893300248,
+          "coordinate": 8.891573889469894,
+          "scale": 3.064666041108114,
+          "modelResidualByte": 5.407341241436825e-12
+        }
+      ]
+    },
+    {
+      "name": "impulse-p4-minify-affine-api7",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          5.875,
+          7.65625
+        ],
+        "matrix": [
+          0.40625,
+          0.05078125,
+          0.0859375,
+          0.34375
+        ],
+        "determinant": 0.135284423828125,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "count": 0
+        },
+        "y": {
+          "count": 0
+        }
+      },
+      "solvedPairs": []
+    }
+  ],
+  "sourceSHA256": "b005dcce96955518f89578550c989b5b50243f800edc0bba48c15a673a5cd6fb",
+  "limits": [
+    "Positive impulse product identity is a necessary discriminator, not proof of a particular separable implementation.",
+    "Paired Newton inversion assumes the integrated tent/Keys family and per-pixel integer readbacks; fitted width/coordinate pairs are diagnostics, not a rendering dispatch.",
+    "Only exact constant interior pixels are inverted; minified interiors can be sparse. All native references remain unchanged."
+  ]
+}

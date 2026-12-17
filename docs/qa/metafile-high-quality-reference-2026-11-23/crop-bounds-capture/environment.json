@@ -1,0 +1,9 @@
+﻿{
+    "architecture":  "ARM64",
+    "version":  "Microsoft Windows NT 10.0.26200.0",
+    "build":  "call \"C:\\Program Files\\Microsoft Visual Studio\\18\\Professional\\VC\\Auxiliary\\Build\\vcvarsall.bat\" arm64 \u0026\u0026 cl /nologo /std:c++17 /EHsc /W4 CropBoundsReference.cpp /Fe:CropBoundsReference.exe /link gdiplus.lib user32.lib gdi32.lib",
+    "guestDirectory":  "C:\\WINDOWS\\TEMP\\TurtleGitCropBounds-faead201-93ae-4a35-a7ca-c800a3c778dd",
+    "count":  36,
+    "startupVersion":  2,
+    "scope":  "Additive crop-bound witness; original480 never rerendered"
+}

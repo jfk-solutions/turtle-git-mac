@@ -7,6 +7,9 @@ import UniformTypeIdentifiers
 // supported older SDKs has no buildEither; branching belongs in this entry.
 @main struct TurtleGitApplication {
     @MainActor static func main() {
+        if CommandLine.arguments.dropFirst().first == BrowserGitCredentialPrompt.command {
+            exit(BrowserGitCredentialPromptUI.run(arguments: CommandLine.arguments))
+        }
         if let status = RebaseEditor.handle(arguments: CommandLine.arguments, environment: ProcessInfo.processInfo.environment) { exit(status) }
         // Capture saved authority before constructing scenes, but resolve it on
         // the shared first-read worker after the application event loop exists.

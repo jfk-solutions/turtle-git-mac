@@ -1,0 +1,1 @@
+﻿Observed 8 original/mode0-control input statuses; existing480 not redrawn

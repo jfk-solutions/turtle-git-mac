@@ -1,0 +1,1 @@
+﻿Captured64 additive affine-kernel and axis-edge controls; original captures untouched

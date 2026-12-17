@@ -1,0 +1,10 @@
+﻿{
+    "architecture":  "ARM64",
+    "version":  "Microsoft Windows NT 10.0.26200.0",
+    "executionIdentity":  "MANHN01\\jkuehner",
+    "build":  "call \"C:\\Program Files\\Microsoft Visual Studio\\18\\Professional\\VC\\Auxiliary\\Build\\vcvarsall.bat\" arm64 \u0026\u0026 cl /nologo /std:c++17 /EHsc /W4 BiasedKernelReference.cpp /Fe:BiasedKernelReference.exe /link gdiplus.lib user32.lib gdi32.lib",
+    "guestDirectory":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150",
+    "count":  48,
+    "startupVersion":  2,
+    "scope":  "48 additive biased affine/axis observations; original captures not rerendered"
+}

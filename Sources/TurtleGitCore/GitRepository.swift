@@ -113,6 +113,10 @@ public actor GitRepository {
         environment.merge(GitRuntime.environment(executable: executable)) { _, runtime in runtime }
         if !executableMetadata {environment.merge(SSHClientPreferences.load().environment(existing: environment)) { _, selected in selected }}
         environment.merge(environmentOverrides) { _, override in override }
+        let browserTransport = !executableMetadata && executorOverride == nil && !GitRuntime.isAppStoreBuild &&
+            GitAskpassRuntime.mayAuthenticate(arguments)
+        let enabledBrowserHosts = browserTransport ? BrowserGitSignIn.enabledHosts() : []
+        let oauth = browserTransport ? BrowserGitSignIn.installedHelper(git: executable) : nil
         if executableMetadata {
             // Git initializes config even for --version. Do not let inherited
             // or caller-provided repository/config paths turn About into a
@@ -129,12 +133,29 @@ public actor GitRepository {
         let sshPrompt = executableMetadata ? [:] : GitAskpassRuntime.sshEnvironment(arguments: arguments, environment: environment, helper: askpass)
         environment.merge(sshPrompt) { _, selected in selected }
         if !sshPrompt.isEmpty { environment["TURTLEGIT_ASKPASS_APPEARANCE"] = UserDefaults.standard.string(forKey: "appearance") ?? "system" }
+        var installedNativeAskpass = false
         if !executableMetadata, GitAskpassRuntime.shouldInstall(arguments: arguments, environment: environment, helper: askpass), let askpass {
             // Preserve explicit core.askPass, including an explicitly empty value.
             let configured = try run(["config", "--get", "core.askPass"], environmentOverrides: environmentOverrides, successfulExitCodes: 0...1, cancellation: cancellation)
             if configured.exitCode == 1 {
+                installedNativeAskpass = true
                 environment["GIT_ASKPASS"] = GitAskpassRuntime.command(askpass)
                 environment["TURTLEGIT_ASKPASS_APPEARANCE"] = UserDefaults.standard.string(forKey: "appearance") ?? "system"
+            }
+        }
+        var installedBrowserPrompt = false
+        if browserTransport, let oauth, installedNativeAskpass,
+           !["credential", "svn"].contains(GitCommandIdentity(arguments).command ?? ""),
+           let app = Bundle.main.executableURL, Bundle.main.bundleIdentifier == "org.turtlegit.macos",
+           enabledBrowserHosts.count < BrowserGitHost.allCases.count {
+            BrowserGitCredentialPrompt.install(in: &environment, enabled: enabledBrowserHosts,
+                                               git: executable, helper: oauth, app: app, directory: temporary)
+            installedBrowserPrompt = true
+        }
+        BrowserGitSignIn.apply(to: &environment, hosts: enabledBrowserHosts, helper: oauth)
+        defer {
+            if installedBrowserPrompt, cancellation?.isCancelled != true {
+                BrowserGitCredentialPrompt.rememberCompletedSignIns(in: temporary)
             }
         }
         if GitCommandIdentity(arguments).command=="svn", let askpass,

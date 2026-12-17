@@ -415,6 +415,213 @@ import TurtleGitCore
     }
 }
 
+@MainActor final class BrowserGitSignInModel: ObservableObject {
+    static let shared = BrowserGitSignInModel()
+
+    @Published private(set) var hosts: Set<BrowserGitHost>
+    @Published private(set) var signingIn: BrowserGitHost?
+    @Published private(set) var error: String?
+
+    private let preferences: UserDefaults
+    private let authenticate: @Sendable (BrowserGitHost, URL, URL, OperationCancellation) throws -> Void
+    private var operation: OperationCancellation?
+    private var task: Task<Void, Never>?
+    private var owner: UUID?
+
+    init(preferences: UserDefaults = .standard,
+         authenticate: @escaping @Sendable (BrowserGitHost, URL, URL, OperationCancellation) throws -> Void = {
+             try BrowserGitSignIn.authenticate($0, helper: $1, git: $2, cancellation: $3)
+         }) {
+        self.preferences = preferences
+        self.authenticate = authenticate
+        hosts = BrowserGitSignIn.enabledHosts(in: preferences)
+    }
+
+    func signIn(_ host: BrowserGitHost, helper: URL, git: URL, owner: UUID) {
+        guard operation == nil else { return }
+        let token = OperationCancellation()
+        operation = token
+        self.owner = owner
+        signingIn = host
+        error = nil
+        let authenticate = self.authenticate
+        task = Task { [self] in
+            defer { signingIn = nil; operation = nil; task = nil; self.owner = nil }
+            do {
+                try await Task.detached {
+                    try authenticate(host, helper, git, token)
+                }.value
+                guard !token.isCancelled else { return }
+                BrowserGitSignIn.setEnabled(true, for: host, in: preferences)
+                hosts = BrowserGitSignIn.enabledHosts(in: preferences)
+            } catch {
+                if !token.isCancelled { self.error = error.localizedDescription }
+            }
+        }
+    }
+
+    func cancel(owner: UUID) {
+        if self.owner == owner { operation?.cancel() }
+    }
+
+    func cancelForTermination() -> Task<Void, Never>? {
+        operation?.cancel()
+        return task
+    }
+
+    func isOwned(by owner: UUID) -> Bool { self.owner == owner }
+
+    func reloadHosts() {
+        hosts = BrowserGitSignIn.enabledHosts(in: preferences)
+    }
+
+    func stopReusing(_ host: BrowserGitHost) {
+        guard operation == nil else { return }
+        BrowserGitSignIn.setEnabled(false, for: host, in: preferences)
+        hosts = BrowserGitSignIn.enabledHosts(in: preferences)
+        error = nil
+    }
+}
+
+private struct BrowserGitSignInControl: View {
+    let git: URL
+    let yieldToBrowser: () -> Void
+    @ObservedObject private var model = BrowserGitSignInModel.shared
+    @State private var helper: URL?
+    @State private var presented = false
+    @State private var owner = UUID()
+
+    var body: some View {
+        Button("Browser Sign-In…") {
+            model.reloadHosts()
+            helper = BrowserGitSignIn.installedHelper(git: git)
+            presented = true
+        }
+        .popover(isPresented: $presented) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Reuse your login across HTTPS repositories in TurtleGit.")
+                if helper == nil {
+                    Text("Install git-credential-oauth to sign in or renew a login.")
+                    Link("Get git-credential-oauth", destination: URL(string: "https://github.com/hickford/git-credential-oauth#installation")!)
+                }
+                ForEach(BrowserGitHost.allCases) { host in
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(host.name)
+                            Text(host.rawValue).font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if model.hosts.contains(host) {
+                            Button("Stop Reusing Login") { model.stopReusing(host) }
+                                .accessibilityLabel(Text("Stop reusing login for \(host.name)"))
+                                .disabled(model.signingIn != nil)
+                        }
+                        Button(model.hosts.contains(host) ? "Sign In Again" : "Sign In") {
+                            guard let helper else { return }
+                            presented = false
+                            yieldToBrowser()
+                            model.signIn(host, helper: helper, git: git, owner: owner)
+                        }
+                        .accessibilityLabel(Text("Sign in with \(host.name)"))
+                        .disabled(helper == nil || model.signingIn != nil)
+                    }
+                }
+                if let host = model.signingIn {
+                    HStack {
+                        ProgressView().controlSize(.small)
+                        Text("Complete sign-in for \(host.name) in your browser.")
+                        Spacer()
+                        if model.isOwned(by: owner) {
+                            Button("Cancel") { model.cancel(owner: owner) }
+                        }
+                    }
+                }
+                if let error = model.error { Text(error).font(.callout).foregroundStyle(.red) }
+            }
+            .padding(16)
+            .frame(width: 440)
+        }
+        // A popover can dismiss when the browser takes focus. Keep the helper
+        // alive until the Settings page itself closes or the user cancels.
+        .onDisappear { model.cancel(owner: owner) }
+        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: DispatchQueue.main)) { _ in
+            model.reloadHosts()
+        }
+    }
+}
+
+@MainActor enum BrowserGitCredentialPromptUI {
+    enum Choice { case browser, manual, cancel }
+
+    static func run(arguments: [String]) -> Int32 {
+        guard arguments.count == 3, let data = try? FileHandle.standardInput.readToEnd(),
+              let request = BrowserGitCredentialPrompt(packet: data, environment: ProcessInfo.processInfo.environment,
+                workingDirectory: URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)) else { return 1 }
+        let action = arguments[2]
+        guard action == "get" else { request.finish(action); return 0 }
+        let response = response(request)
+        do {
+            try FileHandle.standardOutput.write(contentsOf: response)
+            return 0
+        } catch { return 1 }
+    }
+
+    private static func response(_ request: BrowserGitCredentialPrompt) -> Data {
+        if let configured = request.configuredCredentials() { return configured }
+        if request.canOfferBrowser {
+            let application = NSApplication.shared
+            application.setActivationPolicy(.accessory)
+            switch ProcessInfo.processInfo.environment["TURTLEGIT_ASKPASS_APPEARANCE"] {
+            case "light": application.appearance = NSAppearance(named: .aqua)
+            case "dark": application.appearance = NSAppearance(named: .darkAqua)
+            default: break
+            }
+            var error: String?
+            while true {
+                application.unhideWithoutActivation()
+                application.activate(ignoringOtherApps: true)
+                switch choice(host: request.host, error: error) {
+                case .browser:
+                    // The helper process owns only the credential prompt.
+                    application.hide(nil)
+                    do { return try request.browserCredentials() }
+                    catch let failure { error = failure.localizedDescription }
+                case .manual: return request.manualCredentials() ?? BrowserGitCredentialPrompt.quit
+                case .cancel: return BrowserGitCredentialPrompt.quit
+                }
+            }
+        }
+        return request.manualCredentials() ?? BrowserGitCredentialPrompt.quit
+    }
+
+    static func makeAlert(host: BrowserGitHost, error: String? = nil) -> NSAlert {
+        let alert = NSAlert()
+        alert.messageText = String(format: NSLocalizedString("Sign in to %@", comment: "Browser credential provider"), host.name)
+        alert.informativeText = error ?? NSLocalizedString(
+            "Sign in with your browser to reuse this login across HTTPS repositories on this host.",
+            comment: "Browser credential prompt description")
+        alert.addButton(withTitle: NSLocalizedString("Sign In with Browser", comment: "Browser credential choice"))
+        let manual = alert.addButton(withTitle: NSLocalizedString("Use Username and Password", comment: "Manual Git credential choice"))
+        manual.keyEquivalent = ""
+        alert.addButton(withTitle: NSLocalizedString("Cancel", comment: "")).keyEquivalent = "\u{1b}"
+        alert.layout()
+        alert.window.isMovable = true
+        alert.window.isMovableByWindowBackground = true
+        return alert
+    }
+
+    static func choice(host: BrowserGitHost, error: String?, present: (NSAlert) -> NSApplication.ModalResponse = { $0.runModal() }) -> Choice {
+        let alert = makeAlert(host: host, error: error)
+        let answer = present(alert)
+        alert.window.orderOut(nil)
+        switch answer {
+        case .alertFirstButtonReturn: return .browser
+        case .alertSecondButtonReturn: return .manual
+        default: return .cancel
+        }
+    }
+}
+
 struct CredentialSettingsPage: View {
     @ObservedObject var model: CredentialSettingsModel
     @Environment(\.settingsTransaction) private var transaction
@@ -469,6 +676,9 @@ struct CredentialSettingsPage: View {
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }.disabled(!model.canEditFields)
             HStack {
+                if !GitRuntime.isAppStoreBuild {
+                    BrowserGitSignInControl(git: model.repository.executable) { model.window?.orderBack(nil) }
+                }
                 Spacer()
                 Button("Keychain Access",action:model.openKeychain)
                 Button("Saved SSH Authentication…") {SavedSSHAuthenticationService.shared.show()}

@@ -43,6 +43,18 @@ public struct PushExecutionFailure: LocalizedError, Sendable {
         self.completed = completed; self.failedRemote = failedRemote; self.details = details; self.output = output; self.commandFailure = commandFailure
         self.cancelled=cancelled;self.commandCancellation=commandCancellation
     }
+    public var githubRepositoryUnavailable: Bool {
+        guard !cancelled, let commandFailure, commandFailure.identity.command == "push" else { return false }
+        let lines = commandFailure.diagnosticText.split(whereSeparator: \.isNewline)
+        let prefix = "fatal: repository '"
+        let suffix = "' not found"
+        return lines.contains { line in
+            guard line.hasPrefix(prefix), line.hasSuffix(suffix),
+                  let url = URLComponents(string: String(line.dropFirst(prefix.count).dropLast(suffix.count))) else { return false }
+            return url.scheme?.lowercased() == "https" && url.host?.lowercased() == "github.com" &&
+                (url.port == nil || url.port == 443)
+        }
+    }
     public var errorDescription: String? {
         let interrupted=commandCancellation?.result.text ?? ""
         return output + (completed.isEmpty ? "" : "Completed: " + completed.joined(separator: ", ") + ".\n") + "Push to \(failedRemote) failed.\n"

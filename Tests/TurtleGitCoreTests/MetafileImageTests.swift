@@ -850,7 +850,7 @@ final class MetafileImageTests: XCTestCase {
     func testMalformedAndUnsupportedRecordedImageInterpolationRefusesPartialPaint() throws {
         let directory=fixtures.appendingPathComponent("Interpolation")
         let manifest=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(contentsOf:directory.appendingPathComponent("native-reference.json"))) as? [String:Any])
-        let names=try XCTUnwrap(manifest["refused"] as? [String]);XCTAssertEqual(names.count,8)
+        let names=try XCTUnwrap(manifest["refused"] as? [String]);XCTAssertEqual(Set(names),Set(["refused-mode-8.emf","refused-mode-255.emf","refused-body.emf","refused-late-body.emf"]))
         for name in names {
             let url=directory.appendingPathComponent(name),source=try Data(contentsOf:url)
             XCTAssertThrowsError(try MetafileImageDecoder.convert(source),name)
@@ -895,6 +895,58 @@ final class MetafileImageTests: XCTestCase {
             XCTAssertEqual(failures,0,"\(name): \(failures) channels differ, max\(maximum); first \(first)")
             XCTAssertEqual(try Data(contentsOf:url),source,"Native reference render changed original EMF "+name)
         }
+    }
+    func testHighQualityRecordedInterpolationMatchesIndependentWindowsPictureRGBA() throws {
+        let directory=fixtures.appendingPathComponent("Interpolation/HighQuality")
+        let manifest=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(contentsOf:directory.appendingPathComponent("manifest.json"))) as? [String:Any])
+        let cases=try XCTUnwrap(manifest["cases"] as? [[String:Any]])
+        XCTAssertEqual(cases.count,manifest["completedCaseCount"] as? Int)
+        XCTAssertEqual(cases.count,488,"Keep all480 successful native/raw scenes and8 original/control status receipts")
+        XCTAssertEqual(cases.filter{($0["pictureStatus"] as? Int)==0}.count,480)
+        var originalModes=Set<Int>()
+        func sha(_ bytes:Data)->String {SHA256.hash(data:bytes).map{String(format:"%02x",$0)}.joined()}
+        for item in cases {
+            let name=try XCTUnwrap(item["name"] as? String),width=try XCTUnwrap(item["width"] as? Int),height=try XCTUnwrap(item["height"] as? Int)
+            let url=directory.appendingPathComponent(try XCTUnwrap(item["file"] as? String)),source=try Data(contentsOf:url)
+            XCTAssertEqual(sha(source),item["emf_sha256"] as? String,name)
+            if let historical=item["historicalFixture"] as? String {
+                XCTAssertEqual(source,try Data(contentsOf:directory.appendingPathComponent(historical)),"Keep the original formerly-refused valid-mode bytes")
+                originalModes.insert(try XCTUnwrap(item["mode"] as? Int))
+            }
+            for consumer in ["Natural","Picture"] {
+                let status=try XCTUnwrap(item[consumer.lowercased()+"Status"] as? Int)
+                if status != 0 {XCTAssertNil(item["expected"+consumer],"Failed Windows playback has no pixel oracle");continue}
+                let reference=try Data(contentsOf:directory.appendingPathComponent(try XCTUnwrap(item["expected"+consumer] as? String)))
+                XCTAssertEqual(sha(reference),item[consumer.lowercased()+"_sha256"] as? String,name)
+                XCTAssertEqual(reference.count,width*height*4,name)
+            }
+            guard try XCTUnwrap(item["pictureStatus"] as? Int)==0 else{continue}
+            let reference=try Data(contentsOf:directory.appendingPathComponent(try XCTUnwrap(item["expectedPicture"] as? String)))
+            let actual=try rawDecodedPixels(try XCTUnwrap(ComparisonImage(bytes:source),name))
+            XCTAssertEqual(actual.width,width,name);XCTAssertEqual(actual.height,height,name)
+            guard actual.width==width,actual.height==height,actual.bytes.count==reference.count else{continue}
+            var failures=0,maximum=0,first=""
+            for offset in stride(from:0,to:reference.count,by:4) {
+                let alpha=Int(reference[offset+3])
+                for channel in 0..<4 {
+                    // Only normalize Windows straight RGBA to the inspection
+                    // buffer's associated representation. No oracle is rendered,
+                    // cropped, rescaled, matted or rewritten by TurtleGit.
+                    let expected=channel==3 ? alpha:(Int(reference[offset+channel])*alpha+127)/255
+                    let delta=abs(Int(actual.bytes[offset+channel])-expected)
+                    maximum=max(maximum,delta)
+                    if delta>2 {failures += 1;if first.isEmpty {first="pixel\(offset/4%width),\(offset/4/width) channel\(channel): \(actual.bytes[offset+channel]) expected\(expected)"}}
+                }
+            }
+            XCTAssertEqual(failures,0,"\(name): \(failures) channels differ, max\(maximum); first \(first)")
+            XCTAssertEqual(try Data(contentsOf:url),source,"High-quality interpolation rewrote original EMF: "+name)
+        }
+        XCTAssertEqual(originalModes,Set([2,4,6,7]),"Keep every original valid-enum input with its actual per-consumer Windows status")
+        let authored=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(contentsOf:fixtures.appendingPathComponent("Interpolation/native-reference.json"))) as? [String:Any])
+        XCTAssertEqual(Set(try XCTUnwrap(authored["windowsRejectedInputs"] as? [String])),Set([2,4,6,7].map{"refused-mode-\($0).emf"}))
+        // Neither native consumer produced pixels for these synthetic original
+        // files or their mode0 controls. Their checked rejection statuses are
+        // evidence, not an asserted Mac render-success or pixel policy.
     }
     func testImageEffectFlagWithoutSerializedEffectUsesNativeOrdinaryImageFallback() throws {
         // Historical filename retained byte-for-byte. Actual Windows playback

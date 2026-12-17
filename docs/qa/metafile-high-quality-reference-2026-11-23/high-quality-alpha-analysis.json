@@ -1,0 +1,2042 @@
+{
+  "schema": 1,
+  "scope": "Only interior ordinary opaque/alpha8x8 integer enlargement. Exact bytes, no tolerance. Does not establish general full-image pipeline.",
+  "topProfiles": {
+    "6": [
+      {
+        "mode": 6,
+        "cubicA": -0.5,
+        "firstAxis": "horizontal",
+        "intermediateClamp": false,
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 121,
+        "total": 128,
+        "absoluteChannelError": 8,
+        "byAtlas": {
+          "opaque": {
+            "exact": 64,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 57,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 10,
+            "y": 9,
+            "actual": [
+              83,
+              114,
+              73,
+              153
+            ],
+            "predicted": [
+              83,
+              115,
+              73,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 10,
+            "actual": [
+              169,
+              144,
+              136,
+              153
+            ],
+            "predicted": [
+              170,
+              145,
+              136,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 12,
+            "y": 11,
+            "actual": [
+              158,
+              169,
+              152,
+              159
+            ],
+            "predicted": [
+              158,
+              170,
+              152,
+              159
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 9,
+            "y": 14,
+            "actual": [
+              108,
+              84,
+              128,
+              129
+            ],
+            "predicted": [
+              108,
+              85,
+              128,
+              129
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 11,
+            "y": 14,
+            "actual": [
+              178,
+              81,
+              135,
+              150
+            ],
+            "predicted": [
+              178,
+              81,
+              136,
+              150
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 14,
+            "actual": [
+              115,
+              85,
+              119,
+              187
+            ],
+            "predicted": [
+              115,
+              85,
+              120,
+              187
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 6,
+        "cubicA": -0.75,
+        "firstAxis": "horizontal",
+        "intermediateClamp": false,
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 121,
+        "total": 128,
+        "absoluteChannelError": 8,
+        "byAtlas": {
+          "opaque": {
+            "exact": 64,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 57,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 10,
+            "y": 9,
+            "actual": [
+              83,
+              114,
+              73,
+              153
+            ],
+            "predicted": [
+              83,
+              115,
+              73,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 10,
+            "actual": [
+              169,
+              144,
+              136,
+              153
+            ],
+            "predicted": [
+              170,
+              145,
+              136,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 12,
+            "y": 11,
+            "actual": [
+              158,
+              169,
+              152,
+              159
+            ],
+            "predicted": [
+              158,
+              170,
+              152,
+              159
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 9,
+            "y": 14,
+            "actual": [
+              108,
+              84,
+              128,
+              129
+            ],
+            "predicted": [
+              108,
+              85,
+              128,
+              129
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 11,
+            "y": 14,
+            "actual": [
+              178,
+              81,
+              135,
+              150
+            ],
+            "predicted": [
+              178,
+              81,
+              136,
+              150
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 14,
+            "actual": [
+              115,
+              85,
+              119,
+              187
+            ],
+            "predicted": [
+              115,
+              85,
+              120,
+              187
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 6,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": false,
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 121,
+        "total": 128,
+        "absoluteChannelError": 8,
+        "byAtlas": {
+          "opaque": {
+            "exact": 64,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 57,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 10,
+            "y": 9,
+            "actual": [
+              83,
+              114,
+              73,
+              153
+            ],
+            "predicted": [
+              83,
+              115,
+              73,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 10,
+            "actual": [
+              169,
+              144,
+              136,
+              153
+            ],
+            "predicted": [
+              170,
+              145,
+              136,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 12,
+            "y": 11,
+            "actual": [
+              158,
+              169,
+              152,
+              159
+            ],
+            "predicted": [
+              158,
+              170,
+              152,
+              159
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 9,
+            "y": 14,
+            "actual": [
+              108,
+              84,
+              128,
+              129
+            ],
+            "predicted": [
+              108,
+              85,
+              128,
+              129
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 11,
+            "y": 14,
+            "actual": [
+              178,
+              81,
+              135,
+              150
+            ],
+            "predicted": [
+              178,
+              81,
+              136,
+              150
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 14,
+            "actual": [
+              115,
+              85,
+              119,
+              187
+            ],
+            "predicted": [
+              115,
+              85,
+              120,
+              187
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 6,
+        "cubicA": -0.5,
+        "firstAxis": "horizontal",
+        "intermediateClamp": true,
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 121,
+        "total": 128,
+        "absoluteChannelError": 8,
+        "byAtlas": {
+          "opaque": {
+            "exact": 64,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 57,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 10,
+            "y": 9,
+            "actual": [
+              83,
+              114,
+              73,
+              153
+            ],
+            "predicted": [
+              83,
+              115,
+              73,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 10,
+            "actual": [
+              169,
+              144,
+              136,
+              153
+            ],
+            "predicted": [
+              170,
+              145,
+              136,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 12,
+            "y": 11,
+            "actual": [
+              158,
+              169,
+              152,
+              159
+            ],
+            "predicted": [
+              158,
+              170,
+              152,
+              159
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 9,
+            "y": 14,
+            "actual": [
+              108,
+              84,
+              128,
+              129
+            ],
+            "predicted": [
+              108,
+              85,
+              128,
+              129
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 11,
+            "y": 14,
+            "actual": [
+              178,
+              81,
+              135,
+              150
+            ],
+            "predicted": [
+              178,
+              81,
+              136,
+              150
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 14,
+            "actual": [
+              115,
+              85,
+              119,
+              187
+            ],
+            "predicted": [
+              115,
+              85,
+              120,
+              187
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 6,
+        "cubicA": -0.75,
+        "firstAxis": "horizontal",
+        "intermediateClamp": true,
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 121,
+        "total": 128,
+        "absoluteChannelError": 8,
+        "byAtlas": {
+          "opaque": {
+            "exact": 64,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 57,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 10,
+            "y": 9,
+            "actual": [
+              83,
+              114,
+              73,
+              153
+            ],
+            "predicted": [
+              83,
+              115,
+              73,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 10,
+            "actual": [
+              169,
+              144,
+              136,
+              153
+            ],
+            "predicted": [
+              170,
+              145,
+              136,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 12,
+            "y": 11,
+            "actual": [
+              158,
+              169,
+              152,
+              159
+            ],
+            "predicted": [
+              158,
+              170,
+              152,
+              159
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 9,
+            "y": 14,
+            "actual": [
+              108,
+              84,
+              128,
+              129
+            ],
+            "predicted": [
+              108,
+              85,
+              128,
+              129
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 11,
+            "y": 14,
+            "actual": [
+              178,
+              81,
+              135,
+              150
+            ],
+            "predicted": [
+              178,
+              81,
+              136,
+              150
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 14,
+            "actual": [
+              115,
+              85,
+              119,
+              187
+            ],
+            "predicted": [
+              115,
+              85,
+              120,
+              187
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 6,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": true,
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 121,
+        "total": 128,
+        "absoluteChannelError": 8,
+        "byAtlas": {
+          "opaque": {
+            "exact": 64,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 57,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 10,
+            "y": 9,
+            "actual": [
+              83,
+              114,
+              73,
+              153
+            ],
+            "predicted": [
+              83,
+              115,
+              73,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 10,
+            "actual": [
+              169,
+              144,
+              136,
+              153
+            ],
+            "predicted": [
+              170,
+              145,
+              136,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 12,
+            "y": 11,
+            "actual": [
+              158,
+              169,
+              152,
+              159
+            ],
+            "predicted": [
+              158,
+              170,
+              152,
+              159
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 9,
+            "y": 14,
+            "actual": [
+              108,
+              84,
+              128,
+              129
+            ],
+            "predicted": [
+              108,
+              85,
+              128,
+              129
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 11,
+            "y": 14,
+            "actual": [
+              178,
+              81,
+              135,
+              150
+            ],
+            "predicted": [
+              178,
+              81,
+              136,
+              150
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 14,
+            "actual": [
+              115,
+              85,
+              119,
+              187
+            ],
+            "predicted": [
+              115,
+              85,
+              120,
+              187
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 6,
+        "cubicA": -0.5,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 121,
+        "total": 128,
+        "absoluteChannelError": 8,
+        "byAtlas": {
+          "opaque": {
+            "exact": 64,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 57,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 10,
+            "y": 9,
+            "actual": [
+              83,
+              114,
+              73,
+              153
+            ],
+            "predicted": [
+              83,
+              115,
+              73,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 10,
+            "actual": [
+              169,
+              144,
+              136,
+              153
+            ],
+            "predicted": [
+              170,
+              145,
+              136,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 12,
+            "y": 11,
+            "actual": [
+              158,
+              169,
+              152,
+              159
+            ],
+            "predicted": [
+              158,
+              170,
+              152,
+              159
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 9,
+            "y": 14,
+            "actual": [
+              108,
+              84,
+              128,
+              129
+            ],
+            "predicted": [
+              108,
+              85,
+              128,
+              129
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 11,
+            "y": 14,
+            "actual": [
+              178,
+              81,
+              135,
+              150
+            ],
+            "predicted": [
+              178,
+              81,
+              136,
+              150
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 14,
+            "actual": [
+              115,
+              85,
+              119,
+              187
+            ],
+            "predicted": [
+              115,
+              85,
+              120,
+              187
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 6,
+        "cubicA": -0.75,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 121,
+        "total": 128,
+        "absoluteChannelError": 8,
+        "byAtlas": {
+          "opaque": {
+            "exact": 64,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 57,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 10,
+            "y": 9,
+            "actual": [
+              83,
+              114,
+              73,
+              153
+            ],
+            "predicted": [
+              83,
+              115,
+              73,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 10,
+            "actual": [
+              169,
+              144,
+              136,
+              153
+            ],
+            "predicted": [
+              170,
+              145,
+              136,
+              153
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 12,
+            "y": 11,
+            "actual": [
+              158,
+              169,
+              152,
+              159
+            ],
+            "predicted": [
+              158,
+              170,
+              152,
+              159
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 9,
+            "y": 14,
+            "actual": [
+              108,
+              84,
+              128,
+              129
+            ],
+            "predicted": [
+              108,
+              85,
+              128,
+              129
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 11,
+            "y": 14,
+            "actual": [
+              178,
+              81,
+              135,
+              150
+            ],
+            "predicted": [
+              178,
+              81,
+              136,
+              150
+            ]
+          },
+          {
+            "name": "alpha-p0-integer-api6",
+            "x": 13,
+            "y": 14,
+            "actual": [
+              115,
+              85,
+              119,
+              187
+            ],
+            "predicted": [
+              115,
+              85,
+              120,
+              187
+            ]
+          }
+        ]
+      }
+    ],
+    "7": [
+      {
+        "mode": 7,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "nearest",
+        "horizontal": "float",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 20,
+        "total": 128,
+        "absoluteChannelError": 302,
+        "byAtlas": {
+          "opaque": {
+            "exact": 14,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 6,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 8,
+            "y": 8,
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ],
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 11,
+            "y": 8,
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ],
+            "predicted": [
+              64,
+              86,
+              98,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 12,
+            "y": 8,
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ],
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 13,
+            "y": 8,
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ],
+            "predicted": [
+              179,
+              95,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 14,
+            "y": 8,
+            "actual": [
+              179,
+              97,
+              56,
+              255
+            ],
+            "predicted": [
+              178,
+              97,
+              56,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 15,
+            "y": 8,
+            "actual": [
+              112,
+              103,
+              95,
+              255
+            ],
+            "predicted": [
+              112,
+              104,
+              96,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 7,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 19,
+        "total": 128,
+        "absoluteChannelError": 306,
+        "byAtlas": {
+          "opaque": {
+            "exact": 8,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 11,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 8,
+            "y": 8,
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ],
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 9,
+            "y": 8,
+            "actual": [
+              131,
+              66,
+              99,
+              255
+            ],
+            "predicted": [
+              130,
+              66,
+              99,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 11,
+            "y": 8,
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ],
+            "predicted": [
+              64,
+              86,
+              98,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 12,
+            "y": 8,
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ],
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 13,
+            "y": 8,
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ],
+            "predicted": [
+              179,
+              96,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 15,
+            "y": 8,
+            "actual": [
+              112,
+              103,
+              95,
+              255
+            ],
+            "predicted": [
+              112,
+              104,
+              96,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 7,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "nearest",
+        "horizontal": "float",
+        "final": "nearest",
+        "unassociate": "nearest",
+        "exact": 16,
+        "total": 128,
+        "absoluteChannelError": 312,
+        "byAtlas": {
+          "opaque": {
+            "exact": 14,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 2,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 8,
+            "y": 8,
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ],
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 11,
+            "y": 8,
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ],
+            "predicted": [
+              64,
+              86,
+              98,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 12,
+            "y": 8,
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ],
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 13,
+            "y": 8,
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ],
+            "predicted": [
+              179,
+              95,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 14,
+            "y": 8,
+            "actual": [
+              179,
+              97,
+              56,
+              255
+            ],
+            "predicted": [
+              178,
+              97,
+              56,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 15,
+            "y": 8,
+            "actual": [
+              112,
+              103,
+              95,
+              255
+            ],
+            "predicted": [
+              112,
+              104,
+              96,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 7,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "float",
+        "horizontal": "float",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 18,
+        "total": 128,
+        "absoluteChannelError": 321,
+        "byAtlas": {
+          "opaque": {
+            "exact": 14,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 4,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 8,
+            "y": 8,
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ],
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 11,
+            "y": 8,
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ],
+            "predicted": [
+              64,
+              86,
+              98,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 12,
+            "y": 8,
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ],
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 13,
+            "y": 8,
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ],
+            "predicted": [
+              179,
+              95,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 14,
+            "y": 8,
+            "actual": [
+              179,
+              97,
+              56,
+              255
+            ],
+            "predicted": [
+              178,
+              97,
+              56,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 15,
+            "y": 8,
+            "actual": [
+              112,
+              103,
+              95,
+              255
+            ],
+            "predicted": [
+              112,
+              104,
+              96,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 7,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "nearest",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "nearest",
+        "exact": 9,
+        "total": 128,
+        "absoluteChannelError": 324,
+        "byAtlas": {
+          "opaque": {
+            "exact": 8,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 1,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 8,
+            "y": 8,
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ],
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 9,
+            "y": 8,
+            "actual": [
+              131,
+              66,
+              99,
+              255
+            ],
+            "predicted": [
+              130,
+              66,
+              99,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 11,
+            "y": 8,
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ],
+            "predicted": [
+              64,
+              86,
+              98,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 12,
+            "y": 8,
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ],
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 13,
+            "y": 8,
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ],
+            "predicted": [
+              179,
+              96,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 15,
+            "y": 8,
+            "actual": [
+              112,
+              103,
+              95,
+              255
+            ],
+            "predicted": [
+              112,
+              104,
+              96,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 7,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "float",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "floor",
+        "exact": 15,
+        "total": 128,
+        "absoluteChannelError": 330,
+        "byAtlas": {
+          "opaque": {
+            "exact": 8,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 7,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 8,
+            "y": 8,
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ],
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 9,
+            "y": 8,
+            "actual": [
+              131,
+              66,
+              99,
+              255
+            ],
+            "predicted": [
+              130,
+              66,
+              99,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 11,
+            "y": 8,
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ],
+            "predicted": [
+              64,
+              86,
+              98,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 12,
+            "y": 8,
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ],
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 13,
+            "y": 8,
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ],
+            "predicted": [
+              179,
+              96,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 15,
+            "y": 8,
+            "actual": [
+              112,
+              103,
+              95,
+              255
+            ],
+            "predicted": [
+              112,
+              104,
+              96,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 7,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "float",
+        "horizontal": "float",
+        "final": "nearest",
+        "unassociate": "nearest",
+        "exact": 15,
+        "total": 128,
+        "absoluteChannelError": 338,
+        "byAtlas": {
+          "opaque": {
+            "exact": 14,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 1,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 8,
+            "y": 8,
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ],
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 11,
+            "y": 8,
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ],
+            "predicted": [
+              64,
+              86,
+              98,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 12,
+            "y": 8,
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ],
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 13,
+            "y": 8,
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ],
+            "predicted": [
+              179,
+              95,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 14,
+            "y": 8,
+            "actual": [
+              179,
+              97,
+              56,
+              255
+            ],
+            "predicted": [
+              178,
+              97,
+              56,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 15,
+            "y": 8,
+            "actual": [
+              112,
+              103,
+              95,
+              255
+            ],
+            "predicted": [
+              112,
+              104,
+              96,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "mode": 7,
+        "cubicA": -1,
+        "firstAxis": "horizontal",
+        "intermediateClamp": "alpha",
+        "associate": "float",
+        "horizontal": "nearest",
+        "final": "nearest",
+        "unassociate": "nearest",
+        "exact": 8,
+        "total": 128,
+        "absoluteChannelError": 353,
+        "byAtlas": {
+          "opaque": {
+            "exact": 8,
+            "total": 64
+          },
+          "alpha": {
+            "exact": 0,
+            "total": 64
+          }
+        },
+        "firstMismatches": [
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 8,
+            "y": 8,
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ],
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 9,
+            "y": 8,
+            "actual": [
+              131,
+              66,
+              99,
+              255
+            ],
+            "predicted": [
+              130,
+              66,
+              99,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 11,
+            "y": 8,
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ],
+            "predicted": [
+              64,
+              86,
+              98,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 12,
+            "y": 8,
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ],
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 13,
+            "y": 8,
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ],
+            "predicted": [
+              179,
+              96,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "opaque-p0-integer-api7",
+            "x": 15,
+            "y": 8,
+            "actual": [
+              112,
+              103,
+              95,
+              255
+            ],
+            "predicted": [
+              112,
+              104,
+              96,
+              255
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

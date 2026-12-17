@@ -1,0 +1,2561 @@
+{
+  "schema": 1,
+  "candidate": {
+    "mode": 7,
+    "cubicA": -1,
+    "firstAxis": "horizontal",
+    "intermediateClamp": "alpha",
+    "associate": "nearest",
+    "horizontal": "float",
+    "final": "nearest",
+    "unassociate": "floor",
+    "exact": 20,
+    "total": 128,
+    "absoluteChannelError": 302,
+    "byAtlas": {
+      "opaque": {
+        "exact": 14,
+        "total": 64
+      },
+      "alpha": {
+        "exact": 6,
+        "total": 64
+      }
+    },
+    "firstMismatches": [
+      {
+        "name": "opaque-p0-integer-api7",
+        "x": 8,
+        "y": 8,
+        "actual": [
+          205,
+          57,
+          139,
+          255
+        ],
+        "predicted": [
+          204,
+          56,
+          139,
+          255
+        ]
+      },
+      {
+        "name": "opaque-p0-integer-api7",
+        "x": 11,
+        "y": 8,
+        "actual": [
+          63,
+          86,
+          97,
+          255
+        ],
+        "predicted": [
+          64,
+          86,
+          98,
+          255
+        ]
+      },
+      {
+        "name": "opaque-p0-integer-api7",
+        "x": 12,
+        "y": 8,
+        "actual": [
+          121,
+          93,
+          137,
+          255
+        ],
+        "predicted": [
+          122,
+          93,
+          137,
+          255
+        ]
+      },
+      {
+        "name": "opaque-p0-integer-api7",
+        "x": 13,
+        "y": 8,
+        "actual": [
+          179,
+          95,
+          97,
+          255
+        ],
+        "predicted": [
+          179,
+          95,
+          96,
+          255
+        ]
+      },
+      {
+        "name": "opaque-p0-integer-api7",
+        "x": 14,
+        "y": 8,
+        "actual": [
+          179,
+          97,
+          56,
+          255
+        ],
+        "predicted": [
+          178,
+          97,
+          56,
+          255
+        ]
+      },
+      {
+        "name": "opaque-p0-integer-api7",
+        "x": 15,
+        "y": 8,
+        "actual": [
+          112,
+          103,
+          95,
+          255
+        ],
+        "predicted": [
+          112,
+          104,
+          96,
+          255
+        ]
+      }
+    ]
+  },
+  "scope": "Same128 interior ordinary pixels only; no tolerance and no renderer imports.",
+  "sourcePNG": {
+    "opaque": {
+      "width": 8,
+      "height": 8,
+      "pixels": 64,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "differences": []
+    },
+    "alpha": {
+      "width": 8,
+      "height": 8,
+      "pixels": 64,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "differences": []
+    }
+  },
+  "byAtlas": {
+    "opaque": {
+      "pixels": 64,
+      "exact": 14,
+      "maxChannelDelta": 2,
+      "maxRGBDelta": 2,
+      "maxAlphaDelta": 0,
+      "maxByChannel": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "totalAbsoluteRGBError": 80,
+      "totalAbsoluteAlphaError": 0,
+      "outliers": [
+        {
+          "x": 8,
+          "y": 8,
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ],
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ],
+          "predicted": [
+            64,
+            86,
+            98,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ],
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 13,
+          "y": 8,
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ],
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "x": 14,
+          "y": 8,
+          "actual": [
+            179,
+            97,
+            56,
+            255
+          ],
+          "predicted": [
+            178,
+            97,
+            56,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 8,
+          "actual": [
+            112,
+            103,
+            95,
+            255
+          ],
+          "predicted": [
+            112,
+            104,
+            96,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "actual": [
+            125,
+            59,
+            144,
+            255
+          ],
+          "predicted": [
+            124,
+            59,
+            145,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "actual": [
+            85,
+            68,
+            104,
+            255
+          ],
+          "predicted": [
+            84,
+            69,
+            104,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "actual": [
+            91,
+            84,
+            102,
+            255
+          ],
+          "predicted": [
+            91,
+            85,
+            103,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "actual": [
+            140,
+            100,
+            142,
+            255
+          ],
+          "predicted": [
+            141,
+            100,
+            143,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "actual": [
+            196,
+            127,
+            102,
+            255
+          ],
+          "predicted": [
+            196,
+            128,
+            102,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 9,
+          "actual": [
+            104,
+            171,
+            100,
+            255
+          ],
+          "predicted": [
+            104,
+            171,
+            101,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "actual": [
+            43,
+            122,
+            150,
+            255
+          ],
+          "predicted": [
+            42,
+            122,
+            150,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "actual": [
+            34,
+            130,
+            110,
+            255
+          ],
+          "predicted": [
+            34,
+            132,
+            110,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "actual": [
+            75,
+            141,
+            69,
+            255
+          ],
+          "predicted": [
+            76,
+            141,
+            69,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "actual": [
+            114,
+            151,
+            108,
+            255
+          ],
+          "predicted": [
+            115,
+            152,
+            108,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "actual": [
+            158,
+            158,
+            148,
+            255
+          ],
+          "predicted": [
+            159,
+            159,
+            148,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "actual": [
+            213,
+            160,
+            108,
+            255
+          ],
+          "predicted": [
+            213,
+            161,
+            108,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 10,
+          "actual": [
+            131,
+            170,
+            106,
+            255
+          ],
+          "predicted": [
+            131,
+            170,
+            107,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "actual": [
+            24,
+            185,
+            155,
+            255
+          ],
+          "predicted": [
+            23,
+            185,
+            156,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "actual": [
+            86,
+            207,
+            74,
+            255
+          ],
+          "predicted": [
+            86,
+            208,
+            74,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "actual": [
+            130,
+            225,
+            113,
+            255
+          ],
+          "predicted": [
+            131,
+            226,
+            114,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 12,
+          "y": 11,
+          "actual": [
+            175,
+            213,
+            153,
+            255
+          ],
+          "predicted": [
+            176,
+            213,
+            154,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "actual": [
+            239,
+            104,
+            72,
+            255
+          ],
+          "predicted": [
+            239,
+            103,
+            72,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 11,
+          "actual": [
+            158,
+            93,
+            111,
+            255
+          ],
+          "predicted": [
+            157,
+            93,
+            112,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 8,
+          "y": 12,
+          "actual": [
+            52,
+            187,
+            161,
+            255
+          ],
+          "predicted": [
+            51,
+            187,
+            161,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 9,
+          "y": 12,
+          "actual": [
+            48,
+            197,
+            121,
+            255
+          ],
+          "predicted": [
+            49,
+            197,
+            121,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 10,
+          "y": 12,
+          "actual": [
+            102,
+            212,
+            80,
+            255
+          ],
+          "predicted": [
+            103,
+            212,
+            80,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "actual": [
+            147,
+            235,
+            119,
+            255
+          ],
+          "predicted": [
+            148,
+            235,
+            120,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 14,
+          "y": 12,
+          "actual": [
+            220,
+            39,
+            78,
+            255
+          ],
+          "predicted": [
+            220,
+            38,
+            78,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 12,
+          "actual": [
+            150,
+            20,
+            117,
+            255
+          ],
+          "predicted": [
+            149,
+            19,
+            117,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 8,
+          "y": 13,
+          "actual": [
+            73,
+            115,
+            166,
+            255
+          ],
+          "predicted": [
+            73,
+            115,
+            167,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 10,
+          "y": 13,
+          "actual": [
+            120,
+            142,
+            85,
+            255
+          ],
+          "predicted": [
+            121,
+            141,
+            85,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "actual": [
+            170,
+            160,
+            124,
+            255
+          ],
+          "predicted": [
+            171,
+            159,
+            125,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            -1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 12,
+          "y": 13,
+          "actual": [
+            190,
+            147,
+            164,
+            255
+          ],
+          "predicted": [
+            190,
+            146,
+            165,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "actual": [
+            178,
+            92,
+            124,
+            255
+          ],
+          "predicted": [
+            178,
+            91,
+            124,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 14,
+          "y": 13,
+          "actual": [
+            140,
+            36,
+            83,
+            255
+          ],
+          "predicted": [
+            139,
+            36,
+            83,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 13,
+          "actual": [
+            100,
+            26,
+            122,
+            255
+          ],
+          "predicted": [
+            99,
+            27,
+            123,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 10,
+          "y": 14,
+          "actual": [
+            139,
+            69,
+            91,
+            255
+          ],
+          "predicted": [
+            140,
+            69,
+            91,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 13,
+          "y": 14,
+          "actual": [
+            132,
+            84,
+            130,
+            255
+          ],
+          "predicted": [
+            131,
+            85,
+            130,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "actual": [
+            59,
+            84,
+            89,
+            255
+          ],
+          "predicted": [
+            58,
+            84,
+            89,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 14,
+          "actual": [
+            49,
+            93,
+            128,
+            255
+          ],
+          "predicted": [
+            49,
+            94,
+            129,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 8,
+          "y": 15,
+          "actual": [
+            87,
+            48,
+            177,
+            255
+          ],
+          "predicted": [
+            87,
+            48,
+            178,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 9,
+          "y": 15,
+          "actual": [
+            105,
+            61,
+            137,
+            255
+          ],
+          "predicted": [
+            106,
+            62,
+            137,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 10,
+          "y": 15,
+          "actual": [
+            158,
+            70,
+            96,
+            255
+          ],
+          "predicted": [
+            159,
+            71,
+            96,
+            255
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 15,
+          "actual": [
+            225,
+            78,
+            135,
+            255
+          ],
+          "predicted": [
+            225,
+            79,
+            136,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 12,
+          "y": 15,
+          "actual": [
+            224,
+            91,
+            175,
+            255
+          ],
+          "predicted": [
+            224,
+            91,
+            176,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 13,
+          "y": 15,
+          "actual": [
+            132,
+            109,
+            135,
+            255
+          ],
+          "predicted": [
+            132,
+            110,
+            135,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 14,
+          "y": 15,
+          "actual": [
+            41,
+            130,
+            94,
+            255
+          ],
+          "predicted": [
+            40,
+            131,
+            94,
+            255
+          ],
+          "signedChannelDelta": [
+            -1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "actual": [
+            39,
+            151,
+            133,
+            255
+          ],
+          "predicted": [
+            39,
+            152,
+            134,
+            255
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "alpha": {
+      "pixels": 64,
+      "exact": 6,
+      "maxChannelDelta": 6,
+      "maxRGBDelta": 6,
+      "maxAlphaDelta": 2,
+      "maxByChannel": [
+        5,
+        6,
+        3,
+        2
+      ],
+      "totalAbsoluteRGBError": 176,
+      "totalAbsoluteAlphaError": 46,
+      "outliers": [
+        {
+          "x": 8,
+          "y": 8,
+          "actual": [
+            184,
+            73,
+            110,
+            83
+          ],
+          "predicted": [
+            183,
+            74,
+            111,
+            82
+          ],
+          "signedChannelDelta": [
+            -1,
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "actual": [
+            91,
+            87,
+            87,
+            67
+          ],
+          "predicted": [
+            90,
+            86,
+            86,
+            68
+          ],
+          "signedChannelDelta": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "actual": [
+            54,
+            74,
+            64,
+            99
+          ],
+          "predicted": [
+            56,
+            73,
+            63,
+            100
+          ],
+          "signedChannelDelta": [
+            2,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "actual": [
+            81,
+            77,
+            120,
+            129
+          ],
+          "predicted": [
+            79,
+            77,
+            120,
+            131
+          ],
+          "signedChannelDelta": [
+            -2,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "actual": [
+            129,
+            89,
+            140,
+            160
+          ],
+          "predicted": [
+            129,
+            88,
+            140,
+            161
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 13,
+          "y": 8,
+          "actual": [
+            169,
+            92,
+            92,
+            193
+          ],
+          "predicted": [
+            169,
+            93,
+            92,
+            193
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 14,
+          "y": 8,
+          "actual": [
+            190,
+            95,
+            44,
+            179
+          ],
+          "predicted": [
+            189,
+            94,
+            42,
+            179
+          ],
+          "signedChannelDelta": [
+            -1,
+            -1,
+            -2,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 8,
+          "actual": [
+            200,
+            94,
+            30,
+            108
+          ],
+          "predicted": [
+            200,
+            95,
+            30,
+            107
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            0,
+            -1
+          ]
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "actual": [
+            67,
+            53,
+            123,
+            91
+          ],
+          "predicted": [
+            64,
+            53,
+            126,
+            91
+          ],
+          "signedChannelDelta": [
+            -3,
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "actual": [
+            36,
+            94,
+            72,
+            113
+          ],
+          "predicted": [
+            35,
+            96,
+            71,
+            114
+          ],
+          "signedChannelDelta": [
+            -1,
+            2,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "actual": [
+            72,
+            109,
+            63,
+            170
+          ],
+          "predicted": [
+            73,
+            110,
+            62,
+            171
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "actual": [
+            106,
+            119,
+            113,
+            216
+          ],
+          "predicted": [
+            107,
+            120,
+            114,
+            216
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "actual": [
+            139,
+            121,
+            151,
+            221
+          ],
+          "predicted": [
+            140,
+            120,
+            150,
+            222
+          ],
+          "signedChannelDelta": [
+            1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "actual": [
+            171,
+            120,
+            123,
+            192
+          ],
+          "predicted": [
+            172,
+            121,
+            124,
+            191
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 14,
+          "y": 9,
+          "actual": [
+            187,
+            131,
+            57,
+            132
+          ],
+          "predicted": [
+            186,
+            130,
+            58,
+            131
+          ],
+          "signedChannelDelta": [
+            -1,
+            -1,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 15,
+          "y": 9,
+          "actual": [
+            152,
+            178,
+            36,
+            70
+          ],
+          "predicted": [
+            149,
+            178,
+            36,
+            70
+          ],
+          "signedChannelDelta": [
+            -3,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "actual": [
+            29,
+            129,
+            151,
+            148
+          ],
+          "predicted": [
+            29,
+            128,
+            150,
+            149
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "actual": [
+            29,
+            136,
+            98,
+            163
+          ],
+          "predicted": [
+            29,
+            135,
+            97,
+            164
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "actual": [
+            79,
+            140,
+            68,
+            190
+          ],
+          "predicted": [
+            79,
+            142,
+            68,
+            190
+          ],
+          "signedChannelDelta": [
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "actual": [
+            120,
+            149,
+            112,
+            228
+          ],
+          "predicted": [
+            121,
+            151,
+            114,
+            227
+          ],
+          "signedChannelDelta": [
+            1,
+            2,
+            2,
+            -1
+          ]
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "actual": [
+            187,
+            152,
+            149,
+            155
+          ],
+          "predicted": [
+            187,
+            153,
+            150,
+            154
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 14,
+          "y": 10,
+          "actual": [
+            205,
+            141,
+            92,
+            83
+          ],
+          "predicted": [
+            208,
+            143,
+            93,
+            82
+          ],
+          "signedChannelDelta": [
+            3,
+            2,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 15,
+          "y": 10,
+          "actual": [
+            110,
+            156,
+            121,
+            67
+          ],
+          "predicted": [
+            105,
+            150,
+            120,
+            68
+          ],
+          "signedChannelDelta": [
+            -5,
+            -6,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "actual": [
+            35,
+            179,
+            165,
+            207
+          ],
+          "predicted": [
+            34,
+            179,
+            165,
+            207
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "actual": [
+            22,
+            176,
+            133,
+            172
+          ],
+          "predicted": [
+            22,
+            175,
+            134,
+            171
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "actual": [
+            76,
+            178,
+            80,
+            137
+          ],
+          "predicted": [
+            76,
+            178,
+            80,
+            136
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "actual": [
+            131,
+            184,
+            114,
+            149
+          ],
+          "predicted": [
+            130,
+            186,
+            117,
+            148
+          ],
+          "signedChannelDelta": [
+            -1,
+            2,
+            3,
+            -1
+          ]
+        },
+        {
+          "x": 12,
+          "y": 11,
+          "actual": [
+            167,
+            196,
+            159,
+            160
+          ],
+          "predicted": [
+            166,
+            195,
+            158,
+            159
+          ],
+          "signedChannelDelta": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "actual": [
+            254,
+            58,
+            98,
+            91
+          ],
+          "predicted": [
+            255,
+            58,
+            98,
+            91
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 11,
+          "actual": [
+            135,
+            42,
+            148,
+            113
+          ],
+          "predicted": [
+            134,
+            42,
+            147,
+            114
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 8,
+          "y": 12,
+          "actual": [
+            48,
+            194,
+            172,
+            212
+          ],
+          "predicted": [
+            47,
+            195,
+            171,
+            211
+          ],
+          "signedChannelDelta": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "x": 9,
+          "y": 12,
+          "actual": [
+            23,
+            193,
+            164,
+            144
+          ],
+          "predicted": [
+            23,
+            192,
+            165,
+            143
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 10,
+          "y": 12,
+          "actual": [
+            80,
+            197,
+            107,
+            76
+          ],
+          "predicted": [
+            80,
+            194,
+            107,
+            76
+          ],
+          "signedChannelDelta": [
+            0,
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "actual": [
+            171,
+            195,
+            139,
+            73
+          ],
+          "predicted": [
+            174,
+            195,
+            139,
+            73
+          ],
+          "signedChannelDelta": [
+            3,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "actual": [
+            195,
+            192,
+            160,
+            111
+          ],
+          "predicted": [
+            193,
+            188,
+            159,
+            112
+          ],
+          "signedChannelDelta": [
+            -2,
+            -4,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 14,
+          "y": 12,
+          "actual": [
+            206,
+            31,
+            79,
+            148
+          ],
+          "predicted": [
+            203,
+            30,
+            78,
+            149
+          ],
+          "signedChannelDelta": [
+            -3,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 15,
+          "y": 12,
+          "actual": [
+            132,
+            12,
+            129,
+            163
+          ],
+          "predicted": [
+            132,
+            12,
+            130,
+            164
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 8,
+          "y": 13,
+          "actual": [
+            53,
+            162,
+            172,
+            152
+          ],
+          "predicted": [
+            54,
+            162,
+            172,
+            151
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "x": 9,
+          "y": 13,
+          "actual": [
+            41,
+            138,
+            153,
+            116
+          ],
+          "predicted": [
+            41,
+            136,
+            153,
+            116
+          ],
+          "signedChannelDelta": [
+            0,
+            -2,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 10,
+          "y": 13,
+          "actual": [
+            124,
+            95,
+            111,
+            80
+          ],
+          "predicted": [
+            127,
+            92,
+            111,
+            80
+          ],
+          "signedChannelDelta": [
+            3,
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "actual": [
+            218,
+            89,
+            165,
+            91
+          ],
+          "predicted": [
+            218,
+            88,
+            163,
+            92
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        {
+          "x": 12,
+          "y": 13,
+          "actual": [
+            199,
+            113,
+            168,
+            142
+          ],
+          "predicted": [
+            196,
+            111,
+            168,
+            144
+          ],
+          "signedChannelDelta": [
+            -3,
+            -2,
+            0,
+            2
+          ]
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "actual": [
+            153,
+            84,
+            110,
+            194
+          ],
+          "predicted": [
+            153,
+            83,
+            109,
+            195
+          ],
+          "signedChannelDelta": [
+            0,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 14,
+          "y": 13,
+          "actual": [
+            114,
+            54,
+            75,
+            207
+          ],
+          "predicted": [
+            113,
+            54,
+            75,
+            207
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 15,
+          "y": 13,
+          "actual": [
+            84,
+            32,
+            102,
+            172
+          ],
+          "predicted": [
+            83,
+            31,
+            102,
+            171
+          ],
+          "signedChannelDelta": [
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        },
+        {
+          "x": 8,
+          "y": 14,
+          "actual": [
+            69,
+            66,
+            173,
+            103
+          ],
+          "predicted": [
+            71,
+            66,
+            173,
+            103
+          ],
+          "signedChannelDelta": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 9,
+          "y": 14,
+          "actual": [
+            97,
+            68,
+            121,
+            126
+          ],
+          "predicted": [
+            96,
+            68,
+            120,
+            127
+          ],
+          "signedChannelDelta": [
+            -1,
+            0,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 11,
+          "y": 14,
+          "actual": [
+            209,
+            66,
+            144,
+            150
+          ],
+          "predicted": [
+            207,
+            65,
+            143,
+            151
+          ],
+          "signedChannelDelta": [
+            -2,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 13,
+          "y": 14,
+          "actual": [
+            112,
+            79,
+            119,
+            215
+          ],
+          "predicted": [
+            112,
+            79,
+            120,
+            214
+          ],
+          "signedChannelDelta": [
+            0,
+            0,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "actual": [
+            49,
+            82,
+            76,
+            212
+          ],
+          "predicted": [
+            48,
+            83,
+            77,
+            211
+          ],
+          "signedChannelDelta": [
+            -1,
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "x": 15,
+          "y": 14,
+          "actual": [
+            24,
+            86,
+            83,
+            144
+          ],
+          "predicted": [
+            23,
+            87,
+            82,
+            143
+          ],
+          "signedChannelDelta": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "x": 8,
+          "y": 15,
+          "actual": [
+            93,
+            69,
+            184,
+            133
+          ],
+          "predicted": [
+            96,
+            68,
+            181,
+            135
+          ],
+          "signedChannelDelta": [
+            3,
+            -1,
+            -3,
+            2
+          ]
+        },
+        {
+          "x": 9,
+          "y": 15,
+          "actual": [
+            130,
+            89,
+            124,
+            185
+          ],
+          "predicted": [
+            130,
+            90,
+            123,
+            186
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            -1,
+            1
+          ]
+        },
+        {
+          "x": 11,
+          "y": 15,
+          "actual": [
+            204,
+            84,
+            114,
+            163
+          ],
+          "predicted": [
+            206,
+            83,
+            114,
+            162
+          ],
+          "signedChannelDelta": [
+            2,
+            -1,
+            0,
+            -1
+          ]
+        },
+        {
+          "x": 12,
+          "y": 15,
+          "actual": [
+            201,
+            65,
+            161,
+            128
+          ],
+          "predicted": [
+            202,
+            66,
+            160,
+            127
+          ],
+          "signedChannelDelta": [
+            1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "x": 13,
+          "y": 15,
+          "actual": [
+            94,
+            78,
+            122,
+            140
+          ],
+          "predicted": [
+            95,
+            78,
+            121,
+            139
+          ],
+          "signedChannelDelta": [
+            1,
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "x": 14,
+          "y": 15,
+          "actual": [
+            21,
+            105,
+            82,
+            152
+          ],
+          "predicted": [
+            21,
+            106,
+            81,
+            151
+          ],
+          "signedChannelDelta": [
+            0,
+            1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "actual": [
+            10,
+            149,
+            103,
+            116
+          ],
+          "predicted": [
+            13,
+            149,
+            103,
+            116
+          ],
+          "signedChannelDelta": [
+            3,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

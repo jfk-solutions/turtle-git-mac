@@ -812,12 +812,25 @@ import TurtleGitCore
     private func sendTerminationReply(_ sender:NSApplication,_ allow:Bool) {
         settleReferenceFilterQuit(allow:allow);replyToTermination(sender,allow)
     }
+    private var drainingBrowserSignInQuit = false
+
     private func terminationDecision(_ sender:NSApplication)->NSApplication.TerminateReply {
         if drainingReferenceFiltersQuit {return .terminateLater}
         // A scoped action Settings owner retains drafts just like the workspace
         // service. Refuse Quit and focus its existing owner until it is settled.
         for service in [SettingsPresentationService.shared,actionSettingsService].compactMap({$0}) {
             if !service.prepareContextChange() {return .terminateCancel}
+        }
+        if drainingBrowserSignInQuit { return .terminateLater }
+        if let signIn = BrowserGitSignInModel.shared.cancelForTermination() {
+            drainingBrowserSignInQuit = true
+            Task { [self] in
+                await signIn.value
+                drainingBrowserSignInQuit = false
+                let reply = applicationShouldTerminate(sender)
+                if reply != .terminateLater { sendTerminationReply(sender, reply == .terminateNow) }
+            }
+            return .terminateLater
         }
         if drainingUnifiedDiffQuit { return .terminateLater }
         if ReferenceBrowserWindowModel.activeFilters > 0 {

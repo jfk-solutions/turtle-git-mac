@@ -1,0 +1,9 @@
+﻿HighQualityReference.exe : original natural draw status=9
+In \\Mac\Home\Desktop\git\jfk-solutions\tortoise-git-mac\docs\qa\metafile-high-quality-reference-2026-11-23\capture.ps1
+:17 Zeichen:2
++  & .\HighQualityReference.exe output original-inputs 2>&1|Out-File -E ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (original natural draw status=9:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

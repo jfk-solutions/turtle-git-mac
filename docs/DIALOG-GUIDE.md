@@ -592,8 +592,11 @@ the local branch. They are enabled only for applicable source/destination choice
 Recurse submodule offers None, Check and On-demand. Push option forwards the
 entered option through Git. Autoload SSH key uses the selected remote's saved
 SSH configuration. Manage opens remote settings. Choose OK to start Push, then
-review the progress result. Cancelling cannot undo changes already accepted by
-the remote.
+review the progress result. The first follow-up is a button. An arrow opens
+additional follow-ups when they are available. For a GitHub HTTPS repository
+that Git reports as unavailable, the result also explains how to check access
+and opens GitHub OAuth app settings. Cancelling cannot undo changes already
+accepted by the remote.
 
 ## Merge and conflicts
 

@@ -1,0 +1,7 @@
+{
+  "command": "prlctl list -a -i 'Windows 11'",
+  "exit_code": 0,
+  "id": "{5fabb634-b388-41ae-961a-3da42a265736}",
+  "state": "running",
+  "execution": "Next capture uses --current-user; no VM startup/configuration or credential changes."
+}

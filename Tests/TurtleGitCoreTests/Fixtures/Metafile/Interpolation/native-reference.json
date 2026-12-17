@@ -1885,10 +1885,6 @@
     }
   ],
   "refused": [
-    "refused-mode-2.emf",
-    "refused-mode-4.emf",
-    "refused-mode-6.emf",
-    "refused-mode-7.emf",
     "refused-mode-8.emf",
     "refused-mode-255.emf",
     "refused-body.emf",
@@ -1901,5 +1897,11 @@
     "affine": "affine-nearest.emf"
   },
   "sampleRepresentation": "Premultiplied sRGB RGBA8, no matte. Original checkerboard analytical quarter/tie/interior probes; tolerances cover existing byte association and final Picture copy, never a substituted expected render.",
-  "phaseEvidence": "Independent Windows11 ARM64 GDI+ recorded-file interpolation captures in docs/qa/metafile-interpolation-reference-2026-11-05. Default/None inverse integer device points; nearest5 selects floor(q+.5). Actual raw1 is bilinear despite the MS-EMFPLUS enum alias."
+  "phaseEvidence": "Independent Windows11 ARM64 GDI+ recorded-file interpolation captures in docs/qa/metafile-interpolation-reference-2026-11-05. Default/None inverse integer device points; nearest5 selects floor(q+.5). Actual raw1 is bilinear despite the MS-EMFPLUS enum alias.",
+  "windowsRejectedInputs": [
+    "refused-mode-2.emf",
+    "refused-mode-4.emf",
+    "refused-mode-6.emf",
+    "refused-mode-7.emf"
+  ]
 }

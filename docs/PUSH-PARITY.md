@@ -588,3 +588,18 @@ The `IDD_PUSH` family also receives the captured successful Commit continuation.
 ordinary footer direct transfer from amend/missing-map/result-menu forms, with
 private transport, warning and cancellation evidence retained in the
 [shared checkpoint](qa/commit-scope-report-push-2026-10-23.json).
+
+## GitHub access errors and result controls
+
+The Push result preserves the Git diagnostic and adds account and OAuth
+approval guidance when Git reports a GitHub HTTPS repository as unavailable.
+The pinned ProgressDlg routes the selected follow-up from its menu control.
+The Mac result keeps one direct first action and displays a single arrow when
+there are additional choices. The Push owner and standalone result can be
+dragged from their backgrounds.
+
+Focused Core tests covered HTTPS GitHub matching, lookalike domains, nondefault
+ports and cancelled pushes. A grouped offscreen native run covered the moveable
+credential offer, its dismissal before the browser step, existing Push result
+ownership, and the GitHub access hint. Live browser focus and organization
+approval require separate acceptance.

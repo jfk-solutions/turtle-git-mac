@@ -138,6 +138,59 @@ private actor ExactTextPasswords:ProxyPasswordStoring {
         try require(wrote && model.modified && exact(model.draft.helpers[0],replacement) && exact(model.draft.username,nfc) && writtenHelper==Data((helper+"\0").utf8),"Accepted credential readback replaced a newer exact draft or followed mutable fields")
         print("PASS hosted credential helper exact edit; distinct URL IDs/selection, username field mask, untouched repeated values, stale editor/confirmation/snapshot refusal and exact Remove")
     }
+    static func browserSignIn() async throws {
+        let offer = BrowserGitCredentialPromptUI.makeAlert(host: .github)
+        try require(offer.messageText.contains("GitHub") && offer.buttons.map(\.title) ==
+                    ["Sign In with Browser", "Use Username and Password", "Cancel"] &&
+                    offer.buttons.last?.keyEquivalent == "\u{1b}",
+                    "Native authentication offer lost its provider, manual fallback or Escape action")
+        try require(offer.window.isMovable && offer.window.isMovableByWindowBackground,
+                    "Authentication offer must be draggable")
+        var retiringWindow: NSWindow?
+        let choice = BrowserGitCredentialPromptUI.choice(host: .github, error: nil) { alert in
+            retiringWindow = alert.window
+            alert.window.alphaValue = 0
+            alert.window.setFrameOrigin(NSPoint(x: -12_000, y: -12_000))
+            alert.window.orderFront(nil)
+            return .alertFirstButtonReturn
+        }
+        try require(choice == .browser && retiringWindow?.isVisible == false,
+                    "The browser choice returned before taking the prompt offscreen")
+        retiringWindow?.close()
+        offer.window.close()
+        let suite = "TurtleGit.BrowserSignIn." + UUID().uuidString
+        let preferences = UserDefaults(suiteName: suite)!
+        defer { preferences.removePersistentDomain(forName: suite) }
+        let owner = UUID()
+        let otherOwner = UUID()
+        let placeholder = URL(fileURLWithPath: "/unused")
+        let model = BrowserGitSignInModel(preferences: preferences) { host, _, _, cancellation in
+            if host == .gitlab { throw BrowserGitSignInFailure.authentication }
+            if host == .codeberg {
+                while !cancellation.isCancelled { Thread.sleep(forTimeInterval: 0.01) }
+                // A late successful reply still belongs to the retired operation.
+            }
+        }
+        defer { model.cancel(owner: owner) }
+        model.signIn(.github, helper: placeholder, git: placeholder, owner: owner)
+        try await wait { model.signingIn == nil }
+        try require(model.hosts == [.github] && BrowserGitSignIn.enabledHosts(in: preferences) == [.github],
+                    "Successful sign-in did not persist only its host")
+        model.signIn(.gitlab, helper: placeholder, git: placeholder, owner: owner)
+        try await wait { model.signingIn == nil }
+        try require(model.error != nil && model.hosts == [.github], "Failed sign-in enabled a host")
+        model.signIn(.codeberg, helper: placeholder, git: placeholder, owner: owner)
+        model.cancel(owner: otherOwner)
+        model.signIn(.bitbucket, helper: placeholder, git: placeholder, owner: otherOwner)
+        try require(model.isOwned(by: owner) && model.signingIn == .codeberg, "An unrelated owner took over sign-in")
+        model.cancel(owner: owner)
+        try await wait { model.signingIn == nil }
+        try require(model.error == nil && model.hosts == [.github], "Cancelled sign-in adopted a late response")
+        model.stopReusing(.github)
+        try require(model.hosts.isEmpty && BrowserGitSignIn.enabledHosts(in: preferences).isEmpty,
+                    "Stop Reusing Login did not clear the app preference")
+        print("PASS browser sign-in ownership, failure, cancellation, per-host persistence and removal")
+    }
     static func network()async throws{
         let repo=try await repository(),suite="TurtleGit.ExactNetwork."+UUID().uuidString,prefs=UserDefaults(suiteName:suite)!,cache=ExactTextPasswords(),owner=window()
         let model=NetworkSettingsModel(repository:repo,access:nil,localAvailable:true,preferences:prefs,passwords:cache)

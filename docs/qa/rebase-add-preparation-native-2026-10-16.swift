@@ -7,8 +7,10 @@ import TurtleGitCore
     @MainActor static var owners: [RebaseWindowController] = []
     @MainActor static var currentPhase="initial"
     @MainActor static var cleanupFailures:[String]=[]
+    @MainActor static let traceOrigin=ProcessInfo.processInfo.systemUptime
     @MainActor static func trace(_ message:String) {
-        print("REBASE ADD: "+message);fflush(stdout)
+        let elapsed=String(format:"%.3f",ProcessInfo.processInfo.systemUptime-traceOrigin)
+        print("REBASE ADD: elapsed="+elapsed+" "+message);fflush(stdout)
     }
     @MainActor static func phase(_ name:String) {currentPhase=name;trace("PHASE "+name)}
     @MainActor static func diagnostic()->String {
@@ -477,9 +479,22 @@ import TurtleGitCore
         }
         func open(_ selected:[String]?=nil)async throws->RebaseWindowController {
             trace("OPEN "+root.lastPathComponent+" selected=\(selected?.count ?? 0)")
-            let owner=RebaseWindowController(repository:repository,access:nil,preferences:preferences);controllers.append(owner);owners.append(owner)
-            owner.window?.isReleasedWhenClosed=false;owner.window?.alphaValue=0;owner.window?.setFrameOrigin(.init(x:-24000,y:-24000));owner.window?.orderFront(nil)
-            owner.model.editorExecutable=editor;owner.model.load(cherryPick:selected)
+            trace("BEGIN constructor "+root.lastPathComponent)
+            let owner=RebaseWindowController(repository:repository,access:nil,preferences:preferences)
+            trace("END constructor "+root.lastPathComponent)
+            controllers.append(owner);owners.append(owner)
+            trace("BEGIN hidden window configuration "+root.lastPathComponent)
+            owner.window?.isReleasedWhenClosed=false;owner.window?.alphaValue=0;owner.window?.setFrameOrigin(.init(x:-24000,y:-24000))
+            trace("END hidden window configuration "+root.lastPathComponent)
+            trace("BEGIN orderFront "+root.lastPathComponent)
+            owner.window?.orderFront(nil)
+            trace("END orderFront "+root.lastPathComponent)
+            trace("BEGIN editor assignment "+root.lastPathComponent)
+            owner.model.editorExecutable=editor
+            trace("END editor assignment "+root.lastPathComponent)
+            trace("BEGIN model.load "+root.lastPathComponent)
+            owner.model.load(cherryPick:selected)
+            trace("END model.load "+root.lastPathComponent)
             try await wait {!owner.model.busy && (owner.model.plan != nil || owner.model.active)};try await drain()
             return owner
         }
@@ -493,6 +508,7 @@ import TurtleGitCore
             trace("RETURN "+action+" "+root.lastPathComponent+" "+diagnostic())
         }
         func cleanup()async {
+            trace("BEGIN context cleanup "+root.lastPathComponent+" owners=\(controllers.count) "+diagnostic())
             var sheets:[(NSWindow,NSWindow)]=[]
             for owner in controllers {
                 owner.model.retire();owner.model.error=nil
@@ -503,6 +519,7 @@ import TurtleGitCore
                 owner.close();owner.model.chooseMainline={_,_ in nil};owner.model.confirmEmptyMessageReview={false}
             }
             while !answers.isEmpty {answer(nil)}
+            trace("END cleanup retire/close "+root.lastPathComponent)
             do {
                 try await drain()
                 try await wait {CommitWindowModel.activeReloads==0 && CommitWindowModel.activeFileOperations==0 && CommitWindowModel.activePreferenceOperations==0 && CommitWindowModel.activeCommitPreflights==0 && controllers.allSatisfy{$0.model.pendingBatchWorkers==0}}
@@ -517,7 +534,9 @@ import TurtleGitCore
                 // replay/child work still has not acknowledged retirement.
                 return
             }
+            trace("END cleanup worker/sheet drain "+root.lastPathComponent)
             do {
+                trace("BEGIN cleanup repository state/abort "+root.lastPathComponent)
                 if try await repository.rebaseState().active {
                     _=try await repository.abortRebase()
                     try require(!(try await repository.rebaseState()).active,"Disposable reached session survived cleanup Abort")
@@ -527,13 +546,16 @@ import TurtleGitCore
                 cleanupFailures.append(failure);trace("CLEANUP failed "+failure)
                 return
             }
+            trace("END cleanup repository state/abort "+root.lastPathComponent)
             preferences.removePersistentDomain(forName:suite)
+            trace("END cleanup private preferences "+root.lastPathComponent)
             // Every assertion above still sees the retired owners. Only after
             // their workers/sheets and disposable session have drained may the
             // next case stop retaining these closed SwiftUI roots.
             let released=Set(controllers.map(ObjectIdentifier.init))
             owners.removeAll{released.contains(ObjectIdentifier($0))}
             controllers.removeAll()
+            trace("END context cleanup "+root.lastPathComponent+" retainedDiagnosticOwners=\(owners.count)")
         }
     }
 }

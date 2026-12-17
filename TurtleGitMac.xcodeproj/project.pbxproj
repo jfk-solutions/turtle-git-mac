@@ -106,6 +106,7 @@
 		25DC8BFF35B637556B91E96E /* CommandHistoricalOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7069121A4AD302014A7F7AF6 /* CommandHistoricalOutput.swift */; };
 		25FA6351F250E4932AC95E73 /* SSHTransportCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF2BD443F2E22C1D673BB60C /* SSHTransportCoordinator.swift */; };
 		2613DD7E3B9A79CF1A2AB64C /* SynchronizationCommitList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668295D7B8C29C8D9B3F95E5 /* SynchronizationCommitList.swift */; };
+		26B5E5574670D8DEDB57117B /* BrowserGitSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573D16A3B157B61D6C5EEF2D /* BrowserGitSignIn.swift */; };
 		2A37DD0DA19E670E8C6E574D /* SettingsSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F56DAEE49CAC83A3AF38D5 /* SettingsSheetController.swift */; };
 		2A787175D6DBD51DD78EA332 /* FileCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA1264F794E412CF0DFD5C59 /* FileCopy.swift */; };
 		2B851665B4C4A9C890BF3324 /* WorktreeListTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6A308CF3E486ADD7497BD1 /* WorktreeListTable.swift */; };
@@ -825,6 +826,7 @@
 		56132E3DE7A107C7B04A216E /* ImageComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageComparison.swift; sourceTree = "<group>"; };
 		5703FFF60B4C7B3BD68D1F9A /* RemoteReferenceWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteReferenceWindow.swift; sourceTree = "<group>"; };
 		571A28B129049EF346F00279 /* MailPatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailPatch.swift; sourceTree = "<group>"; };
+		573D16A3B157B61D6C5EEF2D /* BrowserGitSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserGitSignIn.swift; sourceTree = "<group>"; };
 		586A85599BCC6EF0DE6B1042 /* NetworkSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSettings.swift; sourceTree = "<group>"; };
 		586E7A3F3C0CC083AF092FFE /* HistoricalMaterialization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoricalMaterialization.swift; sourceTree = "<group>"; };
 		58A976676E04B6BC290F5465 /* LogGravatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogGravatar.swift; sourceTree = "<group>"; };
@@ -1602,6 +1604,7 @@
 				F5B1B4492D159F92D3F03BBA /* Bisect.swift */,
 				1CA20BDAC0D5AFDEA1273F05 /* BlameSyntax.swift */,
 				DFC45A1FAC54431EE119A4E1 /* BlameToolbarConfiguration.swift */,
+				573D16A3B157B61D6C5EEF2D /* BrowserGitSignIn.swift */,
 				AEF033FD709E38B51520EF19 /* BundledComparisonTools.swift */,
 				15C11C6126548BD0E66453DA /* BundledTextHelper.swift */,
 				D1D127EFCF9CEE3CA778CA79 /* CancellableGitProcess.swift */,
@@ -2282,6 +2285,7 @@
 				F1CB359C0A4D4A0D76A000DD /* Bisect.swift in Sources */,
 				32999DFDD4058AD782D22857 /* BlameSyntax.swift in Sources */,
 				52BB329215CA22B8CF3571A7 /* BlameToolbarConfiguration.swift in Sources */,
+				26B5E5574670D8DEDB57117B /* BrowserGitSignIn.swift in Sources */,
 				E847C81071844EF5F2EE76AB /* BundledComparisonTools.swift in Sources */,
 				E41F368C58761603E031762B /* BundledTextHelper.swift in Sources */,
 				52754E5252F132BF5D20794B /* CancellableGitProcess.swift in Sources */,

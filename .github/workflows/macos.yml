@@ -1115,6 +1115,9 @@ jobs:
           path: |
             build/qa/ci-step-failures/middle/
             build/qa/rebase-source-*-timeout.sample.txt
+            build/qa/rebase-source-add-failed-*/stdout.log
+            build/qa/rebase-source-add-failed-*/stderr.log
+            build/qa/rebase-source-add-failed-*/failure.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Native Blame toolbar customization and document ownership

@@ -30,6 +30,7 @@ import TurtleGitCore
             owner.onPostAction = { action, options,_ in precondition(owner.progress == nil && !owner.busy); precondition(options.source == "main" && options.destination == "published-" + String(policy.rawValue)); actions.append(action) }
             owner.push(); owner.push(); try await wait { presented?.busy == false }
             let result = presented!; precondition(result.success && result.postActions == [.requestPull,.push,.switchBranch] && pushed == 1 && result.output.contains("refs/heads/published-"))
+            precondition(Array(result.alternateActions) == [.push, .switchBranch])
             if policy == .noErrors { precondition(closes == 1 && owner.progress == nil && !owner.busy && actions.isEmpty) }
             else {
                 precondition(closes == 0 && owner.busy && !owner.transportRunning && owner.progress === result)
@@ -51,7 +52,13 @@ import TurtleGitCore
         precondition(!failed!.success && failed!.postActions == [.pull,.fetch,.push] && failedCloses == 0 && rejected.error == nil)
         failed!.perform(.fetch); precondition(failedCloses == 1 && dispatched == [.fetch])
         let missing = PushWindowModel(repository:repo,access:nil,preferences:prefs); missing.load(); try await wait { !missing.busy }; missing.options.arbitraryURL = true; missing.url = root.appendingPathComponent("missing.git").path; missing.options.setUpstream = false
-        var unavailable:PushProgressWindowModel?; missing.onProgress = { unavailable = $0 }; missing.push(); try await wait { unavailable?.busy == false }; precondition(!unavailable!.success && unavailable!.postActions == [.push]); unavailable!.close()
+        var unavailable:PushProgressWindowModel?; missing.onProgress = { unavailable = $0 }; missing.push(); try await wait { unavailable?.busy == false }; precondition(!unavailable!.success && unavailable!.postActions == [.push] && unavailable!.alternateActions.isEmpty); unavailable!.close()
+        let accessFailure = PushProgressWindowModel(options: PushOptions(), superproject: nil, preferences: prefs)
+        let message = "remote: Repository not found.\nfatal: repository 'https://github.com/fixture/missing/' not found"
+        let command = GitFailure(arguments: ["push"], code: 128, message: message)
+        accessFailure.complete(output: message, success: false, cancelled: false,
+                               failure: PushExecutionFailure(completed: [], failedRemote: "origin", details: command.summary, commandFailure: command))
+        precondition(accessFailure.githubRepositoryUnavailable && accessFailure.output.contains(message) && accessFailure.alternateActions.isEmpty)
         // Server-side hook rejection does not offer Pull/Fetch as source [rejected] does.
         let hooks = destination.appendingPathComponent("hooks"); let rejectHook = hooks.appendingPathComponent("pre-receive")
         try Data("#!/bin/sh\nexit 1\n".utf8).write(to:rejectHook); try FileManager.default.setAttributes([.posixPermissions:0o755],ofItemAtPath:rejectHook.path)

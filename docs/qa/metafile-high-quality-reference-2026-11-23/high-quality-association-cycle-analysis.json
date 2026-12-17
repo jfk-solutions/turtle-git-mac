@@ -1,0 +1,3397 @@
+{
+  "schema": 1,
+  "scope": "ordinary integer8\u219216 interior128pixels only; fixed coefficients andfullsupport normalization not finite-image edge normalization; no tolerance",
+  "testedProfiles": 2880,
+  "topProfiles": [
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 25,
+      "pixels": 128,
+      "totalError": 284,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 10,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 170,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 22,
+      "pixels": 128,
+      "totalError": 288,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 7,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 174,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 288,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 174,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 24,
+      "pixels": 128,
+      "totalError": 291,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 9,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 175,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 292,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 176,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 20,
+      "pixels": 128,
+      "totalError": 295,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 5,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 179,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": true,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 23,
+      "pixels": 128,
+      "totalError": 297,
+      "byAtlas": {
+        "opaque": {
+          "exact": 12,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 97,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 11,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 159,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            66,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            86,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            96,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 2,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 303,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 189,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 16,
+      "pixels": 128,
+      "totalError": 305,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 1,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 191,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 0,
+      "weightRule": "nearest",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 19,
+      "pixels": 128,
+      "totalError": 306,
+      "byAtlas": {
+        "opaque": {
+          "exact": 8,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 111,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 11,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 156,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            66,
+            99,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            86,
+            98,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            96,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 0,
+      "weightRule": "nearest",
+      "normalizeFullSupport": true,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 19,
+      "pixels": 128,
+      "totalError": 306,
+      "byAtlas": {
+        "opaque": {
+          "exact": 8,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 111,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 11,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 156,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            66,
+            99,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            86,
+            98,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            96,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 16,
+      "pixels": 128,
+      "totalError": 308,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 1,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 192,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 2,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 308,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 6,
+          "maxAlpha": 2,
+          "totalRGB": 192,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 2,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 21,
+      "pixels": 128,
+      "totalError": 309,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 6,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 195,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 1,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 311,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 197,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 1,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 19,
+      "pixels": 128,
+      "totalError": 313,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 4,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 199,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 1,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 313,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 199,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": true,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 12,
+      "pixels": 128,
+      "totalError": 313,
+      "byAtlas": {
+        "opaque": {
+          "exact": 12,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 97,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 175,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            66,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            86,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            96,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 1,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 314,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 6,
+          "maxAlpha": 2,
+          "totalRGB": 198,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": true,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 19,
+      "pixels": 128,
+      "totalError": 315,
+      "byAtlas": {
+        "opaque": {
+          "exact": 13,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 95,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 6,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 179,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 15,
+          "y": 8,
+          "predicted": [
+            111,
+            104,
+            96,
+            255
+          ],
+          "actual": [
+            112,
+            103,
+            95,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "bestByMaximumChannel": [
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 25,
+      "pixels": 128,
+      "totalError": 284,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 10,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 170,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 22,
+      "pixels": 128,
+      "totalError": 288,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 7,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 174,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 288,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 174,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 24,
+      "pixels": 128,
+      "totalError": 291,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 9,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 175,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 292,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 176,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 1,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 20,
+      "pixels": 128,
+      "totalError": 295,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 5,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 179,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 0,
+      "middleCycles": 0,
+      "weightBits": 16,
+      "weightRule": "floor",
+      "normalizeFullSupport": true,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "floor",
+      "exact": 23,
+      "pixels": 128,
+      "totalError": 297,
+      "byAtlas": {
+        "opaque": {
+          "exact": 12,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 97,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 11,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 159,
+          "totalAlpha": 41
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            66,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            86,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            96,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "sourceCycles": 2,
+      "middleCycles": 0,
+      "weightBits": 14,
+      "weightRule": "floor",
+      "normalizeFullSupport": false,
+      "associate": "nearest",
+      "firstAxis": "horizontal",
+      "middleRule": "nearest",
+      "middleClamp": "alpha",
+      "finalRule": "nearest",
+      "unassociate": "nearest",
+      "exact": 15,
+      "pixels": 128,
+      "totalError": 303,
+      "byAtlas": {
+        "opaque": {
+          "exact": 15,
+          "pixels": 64,
+          "maxRGB": 2,
+          "maxAlpha": 0,
+          "totalRGB": 75,
+          "totalAlpha": 0
+        },
+        "alpha": {
+          "exact": 0,
+          "pixels": 64,
+          "maxRGB": 4,
+          "maxAlpha": 2,
+          "totalRGB": 189,
+          "totalAlpha": 39
+        }
+      },
+      "firstMismatches": [
+        {
+          "atlas": "opaque",
+          "x": 8,
+          "y": 8,
+          "predicted": [
+            204,
+            56,
+            139,
+            255
+          ],
+          "actual": [
+            205,
+            57,
+            139,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 9,
+          "y": 8,
+          "predicted": [
+            130,
+            65,
+            98,
+            255
+          ],
+          "actual": [
+            131,
+            66,
+            99,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 11,
+          "y": 8,
+          "predicted": [
+            64,
+            85,
+            97,
+            255
+          ],
+          "actual": [
+            63,
+            86,
+            97,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 12,
+          "y": 8,
+          "predicted": [
+            122,
+            93,
+            137,
+            255
+          ],
+          "actual": [
+            121,
+            93,
+            137,
+            255
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "x": 13,
+          "y": 8,
+          "predicted": [
+            179,
+            95,
+            96,
+            255
+          ],
+          "actual": [
+            179,
+            95,
+            97,
+            255
+          ]
+        }
+      ]
+    }
+  ]
+}

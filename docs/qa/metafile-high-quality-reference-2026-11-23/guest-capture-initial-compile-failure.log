@@ -1,0 +1,25 @@
+Compile exited 2
+In \\Mac\Home\Desktop\git\jfk-solutions\tortoise-git-mac\docs\qa\metafile-high-quality-reference-2026-11-23\capture.ps1
+:16 Zeichen:26
++  if($LASTEXITCODE -ne 0){throw "Compile exited $LASTEXITCODE"}
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Compile exited 2:String) [], RuntimeException
+    + FullyQualifiedErrorId : Compile exited 2
+ 
+In \\Mac\Home\Desktop\git\jfk-solutions\tortoise-git-mac\docs\qa\metafile-high-quality-reference-2026-11-23\capture.ps1
+:46 Zeichen:54
++ ... lure.txt')){throw (Get-Content -Raw (Join-Path $destination 'failure. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Compile exited ...exited 2
+ 
+:String) [], RuntimeException
+    + FullyQualifiedErrorId : Compile exited 2
+    In \\Mac\Home\Desktop\git\jfk-solutions\tortoise-git-mac\docs\qa\metafile-high-quality-reference-2026-11-23\captur 
+   e.ps1
+:16 Zeichen:26
++  if($LASTEXITCODE -ne 0){throw "Compile exited $LASTEXITCODE"}
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Compile exited 2:String) [], RuntimeException
+    + FullyQualifiedErrorId : Compile exited 2
+ 
+ 

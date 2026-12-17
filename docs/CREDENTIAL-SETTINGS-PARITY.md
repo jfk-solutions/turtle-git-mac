@@ -189,3 +189,56 @@ remaining acceptance gaps are recorded in
 [CREDENTIAL-ADVANCED-EDITING-PARITY.md](CREDENTIAL-ADVANCED-EDITING-PARITY.md).
 The October 18 extension has not yet passed its grouped checkpoint; earlier
 receipts establish their stated historical coverage only.
+
+
+## Shared browser sign-in
+
+The pinned `IDD_SETTINGSCREDENTIAL` provides helper configuration and opens
+Windows Credential Manager. Browser Sign-In is a separate Mac addition in the
+Credential page footer, alongside Keychain Access. It retains the existing
+settings category icon and leaves the source helper editor available.
+
+For supported public hosts, TurtleGit's Git command backend enables a host-scoped
+Keychain and OAuth helper chain after successful browser authorization. Settings
+store the enabled hosts. The helper protocol keeps tokens in Keychain. No Git
+configuration files are written. A cancelled or failed attempt cannot enable a
+new host. Cancellation retires the owned helper and its local callback. The browser
+tab can be closed separately.
+
+Focused Core validation covered distinct repository paths on the same host,
+nonmatching hosts, ports and protocols, OAuth helper isolation and validation
+before the Keychain write. The four existing advanced credential tests also
+passed. The first run exposed a Swift C-string buffer issue in the sign-in
+runner. Both browser sign-in cases passed after the repair.
+
+The macOS Debug build passed after rebuilding the stale Metafile runtime. The
+grouped native receiver passed the credential editor and browser sign-in cases
+after recompiling one stale cached app object. It used private Git configuration
+and injected sign-in responses to check host persistence, failed responses,
+cancellation and ownership, and restoring Git settings. It did not contact the
+providers or read or write the user's Keychain.
+
+Remaining scope includes live account acceptance for the four hosts, signed
+desktop acceptance, external helper discovery outside the standard Git and
+package-manager paths, self-hosted providers, SSH, the optional libgit2 engine
+and the sandboxed build.
+
+### Browser sign-in offered during Git operations
+
+For a supported HTTPS host, the Git command backend tries the configured
+credential helpers before offering browser sign-in. The offer uses the native
+authentication presentation and keeps the existing username and password route
+available. TurtleGit delegates manual credentials to the configured Git helpers
+and keeps browser credentials in Keychain. An operation that obtains a browser
+login can continue using it and enables reuse for subsequent operations.
+
+This macOS addition follows the pinned Credential dialog's helper order.
+Hosted sign-in, signed distribution and the optional libgit2 transport remain
+outside the local fixture coverage.
+
+The Debug build and both grouped native credential cases passed. The native
+fixture checked the provider title, three choices and Escape binding with the
+alert kept offscreen. Ten focused Core tests passed, including Git's
+host-specific helper invocation, delegation of configured credentials and
+isolation of browser credentials from the configured helper chain. These checks
+used private configuration and fixture credentials.
