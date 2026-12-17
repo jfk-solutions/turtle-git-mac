@@ -705,6 +705,7 @@ public struct FinderCacheServiceReport: Codable, Sendable {
 public enum FinderCacheServiceIdentity {
     public static let bundleIdentifier="org.turtlegit.macos.cache"
     public static let appIdentifier="org.turtlegit.macos"
+    public static let rustyFilesIdentifier="org.turtlegit.macos.rustyfiles"
     public static let finderIdentifier="org.turtlegit.macos.finder"
     public static let machService=FinderIntegration.group+".cache"
     public static let queryMachService=FinderIntegration.group+".cache.query"
@@ -718,7 +719,7 @@ public enum FinderCacheServiceIdentity {
         _ = try requirement(identifier:bundleIdentifier,team:team);return team
     }
     public static func requirement(identifier:String,team:String) throws -> String {
-        guard [bundleIdentifier,appIdentifier,finderIdentifier].contains(identifier),team.count==10,team.utf8.allSatisfy({ (65...90).contains($0) || (48...57).contains($0) }) else { throw FinderServiceAuthorizationFailure.invalidRequest }
+        guard [bundleIdentifier,appIdentifier,finderIdentifier,rustyFilesIdentifier].contains(identifier),team.count==10,team.utf8.allSatisfy({ (65...90).contains($0) || (48...57).contains($0) }) else { throw FinderServiceAuthorizationFailure.invalidRequest }
         return "anchor apple generic and identifier \"\(identifier)\" and certificate leaf[subject.OU] = \"\(team)\""
     }
 }

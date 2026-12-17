@@ -145,6 +145,8 @@ targets:
         embed: true
       - target: TurtleGitFinder
         embed: true
+      - target: TurtleGitRustyFiles
+        embed: true
       - target: TurtleGitSSHAskpass
         embed: false
       - target: TurtleGitGitAskpass
@@ -195,6 +197,26 @@ targets:
         INFOPLIST_FILE: Configuration/Finder-Info.plist
         CODE_SIGN_ENTITLEMENTS: Configuration/Finder.entitlements
         APPLICATION_EXTENSION_API_ONLY: YES
+        LD_RUNPATH_SEARCH_PATHS: '$(inherited) @executable_path/../../../../Frameworks'
+  TurtleGitRustyFiles:
+    type: extensionkit-extension
+    platform: macOS
+    deploymentTarget: '26.0'
+    sources:
+      - path: RustyFiles
+      - path: FinderSync/FinderSync.swift
+      - path: Sources/TurtleGitMac/Resources/Localizable.xcstrings
+        buildPhase: resources
+    dependencies:
+      - target: TurtleGitCore
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.turtlegit.macos.rustyfiles
+        INFOPLIST_FILE: Configuration/RustyFiles-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Configuration/Finder.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
         LD_RUNPATH_SEARCH_PATHS: '$(inherited) @executable_path/../../../../Frameworks'
 schemes:
   TurtleGitMac:

@@ -20,7 +20,10 @@ import TurtleGitCore
         // development bundles fail closed rather than weakening production IPC.
         let team=try FinderCacheServiceIdentity.currentTeam()
         requirement=try FinderCacheServiceIdentity.requirement(identifier:FinderCacheServiceIdentity.appIdentifier,team:team)
-        queryRequirement=try FinderCacheServiceIdentity.requirement(identifier:FinderCacheServiceIdentity.finderIdentifier,team:team)
+        // Both extensions can request status. Only TurtleGit can grant access.
+        queryRequirement = try [FinderCacheServiceIdentity.finderIdentifier, FinderCacheServiceIdentity.rustyFilesIdentifier]
+            .map { "(" + (try FinderCacheServiceIdentity.requirement(identifier: $0, team: team)) + ")" }
+            .joined(separator: " or ")
         guard let shared=FinderIntegration.snapshotURL,
               let support=FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask).first else { throw FinderServiceAuthorizationFailure.invalidRequest }
         let store=try FinderServicePermissionStore(url:support.appendingPathComponent("TurtleGitCache/grants.json"))

@@ -11,7 +11,7 @@ final class FinderCacheServiceIdentityTests:XCTestCase {
         if FinderIntegration.group == FinderIntegration.groupSuffix { XCTAssertNil(FinderIntegration.container) }
     }
     func testRequirementsPinTeamAndEachPeerIdentifier() throws {
-        for identifier in [FinderCacheServiceIdentity.bundleIdentifier,FinderCacheServiceIdentity.appIdentifier,FinderCacheServiceIdentity.finderIdentifier] {
+        for identifier in [FinderCacheServiceIdentity.bundleIdentifier,FinderCacheServiceIdentity.appIdentifier,FinderCacheServiceIdentity.finderIdentifier,FinderCacheServiceIdentity.rustyFilesIdentifier] {
             let text=try FinderCacheServiceIdentity.requirement(identifier:identifier,team:"ABCDE12345")
             var requirement:SecRequirement?
             XCTAssertEqual(SecRequirementCreateWithString(text as CFString,[],&requirement),errSecSuccess)
