@@ -26,7 +26,14 @@ update the notes and the build reference before resubmitting.
 The first App Store upload accepted for processing was build 77 on 2 December
 2026. Its source is tagged [`app-store/v1.0-build.77`](https://github.com/jfk-solutions/turtle-git-mac/tree/app-store/v1.0-build.77)
 at `f6f9c8ca62055bf43847979ce8fca47f0cadd7ca`. This entry records the baseline
-for future updates. The upload was awaiting Apple's export review when recorded.
+for future updates. Apple rejected the build with ITMS-91061 for the Serf
+library used by Git SVN. The replacement packages the pinned Apache Serf and
+statically linked OpenSSL for each architecture as a signed macOS framework
+with a [privacy manifest](../Configuration/Serf-PrivacyInfo.xcprivacy). The
+manifest covers file metadata for the app's local files and user-selected
+files. The transport sends repository data only to the server selected by the
+user. The release packaging audits the manifest, framework signature and
+relocated runtime dependencies before export.
 
 ### English (U.S.)
 
