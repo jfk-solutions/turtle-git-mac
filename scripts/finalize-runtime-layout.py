@@ -22,7 +22,7 @@ def prepare_framework(destination, framework):
     resources_dir.mkdir()
     with (resources_dir/'Info.plist').open('wb') as stream:
         plistlib.dump({
-            'CFBundleIdentifier': 'org.turtlegit.macos.svn-serf.' + bundle.stem.rsplit('-', 1)[1],
+            'CFBundleIdentifier': 'org.turtlegit.macos.svn-serf.' + bundle.stem.rsplit('-', 1)[1].replace('_', '-'),
             'CFBundleName': bundle.stem,
             'CFBundleExecutable': destination.name,
             'CFBundlePackageType': 'FMWK',
