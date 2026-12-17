@@ -106,8 +106,17 @@ final class FileActionSession: NSObject, FileActionsV1, @unchecked Sendable {
     }
 
     @MainActor private static func png(_ image: NSImage?) -> Data? {
-        guard let data = image?.tiffRepresentation else { return nil }
-        return NSBitmapImageRep(data: data)?.representation(using: .png, properties: [:])
+        // An .icns can contain a 1024px representation even for a 16pt menu
+        // item. Rasterize at 2x so all icons fit the host's 64 KiB limit.
+        guard let image, let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 32, pixelsHigh: 32,
+            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+            bytesPerRow: 0, bitsPerPixel: 0), let context = NSGraphicsContext(bitmapImageRep: bitmap) else { return nil }
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        NSGraphicsContext.current = context
+        context.imageInterpolation = .high
+        image.draw(in: NSRect(x: 0, y: 0, width: 32, height: 32), from: .zero, operation: .copy, fraction: 1)
+        return bitmap.representation(using: .png, properties: [:])
     }
 
     @MainActor private func menu(_ query: FileActionQuery, snapshot: FinderSnapshot?) -> FileActionResult {
@@ -118,14 +127,16 @@ final class FileActionSession: NSObject, FileActionsV1, @unchecked Sendable {
         let selection = query.paths.enumerated().map { URL(fileURLWithPath: $0.element, isDirectory: folders.contains($0.offset)) }
         let paths = selection.isEmpty ? [target] : selection
         let single = paths.count == 1 ? paths.first : nil
-        let menu = FinderMenuBuilder.make(paths: paths, snapshot: snapshot, settings: FinderMenuSettings.read(),
+        let settings = FinderMenuSettings.read()
+        let menu = FinderMenuBuilder.make(paths: paths, snapshot: snapshot, settings: settings,
             comparisonMark: try? WorkingComparisonMarkSnapshot.read(), target: nil, actionSelector: #selector(changed(_:)),
             creationDirectory: single, toolbar: true, sourceSelection: selection,
             registrationCandidate: single?.hasDirectoryPath == true ? single : nil,
             cloneDirectory: single?.hasDirectoryPath == true ? single : target,
             localizationBundle: .main, registeredRoots: try? FinderRegisteredRoots.read())
         deadline = Date().addingTimeInterval(120)
-        return .init(items: descriptors(menu))
+        return .init(menuIcon: settings.showIcons ? Self.png(MenuIcon.turtle.image()) : nil,
+                     items: descriptors(menu))
     }
 
     @MainActor private func descriptors(_ menu: NSMenu) -> [FileActionResult.Item] {
@@ -149,9 +160,22 @@ final class FileActionSession: NSObject, FileActionsV1, @unchecked Sendable {
         }
     }
 
+    // In a sandboxed ExtensionKit process Bundle(url:) can fail for the
+    // containing app. Only accept the enclosing .app at its registered path.
+    static func containingApp(_ extensionURL: URL, registered: [URL]) -> URL? {
+        let extensions = extensionURL.deletingLastPathComponent()
+        let contents = extensions.deletingLastPathComponent()
+        let app = contents.deletingLastPathComponent()
+        guard extensionURL.pathExtension == "appex", extensions.lastPathComponent == "Extensions",
+              contents.lastPathComponent == "Contents", app.pathExtension == "app",
+              registered.contains(where: { $0.isFileURL && $0.path.utf8.elementsEqual(app.path.utf8) }) else { return nil }
+        return app
+    }
+
     @MainActor private func perform(_ token: UUID?, reply: @escaping (FileActionResult) -> Void) {
         guard let token, let request = commands[token], Date() < deadline, !cancellation.isCancelled,
-              let app = FinderMenuDispatch.containingApplication(for: Bundle.main.bundleURL),
+              let app = Self.containingApp(Bundle.main.bundleURL,
+                registered: NSWorkspace.shared.urlsForApplications(withBundleIdentifier: FinderCacheServiceIdentity.appIdentifier)),
               let store = FinderActionHandoff.current else { reply(.init()); return }
         commands.removeAll()
         queue.async {
