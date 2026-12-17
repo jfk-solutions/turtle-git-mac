@@ -73,12 +73,17 @@ positive('saved-container-state.emf',[
     ep(0x4029,U(19)),draw((80,8,8,8))],
     'Four panels: changed bilinear; restored nearest; container default bilinear; restored parent nearest.',atlas=OPAQUE,panelModes=[3,5,0,5])
 refused=[]
+windows_rejected=[]
 for value in [2,4,6,7,8,255]:
-    name='refused-mode-'+str(value)+'.emf';(ROOT/name).write_bytes(scene([image(OPAQUE),mode(value),draw()]));refused.append(name)
+    # Keep historical bytes/filenames. Native Windows rejects these synthetic
+    # documents even after a low-byte-only mode0 edit, so valid2/4/6/7 inputs
+    # have status receipts only: no asserted Mac pixel/success policy.
+    name='refused-mode-'+str(value)+'.emf';(ROOT/name).write_bytes(scene([image(OPAQUE),mode(value),draw()]))
+    (windows_rejected if value in [2,4,6,7] else refused).append(name)
 for name,record in [('body',ep(0x4021,U(0),5)),('late-body',ep(0x4021,U(0),5))]:
     file='refused-'+name+'.emf';(ROOT/file).write_bytes(scene([image(OPAQUE)]+([draw()] if name=='late-body' else [])+[record,draw()]));refused.append(file)
 # Sample expectations are intentionally authored separately after observing the
 # Windows integer/half-pixel phase; this script does not produce expected RGBA.
-definition=dict(cases=cases,refused=refused,nativeRoles=dict(nearest='nearest.emf',bilinear='bilinear.emf',state='saved-container-state.emf',affine='affine-nearest.emf'))
+definition=dict(cases=cases,refused=refused,supportedHighQuality=high_quality,nativeRoles=dict(nearest='nearest.emf',bilinear='bilinear.emf',state='saved-container-state.emf',affine='affine-nearest.emf'))
 (ROOT/'wire-definition.json').write_text(json.dumps(definition,indent=2)+'\n')
 print('Authored',len(cases),'positive and',len(refused),'refusal records.')

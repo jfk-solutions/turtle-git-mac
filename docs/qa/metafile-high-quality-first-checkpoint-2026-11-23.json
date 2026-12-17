@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "implementation incomplete; first grouped checkpoint failed; repairs pending",
+  "sourceBase": "617a0f8028028fb1b5cd007273ad1df6ab168d89",
+  "sourceDirty": true,
+  "sourceSHA256": {
+    "Sources/TurtleGitMetafile/SpatialImageSampling.swift": "602026c8ba34fabf7473188c41b5cf773278e5c399c15d0f53a581a2784c3ab8",
+    "Sources/TurtleGitMetafile/CubicImageSampling.swift": "e2ae4ae7709542d44959e15782b498b37c179f52351bcf2d2bbbfcc890cb6acf",
+    "Sources/TurtleGitMetafile/HighQualityImageSampling.swift": "e9c559f97f0b6c674f3c0b0daf6534fa251243f27bcedb9a3c9a61f17f907ef3",
+    "Sources/TurtleGitMetafile/main.swift": "5d11b40771480feb82ce89a6fb4ab9c5cf4487cd5c8605108f18fce3d6f364f8",
+    "patches/metafile-renderer.patch": "9c8fc5a1b44354900bb1092b0bba07b9d2046bfbee86c3baad843adb9cf27dd1",
+    "scripts/build-metafile-runtime.py": "34f13e2bd0aebbe8928a11d364fac43f67eee5aec1a361b40510817a60cfdcf6",
+    "Tests/TurtleGitCoreTests/MetafileImageTests.swift": "640e6c36843f8413cde3b4847238382bb733523edad29c5777dcedc5cbc16af3"
+  },
+  "runtimeBuild": {
+    "command": "python3 scripts/build-metafile-runtime.py",
+    "exitCode": 0,
+    "scope": "universal macOS13 helper; structure verification only",
+    "log": "build/qa/metafile-high-quality-runtime-build.log"
+  },
+  "core": {
+    "command": "TURTLEGIT_CORE_ONLY=1 swift test --filter 'MetafileImageTests.test(HighQualityRecordedInterpolationMatchesIndependentWindowsPictureRGBA|RecordedImageInterpolationMatchesIndependentWindowsPictureRGBA|RecordedImageInterpolationModesStateAndAffinePixels|MalformedAndUnsupportedRecordedImageInterpolationRefusesPartialPaint)'",
+    "exitCode": 1,
+    "testMethods": 4,
+    "failedMethods": 1,
+    "assertionFailures": 272,
+    "highQualitySuccessfulWindowsCases": 480,
+    "highQualityCasesOutsideExistingAssociatedTolerance2": 272,
+    "existing304WindowsCases": "passed",
+    "authoredStateAndAffineControls": "passed",
+    "invalidAndMalformedRefusals": "passed",
+    "seconds": 63.87,
+    "failures": "metafile-high-quality-reference-2026-11-23/initial-product-failures.json",
+    "log": "build/qa/metafile-high-quality-core.log"
+  },
+  "native": "not run: full-image numerical failures must be repaired first",
+  "unchanged": [
+    "existing Windows RGBA oracles",
+    "existing associated tolerance2",
+    "installed build52",
+    "frozen signed54 package",
+    "unrelated working-tree edits"
+  ],
+  "remaining": [
+    "HQ fractional destination phase and inverse mapping",
+    "HQ affine filtering and edge behavior",
+    "pointwise effect minification placement",
+    "raw4 quantized coordinate boundary discrepancies",
+    "grouped native consumer checkpoint after numerical repairs"
+  ],
+  "scopeLimits": [
+    "No signed distribution or physical Finder acceptance",
+    "No whole-port completion claim",
+    "No hosted CI pass inferred from local rendering checks"
+  ]
+}

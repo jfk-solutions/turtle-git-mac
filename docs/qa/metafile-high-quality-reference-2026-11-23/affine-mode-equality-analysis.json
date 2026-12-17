@@ -1,0 +1,870 @@
+{
+  "schema": 1,
+  "scope": "All16 affine/minify-affine images (twoatlases,twoPixelOffsets,two consumers), raw2/4/6/7. Equality alone does not identify HQ6/7 footprint norms.",
+  "observations": [
+    {
+      "stem": "opaque-p0-affine",
+      "consumer": "natural",
+      "hashes": {
+        "2": "4b16d748e3350ede55fcf7656ccedff2cb55909ba4f55e30e2195ff8f2696033",
+        "4": "4b16d748e3350ede55fcf7656ccedff2cb55909ba4f55e30e2195ff8f2696033",
+        "6": "02724597015f414a75bfc496eb4a12a7d1a0eea8b7510f2d623db24a50e0e35a",
+        "7": "d8560f8f02db65bf5f1e198c67fc2942dd1d06d70f0eda0914e91ccf04b66ae3"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 68
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 56
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 68
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 56
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 52
+        }
+      ]
+    },
+    {
+      "stem": "opaque-p0-affine",
+      "consumer": "picture",
+      "hashes": {
+        "2": "2c6130bc86a53c515d3db21e3608db8404c0afdcc1acf70e01f12dc36363324a",
+        "4": "2c6130bc86a53c515d3db21e3608db8404c0afdcc1acf70e01f12dc36363324a",
+        "6": "08c40be2abf3effe49629352db8cc15962cb08ed7a79b4777d66d5d5b2cd493b",
+        "7": "b71b2a955b454727a31f00d178a2641848515bfa13f1f6f9c4c9fb67d9103f66"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 69
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 56
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 69
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 56
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 52
+        }
+      ]
+    },
+    {
+      "stem": "opaque-p4-affine",
+      "consumer": "natural",
+      "hashes": {
+        "2": "16536c644744df9a6c9124ff233360162b6a95b3d65421f1867784a4e0e5c72f",
+        "4": "16536c644744df9a6c9124ff233360162b6a95b3d65421f1867784a4e0e5c72f",
+        "6": "144322b6fd0f44278442d42ca84030dc2696bbb33b3b8f848031afde4a1fe436",
+        "7": "4980303f9b6b5bd915b35012849460dc0a293b77ab9c0c1179bc02b9bce327c9"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 113
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 141
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 113
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 141
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 140
+        }
+      ]
+    },
+    {
+      "stem": "opaque-p4-affine",
+      "consumer": "picture",
+      "hashes": {
+        "2": "1e2da12d3a15d95ed758790ac5fd95472daf6fe93b0df47ab0f4feb3039af6de",
+        "4": "1e2da12d3a15d95ed758790ac5fd95472daf6fe93b0df47ab0f4feb3039af6de",
+        "6": "6242d55ff361941a9209811545f5902ea271ffd8da4d94f7c73070bba4b7ebec",
+        "7": "3f10bd3b9a8eeb43f12fc7e7725b52afd4f5ce277819cf8134b0c78dacb9210a"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 113
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 141
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 113
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 141
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 248,
+          "maxStraightChannelDelta": 140
+        }
+      ]
+    },
+    {
+      "stem": "alpha-p0-affine",
+      "consumer": "natural",
+      "hashes": {
+        "2": "ff2e8a7176e7138163cf0a24803db18e26f9d7f704dafe4b18fade4a409e3910",
+        "4": "ff2e8a7176e7138163cf0a24803db18e26f9d7f704dafe4b18fade4a409e3910",
+        "6": "e57b1685b0a3e0eddcc058f005ee122601c15153f4c12948d51d9c33084a3719",
+        "7": "e6adab4216f4d992378628be14ef575102ad48919aaf27b503ff3ac520f21f5d"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 244,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 244,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 255
+        }
+      ]
+    },
+    {
+      "stem": "alpha-p0-affine",
+      "consumer": "picture",
+      "hashes": {
+        "2": "1ffec545623538c1e81ce46cf20f88e18e43597f24f1f02ba29ab5d070a2cc29",
+        "4": "1ffec545623538c1e81ce46cf20f88e18e43597f24f1f02ba29ab5d070a2cc29",
+        "6": "afb0787ced41fe90950deddea7948037c2f626bd3a2293440642bc46494662a5",
+        "7": "a4d4bdb40f937ca3b7f2595474053415a7eea8525f0c7348e354aff028810802"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 244,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 244,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 246,
+          "maxStraightChannelDelta": 255
+        }
+      ]
+    },
+    {
+      "stem": "alpha-p4-affine",
+      "consumer": "natural",
+      "hashes": {
+        "2": "f0d94926f67a715018db95fceb9e0b1fb1ed7a965853e4e3cbe57c706438d249",
+        "4": "f0d94926f67a715018db95fceb9e0b1fb1ed7a965853e4e3cbe57c706438d249",
+        "6": "dc27009061588b0b76cf83589eb5a2ac92ef041db5e652cc20916d47dcb662c1",
+        "7": "2ad4a350f1c3d55792ea97bd9659013312d45f476e8f439708aa00445d6d352a"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 245,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 241,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 245,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 241,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 245,
+          "maxStraightChannelDelta": 255
+        }
+      ]
+    },
+    {
+      "stem": "alpha-p4-affine",
+      "consumer": "picture",
+      "hashes": {
+        "2": "e889790291454ab2e3937b8dfa1eff4c8d15801d647d3149b2817bf127e3044d",
+        "4": "e889790291454ab2e3937b8dfa1eff4c8d15801d647d3149b2817bf127e3044d",
+        "6": "53ea1a498686e3f4e79c2e8f0e4ad7259b4996c46e3acbb82763510cb5674860",
+        "7": "bc5867c919b5f9aab3b3ff1959322d4cd82359177ac69e8103bd733bfea825f3"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 245,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 241,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 245,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 241,
+          "maxStraightChannelDelta": 255
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 245,
+          "maxStraightChannelDelta": 255
+        }
+      ]
+    },
+    {
+      "stem": "opaque-p0-minify-affine",
+      "consumer": "natural",
+      "hashes": {
+        "2": "7e460d532309d9790bbe92cbe2c2d83090f4cefa7dcf25e2f1b4fd2efdf1b3f8",
+        "4": "7e460d532309d9790bbe92cbe2c2d83090f4cefa7dcf25e2f1b4fd2efdf1b3f8",
+        "6": "dcb1e54701a2d0801a7dfe948e61288ce180f4e631eb38751b2ee8a05c9d4476",
+        "7": "bae08986869c7769899f3b62a8a7efbf74557685a63ab74157d8b14a702251b5"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 137
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 126
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 137
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 126
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 31
+        }
+      ]
+    },
+    {
+      "stem": "opaque-p0-minify-affine",
+      "consumer": "picture",
+      "hashes": {
+        "2": "4753161a7ca2085380ee25a2cc2ba5a1cad7cafe231998bf22ac7b40a51b4a64",
+        "4": "4753161a7ca2085380ee25a2cc2ba5a1cad7cafe231998bf22ac7b40a51b4a64",
+        "6": "0e1c33476c9d543c2d67918b5492089c1eeed179f819dc27e65899a1db107af6",
+        "7": "0eac14f1018ef4c547c46b98061f34d75ad27d0e4b7f5f5ef9913dfff4cc02bd"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 137
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 126
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 137
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 126
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 31
+        }
+      ]
+    },
+    {
+      "stem": "opaque-p4-minify-affine",
+      "consumer": "natural",
+      "hashes": {
+        "2": "ed13c96d66ec3ef7c56627428c4b407d6a8d66ba4bb330e1333039bb5a36c648",
+        "4": "ed13c96d66ec3ef7c56627428c4b407d6a8d66ba4bb330e1333039bb5a36c648",
+        "6": "61ab7b72da34f1f5c20e44eba853e55437b69cd1d733e3b4d27ad3b14349384e",
+        "7": "3fc31b9a16c00e9901622abd7d174a34a8e86f2545b251d3a37dd7528a4c16ea"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 211
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 217
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 211
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 217
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 61
+        }
+      ]
+    },
+    {
+      "stem": "opaque-p4-minify-affine",
+      "consumer": "picture",
+      "hashes": {
+        "2": "ed13c96d66ec3ef7c56627428c4b407d6a8d66ba4bb330e1333039bb5a36c648",
+        "4": "ed13c96d66ec3ef7c56627428c4b407d6a8d66ba4bb330e1333039bb5a36c648",
+        "6": "3a6273f0f89c877b6f6add35ebd5eb76f797753d9a9dbddf79988a57f3f2f65a",
+        "7": "14e34e4721fab2aa0c35a63eaf03846b0f16b38de791fb27aa028cb53b516c04"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 211
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 217
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 211
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 217
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 61
+        }
+      ]
+    },
+    {
+      "stem": "alpha-p0-minify-affine",
+      "consumer": "natural",
+      "hashes": {
+        "2": "e6e19743f44d1deb2c3dc619ba131c2068693eeb2c3ee7952ec527dad199049b",
+        "4": "e6e19743f44d1deb2c3dc619ba131c2068693eeb2c3ee7952ec527dad199049b",
+        "6": "634698b2f83318965762ce04d0fc1ca3eb232eadddf37a31fee3e5f810703e33",
+        "7": "321999d5a91cf7035b237647a952a12ecf1f301ace101af3c17371029fb288f9"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 129
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 148
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 129
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 148
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 35
+        }
+      ]
+    },
+    {
+      "stem": "alpha-p0-minify-affine",
+      "consumer": "picture",
+      "hashes": {
+        "2": "be298ea209bdb991eed3bc36027ed6a36d717b352ab3ee04c7c2af18fb0f53b4",
+        "4": "be298ea209bdb991eed3bc36027ed6a36d717b352ab3ee04c7c2af18fb0f53b4",
+        "6": "634698b2f83318965762ce04d0fc1ca3eb232eadddf37a31fee3e5f810703e33",
+        "7": "c466c4593f17836c9462f2731ed7ee591976b42f7052ad397b4ece5721a5bc49"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 129
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 148
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 129
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 148
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 35
+        }
+      ]
+    },
+    {
+      "stem": "alpha-p4-minify-affine",
+      "consumer": "natural",
+      "hashes": {
+        "2": "24cffe87fa102c478cae72b922f1729cc60755195a7760d1e99eeaf2c7d6c7e6",
+        "4": "24cffe87fa102c478cae72b922f1729cc60755195a7760d1e99eeaf2c7d6c7e6",
+        "6": "ff3eadc5466bddeb509527e51e25ea8912ae1ebecee64dee1b81726594c891a4",
+        "7": "bf471af42a852ea6087548480758b261c394d3fb95928b3cfa08dd06685690d7"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 141
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 145
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 141
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 145
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 79
+        }
+      ]
+    },
+    {
+      "stem": "alpha-p4-minify-affine",
+      "consumer": "picture",
+      "hashes": {
+        "2": "675959f41b9e42f24359fb1cc9a16a525ee291c38585d536b29985309a281f18",
+        "4": "675959f41b9e42f24359fb1cc9a16a525ee291c38585d536b29985309a281f18",
+        "6": "ff3eadc5466bddeb509527e51e25ea8912ae1ebecee64dee1b81726594c891a4",
+        "7": "bf471af42a852ea6087548480758b261c394d3fb95928b3cfa08dd06685690d7"
+      },
+      "comparisons": [
+        {
+          "left": 2,
+          "right": 4,
+          "equal": true,
+          "differentPixels": 0,
+          "maxStraightChannelDelta": 0
+        },
+        {
+          "left": 6,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 141
+        },
+        {
+          "left": 7,
+          "right": 4,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 145
+        },
+        {
+          "left": 6,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 141
+        },
+        {
+          "left": 7,
+          "right": 2,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 145
+        },
+        {
+          "left": 6,
+          "right": 7,
+          "equal": false,
+          "differentPixels": 9,
+          "maxStraightChannelDelta": 79
+        }
+      ]
+    }
+  ]
+}

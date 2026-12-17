@@ -1,0 +1,8319 @@
+{
+  "schema": 1,
+  "scope": "All512 integerpaintedpixels plus fixedidentityPicturecopy (1024consumerpixels), existingassociatedbound2. Idealweights derivedexactFractions, floor/nearest ties epsilon1e-9 only. No appimports or alteredoracle.",
+  "testedProfiles": 2880,
+  "bestByMaximum": [
+    {
+      "weightBits": 14,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1948,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 31,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 434
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 482
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 508
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 524
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1948,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 31,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 434
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 482
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 508
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 524
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1948,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 31,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 434
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 482
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 508
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 524
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1948,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 31,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 434
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 482
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 508
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 524
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1972,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 31,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 434
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 482
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 519
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 537
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1972,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 31,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 434
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 482
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 519
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 537
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1974,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 31,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 434
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 482
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 520
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 538
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1974,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 31,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 434
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 482
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 520
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 538
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 0,
+      "weightRule": "ideal",
+      "fullSupportNormalization": false,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1978,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 28,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 443
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 29,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 491
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 513
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 531
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 0,
+      "weightRule": "ideal",
+      "fullSupportNormalization": false,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1978,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 28,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 443
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 29,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 491
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 513
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 531
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 0,
+      "weightRule": "ideal",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1978,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 28,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 443
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 29,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 491
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 513
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 531
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 0,
+      "weightRule": "ideal",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1978,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 28,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 443
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 29,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 491
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 513
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 531
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 0,
+      "weightRule": "ideal",
+      "fullSupportNormalization": false,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1980,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 28,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 443
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 29,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 491
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 514
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 532
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 0,
+      "weightRule": "ideal",
+      "fullSupportNormalization": false,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1980,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 28,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 443
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 29,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 491
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 514
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 532
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 0,
+      "weightRule": "ideal",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1980,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 28,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 443
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 29,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 491
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 514
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 532
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 0,
+      "weightRule": "ideal",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 12,
+      "totalAssociatedError": 1980,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 28,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 443
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 29,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 491
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 514
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 532
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "nearest",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 13,
+      "totalAssociatedError": 1976,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 435
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 33,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 483
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 519
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 5,
+          "totalError": 539
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "nearest",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 13,
+      "totalAssociatedError": 1976,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 435
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 33,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 483
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 39,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 519
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 5,
+          "totalError": 539
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "nearest",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 13,
+      "totalAssociatedError": 1978,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 435
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 33,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 483
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 520
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 5,
+          "totalError": 540
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "nearest",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "floor",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 13,
+      "totalAssociatedError": 1978,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 32,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 435
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 33,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 8,
+          "totalError": 483
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 520
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 5,
+          "totalError": 540
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            101,
+            130,
+            221
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            23,
+            208,
+            92,
+            11
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 18,
+          "y": 7,
+          "predicted": [
+            66,
+            71,
+            36,
+            237
+          ],
+          "native": [
+            67,
+            68,
+            37,
+            238
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "bestByTotal": [
+    {
+      "weightBits": 14,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "float",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 15,
+      "totalAssociatedError": 1823,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 413
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 454
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 470
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 486
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "float",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 15,
+      "totalAssociatedError": 1823,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 413
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 454
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 470
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 486
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "float",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 15,
+      "totalAssociatedError": 1823,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 413
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 454
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 470
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 486
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 14,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "float",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 15,
+      "totalAssociatedError": 1823,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 413
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 454
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 470
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 486
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "float",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 15,
+      "totalAssociatedError": 1827,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 413
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 454
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 472
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 488
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "float",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 15,
+      "totalAssociatedError": 1827,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 413
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 454
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 472
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 488
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "float",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 15,
+      "totalAssociatedError": 1827,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 413
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 454
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 472
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 488
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "floor",
+      "fullSupportNormalization": true,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "float",
+      "middleCap": "after",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 15,
+      "totalAssociatedError": 1827,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 38,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 413
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 41,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 454
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 42,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 472
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 4,
+          "totalError": 488
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "nearest",
+      "fullSupportNormalization": false,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "nearest",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "before",
+      "maxAssociated": 3,
+      "outsideExisting2": 16,
+      "totalAssociatedError": 1827,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 403
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 444
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 35,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 482
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 37,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 5,
+          "totalError": 498
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "weightBits": 16,
+      "weightRule": "nearest",
+      "fullSupportNormalization": false,
+      "axis": "horizontal",
+      "rgbMiddle": "float",
+      "alphaMiddle": "nearest",
+      "middleCap": "before",
+      "rgbFinal": "nearest",
+      "alphaFinal": "nearest",
+      "finalCap": "after",
+      "maxAssociated": 3,
+      "outsideExisting2": 16,
+      "totalAssociatedError": 1827,
+      "byConsumer": {
+        "opaque-natural": {
+          "pixels": 256,
+          "exact": 40,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 403
+        },
+        "opaque-picture": {
+          "pixels": 256,
+          "exact": 43,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 11,
+          "totalError": 444
+        },
+        "alpha-natural": {
+          "pixels": 256,
+          "exact": 35,
+          "maxRGB": 2,
+          "maxAlpha": 2,
+          "outside2": 0,
+          "totalError": 482
+        },
+        "alpha-picture": {
+          "pixels": 256,
+          "exact": 37,
+          "maxRGB": 3,
+          "maxAlpha": 2,
+          "outside2": 5,
+          "totalError": 498
+        }
+      },
+      "edge44": {
+        "opaque-natural": {
+          "predicted": [
+            41,
+            102,
+            129,
+            222
+          ],
+          "native": [
+            40,
+            101,
+            130,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        "opaque-picture": {
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "alpha-natural": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "alpha-picture": {
+          "predicted": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "native": [
+            21,
+            191,
+            85,
+            12
+          ],
+          "associatedDelta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "firstOutside": [
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 4,
+          "y": 4,
+          "predicted": [
+            41,
+            102,
+            128,
+            222
+          ],
+          "native": [
+            40,
+            100,
+            129,
+            220
+          ],
+          "associatedDelta": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 6,
+          "y": 4,
+          "predicted": [
+            109,
+            123,
+            37,
+            238
+          ],
+          "native": [
+            107,
+            121,
+            37,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 11,
+          "y": 4,
+          "predicted": [
+            146,
+            169,
+            76,
+            238
+          ],
+          "native": [
+            148,
+            167,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 13,
+          "y": 4,
+          "predicted": [
+            81,
+            173,
+            73,
+            238
+          ],
+          "native": [
+            79,
+            174,
+            75,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 14,
+          "y": 4,
+          "predicted": [
+            138,
+            172,
+            34,
+            238
+          ],
+          "native": [
+            136,
+            173,
+            34,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "atlas": "opaque",
+          "consumer": "picture",
+          "x": 15,
+          "y": 4,
+          "predicted": [
+            198,
+            176,
+            72,
+            238
+          ],
+          "native": [
+            196,
+            177,
+            73,
+            237
+          ],
+          "associatedDelta": [
+            3,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

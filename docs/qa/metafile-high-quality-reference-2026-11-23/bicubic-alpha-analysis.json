@@ -1,0 +1,1895 @@
+{
+  "alphaClampStageIsolation": {
+    "none": {
+      "samples": 1536,
+      "differentPixels": 568,
+      "absoluteError": 1308,
+      "maxPremultipliedError": 15,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          115,
+          14,
+          22,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    },
+    "vertical": {
+      "samples": 1536,
+      "differentPixels": 479,
+      "absoluteError": 899,
+      "maxPremultipliedError": 14,
+      "outlier": {
+        "name": "alpha-p4-offset-raw4",
+        "xy": [
+          15,
+          20
+        ],
+        "uv": [
+          4.625,
+          6.875
+        ],
+        "expectedPremul": [
+          32,
+          158,
+          70,
+          159
+        ],
+        "predicted": [
+          32,
+          172,
+          70,
+          159
+        ],
+        "expectedStraight": [
+          51,
+          254,
+          112,
+          159
+        ]
+      }
+    },
+    "final": {
+      "samples": 1536,
+      "differentPixels": 500,
+      "absoluteError": 879,
+      "maxPremultipliedError": 12,
+      "outlier": {
+        "name": "alpha-p4-integer-raw4",
+        "xy": [
+          16,
+          13
+        ],
+        "uv": [
+          5.25,
+          3.75
+        ],
+        "expectedPremul": [
+          103,
+          0,
+          43,
+          131
+        ],
+        "predicted": [
+          115,
+          0,
+          43,
+          131
+        ],
+        "expectedStraight": [
+          200,
+          0,
+          83,
+          131
+        ]
+      }
+    },
+    "both": {
+      "samples": 1536,
+      "differentPixels": 422,
+      "absoluteError": 618,
+      "maxPremultipliedError": 1,
+      "outlier": {
+        "name": "alpha-p0-integer-raw4",
+        "xy": [
+          7,
+          6
+        ],
+        "uv": [
+          1.5,
+          1.0
+        ],
+        "expectedPremul": [
+          140,
+          160,
+          73,
+          199
+        ],
+        "predicted": [
+          141,
+          160,
+          74,
+          199
+        ],
+        "expectedStraight": [
+          180,
+          205,
+          94,
+          199
+        ]
+      }
+    }
+  },
+  "scope": "Independent mathematical raw4 Catmull-Rom -.5, phase-floor1/64, vertical-first byte stages; no TurtleGit renderer. Natural Windows RGBA is compared after standard association only. Destination inclusion is geometric, not a calibrated GDI scanline mask.",
+  "manifest": "/Users/jkuehner/Desktop/git/jfk-solutions/tortoise-git-mac/Tests/TurtleGitCoreTests/Fixtures/Metafile/Interpolation/HighQuality/manifest.json",
+  "samples": 9456,
+  "alphaInteriorFits": [
+    {
+      "association": "nearest",
+      "intermediateRounding": "floor",
+      "clampRGBToAlpha": true,
+      "samples": 764,
+      "differentPixels": 254,
+      "absoluteError": 372,
+      "maxPremultipliedError": 1,
+      "outlier": {
+        "name": "alpha-p0-integer-raw4",
+        "xy": [
+          7,
+          6
+        ],
+        "uv": [
+          1.5,
+          1.0
+        ],
+        "expectedPremul": [
+          140,
+          160,
+          73,
+          199
+        ],
+        "predicted": [
+          141,
+          160,
+          74,
+          199
+        ],
+        "expectedStraight": [
+          180,
+          205,
+          94,
+          199
+        ]
+      }
+    },
+    {
+      "association": "nearest",
+      "intermediateRounding": "floor",
+      "clampRGBToAlpha": false,
+      "samples": 764,
+      "differentPixels": 332,
+      "absoluteError": 744,
+      "maxPremultipliedError": 15,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          115,
+          14,
+          22,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    },
+    {
+      "association": "float",
+      "intermediateRounding": "floor",
+      "clampRGBToAlpha": true,
+      "samples": 764,
+      "differentPixels": 535,
+      "absoluteError": 895,
+      "maxPremultipliedError": 2,
+      "outlier": {
+        "name": "alpha-p0-integer-raw4",
+        "xy": [
+          9,
+          8
+        ],
+        "uv": [
+          2.5,
+          2.0
+        ],
+        "expectedPremul": [
+          23,
+          13,
+          18,
+          61
+        ],
+        "predicted": [
+          23,
+          12,
+          16,
+          61
+        ],
+        "expectedStraight": [
+          96,
+          54,
+          75,
+          61
+        ]
+      }
+    },
+    {
+      "association": "256",
+      "intermediateRounding": "floor",
+      "clampRGBToAlpha": true,
+      "samples": 764,
+      "differentPixels": 602,
+      "absoluteError": 964,
+      "maxPremultipliedError": 2,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          9,
+          11
+        ],
+        "uv": [
+          2.375,
+          3.125
+        ],
+        "expectedPremul": [
+          16,
+          93,
+          83,
+          173
+        ],
+        "predicted": [
+          14,
+          93,
+          85,
+          173
+        ],
+        "expectedStraight": [
+          23,
+          137,
+          123,
+          173
+        ]
+      }
+    },
+    {
+      "association": "float",
+      "intermediateRounding": "floor",
+      "clampRGBToAlpha": false,
+      "samples": 764,
+      "differentPixels": 575,
+      "absoluteError": 1256,
+      "maxPremultipliedError": 17,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          117,
+          14,
+          22,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    },
+    {
+      "association": "256",
+      "intermediateRounding": "floor",
+      "clampRGBToAlpha": false,
+      "samples": 764,
+      "differentPixels": 637,
+      "absoluteError": 1334,
+      "maxPremultipliedError": 16,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          116,
+          14,
+          21,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    },
+    {
+      "association": "floor",
+      "intermediateRounding": "floor",
+      "clampRGBToAlpha": true,
+      "samples": 764,
+      "differentPixels": 699,
+      "absoluteError": 1346,
+      "maxPremultipliedError": 2,
+      "outlier": {
+        "name": "alpha-p0-integer-raw4",
+        "xy": [
+          9,
+          8
+        ],
+        "uv": [
+          2.5,
+          2.0
+        ],
+        "expectedPremul": [
+          23,
+          13,
+          18,
+          61
+        ],
+        "predicted": [
+          23,
+          12,
+          16,
+          61
+        ],
+        "expectedStraight": [
+          96,
+          54,
+          75,
+          61
+        ]
+      }
+    },
+    {
+      "association": "floor",
+      "intermediateRounding": "nearest",
+      "clampRGBToAlpha": true,
+      "samples": 764,
+      "differentPixels": 703,
+      "absoluteError": 1605,
+      "maxPremultipliedError": 2,
+      "outlier": {
+        "name": "alpha-p0-integer-raw4",
+        "xy": [
+          9,
+          8
+        ],
+        "uv": [
+          2.5,
+          2.0
+        ],
+        "expectedPremul": [
+          23,
+          13,
+          18,
+          61
+        ],
+        "predicted": [
+          23,
+          12,
+          16,
+          61
+        ],
+        "expectedStraight": [
+          96,
+          54,
+          75,
+          61
+        ]
+      }
+    },
+    {
+      "association": "256",
+      "intermediateRounding": "nearest",
+      "clampRGBToAlpha": true,
+      "samples": 764,
+      "differentPixels": 703,
+      "absoluteError": 1647,
+      "maxPremultipliedError": 3,
+      "outlier": {
+        "name": "alpha-p0-crop-raw4",
+        "xy": [
+          11,
+          11
+        ],
+        "uv": [
+          3.65625,
+          3.484375
+        ],
+        "expectedPremul": [
+          89,
+          123,
+          93,
+          164
+        ],
+        "predicted": [
+          91,
+          126,
+          93,
+          165
+        ],
+        "expectedStraight": [
+          139,
+          192,
+          144,
+          164
+        ]
+      }
+    },
+    {
+      "association": "floor",
+      "intermediateRounding": "floor",
+      "clampRGBToAlpha": false,
+      "samples": 764,
+      "differentPixels": 722,
+      "absoluteError": 1667,
+      "maxPremultipliedError": 16,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          116,
+          14,
+          21,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    },
+    {
+      "association": "float",
+      "intermediateRounding": "nearest",
+      "clampRGBToAlpha": true,
+      "samples": 764,
+      "differentPixels": 689,
+      "absoluteError": 1798,
+      "maxPremultipliedError": 3,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          12,
+          10
+        ],
+        "uv": [
+          3.875,
+          2.625
+        ],
+        "expectedPremul": [
+          129,
+          123,
+          150,
+          238
+        ],
+        "predicted": [
+          130,
+          125,
+          153,
+          238
+        ],
+        "expectedStraight": [
+          138,
+          132,
+          161,
+          238
+        ]
+      }
+    },
+    {
+      "association": "nearest",
+      "intermediateRounding": "nearest",
+      "clampRGBToAlpha": true,
+      "samples": 764,
+      "differentPixels": 707,
+      "absoluteError": 1859,
+      "maxPremultipliedError": 2,
+      "outlier": {
+        "name": "alpha-p0-integer-raw4",
+        "xy": [
+          8,
+          7
+        ],
+        "uv": [
+          2.0,
+          1.5
+        ],
+        "expectedPremul": [
+          117,
+          94,
+          77,
+          130
+        ],
+        "predicted": [
+          117,
+          95,
+          79,
+          131
+        ],
+        "expectedStraight": [
+          229,
+          184,
+          152,
+          130
+        ]
+      }
+    },
+    {
+      "association": "floor",
+      "intermediateRounding": "nearest",
+      "clampRGBToAlpha": false,
+      "samples": 764,
+      "differentPixels": 721,
+      "absoluteError": 1925,
+      "maxPremultipliedError": 17,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          117,
+          14,
+          22,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    },
+    {
+      "association": "256",
+      "intermediateRounding": "nearest",
+      "clampRGBToAlpha": false,
+      "samples": 764,
+      "differentPixels": 720,
+      "absoluteError": 2007,
+      "maxPremultipliedError": 17,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          117,
+          15,
+          22,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    },
+    {
+      "association": "float",
+      "intermediateRounding": "nearest",
+      "clampRGBToAlpha": false,
+      "samples": 764,
+      "differentPixels": 695,
+      "absoluteError": 2155,
+      "maxPremultipliedError": 17,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          117,
+          15,
+          22,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    },
+    {
+      "association": "nearest",
+      "intermediateRounding": "nearest",
+      "clampRGBToAlpha": false,
+      "samples": 764,
+      "differentPixels": 714,
+      "absoluteError": 2218,
+      "maxPremultipliedError": 17,
+      "outlier": {
+        "name": "alpha-p0-offset-raw4",
+        "xy": [
+          14,
+          12
+        ],
+        "uv": [
+          4.875,
+          3.625
+        ],
+        "expectedPremul": [
+          100,
+          14,
+          22,
+          100
+        ],
+        "predicted": [
+          117,
+          14,
+          22,
+          100
+        ],
+        "expectedStraight": [
+          254,
+          35,
+          56,
+          100
+        ]
+      }
+    }
+  ],
+  "scopes": {
+    "opaque-interior": {
+      "zero": {
+        "samples": 3952,
+        "differentPixels": 2,
+        "absoluteError": 2,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "opaque-p4-crop-raw4",
+          "xy": [
+            17,
+            15
+          ],
+          "uv": [
+            4.890625,
+            4.234375
+          ],
+          "expectedPremul": [
+            215,
+            21,
+            60,
+            255
+          ],
+          "predicted": [
+            214,
+            21,
+            60,
+            255
+          ],
+          "expectedStraight": [
+            215,
+            21,
+            60,
+            255
+          ]
+        }
+      },
+      "clamp": {
+        "samples": 3952,
+        "differentPixels": 2,
+        "absoluteError": 2,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "opaque-p4-crop-raw4",
+          "xy": [
+            17,
+            15
+          ],
+          "uv": [
+            4.890625,
+            4.234375
+          ],
+          "expectedPremul": [
+            215,
+            21,
+            60,
+            255
+          ],
+          "predicted": [
+            214,
+            21,
+            60,
+            255
+          ],
+          "expectedStraight": [
+            215,
+            21,
+            60,
+            255
+          ]
+        }
+      },
+      "flip": {
+        "samples": 3952,
+        "differentPixels": 2,
+        "absoluteError": 2,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "opaque-p4-crop-raw4",
+          "xy": [
+            17,
+            15
+          ],
+          "uv": [
+            4.890625,
+            4.234375
+          ],
+          "expectedPremul": [
+            215,
+            21,
+            60,
+            255
+          ],
+          "predicted": [
+            214,
+            21,
+            60,
+            255
+          ],
+          "expectedStraight": [
+            215,
+            21,
+            60,
+            255
+          ]
+        }
+      },
+      "tile": {
+        "samples": 3952,
+        "differentPixels": 2,
+        "absoluteError": 2,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "opaque-p4-crop-raw4",
+          "xy": [
+            17,
+            15
+          ],
+          "uv": [
+            4.890625,
+            4.234375
+          ],
+          "expectedPremul": [
+            215,
+            21,
+            60,
+            255
+          ],
+          "predicted": [
+            214,
+            21,
+            60,
+            255
+          ],
+          "expectedStraight": [
+            215,
+            21,
+            60,
+            255
+          ]
+        }
+      }
+    },
+    "alpha-interior": {
+      "zero": {
+        "samples": 764,
+        "differentPixels": 254,
+        "absoluteError": 372,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-integer-raw4",
+          "xy": [
+            7,
+            6
+          ],
+          "uv": [
+            1.5,
+            1.0
+          ],
+          "expectedPremul": [
+            140,
+            160,
+            73,
+            199
+          ],
+          "predicted": [
+            141,
+            160,
+            74,
+            199
+          ],
+          "expectedStraight": [
+            180,
+            205,
+            94,
+            199
+          ]
+        }
+      },
+      "clamp": {
+        "samples": 764,
+        "differentPixels": 254,
+        "absoluteError": 372,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-integer-raw4",
+          "xy": [
+            7,
+            6
+          ],
+          "uv": [
+            1.5,
+            1.0
+          ],
+          "expectedPremul": [
+            140,
+            160,
+            73,
+            199
+          ],
+          "predicted": [
+            141,
+            160,
+            74,
+            199
+          ],
+          "expectedStraight": [
+            180,
+            205,
+            94,
+            199
+          ]
+        }
+      },
+      "flip": {
+        "samples": 764,
+        "differentPixels": 254,
+        "absoluteError": 372,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-integer-raw4",
+          "xy": [
+            7,
+            6
+          ],
+          "uv": [
+            1.5,
+            1.0
+          ],
+          "expectedPremul": [
+            140,
+            160,
+            73,
+            199
+          ],
+          "predicted": [
+            141,
+            160,
+            74,
+            199
+          ],
+          "expectedStraight": [
+            180,
+            205,
+            94,
+            199
+          ]
+        }
+      },
+      "tile": {
+        "samples": 764,
+        "differentPixels": 254,
+        "absoluteError": 372,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-integer-raw4",
+          "xy": [
+            7,
+            6
+          ],
+          "uv": [
+            1.5,
+            1.0
+          ],
+          "expectedPremul": [
+            140,
+            160,
+            73,
+            199
+          ],
+          "predicted": [
+            141,
+            160,
+            74,
+            199
+          ],
+          "expectedStraight": [
+            180,
+            205,
+            94,
+            199
+          ]
+        }
+      }
+    },
+    "axis-all-covered": {
+      "zero": {
+        "samples": 3072,
+        "differentPixels": 495,
+        "absoluteError": 727,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "opaque-p0-offset-raw4",
+          "xy": [
+            19,
+            6
+          ],
+          "uv": [
+            7.375,
+            0.625
+          ],
+          "expectedPremul": [
+            8,
+            76,
+            0,
+            166
+          ],
+          "predicted": [
+            9,
+            76,
+            0,
+            166
+          ],
+          "expectedStraight": [
+            13,
+            116,
+            0,
+            166
+          ]
+        }
+      },
+      "clamp": {
+        "samples": 3072,
+        "differentPixels": 1649,
+        "absoluteError": 119581,
+        "maxPremultipliedError": 248,
+        "outlier": {
+          "name": "opaque-p0-offset-raw4",
+          "xy": [
+            20,
+            20
+          ],
+          "uv": [
+            7.875,
+            7.625
+          ],
+          "expectedPremul": [
+            6,
+            0,
+            2,
+            7
+          ],
+          "predicted": [
+            226,
+            29,
+            84,
+            255
+          ],
+          "expectedStraight": [
+            218,
+            0,
+            72,
+            7
+          ]
+        }
+      },
+      "flip": {
+        "samples": 3072,
+        "differentPixels": 1641,
+        "absoluteError": 119534,
+        "maxPremultipliedError": 248,
+        "outlier": {
+          "name": "opaque-p0-offset-raw4",
+          "xy": [
+            20,
+            20
+          ],
+          "uv": [
+            7.875,
+            7.625
+          ],
+          "expectedPremul": [
+            6,
+            0,
+            2,
+            7
+          ],
+          "predicted": [
+            231,
+            16,
+            78,
+            255
+          ],
+          "expectedStraight": [
+            218,
+            0,
+            72,
+            7
+          ]
+        }
+      },
+      "tile": {
+        "samples": 3072,
+        "differentPixels": 1656,
+        "absoluteError": 123901,
+        "maxPremultipliedError": 248,
+        "outlier": {
+          "name": "opaque-p0-offset-raw4",
+          "xy": [
+            20,
+            20
+          ],
+          "uv": [
+            7.875,
+            7.625
+          ],
+          "expectedPremul": [
+            6,
+            0,
+            2,
+            7
+          ],
+          "predicted": [
+            104,
+            115,
+            162,
+            255
+          ],
+          "expectedStraight": [
+            218,
+            0,
+            72,
+            7
+          ]
+        }
+      }
+    },
+    "affine-covered": {
+      "zero": {
+        "samples": 992,
+        "differentPixels": 169,
+        "absoluteError": 1936,
+        "maxPremultipliedError": 255,
+        "outlier": {
+          "name": "opaque-p0-affine-raw4",
+          "xy": [
+            4,
+            5
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            37,
+            91,
+            143,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "clamp": {
+        "samples": 992,
+        "differentPixels": 637,
+        "absoluteError": 61650,
+        "maxPremultipliedError": 255,
+        "outlier": {
+          "name": "opaque-p0-affine-raw4",
+          "xy": [
+            4,
+            5
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            37,
+            91,
+            143,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "flip": {
+        "samples": 992,
+        "differentPixels": 632,
+        "absoluteError": 61651,
+        "maxPremultipliedError": 255,
+        "outlier": {
+          "name": "opaque-p0-affine-raw4",
+          "xy": [
+            4,
+            5
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            37,
+            91,
+            143,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "tile": {
+        "samples": 992,
+        "differentPixels": 635,
+        "absoluteError": 64046,
+        "maxPremultipliedError": 255,
+        "outlier": {
+          "name": "opaque-p0-affine-raw4",
+          "xy": [
+            4,
+            5
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "predicted": [
+            37,
+            91,
+            143,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "affine-interior": {
+      "zero": {
+        "samples": 386,
+        "differentPixels": 60,
+        "absoluteError": 91,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-affine-raw4",
+          "xy": [
+            7,
+            8
+          ],
+          "uv": [
+            1.15625,
+            1.34375
+          ],
+          "expectedPremul": [
+            124,
+            100,
+            27,
+            200
+          ],
+          "predicted": [
+            124,
+            101,
+            28,
+            200
+          ],
+          "expectedStraight": [
+            158,
+            128,
+            35,
+            200
+          ]
+        }
+      },
+      "clamp": {
+        "samples": 386,
+        "differentPixels": 60,
+        "absoluteError": 91,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-affine-raw4",
+          "xy": [
+            7,
+            8
+          ],
+          "uv": [
+            1.15625,
+            1.34375
+          ],
+          "expectedPremul": [
+            124,
+            100,
+            27,
+            200
+          ],
+          "predicted": [
+            124,
+            101,
+            28,
+            200
+          ],
+          "expectedStraight": [
+            158,
+            128,
+            35,
+            200
+          ]
+        }
+      },
+      "flip": {
+        "samples": 386,
+        "differentPixels": 60,
+        "absoluteError": 91,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-affine-raw4",
+          "xy": [
+            7,
+            8
+          ],
+          "uv": [
+            1.15625,
+            1.34375
+          ],
+          "expectedPremul": [
+            124,
+            100,
+            27,
+            200
+          ],
+          "predicted": [
+            124,
+            101,
+            28,
+            200
+          ],
+          "expectedStraight": [
+            158,
+            128,
+            35,
+            200
+          ]
+        }
+      },
+      "tile": {
+        "samples": 386,
+        "differentPixels": 60,
+        "absoluteError": 91,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-affine-raw4",
+          "xy": [
+            7,
+            8
+          ],
+          "uv": [
+            1.15625,
+            1.34375
+          ],
+          "expectedPremul": [
+            124,
+            100,
+            27,
+            200
+          ],
+          "predicted": [
+            124,
+            101,
+            28,
+            200
+          ],
+          "expectedStraight": [
+            158,
+            128,
+            35,
+            200
+          ]
+        }
+      }
+    },
+    "affine-nonzero-reference": {
+      "zero": {
+        "samples": 976,
+        "differentPixels": 165,
+        "absoluteError": 233,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "opaque-p0-affine-raw4",
+          "xy": [
+            19,
+            9
+          ],
+          "uv": [
+            7.21875,
+            1.09375
+          ],
+          "expectedPremul": [
+            31,
+            41,
+            7,
+            211
+          ],
+          "predicted": [
+            32,
+            41,
+            7,
+            211
+          ],
+          "expectedStraight": [
+            38,
+            49,
+            8,
+            211
+          ]
+        }
+      },
+      "clamp": {
+        "samples": 976,
+        "differentPixels": 624,
+        "absoluteError": 59587,
+        "maxPremultipliedError": 251,
+        "outlier": {
+          "name": "opaque-p4-affine-raw4",
+          "xy": [
+            7,
+            5
+          ],
+          "uv": [
+            0.734375,
+            -0.96875
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "predicted": [
+            86,
+            103,
+            32,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "flip": {
+        "samples": 976,
+        "differentPixels": 623,
+        "absoluteError": 59707,
+        "maxPremultipliedError": 251,
+        "outlier": {
+          "name": "opaque-p4-affine-raw4",
+          "xy": [
+            7,
+            5
+          ],
+          "uv": [
+            0.734375,
+            -0.96875
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "predicted": [
+            86,
+            102,
+            32,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "tile": {
+        "samples": 976,
+        "differentPixels": 620,
+        "absoluteError": 59006,
+        "maxPremultipliedError": 253,
+        "outlier": {
+          "name": "opaque-p4-affine-raw4",
+          "xy": [
+            15,
+            6
+          ],
+          "uv": [
+            4.734375,
+            -0.96875
+          ],
+          "expectedPremul": [
+            1,
+            2,
+            0,
+            4
+          ],
+          "predicted": [
+            57,
+            255,
+            107,
+            255
+          ],
+          "expectedStraight": [
+            63,
+            127,
+            0,
+            4
+          ]
+        }
+      }
+    },
+    "wrap-covered": {
+      "zero": {
+        "samples": 1024,
+        "differentPixels": 153,
+        "absoluteError": 231,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-wrap-raw4",
+          "xy": [
+            10,
+            4
+          ],
+          "uv": [
+            2.6875,
+            -0.75
+          ],
+          "expectedPremul": [
+            155,
+            84,
+            13,
+            156
+          ],
+          "predicted": [
+            156,
+            85,
+            14,
+            156
+          ],
+          "expectedStraight": [
+            254,
+            138,
+            22,
+            156
+          ]
+        }
+      },
+      "clamp": {
+        "samples": 1024,
+        "differentPixels": 153,
+        "absoluteError": 231,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-wrap-raw4",
+          "xy": [
+            10,
+            4
+          ],
+          "uv": [
+            2.6875,
+            -0.75
+          ],
+          "expectedPremul": [
+            155,
+            84,
+            13,
+            156
+          ],
+          "predicted": [
+            156,
+            85,
+            14,
+            156
+          ],
+          "expectedStraight": [
+            254,
+            138,
+            22,
+            156
+          ]
+        }
+      },
+      "flip": {
+        "samples": 1024,
+        "differentPixels": 153,
+        "absoluteError": 231,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-wrap-raw4",
+          "xy": [
+            10,
+            4
+          ],
+          "uv": [
+            2.6875,
+            -0.75
+          ],
+          "expectedPremul": [
+            155,
+            84,
+            13,
+            156
+          ],
+          "predicted": [
+            156,
+            85,
+            14,
+            156
+          ],
+          "expectedStraight": [
+            254,
+            138,
+            22,
+            156
+          ]
+        }
+      },
+      "tile": {
+        "samples": 1024,
+        "differentPixels": 153,
+        "absoluteError": 231,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "alpha-p0-wrap-raw4",
+          "xy": [
+            10,
+            4
+          ],
+          "uv": [
+            2.6875,
+            -0.75
+          ],
+          "expectedPremul": [
+            155,
+            84,
+            13,
+            156
+          ],
+          "predicted": [
+            156,
+            85,
+            14,
+            156
+          ],
+          "expectedStraight": [
+            254,
+            138,
+            22,
+            156
+          ]
+        }
+      }
+    },
+    "calibration-covered": {
+      "zero": {
+        "samples": 4368,
+        "differentPixels": 125,
+        "absoluteError": 252,
+        "maxPremultipliedError": 1,
+        "outlier": {
+          "name": "impulse-p0-cal-enlarge-raw4",
+          "xy": [
+            26,
+            12
+          ],
+          "uv": [
+            15.328125,
+            8.0
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            179,
+            180
+          ],
+          "predicted": [
+            0,
+            0,
+            180,
+            180
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            254,
+            180
+          ]
+        }
+      },
+      "clamp": {
+        "samples": 4368,
+        "differentPixels": 714,
+        "absoluteError": 146373,
+        "maxPremultipliedError": 251,
+        "outlier": {
+          "name": "impulse-p0-cal-quarter-raw4",
+          "xy": [
+            27,
+            22
+          ],
+          "uv": [
+            15.828125,
+            15.796875
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "predicted": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "flip": {
+        "samples": 4368,
+        "differentPixels": 714,
+        "absoluteError": 146400,
+        "maxPremultipliedError": 251,
+        "outlier": {
+          "name": "impulse-p0-cal-quarter-raw4",
+          "xy": [
+            27,
+            22
+          ],
+          "uv": [
+            15.828125,
+            15.796875
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "predicted": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "tile": {
+        "samples": 4368,
+        "differentPixels": 708,
+        "absoluteError": 107667,
+        "maxPremultipliedError": 251,
+        "outlier": {
+          "name": "impulse-p0-cal-quarter-raw4",
+          "xy": [
+            27,
+            22
+          ],
+          "uv": [
+            15.828125,
+            15.796875
+          ],
+          "expectedPremul": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "predicted": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "expectedStraight": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      }
+    }
+  }
+}

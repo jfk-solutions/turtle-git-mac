@@ -566,14 +566,21 @@ private final class NativeImageEffects {
         let wrap=try integer(geometry,"wrap",range:0...4),clamp=try real(geometry,"clamp",range:0...Double(UInt32.max))
         guard clamp.rounded()==clamp else {throw invalid("invalid spatial sample clamp")}
         let interpolation:SpatialImageSampling.Interpolation
-        if geometry.hasProperty("interpolationMode") {
-            switch try integer(geometry,"interpolationMode",range:0...7) {
+        let recordedInterpolationMode:Int?=geometry.hasProperty("interpolationMode") ? try integer(geometry,"interpolationMode",range:0...7):nil
+        if let recordedInterpolationMode {
+            switch recordedInterpolationMode {
             // Native GDI+ file replay treats serialized LowQuality (1) like
             // 0/3, despite the protocol enum's stated nearest alias. Preserve
             // actual file playback; the independent raw-alias corpus records
             // that distinction separately from API setter normalization.
             case 0,1,3:interpolation = .bilinear
+            // Keep raw HighQuality separate from the API setter's normalized
+            // getter. Its recorded playback is an independent sampler profile.
+            case 2:interpolation = .recordedHigh
+            case 4:interpolation = .bicubic
             case 5:interpolation = .nearest
+            case 6:interpolation = .highQualityBilinear
+            case 7:interpolation = .highQualityBicubic
             default:throw invalid("unsupported recorded image interpolation kernel")
             }
         } else {interpolation = .bilinear}
@@ -581,8 +588,19 @@ private final class NativeImageEffects {
         if geometry.hasProperty("pixelOffsetMode") {
             pixelOffsetMode=try integer(geometry,"pixelOffsetMode",range:0...4)
         } else {pixelOffsetMode=nil}
+        let hasPreparedX=geometry.hasProperty("preparedOriginX"),hasPreparedY=geometry.hasProperty("preparedOriginY")
+        guard hasPreparedX==hasPreparedY else {throw invalid("incomplete pointwise preparation origin")}
+        let preparedOriginX:Double,preparedOriginY:Double
+        if hasPreparedX {
+            preparedOriginX=try real(geometry,"preparedOriginX",range:0...0.5)
+            preparedOriginY=try real(geometry,"preparedOriginY",range:0...0.5)
+            guard let mode=recordedInterpolationMode,[2,4,6,7].contains(mode),
+                  let offset=pixelOffsetMode,[2,4].contains(offset),
+                  preparedOriginX==0.5,preparedOriginY==0.5 else {throw invalid("invalid pointwise preparation profile")}
+        } else {preparedOriginX=0;preparedOriginY=0}
         guard let output=try SpatialImageSampling.affine(decoded.pixels,width:decoded.width,height:decoded.height,
-            originX:originX,originY:originY,logicalWidth:logicalWidth,logicalHeight:logicalHeight,matrix:matrix,
+            originX:originX,originY:originY,preparedOriginX:preparedOriginX,preparedOriginY:preparedOriginY,
+            logicalWidth:logicalWidth,logicalHeight:logicalHeight,matrix:matrix,
             source:.init(x:source[0],y:source[1],width:source[2],height:source[3]),canvasWidth:canvasWidth,canvasHeight:canvasHeight,
             wrap:wrap,clamp:UInt32(clamp),associateOutput:!picturePlan.needed,interpolation:interpolation,pixelOffsetMode:pixelOffsetMode,budget:&spatialBudget) else {return ["skipsDrawing":true]}
         return ["href":try encode(output.pixels,width:output.width,height:output.height,space:decoded.space),

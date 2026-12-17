@@ -1,0 +1,10 @@
+﻿{
+    "architecture":  "ARM64",
+    "version":  "Microsoft Windows NT 10.0.26200.0",
+    "executionIdentity":  "MANHN01\\jkuehner",
+    "build":  "call \"C:\\Program Files\\Microsoft Visual Studio\\18\\Professional\\VC\\Auxiliary\\Build\\vcvarsall.bat\" arm64 \u0026\u0026 cl /nologo /std:c++17 /EHsc /W4 AffineKernelReference.cpp /Fe:AffineKernelReference.exe /link gdiplus.lib user32.lib gdi32.lib",
+    "guestDirectory":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69",
+    "count":  64,
+    "startupVersion":  2,
+    "scope":  "64 additive affine basis/axis edge observations; original captures not rerendered"
+}

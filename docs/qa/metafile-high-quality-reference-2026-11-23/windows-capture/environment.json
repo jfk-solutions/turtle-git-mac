@@ -1,0 +1,10 @@
+﻿{
+    "architecture":  "ARM64",
+    "version":  "Microsoft Windows NT 10.0.26200.0",
+    "build":  "call \"C:\\Program Files\\Microsoft Visual Studio\\18\\Professional\\VC\\Auxiliary\\Build\\vcvarsall.bat\" arm64 \u0026\u0026 cl /nologo /std:c++17 /EHsc /W4 ContinueReference.cpp /Fe:ContinueReference.exe /link gdiplus.lib user32.lib gdi32.lib",
+    "guestDirectory":  "C:\\WINDOWS\\TEMP\\TurtleGitHighQuality-29e97778-4f7f-4fa1-bd21-1848434cabed",
+    "count":  480,
+    "originalStatuses":  8,
+    "provenance":  "Continuation compiler/runtime observations are later than original480 pixel capture; original final runtime/exe ledger absent. Existing480 bytes copied without rerender.",
+    "startupVersion":  2
+}

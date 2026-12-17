@@ -721,10 +721,6 @@
     }
   ],
   "refused": [
-    "refused-mode-2.emf",
-    "refused-mode-4.emf",
-    "refused-mode-6.emf",
-    "refused-mode-7.emf",
     "refused-mode-8.emf",
     "refused-mode-255.emf",
     "refused-body.emf",
@@ -735,5 +731,11 @@
     "bilinear": "bilinear.emf",
     "state": "saved-container-state.emf",
     "affine": "affine-nearest.emf"
-  }
+  },
+  "windowsRejectedInputs": [
+    "refused-mode-2.emf",
+    "refused-mode-4.emf",
+    "refused-mode-6.emf",
+    "refused-mode-7.emf"
+  ]
 }

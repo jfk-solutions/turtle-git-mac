@@ -1,0 +1,2769 @@
+{
+  "schema": 1,
+  "scope": "One global coordinate gain/offset and integrated-kernel width per source axis, jointly fitted to every stable biased step/impulse pair. No per-pixel fit used as a rendering rule.",
+  "cases": [
+    {
+      "name": "biased-impulse-p0-affine-api6",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4.0,
+          5.0
+        ],
+        "matrix": [
+          2.0,
+          0.25,
+          0.5,
+          2.0
+        ],
+        "determinant": 3.875,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1.011581158668725,
+            "coordinateOffset": -0.09043823975255441,
+            "kernelWidth": 1.0898370674409446
+          },
+          "points": 106,
+          "rmsByteError": 1.3156030471011269,
+          "maxByteError": 2.9622037433463504,
+          "beyondTwo": 21,
+          "worst": [
+            {
+              "x": 21,
+              "y": 9,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.03779625665365,
+              "error": 2.9622037433463504
+            },
+            {
+              "x": 22,
+              "y": 13,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.03779625665365,
+              "error": 2.9622037433463504
+            },
+            {
+              "x": 23,
+              "y": 17,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.03779625665365,
+              "error": 2.9622037433463504
+            },
+            {
+              "x": 24,
+              "y": 21,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.03779625665365,
+              "error": 2.9622037433463504
+            },
+            {
+              "x": 25,
+              "y": 25,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.03779625665365,
+              "error": 2.9622037433463504
+            },
+            {
+              "x": 26,
+              "y": 29,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.03779625665365,
+              "error": 2.9622037433463504
+            },
+            {
+              "x": 27,
+              "y": 33,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.03779625665365,
+              "error": 2.9622037433463504
+            },
+            {
+              "x": 20,
+              "y": 9,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.28660772375324,
+              "error": 2.713392276246765
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.02255247813669703,
+              "parameters": [
+                1.012127094376937,
+                -0.09495818954151325,
+                1.0865901660378705
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.02239578335171481,
+              "parameters": [
+                1.0115951060610602,
+                -0.09055394850226267,
+                1.0898008747050008
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.022395752687918408,
+              "parameters": [
+                1.011581158668725,
+                -0.09043823975255441,
+                1.0898370674409446
+              ]
+            }
+          ]
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1.0099294068097628,
+            "coordinateOffset": -0.07893367828011386,
+            "kernelWidth": 1.0867094896349254
+          },
+          "points": 103,
+          "rmsByteError": 1.3093458840021057,
+          "maxByteError": 2.701149606998797,
+          "beyondTwo": 21,
+          "worst": [
+            {
+              "x": 12,
+              "y": 22,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.2988503930012,
+              "error": 2.701149606998797
+            },
+            {
+              "x": 20,
+              "y": 23,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.2988503930012,
+              "error": 2.701149606998797
+            },
+            {
+              "x": 28,
+              "y": 24,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.2988503930012,
+              "error": 2.701149606998797
+            },
+            {
+              "x": 36,
+              "y": 25,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.2988503930012,
+              "error": 2.701149606998797
+            },
+            {
+              "x": 16,
+              "y": 22,
+              "component": "impulse",
+              "nativeByte": 152.0,
+              "predictedByte": 154.68962677814488,
+              "error": 2.68962677814487
+            },
+            {
+              "x": 24,
+              "y": 23,
+              "component": "impulse",
+              "nativeByte": 152.0,
+              "predictedByte": 154.68962677814488,
+              "error": 2.68962677814487
+            },
+            {
+              "x": 32,
+              "y": 24,
+              "component": "impulse",
+              "nativeByte": 152.0,
+              "predictedByte": 154.68962677814488,
+              "error": 2.68962677814487
+            },
+            {
+              "x": 12,
+              "y": 21,
+              "component": "impulse",
+              "nativeByte": 150.0,
+              "predictedByte": 147.35552640351932,
+              "error": 2.6444735964806796
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.02165447610320525,
+              "parameters": [
+                1.0101038362749937,
+                -0.08051862611220972,
+                1.0839853329237437
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.021555408404652823,
+              "parameters": [
+                1.0099244807376304,
+                -0.07890495961214318,
+                1.0866884356972997
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.021555398478387153,
+              "parameters": [
+                1.0099294095709617,
+                -0.07893374156660388,
+                1.0867091817083112
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.021555398477452324,
+              "parameters": [
+                1.009929406209643,
+                -0.07893367466015497,
+                1.086709486526215
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.021555398477439803,
+              "parameters": [
+                1.0099294068108722,
+                -0.07893367829197664,
+                1.086709489615681
+              ]
+            },
+            {
+              "iteration": 5,
+              "objective": 0.021555398477439616,
+              "parameters": [
+                1.0099294068097628,
+                -0.07893367828011386,
+                1.0867094896349254
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p0-affine-api7",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4.0,
+          5.0
+        ],
+        "matrix": [
+          2.0,
+          0.25,
+          0.5,
+          2.0
+        ],
+        "determinant": 3.875,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1.0136537870145532,
+            "coordinateOffset": -0.11922926355669013,
+            "kernelWidth": 1.0301450265793162
+          },
+          "points": 53,
+          "rmsByteError": 0.8750460936421413,
+          "maxByteError": 1.714261877738096,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 20,
+              "y": 12,
+              "component": "impulse",
+              "nativeByte": 116.0,
+              "predictedByte": 117.7142618777381,
+              "error": 1.714261877738096
+            },
+            {
+              "x": 21,
+              "y": 16,
+              "component": "impulse",
+              "nativeByte": 116.0,
+              "predictedByte": 117.7142618777381,
+              "error": 1.714261877738096
+            },
+            {
+              "x": 22,
+              "y": 20,
+              "component": "impulse",
+              "nativeByte": 116.0,
+              "predictedByte": 117.7142618777381,
+              "error": 1.714261877738096
+            },
+            {
+              "x": 23,
+              "y": 24,
+              "component": "impulse",
+              "nativeByte": 116.0,
+              "predictedByte": 117.7142618777381,
+              "error": 1.714261877738096
+            },
+            {
+              "x": 24,
+              "y": 28,
+              "component": "impulse",
+              "nativeByte": 116.0,
+              "predictedByte": 117.7142618777381,
+              "error": 1.714261877738096
+            },
+            {
+              "x": 25,
+              "y": 32,
+              "component": "impulse",
+              "nativeByte": 116.0,
+              "predictedByte": 117.7142618777381,
+              "error": 1.714261877738096
+            },
+            {
+              "x": 20,
+              "y": 14,
+              "component": "impulse",
+              "nativeByte": 87.0,
+              "predictedByte": 85.57507621176765,
+              "error": 1.4249237882323413
+            },
+            {
+              "x": 21,
+              "y": 18,
+              "component": "impulse",
+              "nativeByte": 87.0,
+              "predictedByte": 85.57507621176765,
+              "error": 1.4249237882323413
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.0049647497600613,
+              "parameters": [
+                1.0135310773706911,
+                -0.11789962139727,
+                1.0298261444288501
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.004953906367357569,
+              "parameters": [
+                1.013651344280943,
+                -0.11921102888068036,
+                1.0301431720077665
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.004953906286366414,
+              "parameters": [
+                1.0136537870145532,
+                -0.11922926355669013,
+                1.0301450265793162
+              ]
+            }
+          ]
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1.018216052211666,
+            "coordinateOffset": -0.15047451619966642,
+            "kernelWidth": 1.0331375231597086
+          },
+          "points": 52,
+          "rmsByteError": 0.83968839678332,
+          "maxByteError": 2.111866249796769,
+          "beyondTwo": 2,
+          "worst": [
+            {
+              "x": 18,
+              "y": 21,
+              "component": "impulse",
+              "nativeByte": 116.0,
+              "predictedByte": 118.11186624979678,
+              "error": 2.111866249796769
+            },
+            {
+              "x": 26,
+              "y": 22,
+              "component": "impulse",
+              "nativeByte": 116.0,
+              "predictedByte": 118.11186624979678,
+              "error": 2.111866249796769
+            },
+            {
+              "x": 13,
+              "y": 20,
+              "component": "impulse",
+              "nativeByte": 95.0,
+              "predictedByte": 93.32760768067584,
+              "error": 1.6723923193241674
+            },
+            {
+              "x": 21,
+              "y": 21,
+              "component": "impulse",
+              "nativeByte": 95.0,
+              "predictedByte": 93.32760768067584,
+              "error": 1.6723923193241674
+            },
+            {
+              "x": 29,
+              "y": 22,
+              "component": "impulse",
+              "nativeByte": 95.0,
+              "predictedByte": 93.32760768067584,
+              "error": 1.6723923193241674
+            },
+            {
+              "x": 13,
+              "y": 21,
+              "component": "impulse",
+              "nativeByte": 158.0,
+              "predictedByte": 156.3333572959258,
+              "error": 1.6666427040741922
+            },
+            {
+              "x": 21,
+              "y": 22,
+              "component": "impulse",
+              "nativeByte": 158.0,
+              "predictedByte": 156.3333572959258,
+              "error": 1.6666427040741922
+            },
+            {
+              "x": 29,
+              "y": 23,
+              "component": "impulse",
+              "nativeByte": 158.0,
+              "predictedByte": 156.3333572959258,
+              "error": 1.6666427040741922
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.004484183369460158,
+              "parameters": [
+                1.0181207394203144,
+                -0.14940153781418214,
+                1.0327384212847985
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.004475583912151244,
+              "parameters": [
+                1.0182161097338995,
+                -0.15047490066908273,
+                1.0331369951616216
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.004475583910157738,
+              "parameters": [
+                1.018216052211666,
+                -0.15047451619966642,
+                1.0331375231597086
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p4-affine-api6",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4.0,
+          5.0
+        ],
+        "matrix": [
+          2.0,
+          0.25,
+          0.5,
+          2.0
+        ],
+        "determinant": 3.875,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1.0029250858161425,
+            "coordinateOffset": -0.2600438385766784,
+            "kernelWidth": 1.0800987782091696
+          },
+          "points": 99,
+          "rmsByteError": 1.325378922741236,
+          "maxByteError": 3.861281701836006,
+          "beyondTwo": 21,
+          "worst": [
+            {
+              "x": 23,
+              "y": 13,
+              "component": "impulse",
+              "nativeByte": 151.0,
+              "predictedByte": 147.138718298164,
+              "error": 3.861281701836006
+            },
+            {
+              "x": 24,
+              "y": 17,
+              "component": "impulse",
+              "nativeByte": 151.0,
+              "predictedByte": 147.138718298164,
+              "error": 3.861281701836006
+            },
+            {
+              "x": 25,
+              "y": 21,
+              "component": "impulse",
+              "nativeByte": 151.0,
+              "predictedByte": 147.138718298164,
+              "error": 3.861281701836006
+            },
+            {
+              "x": 26,
+              "y": 25,
+              "component": "impulse",
+              "nativeByte": 151.0,
+              "predictedByte": 147.138718298164,
+              "error": 3.861281701836006
+            },
+            {
+              "x": 27,
+              "y": 29,
+              "component": "impulse",
+              "nativeByte": 151.0,
+              "predictedByte": 147.138718298164,
+              "error": 3.861281701836006
+            },
+            {
+              "x": 28,
+              "y": 33,
+              "component": "impulse",
+              "nativeByte": 151.0,
+              "predictedByte": 147.138718298164,
+              "error": 3.861281701836006
+            },
+            {
+              "x": 29,
+              "y": 37,
+              "component": "impulse",
+              "nativeByte": 151.0,
+              "predictedByte": 147.138718298164,
+              "error": 3.861281701836006
+            },
+            {
+              "x": 24,
+              "y": 13,
+              "component": "impulse",
+              "nativeByte": 151.0,
+              "predictedByte": 148.29463173609042,
+              "error": 2.7053682639095626
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.2173317090175219,
+              "parameters": [
+                1.0345717286855445,
+                -0.477113694528458,
+                1.1998021468266002
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.02241213415623569,
+              "parameters": [
+                1.0018440347467545,
+                -0.25574698868441725,
+                1.0773121767640936
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.021228900082763732,
+              "parameters": [
+                1.0028842521882377,
+                -0.25973229152529687,
+                1.0801744280812584
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.021228796338015606,
+              "parameters": [
+                1.0029252491084877,
+                -0.26004531424409016,
+                1.080098573989617
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.02122879633744177,
+              "parameters": [
+                1.00292508308249,
+                -0.2600438165697064,
+                1.0800987805012783
+              ]
+            },
+            {
+              "iteration": 5,
+              "objective": 0.021228796337381124,
+              "parameters": [
+                1.0029250858176886,
+                -0.26004383858985464,
+                1.0800987782067903
+              ]
+            },
+            {
+              "iteration": 6,
+              "objective": 0.021228796337381006,
+              "parameters": [
+                1.0029250858161425,
+                -0.2600438385766784,
+                1.0800987782091696
+              ]
+            }
+          ]
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 0.9999256316810176,
+            "coordinateOffset": -0.23811338791834835,
+            "kernelWidth": 1.077776248223922
+          },
+          "points": 103,
+          "rmsByteError": 1.2879057514053351,
+          "maxByteError": 3.7783925898652484,
+          "beyondTwo": 21,
+          "worst": [
+            {
+              "x": 13,
+              "y": 24,
+              "component": "impulse",
+              "nativeByte": 154.0,
+              "predictedByte": 150.22160741013477,
+              "error": 3.7783925898652484
+            },
+            {
+              "x": 21,
+              "y": 25,
+              "component": "impulse",
+              "nativeByte": 154.0,
+              "predictedByte": 150.22160741013477,
+              "error": 3.7783925898652484
+            },
+            {
+              "x": 29,
+              "y": 26,
+              "component": "impulse",
+              "nativeByte": 154.0,
+              "predictedByte": 150.22160741013477,
+              "error": 3.7783925898652484
+            },
+            {
+              "x": 37,
+              "y": 27,
+              "component": "impulse",
+              "nativeByte": 154.0,
+              "predictedByte": 150.22160741013477,
+              "error": 3.7783925898652484
+            },
+            {
+              "x": 17,
+              "y": 24,
+              "component": "impulse",
+              "nativeByte": 152.0,
+              "predictedByte": 154.99001216853057,
+              "error": 2.990012168530569
+            },
+            {
+              "x": 25,
+              "y": 25,
+              "component": "impulse",
+              "nativeByte": 152.0,
+              "predictedByte": 154.99001216853057,
+              "error": 2.990012168530569
+            },
+            {
+              "x": 33,
+              "y": 26,
+              "component": "impulse",
+              "nativeByte": 152.0,
+              "predictedByte": 154.99001216853057,
+              "error": 2.990012168530569
+            },
+            {
+              "x": 13,
+              "y": 24,
+              "component": "cdf",
+              "nativeByte": 187.0,
+              "predictedByte": 184.66359975729193,
+              "error": 2.336400242708052
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.22771731369445744,
+              "parameters": [
+                1.0327558847399319,
+                -0.4638430344150031,
+                1.2012031952113196
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.021956024345934393,
+              "parameters": [
+                0.9978869820140637,
+                -0.22633486138500114,
+                1.0755550046492992
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.02085527389120334,
+              "parameters": [
+                0.9999319924946543,
+                -0.23817122823416853,
+                1.0778196048257251
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.020855252213115124,
+              "parameters": [
+                0.9999255972986225,
+                -0.23811311658821063,
+                1.0777763060939605
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.020855252212380167,
+              "parameters": [
+                0.9999256315896363,
+                -0.23811338721777742,
+                1.077776248291641
+              ]
+            },
+            {
+              "iteration": 5,
+              "objective": 0.020855252212378283,
+              "parameters": [
+                0.9999256316810176,
+                -0.23811338791834835,
+                1.077776248223922
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p4-affine-api7",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4.0,
+          5.0
+        ],
+        "matrix": [
+          2.0,
+          0.25,
+          0.5,
+          2.0
+        ],
+        "determinant": 3.875,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1.0154571986944032,
+            "coordinateOffset": -0.3665289665780102,
+            "kernelWidth": 1.0300719478148195
+          },
+          "points": 52,
+          "rmsByteError": 0.7107377650650268,
+          "maxByteError": 2.09255753869499,
+          "beyondTwo": 5,
+          "worst": [
+            {
+              "x": 23,
+              "y": 16,
+              "component": "impulse",
+              "nativeByte": 115.0,
+              "predictedByte": 117.09255753869499,
+              "error": 2.09255753869499
+            },
+            {
+              "x": 24,
+              "y": 20,
+              "component": "impulse",
+              "nativeByte": 115.0,
+              "predictedByte": 117.09255753869499,
+              "error": 2.09255753869499
+            },
+            {
+              "x": 25,
+              "y": 24,
+              "component": "impulse",
+              "nativeByte": 115.0,
+              "predictedByte": 117.09255753869499,
+              "error": 2.09255753869499
+            },
+            {
+              "x": 26,
+              "y": 28,
+              "component": "impulse",
+              "nativeByte": 115.0,
+              "predictedByte": 117.09255753869499,
+              "error": 2.09255753869499
+            },
+            {
+              "x": 27,
+              "y": 32,
+              "component": "impulse",
+              "nativeByte": 115.0,
+              "predictedByte": 117.09255753869499,
+              "error": 2.09255753869499
+            },
+            {
+              "x": 22,
+              "y": 14,
+              "component": "impulse",
+              "nativeByte": 86.0,
+              "predictedByte": 85.0067297921033,
+              "error": 0.9932702078966926
+            },
+            {
+              "x": 23,
+              "y": 18,
+              "component": "impulse",
+              "nativeByte": 86.0,
+              "predictedByte": 85.0067297921033,
+              "error": 0.9932702078966926
+            },
+            {
+              "x": 24,
+              "y": 22,
+              "component": "impulse",
+              "nativeByte": 86.0,
+              "predictedByte": 85.0067297921033,
+              "error": 0.9932702078966926
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.13507102238734023,
+              "parameters": [
+                1.0313838623549478,
+                -0.47991506722831234,
+                1.1444788308985907
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.004099045621406907,
+              "parameters": [
+                1.020470687059861,
+                -0.4079234501603588,
+                1.0283272800749481
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.0032065259145919946,
+              "parameters": [
+                1.015421495179364,
+                -0.36625960687541725,
+                1.0300195514386041
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.0032065069428540917,
+              "parameters": [
+                1.0154571986944032,
+                -0.3665289665780102,
+                1.0300719478148195
+              ]
+            }
+          ]
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1.0189701589277418,
+            "coordinateOffset": -0.3943619237705168,
+            "kernelWidth": 1.0346441767753276
+          },
+          "points": 55,
+          "rmsByteError": 0.7533360445693003,
+          "maxByteError": 2.354037425466643,
+          "beyondTwo": 3,
+          "worst": [
+            {
+              "x": 18,
+              "y": 23,
+              "component": "impulse",
+              "nativeByte": 119.0,
+              "predictedByte": 121.35403742546664,
+              "error": 2.354037425466643
+            },
+            {
+              "x": 26,
+              "y": 24,
+              "component": "impulse",
+              "nativeByte": 119.0,
+              "predictedByte": 121.35403742546664,
+              "error": 2.354037425466643
+            },
+            {
+              "x": 34,
+              "y": 25,
+              "component": "impulse",
+              "nativeByte": 119.0,
+              "predictedByte": 121.35403742546664,
+              "error": 2.354037425466643
+            },
+            {
+              "x": 15,
+              "y": 23,
+              "component": "cdf",
+              "nativeByte": 137.0,
+              "predictedByte": 135.42860060105733,
+              "error": 1.571399398942674
+            },
+            {
+              "x": 23,
+              "y": 24,
+              "component": "cdf",
+              "nativeByte": 137.0,
+              "predictedByte": 135.42860060105733,
+              "error": 1.571399398942674
+            },
+            {
+              "x": 31,
+              "y": 25,
+              "component": "cdf",
+              "nativeByte": 137.0,
+              "predictedByte": 135.42860060105733,
+              "error": 1.571399398942674
+            },
+            {
+              "x": 21,
+              "y": 24,
+              "component": "impulse",
+              "nativeByte": 160.0,
+              "predictedByte": 158.43782229604471,
+              "error": 1.5621777039552995
+            },
+            {
+              "x": 29,
+              "y": 25,
+              "component": "impulse",
+              "nativeByte": 160.0,
+              "predictedByte": 158.43782229604471,
+              "error": 1.5621777039552995
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.1559382336596395,
+              "parameters": [
+                1.0378465946024276,
+                -0.528602639782096,
+                1.151131367507283
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.004967285124893344,
+              "parameters": [
+                1.0224969128561305,
+                -0.4246871599656352,
+                1.031511000944792
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.003810254923677422,
+              "parameters": [
+                1.0189402842507198,
+                -0.394144145510907,
+                1.0345947311958363
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.0038102216531497226,
+              "parameters": [
+                1.0189701589277418,
+                -0.3943619237705168,
+                1.0346441767753276
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p0-minify-affine-api6",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          5.875,
+          7.65625
+        ],
+        "matrix": [
+          0.40625,
+          0.05078125,
+          0.0859375,
+          0.34375
+        ],
+        "determinant": 0.135284423828125,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1.0796345823973024,
+            "coordinateOffset": -0.5773015488590417,
+            "kernelWidth": 3.4133960324142927
+          },
+          "points": 5,
+          "rmsByteError": 3.9360794412902327,
+          "maxByteError": 6.443490062839146,
+          "beyondTwo": 8,
+          "worst": [
+            {
+              "x": 10,
+              "y": 10,
+              "component": "cdf",
+              "nativeByte": 181.0,
+              "predictedByte": 174.55650993716085,
+              "error": 6.443490062839146
+            },
+            {
+              "x": 9,
+              "y": 9,
+              "component": "cdf",
+              "nativeByte": 107.0,
+              "predictedByte": 113.01902690687919,
+              "error": 6.019026906879191
+            },
+            {
+              "x": 9,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 83.0,
+              "predictedByte": 78.3385302743924,
+              "error": 4.661469725607603
+            },
+            {
+              "x": 10,
+              "y": 11,
+              "component": "impulse",
+              "nativeByte": 92.0,
+              "predictedByte": 96.57195899941439,
+              "error": 4.571958999414392
+            },
+            {
+              "x": 9,
+              "y": 10,
+              "component": "impulse",
+              "nativeByte": 87.0,
+              "predictedByte": 83.79091107307971,
+              "error": 3.2090889269202876
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "component": "impulse",
+              "nativeByte": 92.0,
+              "predictedByte": 89.0701359724398,
+              "error": 2.929864027560196
+            },
+            {
+              "x": 9,
+              "y": 11,
+              "component": "impulse",
+              "nativeByte": 79.0,
+              "predictedByte": 76.25651724447144,
+              "error": 2.7434827555285537
+            },
+            {
+              "x": 10,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 156.0,
+              "predictedByte": 158.54641614861202,
+              "error": 2.5464161486120247
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.010299321369174993,
+              "parameters": [
+                1.0841986277400277,
+                -0.641635345702968,
+                3.2905414274661675
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.009458286412142301,
+              "parameters": [
+                1.0818773267778887,
+                -0.596475013221184,
+                3.422769825904061
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.009456014185915153,
+              "parameters": [
+                1.079682562592803,
+                -0.5776284798274512,
+                3.4129835183597343
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.009456006735236226,
+              "parameters": [
+                1.0796416226852819,
+                -0.5773581544796894,
+                3.4134437293746016
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.009456006694661402,
+              "parameters": [
+                1.079634553563803,
+                -0.5773010822949178,
+                3.413393299887152
+              ]
+            },
+            {
+              "iteration": 5,
+              "objective": 0.00945600669443699,
+              "parameters": [
+                1.079634608126863,
+                -0.5773017630772624,
+                3.413396289378171
+              ]
+            },
+            {
+              "iteration": 6,
+              "objective": 0.00945600669442606,
+              "parameters": [
+                1.0796345823388238,
+                -0.5773015483241702,
+                3.4133960313125384
+              ]
+            },
+            {
+              "iteration": 7,
+              "objective": 0.009456006694426044,
+              "parameters": [
+                1.0796345823973024,
+                -0.5773015488590417,
+                3.4133960324142927
+              ]
+            }
+          ]
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 0.9370745916657868,
+            "coordinateOffset": 0.43282935283183416,
+            "kernelWidth": 3.246011963318146
+          },
+          "points": 7,
+          "rmsByteError": 3.9107903902620493,
+          "maxByteError": 6.052492883841914,
+          "beyondTwo": 10,
+          "worst": [
+            {
+              "x": 8,
+              "y": 10,
+              "component": "cdf",
+              "nativeByte": 95.0,
+              "predictedByte": 88.94750711615808,
+              "error": 6.052492883841914
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "component": "impulse",
+              "nativeByte": 68.0,
+              "predictedByte": 73.99953985886654,
+              "error": 5.999539858866534
+            },
+            {
+              "x": 11,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 153.0,
+              "predictedByte": 147.50114981211485,
+              "error": 5.498850187885154
+            },
+            {
+              "x": 8,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 170.0,
+              "predictedByte": 175.43475705154756,
+              "error": 5.434757051547564
+            },
+            {
+              "x": 11,
+              "y": 11,
+              "component": "impulse",
+              "nativeByte": 105.0,
+              "predictedByte": 100.37716106463596,
+              "error": 4.622838935364044
+            },
+            {
+              "x": 9,
+              "y": 10,
+              "component": "impulse",
+              "nativeByte": 74.0,
+              "predictedByte": 78.27260477305309,
+              "error": 4.272604773053089
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "component": "cdf",
+              "nativeByte": 71.0,
+              "predictedByte": 74.63376538623176,
+              "error": 3.633765386231758
+            },
+            {
+              "x": 9,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 164.0,
+              "predictedByte": 167.62659015638485,
+              "error": 3.6265901563848644
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.013257893221008583,
+              "parameters": [
+                0.9434343371763791,
+                0.38757554743119194,
+                3.199119813149574
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.013070852066087579,
+              "parameters": [
+                0.9367680770028565,
+                0.4351536001184372,
+                3.23879000063786
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.013068866634189975,
+              "parameters": [
+                0.9370532714396468,
+                0.4329803540836807,
+                3.2452687552098194
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.013068844281655403,
+              "parameters": [
+                0.9370718192645909,
+                0.4328495245543379,
+                3.2459330345335973
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.013068844037679219,
+              "parameters": [
+                0.9370743229942468,
+                0.432831293358776,
+                3.246003825742904
+              ]
+            },
+            {
+              "iteration": 5,
+              "objective": 0.013068844035163648,
+              "parameters": [
+                0.9370745655752142,
+                0.43282954180947314,
+                3.2460111913935252
+              ]
+            },
+            {
+              "iteration": 6,
+              "objective": 0.013068844035151605,
+              "parameters": [
+                0.9370745916657868,
+                0.43282935283183416,
+                3.246011963318146
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p0-minify-affine-api7",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          5.875,
+          7.65625
+        ],
+        "matrix": [
+          0.40625,
+          0.05078125,
+          0.0859375,
+          0.34375
+        ],
+        "determinant": 0.135284423828125,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "noEligibleInteriorData",
+          "parameters": {
+            "coordinateGain": 1,
+            "coordinateOffset": 0,
+            "kernelWidth": 2.4615384615384617
+          },
+          "points": 0,
+          "rmsByteError": 0.0,
+          "maxByteError": 0,
+          "beyondTwo": 0,
+          "worst": [],
+          "history": []
+        },
+        "y": {
+          "status": "noEligibleInteriorData",
+          "parameters": {
+            "coordinateGain": 1,
+            "coordinateOffset": 0,
+            "kernelWidth": 2.909090909090909
+          },
+          "points": 0,
+          "rmsByteError": 0.0,
+          "maxByteError": 0,
+          "beyondTwo": 0,
+          "worst": [],
+          "history": []
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p4-minify-affine-api6",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          5.875,
+          7.65625
+        ],
+        "matrix": [
+          0.40625,
+          0.05078125,
+          0.0859375,
+          0.34375
+        ],
+        "determinant": 0.135284423828125,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 0.965867672160587,
+            "coordinateOffset": -0.7866026819981075,
+            "kernelWidth": 3.0463951565193406
+          },
+          "points": 6,
+          "rmsByteError": 3.325598032212408,
+          "maxByteError": 5.071346094847385,
+          "beyondTwo": 9,
+          "worst": [
+            {
+              "x": 10,
+              "y": 12,
+              "component": "impulse",
+              "nativeByte": 82.0,
+              "predictedByte": 87.07134609484739,
+              "error": 5.071346094847385
+            },
+            {
+              "x": 11,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 182.0,
+              "predictedByte": 186.99104993599852,
+              "error": 4.991049935998518
+            },
+            {
+              "x": 11,
+              "y": 12,
+              "component": "cdf",
+              "nativeByte": 173.0,
+              "predictedByte": 177.18293739304528,
+              "error": 4.182937393045279
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "component": "cdf",
+              "nativeByte": 146.0,
+              "predictedByte": 141.9904285226924,
+              "error": 4.009571477307588
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "component": "impulse",
+              "nativeByte": 106.0,
+              "predictedByte": 102.27269335300437,
+              "error": 3.727306646995629
+            },
+            {
+              "x": 10,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 121.0,
+              "predictedByte": 117.53892820308295,
+              "error": 3.461071796917061
+            },
+            {
+              "x": 11,
+              "y": 11,
+              "component": "impulse",
+              "nativeByte": 80.0,
+              "predictedByte": 82.65074223446672,
+              "error": 2.650742234466726
+            },
+            {
+              "x": 9,
+              "y": 10,
+              "component": "cdf",
+              "nativeByte": 68.0,
+              "predictedByte": 70.16704612172825,
+              "error": 2.167046121728248
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.04310155376588968,
+              "parameters": [
+                1.1094304379574769,
+                -1.6757693877319566,
+                3.7615947968933225
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.009825551655647942,
+              "parameters": [
+                0.9640431040202011,
+                -0.8428798587083155,
+                3.0813533171783485
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.008112504935263314,
+              "parameters": [
+                0.9631139416206219,
+                -0.762292888023607,
+                3.0575611032199945
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.008100388220905835,
+              "parameters": [
+                0.9659220364358403,
+                -0.787426983633333,
+                3.04775392254491
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.008100295506414786,
+              "parameters": [
+                0.96585344629896,
+                -0.7864969992641682,
+                3.046513350802978
+              ]
+            },
+            {
+              "iteration": 5,
+              "objective": 0.008100294641520397,
+              "parameters": [
+                0.9658671567556334,
+                -0.7866009402786317,
+                3.0464079263593487
+              ]
+            },
+            {
+              "iteration": 6,
+              "objective": 0.008100294632710225,
+              "parameters": [
+                0.9658675795219666,
+                -0.7866020868778948,
+                3.0463962984631032
+              ]
+            },
+            {
+              "iteration": 7,
+              "objective": 0.00810029463270633,
+              "parameters": [
+                0.965867672160587,
+                -0.7866026819981075,
+                3.0463951565193406
+              ]
+            }
+          ]
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 0.8249716477767983,
+            "coordinateOffset": 0.0532367434633458,
+            "kernelWidth": 3.6260835815446293
+          },
+          "points": 5,
+          "rmsByteError": 2.7401214251070893,
+          "maxByteError": 5.518717995736235,
+          "beyondTwo": 3,
+          "worst": [
+            {
+              "x": 9,
+              "y": 11,
+              "component": "impulse",
+              "nativeByte": 90.0,
+              "predictedByte": 95.51871799573624,
+              "error": 5.518717995736235
+            },
+            {
+              "x": 12,
+              "y": 11,
+              "component": "impulse",
+              "nativeByte": 91.0,
+              "predictedByte": 86.63437212816416,
+              "error": 4.365627871835844
+            },
+            {
+              "x": 11,
+              "y": 11,
+              "component": "impulse",
+              "nativeByte": 94.0,
+              "predictedByte": 89.64896704621668,
+              "error": 4.351032953783324
+            },
+            {
+              "x": 11,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 110.0,
+              "predictedByte": 111.83035991872876,
+              "error": 1.8303599187287531
+            },
+            {
+              "x": 9,
+              "y": 10,
+              "component": "impulse",
+              "nativeByte": 70.0,
+              "predictedByte": 71.56139753790151,
+              "error": 1.561397537901506
+            },
+            {
+              "x": 10,
+              "y": 11,
+              "component": "impulse",
+              "nativeByte": 92.0,
+              "predictedByte": 92.6635619642692,
+              "error": 0.6635619642691992
+            },
+            {
+              "x": 9,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 133.0,
+              "predictedByte": 132.43782164483736,
+              "error": 0.5621783551626436
+            },
+            {
+              "x": 10,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 122.0,
+              "predictedByte": 121.7470502791426,
+              "error": 0.2529497208574085
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.05650896212404419,
+              "parameters": [
+                1.1208509917279714,
+                -2.045465535732479,
+                4.980693116314383
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.009314782618377293,
+              "parameters": [
+                0.8281578719932716,
+                -0.1111441788461267,
+                3.677376647599221
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.004587915336685818,
+              "parameters": [
+                0.8195533764962241,
+                0.09967203117156331,
+                3.629526555375259
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.00458268565880548,
+              "parameters": [
+                0.8247644585803158,
+                0.0549575583569684,
+                3.6256313639329134
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.004582681533405094,
+              "parameters": [
+                0.8249716477767983,
+                0.0532367434633458,
+                3.6260835815446293
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p4-minify-affine-api7",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          5.875,
+          7.65625
+        ],
+        "matrix": [
+          0.40625,
+          0.05078125,
+          0.0859375,
+          0.34375
+        ],
+        "determinant": 0.135284423828125,
+        "world": [
+          1.0,
+          0.125,
+          0.25,
+          1.0,
+          -1.0,
+          0.5
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "noEligibleInteriorData",
+          "parameters": {
+            "coordinateGain": 1,
+            "coordinateOffset": 0,
+            "kernelWidth": 2.4615384615384617
+          },
+          "points": 0,
+          "rmsByteError": 0.0,
+          "maxByteError": 0,
+          "beyondTwo": 0,
+          "worst": [],
+          "history": []
+        },
+        "y": {
+          "status": "noEligibleInteriorData",
+          "parameters": {
+            "coordinateGain": 1,
+            "coordinateOffset": 0,
+            "kernelWidth": 2.909090909090909
+          },
+          "points": 0,
+          "rmsByteError": 0.0,
+          "maxByteError": 0,
+          "beyondTwo": 0,
+          "worst": [],
+          "history": []
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p0-axis-integer-api6",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4,
+          4
+        ],
+        "matrix": [
+          2.0,
+          0.0,
+          0.0,
+          2.0
+        ],
+        "determinant": 4.0,
+        "world": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1,
+            "coordinateOffset": 0,
+            "kernelWidth": 1
+          },
+          "points": 87,
+          "rmsByteError": 0.0,
+          "maxByteError": 0.0,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 18,
+              "y": 5,
+              "component": "cdf",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 18,
+              "y": 5,
+              "component": "impulse",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 19,
+              "y": 5,
+              "component": "cdf",
+              "nativeByte": 128.0,
+              "predictedByte": 128.0,
+              "error": 0.0
+            },
+            {
+              "x": 19,
+              "y": 5,
+              "component": "impulse",
+              "nativeByte": 128.0,
+              "predictedByte": 128.0,
+              "error": 0.0
+            },
+            {
+              "x": 20,
+              "y": 5,
+              "component": "cdf",
+              "nativeByte": 176.0,
+              "predictedByte": 176.0,
+              "error": 0.0
+            },
+            {
+              "x": 20,
+              "y": 5,
+              "component": "impulse",
+              "nativeByte": 160.0,
+              "predictedByte": 160.0,
+              "error": 0.0
+            },
+            {
+              "x": 18,
+              "y": 6,
+              "component": "cdf",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 18,
+              "y": 6,
+              "component": "impulse",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            }
+          ],
+          "history": []
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1,
+            "coordinateOffset": 0,
+            "kernelWidth": 1
+          },
+          "points": 87,
+          "rmsByteError": 0.0,
+          "maxByteError": 0.0,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 5,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 5,
+              "y": 18,
+              "component": "impulse",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 6,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 6,
+              "y": 18,
+              "component": "impulse",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 7,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 7,
+              "y": 18,
+              "component": "impulse",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 8,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            },
+            {
+              "x": 8,
+              "y": 18,
+              "component": "impulse",
+              "nativeByte": 80.0,
+              "predictedByte": 80.0,
+              "error": 0.0
+            }
+          ],
+          "history": []
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p0-axis-integer-api7",
+      "geometry": {
+        "source": [
+          0.0,
+          0.0,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4,
+          4
+        ],
+        "matrix": [
+          2.0,
+          0.0,
+          0.0,
+          2.0
+        ],
+        "determinant": 4.0,
+        "world": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 0.9960262859264107,
+            "coordinateOffset": 0.026850304061554375,
+            "kernelWidth": 0.9965399716274539
+          },
+          "points": 75,
+          "rmsByteError": 0.29889202508770446,
+          "maxByteError": 0.45084701854663933,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 18,
+              "y": 7,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701854664,
+              "error": 0.45084701854663933
+            },
+            {
+              "x": 18,
+              "y": 8,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701854664,
+              "error": 0.45084701854663933
+            },
+            {
+              "x": 18,
+              "y": 9,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701854664,
+              "error": 0.45084701854663933
+            },
+            {
+              "x": 18,
+              "y": 10,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701854664,
+              "error": 0.45084701854663933
+            },
+            {
+              "x": 18,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701854664,
+              "error": 0.45084701854663933
+            },
+            {
+              "x": 18,
+              "y": 12,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701854664,
+              "error": 0.45084701854663933
+            },
+            {
+              "x": 18,
+              "y": 13,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701854664,
+              "error": 0.45084701854663933
+            },
+            {
+              "x": 18,
+              "y": 14,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701854664,
+              "error": 0.45084701854663933
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.000817986671707658,
+              "parameters": [
+                0.9960850391443531,
+                0.026393754556385204,
+                0.9966220018725328
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.0008178995678537986,
+              "parameters": [
+                0.9960266393946983,
+                0.026847678812304532,
+                0.9965404253384097
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.0008178995605334982,
+              "parameters": [
+                0.9960262886432371,
+                0.026850283849806943,
+                0.9965399747780266
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.0008178995604954698,
+              "parameters": [
+                0.9960262859268373,
+                0.026850304058538083,
+                0.9965399716309714
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.0008178995604952602,
+              "parameters": [
+                0.9960262859264107,
+                0.026850304061554375,
+                0.9965399716274539
+              ]
+            }
+          ]
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 0.9960262859246302,
+            "coordinateOffset": 0.026850304074368798,
+            "kernelWidth": 0.9965399716165689
+          },
+          "points": 75,
+          "rmsByteError": 0.29889202508774104,
+          "maxByteError": 0.4508470181377575,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 7,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701813775,
+              "error": 0.4508470181377575
+            },
+            {
+              "x": 8,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701813775,
+              "error": 0.4508470181377575
+            },
+            {
+              "x": 9,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701813775,
+              "error": 0.4508470181377575
+            },
+            {
+              "x": 10,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701813775,
+              "error": 0.4508470181377575
+            },
+            {
+              "x": 11,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701813775,
+              "error": 0.4508470181377575
+            },
+            {
+              "x": 12,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701813775,
+              "error": 0.4508470181377575
+            },
+            {
+              "x": 13,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701813775,
+              "error": 0.4508470181377575
+            },
+            {
+              "x": 14,
+              "y": 18,
+              "component": "cdf",
+              "nativeByte": 72.0,
+              "predictedByte": 72.45084701813775,
+              "error": 0.4508470181377575
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.0008179866717078758,
+              "parameters": [
+                0.9960850391443263,
+                0.02639375455658494,
+                0.996622001872521
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.0008178995678533878,
+              "parameters": [
+                0.9960266393672216,
+                0.026847679017727874,
+                0.9965404253261341
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.0008178995605334076,
+              "parameters": [
+                0.996026288637133,
+                0.02685028389545945,
+                0.9965399747749749
+              ]
+            },
+            {
+              "iteration": 3,
+              "objective": 0.00081789956049563,
+              "parameters": [
+                0.9960262859319073,
+                0.02685030402067207,
+                0.9965399716329945
+              ]
+            },
+            {
+              "iteration": 4,
+              "objective": 0.0008178995604954603,
+              "parameters": [
+                0.9960262859246302,
+                0.026850304074368798,
+                0.9965399716165689
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p4-axis-integer-api6",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4,
+          4
+        ],
+        "matrix": [
+          2.0,
+          0.0,
+          0.0,
+          2.0
+        ],
+        "determinant": 4.0,
+        "world": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1,
+            "coordinateOffset": 0,
+            "kernelWidth": 1
+          },
+          "points": 112,
+          "rmsByteError": 0.0,
+          "maxByteError": 0.0,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 19,
+              "y": 7,
+              "component": "cdf",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 19,
+              "y": 7,
+              "component": "impulse",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 20,
+              "y": 7,
+              "component": "cdf",
+              "nativeByte": 100.0,
+              "predictedByte": 100.0,
+              "error": 0.0
+            },
+            {
+              "x": 20,
+              "y": 7,
+              "component": "impulse",
+              "nativeByte": 100.0,
+              "predictedByte": 100.0,
+              "error": 0.0
+            },
+            {
+              "x": 21,
+              "y": 7,
+              "component": "cdf",
+              "nativeByte": 156.0,
+              "predictedByte": 156.0,
+              "error": 0.0
+            },
+            {
+              "x": 21,
+              "y": 7,
+              "component": "impulse",
+              "nativeByte": 152.0,
+              "predictedByte": 152.0,
+              "error": 0.0
+            },
+            {
+              "x": 22,
+              "y": 7,
+              "component": "cdf",
+              "nativeByte": 188.0,
+              "predictedByte": 188.0,
+              "error": 0.0
+            },
+            {
+              "x": 22,
+              "y": 7,
+              "component": "impulse",
+              "nativeByte": 152.0,
+              "predictedByte": 152.0,
+              "error": 0.0
+            }
+          ],
+          "history": []
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 1,
+            "coordinateOffset": 0,
+            "kernelWidth": 1
+          },
+          "points": 112,
+          "rmsByteError": 0.0,
+          "maxByteError": 0.0,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 7,
+              "y": 19,
+              "component": "cdf",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 7,
+              "y": 19,
+              "component": "impulse",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 8,
+              "y": 19,
+              "component": "cdf",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 8,
+              "y": 19,
+              "component": "impulse",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 9,
+              "y": 19,
+              "component": "cdf",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 9,
+              "y": 19,
+              "component": "impulse",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 10,
+              "y": 19,
+              "component": "cdf",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            },
+            {
+              "x": 10,
+              "y": 19,
+              "component": "impulse",
+              "nativeByte": 68.0,
+              "predictedByte": 68.0,
+              "error": 0.0
+            }
+          ],
+          "history": []
+        }
+      }
+    },
+    {
+      "name": "biased-impulse-p4-axis-integer-api7",
+      "geometry": {
+        "source": [
+          -0.5,
+          -0.5,
+          16.0,
+          16.0
+        ],
+        "origin": [
+          4,
+          4
+        ],
+        "matrix": [
+          2.0,
+          0.0,
+          0.0,
+          2.0
+        ],
+        "determinant": 4.0,
+        "world": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "axes": {
+        "x": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 0.9742715140512453,
+            "coordinateOffset": 0.18978077912756156,
+            "kernelWidth": 0.9866950005100548
+          },
+          "points": 48,
+          "rmsByteError": 0.14267582638198373,
+          "maxByteError": 0.1994379916907434,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 20,
+              "y": 9,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799169074,
+              "error": 0.1994379916907434
+            },
+            {
+              "x": 20,
+              "y": 10,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799169074,
+              "error": 0.1994379916907434
+            },
+            {
+              "x": 20,
+              "y": 11,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799169074,
+              "error": 0.1994379916907434
+            },
+            {
+              "x": 20,
+              "y": 12,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799169074,
+              "error": 0.1994379916907434
+            },
+            {
+              "x": 20,
+              "y": 13,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799169074,
+              "error": 0.1994379916907434
+            },
+            {
+              "x": 20,
+              "y": 14,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799169074,
+              "error": 0.1994379916907434
+            },
+            {
+              "x": 20,
+              "y": 15,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799169074,
+              "error": 0.1994379916907434
+            },
+            {
+              "x": 20,
+              "y": 16,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799169074,
+              "error": 0.1994379916907434
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.00012104658682721583,
+              "parameters": [
+                0.9742261171927971,
+                0.1900002400784938,
+                0.9869636439348661
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.00011927579295102303,
+              "parameters": [
+                0.974268539987149,
+                0.1898030259933049,
+                0.9866928496753684
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.00011927573105731622,
+              "parameters": [
+                0.9742715140512453,
+                0.18978077912756156,
+                0.9866950005100548
+              ]
+            }
+          ]
+        },
+        "y": {
+          "status": "diagnosticFit",
+          "parameters": {
+            "coordinateGain": 0.9742715140289266,
+            "coordinateOffset": 0.1897807792944477,
+            "kernelWidth": 0.9866950004962682
+          },
+          "points": 48,
+          "rmsByteError": 0.14267582638224835,
+          "maxByteError": 0.19943799187885247,
+          "beyondTwo": 0,
+          "worst": [
+            {
+              "x": 9,
+              "y": 20,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799187885,
+              "error": 0.19943799187885247
+            },
+            {
+              "x": 10,
+              "y": 20,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799187885,
+              "error": 0.19943799187885247
+            },
+            {
+              "x": 11,
+              "y": 20,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799187885,
+              "error": 0.19943799187885247
+            },
+            {
+              "x": 12,
+              "y": 20,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799187885,
+              "error": 0.19943799187885247
+            },
+            {
+              "x": 13,
+              "y": 20,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799187885,
+              "error": 0.19943799187885247
+            },
+            {
+              "x": 14,
+              "y": 20,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799187885,
+              "error": 0.19943799187885247
+            },
+            {
+              "x": 15,
+              "y": 20,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799187885,
+              "error": 0.19943799187885247
+            },
+            {
+              "x": 16,
+              "y": 20,
+              "component": "cdf",
+              "nativeByte": 97.0,
+              "predictedByte": 97.19943799187885,
+              "error": 0.19943799187885247
+            }
+          ],
+          "history": [
+            {
+              "iteration": 0,
+              "objective": 0.0001210465868272594,
+              "parameters": [
+                0.9742261171927362,
+                0.19000024007894847,
+                0.986963643934831
+              ]
+            },
+            {
+              "iteration": 1,
+              "objective": 0.00011927579295160742,
+              "parameters": [
+                0.9742685399602091,
+                0.18980302619472908,
+                0.9866928496594854
+              ]
+            },
+            {
+              "iteration": 2,
+              "objective": 0.00011927573105775864,
+              "parameters": [
+                0.9742715140289266,
+                0.1897807792944477,
+                0.9866950004962682
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceSHA256": "ee22494b113f1af0d3ed6ac5dc1a032ba63d91a16312a29415e33be25528a824",
+  "helperSHA256": "66e81ca32edd5a3a506d2c8e13a65e337ae4069ccbeb5650d9225a6728e3b791",
+  "limits": [
+    "Gauss\u2013Newton is a diagnostic inverse problem, not a source-backed Windows algorithm.",
+    "Sparse/degenerate phase samples may not identify all parameters. Residuals and iteration history remain visible.",
+    "No product source/runtime/test/expected image or existing capture is changed."
+  ]
+}

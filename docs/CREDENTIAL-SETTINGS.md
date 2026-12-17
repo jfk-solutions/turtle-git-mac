@@ -5,6 +5,40 @@ credentials. This page configures Git's helpers and matching rules. It does not
 edit saved passwords; use **Keychain Access** for credentials stored by the macOS
 Keychain helper. SSH keys use the separate [SSH workflow](SSH-AUTHENTICATION.md).
 
+## Sign in with a browser
+
+On desktop builds, install [git-credential-oauth](https://github.com/hickford/git-credential-oauth#installation)
+and open **Settings → Git → Credential → Browser Sign-In…**. Choose **Sign In**
+next to GitHub, GitLab, Codeberg or Bitbucket and finish authorization in your
+default browser. This works from global Settings before cloning a repository.
+Use **Sign In Again** to authorize another account or replace an expired login.
+
+When a Git operation on one of these hosts needs credentials, TurtleGit also
+offers **Sign In with Browser** if the helper is installed. **Use Username and
+Password** continues through the usual Git prompts. **Cancel** stops the
+credential request. Completing browser sign-in lets the operation continue
+and enables the same login for later operations.
+
+The credential prompt can be moved by dragging its background. Choosing browser
+sign-in dismisses it before the browser opens. If GitHub reports a private
+organization repository as unavailable, check the remote URL and account access.
+An organization that restricts OAuth apps may also require an owner to approve
+git-credential-oauth from the [GitHub OAuth app settings](https://github.com/settings/applications).
+
+
+TurtleGit stores the login in macOS Keychain and uses it for the provider's
+HTTPS repositories across Clone, Fetch, Pull and Push. Each provider has its
+own login. This covers github.com, gitlab.com, codeberg.org and bitbucket.org
+with the Git command backend. Use ordinary credential settings for self-hosted
+domains, explicitly named users in remote URLs, or the optional libgit2
+transport. SSH remotes continue to use SSH authentication.
+
+**Stop Reusing Login** restores Git's configured helper chain for that host in
+TurtleGit. You can remove the saved credentials in Keychain Access or revoke
+the OAuth authorization on the provider's website. Browser sign-in settings
+save immediately in TurtleGit and do not write Git configuration files.
+Sandboxed App Store builds use their existing credential-helper setup.
+
 ## Choose a helper mode
 
 The simple selector offers available helpers, None and Advanced. A simple choice

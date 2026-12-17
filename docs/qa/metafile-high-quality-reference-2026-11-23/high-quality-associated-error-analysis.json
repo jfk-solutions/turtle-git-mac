@@ -1,0 +1,1272 @@
+{
+  "schema": 1,
+  "scope": "Same128ordinaryinterior; associatedRGBA=(straightRGB*A+127)//255 and directA; unchangedexisting tolerance2 evaluated factually, not proof of full480",
+  "profiles": [
+    {
+      "profile": {
+        "name": "analyticFloatAlphaIntermediate",
+        "weightBits": 0,
+        "weightRule": "nearest",
+        "normalizeFullSupport": false,
+        "associate": "nearest",
+        "firstAxis": "horizontal",
+        "middleRule": "float",
+        "middleClamp": "alpha",
+        "finalRule": "nearest",
+        "unassociate": "floor"
+      },
+      "byAtlas": {
+        "opaque": {
+          "pixels": 64,
+          "maxByChannel": [
+            1,
+            2,
+            1,
+            0
+          ],
+          "maxChannel": 2,
+          "outsideExistingTolerance2": 0,
+          "exact": 14,
+          "totalAssociatedError": 80,
+          "worst": [
+            {
+              "x": 9,
+              "y": 10,
+              "nativeStraight": [
+                34,
+                130,
+                110,
+                255
+              ],
+              "predictedStraight": [
+                34,
+                132,
+                110,
+                255
+              ],
+              "nativeAssociated": [
+                34,
+                130,
+                110,
+                255
+              ],
+              "predictedAssociated": [
+                34,
+                132,
+                110,
+                255
+              ],
+              "associatedDelta": [
+                0,
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 8,
+              "y": 8,
+              "nativeStraight": [
+                205,
+                57,
+                139,
+                255
+              ],
+              "predictedStraight": [
+                204,
+                56,
+                139,
+                255
+              ],
+              "nativeAssociated": [
+                205,
+                57,
+                139,
+                255
+              ],
+              "predictedAssociated": [
+                204,
+                56,
+                139,
+                255
+              ],
+              "associatedDelta": [
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "nativeStraight": [
+                63,
+                86,
+                97,
+                255
+              ],
+              "predictedStraight": [
+                64,
+                86,
+                98,
+                255
+              ],
+              "nativeAssociated": [
+                63,
+                86,
+                97,
+                255
+              ],
+              "predictedAssociated": [
+                64,
+                86,
+                98,
+                255
+              ],
+              "associatedDelta": [
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "x": 12,
+              "y": 8,
+              "nativeStraight": [
+                121,
+                93,
+                137,
+                255
+              ],
+              "predictedStraight": [
+                122,
+                93,
+                137,
+                255
+              ],
+              "nativeAssociated": [
+                121,
+                93,
+                137,
+                255
+              ],
+              "predictedAssociated": [
+                122,
+                93,
+                137,
+                255
+              ],
+              "associatedDelta": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 13,
+              "y": 8,
+              "nativeStraight": [
+                179,
+                95,
+                97,
+                255
+              ],
+              "predictedStraight": [
+                179,
+                95,
+                96,
+                255
+              ],
+              "nativeAssociated": [
+                179,
+                95,
+                97,
+                255
+              ],
+              "predictedAssociated": [
+                179,
+                95,
+                96,
+                255
+              ],
+              "associatedDelta": [
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "alpha": {
+          "pixels": 64,
+          "maxByChannel": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "maxChannel": 2,
+          "outsideExistingTolerance2": 0,
+          "exact": 9,
+          "totalAssociatedError": 133,
+          "worst": [
+            {
+              "x": 11,
+              "y": 8,
+              "nativeStraight": [
+                81,
+                77,
+                120,
+                129
+              ],
+              "predictedStraight": [
+                79,
+                77,
+                120,
+                131
+              ],
+              "nativeAssociated": [
+                41,
+                39,
+                61,
+                129
+              ],
+              "predictedAssociated": [
+                41,
+                40,
+                62,
+                131
+              ],
+              "associatedDelta": [
+                0,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "x": 14,
+              "y": 8,
+              "nativeStraight": [
+                190,
+                95,
+                44,
+                179
+              ],
+              "predictedStraight": [
+                189,
+                94,
+                42,
+                179
+              ],
+              "nativeAssociated": [
+                133,
+                67,
+                31,
+                179
+              ],
+              "predictedAssociated": [
+                133,
+                66,
+                29,
+                179
+              ],
+              "associatedDelta": [
+                0,
+                1,
+                2,
+                0
+              ]
+            },
+            {
+              "x": 12,
+              "y": 9,
+              "nativeStraight": [
+                139,
+                121,
+                151,
+                221
+              ],
+              "predictedStraight": [
+                140,
+                120,
+                150,
+                222
+              ],
+              "nativeAssociated": [
+                120,
+                105,
+                131,
+                221
+              ],
+              "predictedAssociated": [
+                122,
+                104,
+                131,
+                222
+              ],
+              "associatedDelta": [
+                2,
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "nativeStraight": [
+                79,
+                140,
+                68,
+                190
+              ],
+              "predictedStraight": [
+                79,
+                142,
+                68,
+                190
+              ],
+              "nativeAssociated": [
+                59,
+                104,
+                51,
+                190
+              ],
+              "predictedAssociated": [
+                59,
+                106,
+                51,
+                190
+              ],
+              "associatedDelta": [
+                0,
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 9,
+              "y": 11,
+              "nativeStraight": [
+                22,
+                176,
+                133,
+                172
+              ],
+              "predictedStraight": [
+                22,
+                175,
+                134,
+                171
+              ],
+              "nativeAssociated": [
+                15,
+                119,
+                90,
+                172
+              ],
+              "predictedAssociated": [
+                15,
+                117,
+                90,
+                171
+              ],
+              "associatedDelta": [
+                0,
+                2,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "profile": {
+        "weightBits": 14,
+        "weightRule": "floor",
+        "normalizeFullSupport": false,
+        "associate": "nearest",
+        "firstAxis": "horizontal",
+        "middleRule": "nearest",
+        "middleClamp": "alpha",
+        "finalRule": "nearest",
+        "unassociate": "floor",
+        "exact": 25,
+        "pixels": 128,
+        "totalError": 284,
+        "byAtlas": {
+          "opaque": {
+            "exact": 15,
+            "pixels": 64,
+            "maxRGB": 2,
+            "maxAlpha": 0,
+            "totalRGB": 75,
+            "totalAlpha": 0
+          },
+          "alpha": {
+            "exact": 10,
+            "pixels": 64,
+            "maxRGB": 4,
+            "maxAlpha": 2,
+            "totalRGB": 170,
+            "totalAlpha": 39
+          }
+        },
+        "firstMismatches": [
+          {
+            "atlas": "opaque",
+            "x": 8,
+            "y": 8,
+            "predicted": [
+              204,
+              56,
+              139,
+              255
+            ],
+            "actual": [
+              205,
+              57,
+              139,
+              255
+            ]
+          },
+          {
+            "atlas": "opaque",
+            "x": 9,
+            "y": 8,
+            "predicted": [
+              130,
+              65,
+              98,
+              255
+            ],
+            "actual": [
+              131,
+              66,
+              99,
+              255
+            ]
+          },
+          {
+            "atlas": "opaque",
+            "x": 11,
+            "y": 8,
+            "predicted": [
+              64,
+              85,
+              97,
+              255
+            ],
+            "actual": [
+              63,
+              86,
+              97,
+              255
+            ]
+          },
+          {
+            "atlas": "opaque",
+            "x": 12,
+            "y": 8,
+            "predicted": [
+              122,
+              93,
+              137,
+              255
+            ],
+            "actual": [
+              121,
+              93,
+              137,
+              255
+            ]
+          },
+          {
+            "atlas": "opaque",
+            "x": 13,
+            "y": 8,
+            "predicted": [
+              179,
+              95,
+              96,
+              255
+            ],
+            "actual": [
+              179,
+              95,
+              97,
+              255
+            ]
+          }
+        ],
+        "name": "bestFixedByTotalStraightError"
+      },
+      "byAtlas": {
+        "opaque": {
+          "pixels": 64,
+          "maxByChannel": [
+            2,
+            2,
+            1,
+            0
+          ],
+          "maxChannel": 2,
+          "outsideExistingTolerance2": 0,
+          "exact": 15,
+          "totalAssociatedError": 75,
+          "worst": [
+            {
+              "x": 8,
+              "y": 9,
+              "nativeStraight": [
+                125,
+                59,
+                144,
+                255
+              ],
+              "predictedStraight": [
+                123,
+                59,
+                144,
+                255
+              ],
+              "nativeAssociated": [
+                125,
+                59,
+                144,
+                255
+              ],
+              "predictedAssociated": [
+                123,
+                59,
+                144,
+                255
+              ],
+              "associatedDelta": [
+                2,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 12,
+              "y": 9,
+              "nativeStraight": [
+                140,
+                100,
+                142,
+                255
+              ],
+              "predictedStraight": [
+                142,
+                100,
+                142,
+                255
+              ],
+              "nativeAssociated": [
+                140,
+                100,
+                142,
+                255
+              ],
+              "predictedAssociated": [
+                142,
+                100,
+                142,
+                255
+              ],
+              "associatedDelta": [
+                2,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 14,
+              "y": 11,
+              "nativeStraight": [
+                239,
+                104,
+                72,
+                255
+              ],
+              "predictedStraight": [
+                239,
+                102,
+                72,
+                255
+              ],
+              "nativeAssociated": [
+                239,
+                104,
+                72,
+                255
+              ],
+              "predictedAssociated": [
+                239,
+                102,
+                72,
+                255
+              ],
+              "associatedDelta": [
+                0,
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 14,
+              "y": 13,
+              "nativeStraight": [
+                140,
+                36,
+                83,
+                255
+              ],
+              "predictedStraight": [
+                138,
+                36,
+                83,
+                255
+              ],
+              "nativeAssociated": [
+                140,
+                36,
+                83,
+                255
+              ],
+              "predictedAssociated": [
+                138,
+                36,
+                83,
+                255
+              ],
+              "associatedDelta": [
+                2,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 10,
+              "y": 15,
+              "nativeStraight": [
+                158,
+                70,
+                96,
+                255
+              ],
+              "predictedStraight": [
+                160,
+                71,
+                96,
+                255
+              ],
+              "nativeAssociated": [
+                158,
+                70,
+                96,
+                255
+              ],
+              "predictedAssociated": [
+                160,
+                71,
+                96,
+                255
+              ],
+              "associatedDelta": [
+                2,
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "alpha": {
+          "pixels": 64,
+          "maxByChannel": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "maxChannel": 2,
+          "outsideExistingTolerance2": 0,
+          "exact": 12,
+          "totalAssociatedError": 125,
+          "worst": [
+            {
+              "x": 12,
+              "y": 9,
+              "nativeStraight": [
+                139,
+                121,
+                151,
+                221
+              ],
+              "predictedStraight": [
+                140,
+                120,
+                150,
+                222
+              ],
+              "nativeAssociated": [
+                120,
+                105,
+                131,
+                221
+              ],
+              "predictedAssociated": [
+                122,
+                104,
+                131,
+                222
+              ],
+              "associatedDelta": [
+                2,
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "x": 13,
+              "y": 9,
+              "nativeStraight": [
+                171,
+                120,
+                123,
+                192
+              ],
+              "predictedStraight": [
+                172,
+                121,
+                122,
+                191
+              ],
+              "nativeAssociated": [
+                129,
+                90,
+                93,
+                192
+              ],
+              "predictedAssociated": [
+                129,
+                91,
+                91,
+                191
+              ],
+              "associatedDelta": [
+                0,
+                1,
+                2,
+                1
+              ]
+            },
+            {
+              "x": 14,
+              "y": 9,
+              "nativeStraight": [
+                187,
+                131,
+                57,
+                132
+              ],
+              "predictedStraight": [
+                188,
+                133,
+                58,
+                130
+              ],
+              "nativeAssociated": [
+                97,
+                68,
+                30,
+                132
+              ],
+              "predictedAssociated": [
+                96,
+                68,
+                30,
+                130
+              ],
+              "associatedDelta": [
+                1,
+                0,
+                0,
+                2
+              ]
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "nativeStraight": [
+                79,
+                140,
+                68,
+                190
+              ],
+              "predictedStraight": [
+                79,
+                142,
+                68,
+                190
+              ],
+              "nativeAssociated": [
+                59,
+                104,
+                51,
+                190
+              ],
+              "predictedAssociated": [
+                59,
+                106,
+                51,
+                190
+              ],
+              "associatedDelta": [
+                0,
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 13,
+              "y": 10,
+              "nativeStraight": [
+                187,
+                152,
+                149,
+                155
+              ],
+              "predictedStraight": [
+                190,
+                155,
+                150,
+                153
+              ],
+              "nativeAssociated": [
+                114,
+                92,
+                91,
+                155
+              ],
+              "predictedAssociated": [
+                114,
+                93,
+                90,
+                153
+              ],
+              "associatedDelta": [
+                0,
+                1,
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "profile": {
+        "name": "productionRequested16NearestFloatAlpha",
+        "weightBits": 16,
+        "weightRule": "nearest",
+        "normalizeFullSupport": false,
+        "associate": "nearest",
+        "firstAxis": "horizontal",
+        "middleRule": "float",
+        "middleClamp": "alpha",
+        "finalRule": "nearest",
+        "unassociate": "floor"
+      },
+      "byAtlas": {
+        "opaque": {
+          "pixels": 64,
+          "maxByChannel": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "maxChannel": 2,
+          "outsideExistingTolerance2": 0,
+          "exact": 15,
+          "totalAssociatedError": 75,
+          "worst": [
+            {
+              "x": 8,
+              "y": 9,
+              "nativeStraight": [
+                125,
+                59,
+                144,
+                255
+              ],
+              "predictedStraight": [
+                123,
+                59,
+                144,
+                255
+              ],
+              "nativeAssociated": [
+                125,
+                59,
+                144,
+                255
+              ],
+              "predictedAssociated": [
+                123,
+                59,
+                144,
+                255
+              ],
+              "associatedDelta": [
+                2,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 14,
+              "y": 13,
+              "nativeStraight": [
+                140,
+                36,
+                83,
+                255
+              ],
+              "predictedStraight": [
+                138,
+                36,
+                83,
+                255
+              ],
+              "nativeAssociated": [
+                140,
+                36,
+                83,
+                255
+              ],
+              "predictedAssociated": [
+                138,
+                36,
+                83,
+                255
+              ],
+              "associatedDelta": [
+                2,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 8,
+              "y": 8,
+              "nativeStraight": [
+                205,
+                57,
+                139,
+                255
+              ],
+              "predictedStraight": [
+                204,
+                56,
+                139,
+                255
+              ],
+              "nativeAssociated": [
+                205,
+                57,
+                139,
+                255
+              ],
+              "predictedAssociated": [
+                204,
+                56,
+                139,
+                255
+              ],
+              "associatedDelta": [
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 9,
+              "y": 8,
+              "nativeStraight": [
+                131,
+                66,
+                99,
+                255
+              ],
+              "predictedStraight": [
+                130,
+                66,
+                98,
+                255
+              ],
+              "nativeAssociated": [
+                131,
+                66,
+                99,
+                255
+              ],
+              "predictedAssociated": [
+                130,
+                66,
+                98,
+                255
+              ],
+              "associatedDelta": [
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "nativeStraight": [
+                63,
+                86,
+                97,
+                255
+              ],
+              "predictedStraight": [
+                64,
+                86,
+                97,
+                255
+              ],
+              "nativeAssociated": [
+                63,
+                86,
+                97,
+                255
+              ],
+              "predictedAssociated": [
+                64,
+                86,
+                97,
+                255
+              ],
+              "associatedDelta": [
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "alpha": {
+          "pixels": 64,
+          "maxByChannel": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "maxChannel": 2,
+          "outsideExistingTolerance2": 0,
+          "exact": 9,
+          "totalAssociatedError": 132,
+          "worst": [
+            {
+              "x": 14,
+              "y": 8,
+              "nativeStraight": [
+                190,
+                95,
+                44,
+                179
+              ],
+              "predictedStraight": [
+                189,
+                94,
+                42,
+                179
+              ],
+              "nativeAssociated": [
+                133,
+                67,
+                31,
+                179
+              ],
+              "predictedAssociated": [
+                133,
+                66,
+                29,
+                179
+              ],
+              "associatedDelta": [
+                0,
+                1,
+                2,
+                0
+              ]
+            },
+            {
+              "x": 12,
+              "y": 9,
+              "nativeStraight": [
+                139,
+                121,
+                151,
+                221
+              ],
+              "predictedStraight": [
+                140,
+                120,
+                150,
+                222
+              ],
+              "nativeAssociated": [
+                120,
+                105,
+                131,
+                221
+              ],
+              "predictedAssociated": [
+                122,
+                104,
+                131,
+                222
+              ],
+              "associatedDelta": [
+                2,
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "x": 14,
+              "y": 9,
+              "nativeStraight": [
+                187,
+                131,
+                57,
+                132
+              ],
+              "predictedStraight": [
+                188,
+                131,
+                58,
+                130
+              ],
+              "nativeAssociated": [
+                97,
+                68,
+                30,
+                132
+              ],
+              "predictedAssociated": [
+                96,
+                67,
+                30,
+                130
+              ],
+              "associatedDelta": [
+                1,
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "nativeStraight": [
+                79,
+                140,
+                68,
+                190
+              ],
+              "predictedStraight": [
+                79,
+                142,
+                68,
+                190
+              ],
+              "nativeAssociated": [
+                59,
+                104,
+                51,
+                190
+              ],
+              "predictedAssociated": [
+                59,
+                106,
+                51,
+                190
+              ],
+              "associatedDelta": [
+                0,
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "x": 9,
+              "y": 11,
+              "nativeStraight": [
+                22,
+                176,
+                133,
+                172
+              ],
+              "predictedStraight": [
+                22,
+                175,
+                134,
+                171
+              ],
+              "nativeAssociated": [
+                15,
+                119,
+                90,
+                172
+              ],
+              "predictedAssociated": [
+                15,
+                117,
+                90,
+                171
+              ],
+              "associatedDelta": [
+                0,
+                2,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

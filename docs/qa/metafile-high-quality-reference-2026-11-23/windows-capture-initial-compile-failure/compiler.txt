@@ -1,0 +1,10 @@
+﻿**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'arm64'
+HighQualityReference.cpp
+HighQualityReference.cpp(88): error C2664: "void ok(Gdiplus::Status,const char *)" : Konvertierung von Argument 1 von "void" in "Gdiplus::Status" nicht möglich
+HighQualityReference.cpp(88): note: Ausdruck vom Typ void kann nicht in andere Typen konvertiert werden
+HighQualityReference.cpp(18): note: Siehe Deklaration von "ok"
+HighQualityReference.cpp(88): note: bei Anpassung der Argumentliste "(void, const char [12])"

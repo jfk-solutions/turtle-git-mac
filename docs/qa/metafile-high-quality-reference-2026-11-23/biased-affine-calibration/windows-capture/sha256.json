@@ -1,0 +1,918 @@
+﻿[
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-calibration-observations.json",
+        "Hash":  "5676C88255558DEAEC5A56B8558839E0309A80F9542C9158DD157BFC617AC790"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api6-direct.rgba",
+        "Hash":  "6960102CD81B23A45E1F6941134467026F350D3ECFC81DB85BDB0FFE6957F242"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api6-natural.rgba",
+        "Hash":  "6960102CD81B23A45E1F6941134467026F350D3ECFC81DB85BDB0FFE6957F242"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api6-picture.rgba",
+        "Hash":  "EF81CAD7B9A8890E691E4F89BE158BD8B7C26EFEABE8D51CE19A3BD0E6A68331"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api6-records.json",
+        "Hash":  "A20A569539B24FACC829237B166122735D0B58FDE57C4A058359CB2362A3C433"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api6.emf",
+        "Hash":  "A05099D045217F84F97B1D4B76E7002645AC48BA18B06934D7D1F47091E740EC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api7-direct.rgba",
+        "Hash":  "201AFC396074AEC22A1D28521968EE436E258777D108B13A134D54E89B5B9141"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api7-natural.rgba",
+        "Hash":  "201AFC396074AEC22A1D28521968EE436E258777D108B13A134D54E89B5B9141"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api7-picture.rgba",
+        "Hash":  "270800ECFC6378BB4391A0E3E879AEA9AB89D12DB500772623D6005CBE056538"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api7-records.json",
+        "Hash":  "498F2BCB554465D9BB477160C95A63EECDFBFBB4FF4D2C75E0B856D803526AF2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-api7.emf",
+        "Hash":  "F4E67028AE80C295ADE68863743DD9BADEEA045FB9A9F1AD4A1F26F024302161"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-raw2-natural.rgba",
+        "Hash":  "3C01AB19A24C06439AF55D0AF8DFEB3862FE8B4617BB21112DC078E81BAF0B27"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-raw2-picture.rgba",
+        "Hash":  "99BCE51154E37048A4C8770918F4D461AE2A14A148A8597A12B41CF4A1EC22DC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-raw2-records.json",
+        "Hash":  "8F874FE2B6207B5173E06F7793AEA4E9855A5AEA0CF5A00D2EDF677F48FBD2D7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-raw2.emf",
+        "Hash":  "AE6C886BC609803BE5FB3E03BC093FE1ED82CF10F2EC7812FAFAEB7BEDD7F0CF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-raw4-natural.rgba",
+        "Hash":  "3C01AB19A24C06439AF55D0AF8DFEB3862FE8B4617BB21112DC078E81BAF0B27"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-raw4-picture.rgba",
+        "Hash":  "99BCE51154E37048A4C8770918F4D461AE2A14A148A8597A12B41CF4A1EC22DC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-raw4-records.json",
+        "Hash":  "4745CA58616FAF1C16CF1FA7B9D793FD72138D9426867CAE24B80182743E6B8F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-affine-raw4.emf",
+        "Hash":  "ADD2D0DA675890ECA89DB67D1121ECF737D96CD70FE17BC8CE9A43F354B87CEB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api6-direct.rgba",
+        "Hash":  "2B8B5752AA8A4F2C82F5B71CD75F1AEE15DB4CC77D1EBA31EB5B58B8B971E932"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api6-natural.rgba",
+        "Hash":  "2B8B5752AA8A4F2C82F5B71CD75F1AEE15DB4CC77D1EBA31EB5B58B8B971E932"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api6-picture.rgba",
+        "Hash":  "2B8B5752AA8A4F2C82F5B71CD75F1AEE15DB4CC77D1EBA31EB5B58B8B971E932"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api6-records.json",
+        "Hash":  "699692103E4FE8525A7942760E39031F58FC357A10B8620BCEE8144188AEAA0B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api6.emf",
+        "Hash":  "8F69477D0D5781824D3590448E7CAA2BEE982884B9221B90CA72AAEFC12F5379"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api7-direct.rgba",
+        "Hash":  "C02039A136675CB8BB5BF33D6C32A70915F6CB4BC3367BCF7A9BA4745A9CF462"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api7-natural.rgba",
+        "Hash":  "C02039A136675CB8BB5BF33D6C32A70915F6CB4BC3367BCF7A9BA4745A9CF462"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api7-picture.rgba",
+        "Hash":  "24FE42EA7E44893388D03A07C44E7C04F9C29C833CA2C3771277A0E9294B0F55"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api7-records.json",
+        "Hash":  "EDDDBE5B6960D9DA7042196DA3AD8D23A556E4D6B62AB320EC4224933DDE0EE0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-api7.emf",
+        "Hash":  "934475206AB1FFFE76FB65CCEF65FF7E86CD8CA22D11D46C3FA99389AF9B3D09"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-raw2-natural.rgba",
+        "Hash":  "C02039A136675CB8BB5BF33D6C32A70915F6CB4BC3367BCF7A9BA4745A9CF462"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-raw2-picture.rgba",
+        "Hash":  "24FE42EA7E44893388D03A07C44E7C04F9C29C833CA2C3771277A0E9294B0F55"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-raw2-records.json",
+        "Hash":  "4068C5B0D0D0292B18975573C4BBFD0AA5E9532269CF5639E9FED48E2CB44BB5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-raw2.emf",
+        "Hash":  "42D65FBBA0D4B8CB055FFAEDCE30F75DE588CF0217EAEB5B6F3D669A210E037A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-raw4-natural.rgba",
+        "Hash":  "B56F38EECA64FC295F13011BD00ACD7884E1AD3B515AC7B69FE87134C4A6D6F0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-raw4-picture.rgba",
+        "Hash":  "B56F38EECA64FC295F13011BD00ACD7884E1AD3B515AC7B69FE87134C4A6D6F0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-raw4-records.json",
+        "Hash":  "85DE14CB91A7FD90EBE1430D53E2B2F57C8E4FDE402094724E79DE4B810ACD32"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-axis-integer-raw4.emf",
+        "Hash":  "EE231E148CA5C56F1B35FD4BB59E782C3059CDA21DD4E9FAA8EDE02CF4A58FE2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api6-direct.rgba",
+        "Hash":  "9514D718C1E759515CD6E284782A78DEF1EE5B4A06AC3D838225224B7D789509"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api6-natural.rgba",
+        "Hash":  "9514D718C1E759515CD6E284782A78DEF1EE5B4A06AC3D838225224B7D789509"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api6-picture.rgba",
+        "Hash":  "9E4227D7042CF4B59208DCFB21A41496205EA70E23288B4588750AA3E5342618"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api6-records.json",
+        "Hash":  "447EBA3698A5E0C61427C9F1EFD077ED6C9C2F82E7C5198F85F2DB5BE1D54216"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api6.emf",
+        "Hash":  "3C6199B5DF269075B84F83F4A152C308CAAC64029046D097F77CFC1EC107E1CC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api7-direct.rgba",
+        "Hash":  "DD1937CCBC2F57EBCA5B51E448952B8735BE9C035035639E4A943EFCFC8BF98D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api7-natural.rgba",
+        "Hash":  "DD1937CCBC2F57EBCA5B51E448952B8735BE9C035035639E4A943EFCFC8BF98D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api7-picture.rgba",
+        "Hash":  "9B03BA617E48F34C4CB056BAC895C776241D9D13F09FDEC4E2F36FE250FC94FC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api7-records.json",
+        "Hash":  "E664DBD7759FF090D9D8A7AC5D42F885CCE0D47EB6702B32C62EE596B26F1B3D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-api7.emf",
+        "Hash":  "4261CC05A7A6F50A2B3F48E9C6DDDF24836295ECD40B7B8A803471B94E35BF83"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-raw2-natural.rgba",
+        "Hash":  "0175C07CCBE403801BE0122DBEB99DC0BBEE9FE089E11C757BAE33D5041721A0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-raw2-picture.rgba",
+        "Hash":  "56C63064BAF49654BD0A19D7FA5E80C6C5EF9BC1696240528F946721A63F78F3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-raw2-records.json",
+        "Hash":  "BDB37700D706D2B484EBA7A7C91AAFFD192C5B5CEDDA17A1F6C8449775D6D313"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-raw2.emf",
+        "Hash":  "677ACCA9CD6A39D205F0D38F0377314817B50D512CA548213112738D70DD96E9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-raw4-natural.rgba",
+        "Hash":  "0175C07CCBE403801BE0122DBEB99DC0BBEE9FE089E11C757BAE33D5041721A0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-raw4-picture.rgba",
+        "Hash":  "56C63064BAF49654BD0A19D7FA5E80C6C5EF9BC1696240528F946721A63F78F3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-raw4-records.json",
+        "Hash":  "AAA819217DE51934941BC2BE02A12B20853124DFA1612F1EA60ACCEF85A220FC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p0-minify-affine-raw4.emf",
+        "Hash":  "CA80AB129911FAA5B1056181AB6BF38850E040ECA2511A81F9B7DC506C333BEE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api6-direct.rgba",
+        "Hash":  "680A9DBA7B62185C60417CE37824A7777CD5BBBF5170B7205D12B91B141784DF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api6-natural.rgba",
+        "Hash":  "ED723FD4394C760F3EEEB6A0AF6F0B14F38212C92B62054493329032C16E7FC3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api6-picture.rgba",
+        "Hash":  "89A5519F662C4DB507C3ECA5C8BBC792D9988D64A06E3DB2D2B59A113D335E04"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api6-records.json",
+        "Hash":  "A9C686CB5C790F6E8DF1AF944BC19B475D61EE04E5586AA141A226B2737F6891"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api6.emf",
+        "Hash":  "B6C81DDAAABE41BFA8D2A7455B5D267A4207AC4B31F37909C62FABAEF993ECE9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api7-direct.rgba",
+        "Hash":  "25B76F4DEF4666819FAB085171A31640A08F0B55A19DE168EBBFC92EC5A3D7E5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api7-natural.rgba",
+        "Hash":  "7783ED315F9761CBD11FA420FCCC55CFB3168BF38E39A2848C3EE553222CC335"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api7-picture.rgba",
+        "Hash":  "7DA1CDF43429C3A8D81A22FE4B9385062853FDCF9B334C9C90A4B6DCB5E91213"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api7-records.json",
+        "Hash":  "70BBB424146AFD371C122D2095BE982D3FB479D2E5477659C1A7A0DDAFD52549"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-api7.emf",
+        "Hash":  "C729436D8918985A2029AB7DA6D19DF2CAA649B7499FA5D51C7CFB4F528B24F3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-raw2-natural.rgba",
+        "Hash":  "DAE326405C642F85AC5C602242359CE868E4DFB9BF5F722F244A15C6F5DE6660"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-raw2-picture.rgba",
+        "Hash":  "922372613DE34798566A80BCE46A9AC739809253932D4B5E19FFB2E3C9D27C96"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-raw2-records.json",
+        "Hash":  "5AB03358E6ED660205C37344B6BC9C5FCFEC5B3EBFD263D2F2F7FD972D286CBE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-raw2.emf",
+        "Hash":  "32145D8BF47C094DF3D58B26F43F37D1E22FEDFD2618725B87E5FC8355C5693B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-raw4-natural.rgba",
+        "Hash":  "DAE326405C642F85AC5C602242359CE868E4DFB9BF5F722F244A15C6F5DE6660"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-raw4-picture.rgba",
+        "Hash":  "922372613DE34798566A80BCE46A9AC739809253932D4B5E19FFB2E3C9D27C96"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-raw4-records.json",
+        "Hash":  "3829510D3C6A9E4AA2020DB6AEE125B7A7C6BDF778F9EF33F00E02E1CD3D8127"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-affine-raw4.emf",
+        "Hash":  "159A9410FBFD04F4DF3397974AED4DF72266B70DA4A90F1298AF8EF4DB5F58DF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api6-direct.rgba",
+        "Hash":  "631A6020C4D77E2C1DEB42EDB144F66FFC4B1B4942FD04AE2D2A6325CDEA4ED4"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api6-natural.rgba",
+        "Hash":  "78CC1F5E5F40679180147CB5112292E84FD27687B451D6D3F7C4FDA54F24FB8E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api6-picture.rgba",
+        "Hash":  "C6A6DB9C0057FC29EF8586E9CAEA0E653F2BE9F8130352AA7A3B61F47964FB8F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api6-records.json",
+        "Hash":  "5BB79B7AE5B538DACBCC69F3083A7E47A7285BEDEA0B0CF65C05F21283A5CAC8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api6.emf",
+        "Hash":  "3AAFDDEB8E4255B56CFA519FCCECED0887F3A2212EDD82F24ED57B7A13656DA2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api7-direct.rgba",
+        "Hash":  "E6287DF8C0EA186FDBBAE9F91BBFD6DE80904BBAF08E7249CBCB27BF437C03CB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api7-natural.rgba",
+        "Hash":  "8F50895CCA4142CE1BEBBA55ACDEC5E26AE0F0E45A4AA5BA6C4D435CD4BDAD9E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api7-picture.rgba",
+        "Hash":  "B08A5A729E940186F0EE2C8F428C416AD8BB3B286AE61BC6FB706121DD77E8DA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api7-records.json",
+        "Hash":  "BF50E74DEA821CD3DF34A07884E32454B516EFC682992F2B93217CC95CDD6E9A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-api7.emf",
+        "Hash":  "05D0BB9365986B5D3A7CD9979FD62DECA8828256AD904A4BF7C56EAC1338591A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-raw2-natural.rgba",
+        "Hash":  "8F50895CCA4142CE1BEBBA55ACDEC5E26AE0F0E45A4AA5BA6C4D435CD4BDAD9E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-raw2-picture.rgba",
+        "Hash":  "B08A5A729E940186F0EE2C8F428C416AD8BB3B286AE61BC6FB706121DD77E8DA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-raw2-records.json",
+        "Hash":  "7EFBE27866499A1AA33A2B32C776AFD947D3878A3A19ED26BB7039252E121236"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-raw2.emf",
+        "Hash":  "ECE959F3546D8F2C56173A882588A8B91B3B6368CCDB5D86D381CA97F19326E6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-raw4-natural.rgba",
+        "Hash":  "8566BE0F2A5DC0917D926DF13790644528B0670BAE872DB5CB619486C24A057B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-raw4-picture.rgba",
+        "Hash":  "FC3F96203B88AB70443827EBEE20A73DCD1DD40B3242BB10238516BC704912FA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-raw4-records.json",
+        "Hash":  "C915C41948AFDC7D320E88E3555331B83E1C135372C1538EDC4956E59D7D1569"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-axis-integer-raw4.emf",
+        "Hash":  "A0C013893D766B20067999A0CA64113C4FCAA00A3F5044CBFD58FEC9389C8C49"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api6-direct.rgba",
+        "Hash":  "326F2243CBC0ED8A1DF5BBC5909B2AF297096A20296959C41F1C68F749D6073C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api6-natural.rgba",
+        "Hash":  "7DE9CBB97704A867437D6002C717A26E7F80D45144D6B2773893563728C6D2D8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api6-picture.rgba",
+        "Hash":  "12BA2B4E675A326CC2EDAB4C013D057A8929F7B825486D06B4C4B61310411F84"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api6-records.json",
+        "Hash":  "07ADB776FD04FC4467ED71389F52E933E60279D90182666D3AD555530E22319C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api6.emf",
+        "Hash":  "9FBCBF0B0BDF6BC19952CBB3860B7278870AD68A25EE394C8D8DD0AF51B1B86A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api7-direct.rgba",
+        "Hash":  "3919F6F08846C4EB6B207EDDA2A25996F7F76ECE5CA43265CF8FFC47519648CA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api7-natural.rgba",
+        "Hash":  "F658C58B54D84FA488393FAA0FAAAA10FB2AF3A47C900109B685EB7F51FA19A4"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api7-picture.rgba",
+        "Hash":  "DF5CBC29C842F53E7D104ABB9953007A1645261A43E4247A106726C9F936EAAF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api7-records.json",
+        "Hash":  "BE006A259C52C8B8C12FB02DCF89DC7DF4AC39BD6D74967E91ED69550D28E061"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-api7.emf",
+        "Hash":  "53A478FBE420573241257A515B07259A550B19B27814E15934884EB9E2DAD644"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-raw2-natural.rgba",
+        "Hash":  "427FEA98FEC079CE994A77A53573C0764406A853451F831C8D38F69D81554874"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-raw2-picture.rgba",
+        "Hash":  "427FEA98FEC079CE994A77A53573C0764406A853451F831C8D38F69D81554874"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-raw2-records.json",
+        "Hash":  "97B3BB3BFDE8E4AAA37D6DD1DFBE6D32E3759505B87B5B73A53762C03FA5F4FE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-raw2.emf",
+        "Hash":  "326D7A772475F2C3F54FDBC0389DFDFBEBF4B70C01BE45C62B81B4CE6EB921B1"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-raw4-natural.rgba",
+        "Hash":  "427FEA98FEC079CE994A77A53573C0764406A853451F831C8D38F69D81554874"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-raw4-picture.rgba",
+        "Hash":  "427FEA98FEC079CE994A77A53573C0764406A853451F831C8D38F69D81554874"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-raw4-records.json",
+        "Hash":  "FC7C4F2391E6CC9FBDFBCF2F3592EA02CDFADEA3C198FCAB4431E68B18152F48"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-impulse-p4-minify-affine-raw4.emf",
+        "Hash":  "7CD6593C1ED796E047A61B0A3C37181F0AAF7BAD3055CA6EC465B14BB1E3EFB6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api6-direct.rgba",
+        "Hash":  "9AED1710C98EEC836C8F40BA86FB21053735815A91113A0E9BB9B708C76B8279"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api6-natural.rgba",
+        "Hash":  "9AED1710C98EEC836C8F40BA86FB21053735815A91113A0E9BB9B708C76B8279"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api6-picture.rgba",
+        "Hash":  "B42826CC85088D77E33C420B71463EBD1420AB221E43736D0E93E82B07BA628F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api6-records.json",
+        "Hash":  "F5A325B00726E7A352B5DAE41353A54C5A5CCB02E3A0E194C6A557E4596C9EB3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api6.emf",
+        "Hash":  "1DB26AFE5A7C3A8A41FECED6EB984D1E533D145D6DEE8934BDB025CBF2060242"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api7-direct.rgba",
+        "Hash":  "2AA06556B947173273C58A7B4F009E1887D151B557BD05835E15C85FD44E4DCD"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api7-natural.rgba",
+        "Hash":  "2AA06556B947173273C58A7B4F009E1887D151B557BD05835E15C85FD44E4DCD"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api7-picture.rgba",
+        "Hash":  "1F878043864B65AD6A12047E883D309F3821540868264BBF692779763D7D1587"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api7-records.json",
+        "Hash":  "4BACA8C21592F5A0EDB41CA1DD62E708D62B3D24A5670821C0348974936EC656"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-api7.emf",
+        "Hash":  "A56DCC0C22F9DB3B38F48E0771825BDBCBF58A481825E6A1FE4650F4B884870E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-raw2-natural.rgba",
+        "Hash":  "B7C4A4F47A7471855A4268D7BF55034EFC178A5991CDA635445E0A2A6D348305"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-raw2-picture.rgba",
+        "Hash":  "9E529A859243FDD0BA4CEC5EB9797119B23DB2775A5070671C54216BABF3F530"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-raw2-records.json",
+        "Hash":  "605DC53D0388F6EE87C730CD13E3777272EC07C55BA7CDC1965CAB9385F0C547"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-raw2.emf",
+        "Hash":  "57350126FFB8DAB411AE3A6E0DE9F6CC8F9590E299E7F524C54BF75B0AD2685C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-raw4-natural.rgba",
+        "Hash":  "B7C4A4F47A7471855A4268D7BF55034EFC178A5991CDA635445E0A2A6D348305"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-raw4-picture.rgba",
+        "Hash":  "9E529A859243FDD0BA4CEC5EB9797119B23DB2775A5070671C54216BABF3F530"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-raw4-records.json",
+        "Hash":  "7AFD103241E3E7EBE7B9E12E721E4F3FA1254E4B40582678366107AFFE45C651"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-affine-raw4.emf",
+        "Hash":  "554ED555DBCC8FD3880616690B0DA660306D01BA235AA8B84B9B2A0663829F37"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api6-direct.rgba",
+        "Hash":  "68B8223E3F31CB163FB7E74A5BB578259CF0F06F2F0BF334441127B60CF890CC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api6-natural.rgba",
+        "Hash":  "68B8223E3F31CB163FB7E74A5BB578259CF0F06F2F0BF334441127B60CF890CC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api6-picture.rgba",
+        "Hash":  "2BB320B55C7BE7E5A18BBD398697DDFFB9F056C1D3956C00829A5ABF9D82B2AA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api6-records.json",
+        "Hash":  "DEEFC410416436E468F2D8E0071900E8A40EF4332FFAB3A861F6A16F66411A72"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api6.emf",
+        "Hash":  "57E597708A15339B0D8108EE594C3EEC449F8AE307BF2DEF4C6F352441F74A07"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api7-direct.rgba",
+        "Hash":  "372A124E40451F68676C4384CE072345C252CEA2E8212F9B8A60B9F225D9BE34"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api7-natural.rgba",
+        "Hash":  "372A124E40451F68676C4384CE072345C252CEA2E8212F9B8A60B9F225D9BE34"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api7-picture.rgba",
+        "Hash":  "3D31D2DB3E05FAC9A33308120AF1031E648F4719379756B6399A43F268DC17CB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api7-records.json",
+        "Hash":  "F652B39D3552B3CB163D340A8B91F912BDE0AB199A483BCAEF12FDC6D7054C0B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-api7.emf",
+        "Hash":  "2A370F791E4F484879FC7F6337C09091290AF3869C1B58050B59A25F1BFCEBFB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-raw2-natural.rgba",
+        "Hash":  "372A124E40451F68676C4384CE072345C252CEA2E8212F9B8A60B9F225D9BE34"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-raw2-picture.rgba",
+        "Hash":  "3D31D2DB3E05FAC9A33308120AF1031E648F4719379756B6399A43F268DC17CB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-raw2-records.json",
+        "Hash":  "A3F3EF36D53EB9BBCD1A66BB221C789020B680E1CDB93D10CB44F9A9F8DBA7EE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-raw2.emf",
+        "Hash":  "826B568248CAD86D90931B4FEE4600631DD2667D09398A8B47951443DA08FBBD"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-raw4-natural.rgba",
+        "Hash":  "8668ADDF2B0F5700FC488928A47137154277B24B554B4F6B9F34DF271B055371"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-raw4-picture.rgba",
+        "Hash":  "8668ADDF2B0F5700FC488928A47137154277B24B554B4F6B9F34DF271B055371"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-raw4-records.json",
+        "Hash":  "A5670B939340B11CE5283F581E8425F7FCE0BCB09063259B4827A4E8F686EC60"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-axis-integer-raw4.emf",
+        "Hash":  "70EC04484334670A61B3EE9539AE85F34CC6151AB346A4CAF078FDA9F9906C5C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api6-direct.rgba",
+        "Hash":  "0984B09392B8130F22F0DB2D3F7D73992B8C04F49CE7EADC605672FFE506444A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api6-natural.rgba",
+        "Hash":  "0984B09392B8130F22F0DB2D3F7D73992B8C04F49CE7EADC605672FFE506444A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api6-picture.rgba",
+        "Hash":  "B05CE1CC2185637C01AC9B17E199654E83312F66DF7DB1CC3F5A71211447409B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api6-records.json",
+        "Hash":  "57E4D6C7890379D40E927CFDAFA35631A95F6D60652A53EF319DCF87DFE1223B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api6.emf",
+        "Hash":  "9BC175CBFBE9DE312000F779182DDB660B6CB2CA4B8C9D2C91EBBB5D2E0111B8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api7-direct.rgba",
+        "Hash":  "60C25CF1A9F7822D24EADD96A4D5327CE9A3C2907292AD6C815385CD74C49FDC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api7-natural.rgba",
+        "Hash":  "60C25CF1A9F7822D24EADD96A4D5327CE9A3C2907292AD6C815385CD74C49FDC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api7-picture.rgba",
+        "Hash":  "397AD074A049C98F2636BA1C4F1F117CD39C0BC0486321582AEEA05B2E7C9CE7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api7-records.json",
+        "Hash":  "C4ABCE1BEAA56128D9CE5DBD235F347612F8E33E41F7AA5EA8D2282DE5CC856A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-api7.emf",
+        "Hash":  "F366AF3EAA9FE4043A80785773AF0104CF49BDB676E3F611F7214DEE3EFE9249"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-raw2-natural.rgba",
+        "Hash":  "EBF27117136E9E5D9B5C9C6B290B4519B84FEFD11E0A44F232F8851EABD0CA8F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-raw2-picture.rgba",
+        "Hash":  "EBF27117136E9E5D9B5C9C6B290B4519B84FEFD11E0A44F232F8851EABD0CA8F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-raw2-records.json",
+        "Hash":  "DE03BDC770C09FD775FFAD988058E3A72FA66A3A68DE0877D1CFCDB7CF93BB27"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-raw2.emf",
+        "Hash":  "E0952F3E0FCAF4C1EA8BBBC602830111B993EDE0DDADF6255EA81841E1C897F7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-raw4-natural.rgba",
+        "Hash":  "EBF27117136E9E5D9B5C9C6B290B4519B84FEFD11E0A44F232F8851EABD0CA8F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-raw4-picture.rgba",
+        "Hash":  "EBF27117136E9E5D9B5C9C6B290B4519B84FEFD11E0A44F232F8851EABD0CA8F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-raw4-records.json",
+        "Hash":  "C2ED227386B4F5BFE629CF7F27210D96C335845B8834D979D676BE2B05D00153"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p0-minify-affine-raw4.emf",
+        "Hash":  "A19EC774C9F80AA658D4FE714E25077AE03715C4F4185CE5FB15CD24626BB47C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api6-direct.rgba",
+        "Hash":  "A9C170CE6BA5091E853C09FBCA55F84D6EF2AE1F3CDE4757C9D63B2806CBEC64"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api6-natural.rgba",
+        "Hash":  "3E6454708C6B6AC4307342E249FFB689B96EB452D9D7EBC0B8BC3862C7DF7DB8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api6-picture.rgba",
+        "Hash":  "C2362D6BDD7A3C072853A61AB93429DF30149022BEFE6FDA3DAB9322D0672F84"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api6-records.json",
+        "Hash":  "77B4F2DE6AC8F15B01BDEDB2791836ECEAEF8C5DF65FBC4DFA8297D408C86E2D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api6.emf",
+        "Hash":  "CD2B45EFDB7BDBD5993500C85AB2B10A698903A7945EA33C3F23949C94B143A2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api7-direct.rgba",
+        "Hash":  "A9BD9005DF7E8656FAF2E72112A5B4FDCBC4D2D9882B67CA8E51D1E09DCB0D36"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api7-natural.rgba",
+        "Hash":  "E417B2D64BCFA0E34C46C878A04F02BB95AB825C073CC0A7867195816432D9BD"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api7-picture.rgba",
+        "Hash":  "DFAB50EE50E1FC6A6CD020DA22E51921D33B494A03F9D25C6826F287C00F5660"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api7-records.json",
+        "Hash":  "B4818936375A56653286A03541E43EDB101CD4CD4EFD8659483B40C6C4417896"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-api7.emf",
+        "Hash":  "5873FEAA49FE3E9565C5F9CCC25B3D86521112674251019B5DFAD90DAACBFF6F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-raw2-natural.rgba",
+        "Hash":  "353CCA08BEAF769FE1F6E81A743FC2F6AE794976CC7B541516A0976F6BE5A798"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-raw2-picture.rgba",
+        "Hash":  "AA92B0DACFF70E8011D6CFABD26A0619D626E80214D883AB6012A6194EA0AC74"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-raw2-records.json",
+        "Hash":  "B9B696D6AA19850AC9BA3AE2FEA7B4D8360A43A3870D239D6322C16DAB3E1FC6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-raw2.emf",
+        "Hash":  "C7E8D63E7C963738B8D5F3D05C57D43E5D47296AC6D7D5C97F7782151D6F998D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-raw4-natural.rgba",
+        "Hash":  "353CCA08BEAF769FE1F6E81A743FC2F6AE794976CC7B541516A0976F6BE5A798"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-raw4-picture.rgba",
+        "Hash":  "AA92B0DACFF70E8011D6CFABD26A0619D626E80214D883AB6012A6194EA0AC74"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-raw4-records.json",
+        "Hash":  "6343869F1A40937D8A79BEB87E2CEFE6935C8D86A02B14C617FF26B8D2615BC7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-affine-raw4.emf",
+        "Hash":  "309AA27FFCB5493A51FC55ACEAB6E26851CB1FAD96F72C0830761DD86584D7C5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api6-direct.rgba",
+        "Hash":  "28D9339622A602CD030C1D8FD536ECFABE3E2357FBAED9AF306DB6ED96095C07"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api6-natural.rgba",
+        "Hash":  "A8082D0EA392C3C0990F89AC8CA7C037C8EEAD4D36F90D4E3B25A7C38A3D88E0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api6-picture.rgba",
+        "Hash":  "74BEF27CE0F3A1767008BCE1247134868D597EBA1EBC179FF51180CB447859E0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api6-records.json",
+        "Hash":  "247294DC6B2158D675DC403A29A0006BA8E9EB64B35B0CD8F18A429C43B9691B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api6.emf",
+        "Hash":  "C3AF37B4C82285FDBABBB91260944CFBD1C8BC0D63A4473590AEF4F415EF8BF8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api7-direct.rgba",
+        "Hash":  "C26DEA77E04C3DD23C6ABF6B9997F210EF47BE6D5E747A749779C930197E5996"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api7-natural.rgba",
+        "Hash":  "342A25C70CEE2491A5048AE1F1EA3FC940DDD77B59873883E864E5C72343BBAD"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api7-picture.rgba",
+        "Hash":  "0B17C3CBD2FBBD8AC1367ABF7775AD9F4BF4EBAADA4753D0F7683F2942CC9D01"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api7-records.json",
+        "Hash":  "37F7638A92DE7B00902D8813F38497EE644E460FDA24ACFC48BF6D651A525FD9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-api7.emf",
+        "Hash":  "476DF9A2A5C1EC221C6748A8C2BB8E36DEC36148308B7CD97B1FE124245BE564"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-raw2-natural.rgba",
+        "Hash":  "342A25C70CEE2491A5048AE1F1EA3FC940DDD77B59873883E864E5C72343BBAD"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-raw2-picture.rgba",
+        "Hash":  "0B17C3CBD2FBBD8AC1367ABF7775AD9F4BF4EBAADA4753D0F7683F2942CC9D01"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-raw2-records.json",
+        "Hash":  "C3ED64EB8D8FD2FCB5C1699F3397641B884EEC00165E44D20D16BF0BEA8316E8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-raw2.emf",
+        "Hash":  "9B50B9587626302089217C6065C5BD9A929D41F6292D6F4E59A4BAC1D46684EA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-raw4-natural.rgba",
+        "Hash":  "340AFC6A12229943109B72FA7017FE27B4843B59EB8B5DAFBDA757C1A3FBDF59"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-raw4-picture.rgba",
+        "Hash":  "9320E11CA5A99759B369C58506981BCEACD5D0C734F5847879743777E635F86D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-raw4-records.json",
+        "Hash":  "6ABD8730B5E8E190BC9B88B9968129E25AF8EA08A7E338D549A858D519265EAF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-axis-integer-raw4.emf",
+        "Hash":  "09CB3EEEA5F16C37C88EF305B5E812CC7B35FF2434F0D6A702BE6941A04F9EAE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api6-direct.rgba",
+        "Hash":  "7084A0D3A790D2BD0383F2908B343C445130168834EF927EBA43D317FEDF838B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api6-natural.rgba",
+        "Hash":  "7CF9B2C6A31AF9D1F7190E6C9FCB7A1D6F1F34D6F08DDBDFCA4812AFEAFC1F7C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api6-picture.rgba",
+        "Hash":  "217B87FBAD23A34D7E63166B5AE5571F669542C7275963D710F20926B28E9B70"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api6-records.json",
+        "Hash":  "5D288937A2DA1CC5B25CCC20C2C3A9EF1B4FD8469275F630236EDCAFEFAA1C82"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api6.emf",
+        "Hash":  "1DF1DEC492EA14F03189504761FD54321F6A89C1E740C62EA5F1F7DB3D33B497"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api7-direct.rgba",
+        "Hash":  "AA503DFF568DF591D6C798FE1B12FB1E92CB0B76AF1853FC14099097073A973D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api7-natural.rgba",
+        "Hash":  "0DCEBE683D42D6A117D96D7089683A66F9ED9C2CCD9218E39C81A75E5077B322"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api7-picture.rgba",
+        "Hash":  "C48846909938C7945D663CDE02A08991CE7BD7F0063F5F7DD9B53E1EC32032FB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api7-records.json",
+        "Hash":  "B37943C457BF3353605BFC3326414633355BD3D7B235F0007F32C723451333F0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-api7.emf",
+        "Hash":  "A702B869A1C58E56692595D82D06134345F97F1165A0FD394E521785A9A85A2F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-raw2-natural.rgba",
+        "Hash":  "AD403F7796B0DD49D1DC339D1C262AEF874834BC3EFB17E7B3056BC282C4DC9B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-raw2-picture.rgba",
+        "Hash":  "AD403F7796B0DD49D1DC339D1C262AEF874834BC3EFB17E7B3056BC282C4DC9B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-raw2-records.json",
+        "Hash":  "C7CAAD4831C2978F2E355C56EBAF9E1A42F3AEEA77DC9F046A76AAA169F8955F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-raw2.emf",
+        "Hash":  "4593B16DA7DFA9E7FE609D748EAE7DE2F1333B018C02D5505FBD0FD01E7EB805"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-raw4-natural.rgba",
+        "Hash":  "AD403F7796B0DD49D1DC339D1C262AEF874834BC3EFB17E7B3056BC282C4DC9B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-raw4-picture.rgba",
+        "Hash":  "AD403F7796B0DD49D1DC339D1C262AEF874834BC3EFB17E7B3056BC282C4DC9B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-raw4-records.json",
+        "Hash":  "F57AE12915F69D04F7ADAADFFA9961AD78825C06799FA47A24B67141F9F1B3DA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\output\\biased-step-p4-minify-affine-raw4.emf",
+        "Hash":  "983D76BFB1D8F4F18CF625F69A1E157EE8C86D77AC396D94239C051598B59A13"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\BiasedKernelReference.cpp",
+        "Hash":  "610ADB565FE7F27B89009C4B08DB982D8EBBBDF93560B3CB65915D0242BC527D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\HighQualityReference.cpp",
+        "Hash":  "2C69122FE046ADE295CC69B960A0990882DD691B202F3F10F98E32B2138C9561"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\capture-biased-kernel.ps1",
+        "Hash":  "9EADF2AD078E1A141AC0C592185B714B3BA1B805FB646912EFF7C9B092D43DAB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\BiasedKernelReference.exe",
+        "Hash":  "9869FDBB53995A3055A3AAE69FEBFEFDB91DB08B53329322E3A4EE5EEB1F0573"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\BiasedKernelReference.obj",
+        "Hash":  "C27587C00924176B25A6347E31997F98131373CD94F87F724C836EBCA8FD8FA4"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\compiler.txt",
+        "Hash":  "8F4F6782AA579F904DC0FDA20179BE4AE7D6E363E73F7C2FF5C2664DE9F7BB54"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\execution.txt",
+        "Hash":  "E61FAE563134EF1C7092EED3551B8243A97809E926C53305CB7551C0204183DE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\environment.json",
+        "Hash":  "62607C19834A5FAB5FBCC8B40A4F37449F0B73F2CBC45062685B0B664AB259DB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitBiasedKernel-87652489-3d44-41a3-a9bb-cbaacde36150\\runtime-versions.json",
+        "Hash":  "E73F6F2256D7C8D1BEA1C29A56CEBD38444A681318AAD1D6E1E8744C8D5B13E2"
+    },
+    {
+        "Path":  "C:\\WINDOWS\\System32\\gdiplus.dll",
+        "Hash":  "EE3AC593C76F88204EDDDFDE23FA130CE1E2A4BE82590B88BAA0215B92A31A2F"
+    },
+    {
+        "Path":  "C:\\WINDOWS\\System32\\gdi32.dll",
+        "Hash":  "D030DB7B41326258E8837D10E85A4D9A55C594776E6497745D3788281540A42C"
+    },
+    {
+        "Path":  "C:\\WINDOWS\\System32\\win32u.dll",
+        "Hash":  "345D86E4357CCD1773929361863A6A8FE39CA7AC2995851C88495D0C42B3726E"
+    }
+]

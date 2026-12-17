@@ -8,7 +8,7 @@ enum SpatialImageSampling {
     /// Recorded ordinary-image kernels. Texture brushes and the final Picture
     /// copy keep their separate sampling contracts rather than inheriting a
     /// mutable graphics-state setting.
-    enum Interpolation:Equatable { case bilinear, nearest }
+    enum Interpolation:Equatable { case bilinear, nearest, recordedHigh, bicubic, highQualityBilinear, highQualityBicubic }
     struct Rect { let x:Double,y:Double,width:Double,height:Double }
     struct Output {let pixels:Data,coverage:Data,width:Int,height:Int,x:Int,y:Int}
     static func down(_ value:Double)->Double {
@@ -19,18 +19,18 @@ enum SpatialImageSampling {
         let whole=floor(value),fraction=Int(floor((value-whole)*2048+0.5))
         return (Int(whole),fraction)
     }
-    private static func straight(_ associated:Int,_ alpha:Int)->UInt8 {
+    static func straight(_ associated:Int,_ alpha:Int)->UInt8 {
         UInt8(alpha==0 ? 0:max(0,min(255,(associated*((255<<16)/alpha))>>16)))
     }
-    private static func reflected(_ position:Int,_ length:Int,_ mirror:Bool)->Int {
+    static func reflected(_ position:Int,_ length:Int,_ mirror:Bool)->Int {
         let period=mirror ? length*2:length
         var q=position%period;if q<0 {q+=period}
         return mirror && q>=length ? period-1-q:q
     }
-    private static func pixel(_ source:UnsafeRawBufferPointer,width:Int,height:Int,
+    static func pixel(_ source:UnsafeRawBufferPointer,width:Int,height:Int,
                               x:Int,y:Int,channel:Int,premultiplied:Bool,
                               originX:Int=0,originY:Int=0,logicalWidth:Int=0,logicalHeight:Int=0,
-                              wrap:Int=4,clamp:UInt32=0)->Int {
+                              wrap:Int=4,clamp:UInt32=0,associatedClamp:Bool=false)->Int {
         var x=x,y=y
         if !(0..<width).contains(x) || !(0..<height).contains(y) {
             if wrap<4,logicalWidth>0,logicalHeight>0 {
@@ -40,7 +40,8 @@ enum SpatialImageSampling {
             if !(0..<width).contains(x) || !(0..<height).contains(y) {
                 let a=Int(clamp>>24)
                 if channel==3 {return a}
-                return (Int((clamp>>UInt32((2-channel)*8))&255)*a+127)/255
+                let component=Int((clamp>>UInt32((2-channel)*8))&255)
+                return associatedClamp ? component:(component*a+127)/255
             }
         }
         let offset=(y*width+x)*4
@@ -84,7 +85,7 @@ enum SpatialImageSampling {
         return (channel(0),channel(1),channel(2),UInt8(alpha))
     }
     static func affine(_ pixels:Data,width:Int,height:Int,originX:Int,originY:Int,
-                       logicalWidth:Int,logicalHeight:Int,matrix:[Double],source:Rect,
+                       preparedOriginX:Double=0,preparedOriginY:Double=0,logicalWidth:Int,logicalHeight:Int,matrix:[Double],source:Rect,
                        canvasWidth:Int,canvasHeight:Int,wrap:Int,clamp:UInt32,associateOutput:Bool,
                        interpolation:Interpolation = .bilinear,
                        pixelOffsetMode:Int? = nil,
@@ -95,7 +96,8 @@ enum SpatialImageSampling {
               source.width>0,source.height>0,canvasWidth>0,canvasHeight>0,
               canvasWidth<=32768,canvasHeight<=32768,canvasWidth<=16_777_216/canvasHeight,
               logicalWidth>0,logicalHeight>0,logicalWidth<=32768,logicalHeight<=32768,(0...4).contains(wrap),
-              (pixelOffsetMode.map({(0...4).contains($0)}) ?? true)
+              (pixelOffsetMode.map({(0...4).contains($0)}) ?? true),
+              [preparedOriginX,preparedOriginY].allSatisfy({$0.isFinite && (0...0.5).contains($0)})
         else {throw SpatialImageEffectError.invalid("invalid spatial sampling geometry")}
         let a=matrix[0],b=matrix[1],c=matrix[2],d=matrix[3],tx=matrix[4],ty=matrix[5],det=a*d-b*c
         guard det.isFinite else {throw SpatialImageEffectError.invalid("invalid spatial sampling determinant")}
@@ -117,24 +119,81 @@ enum SpatialImageSampling {
         let outWidth=right-left,outHeight=bottom-top,count=outWidth*outHeight
         // Both independent destination planes and all scalar visits are charged
         // atomically before allocation, even for a tiny source enlarged greatly.
-        try budget.reserve(outputPixels:count*2,work:count*64+outHeight*32)
-        var output=Data(count:count*4),coverage=Data(count:count*4)
         let axisAligned=b==0 && c==0
+        let profile:Interpolation=interpolation == .recordedHigh ? (axisAligned ? .highQualityBicubic:.bicubic):interpolation
+        let isQuality=profile == .highQualityBilinear || profile == .highQualityBicubic
+        let kernel=QualityKernel(cubic:profile != .highQualityBilinear,
+                                 scaleX:max(1,hypot(d/det,b/det)),scaleY:max(1,hypot(c/det,a/det)))
+        var workPerPixel=64,scratchPixels=0,rowWork=0,preparationWork=0
+        if isQuality {
+            let nx=kernel.maximumXTaps,ny=kernel.maximumYTaps
+            // Reject excessive footprints before allocating tap or pixel arrays.
+            guard nx>0,ny>0,nx<=budget.maximumWork/8/ny else {
+                throw SpatialImageEffectError.invalid("high-quality image footprint exceeds work budget")
+            }
+            workPerPixel=nx*ny*8+ny*16+32+(nx+ny)*48
+            scratchPixels=(nx+ny)*32+8
+            if axisAligned {
+                // A horizontal row is prepared once for each retained source
+                // row and quantized destination coordinate. Charge all such
+                // rows, not an assumed cache hit rate. Two extra rows cover
+                // the quantized footprint endpoints.
+                let span=Double(outHeight-1)*abs(1/d)+Double(ny)+2
+                let rows=span<Double(ny*outHeight) ? Int(ceil(span)):ny*outHeight
+                preparationWork=rows*outWidth*(nx*8+24)+outWidth*nx*48+outHeight*ny*48
+                workPerPixel=ny*8+32
+                scratchPixels+=ny*(outWidth*64+32)+outWidth*(nx*8+32)
+            }
+        } else if profile == .bicubic {
+            workPerPixel=cubicMaximumWorkPerPixel
+            let maximumColumns=min(outWidth*4,CubicRowCache.maximumColumns)
+            scratchPixels=maximumColumns*32
+            if axisAligned {
+                // The vertical pass is retained for every distinct source
+                // column on this row. Include Float32 rounding in the span;
+                // fall back to four misses/pixel for excessive coordinates.
+                var columns=maximumColumns
+                let inverse=abs(1/a)
+                let magnitude=max(abs(source.x),abs(source.x+source.width))+inverse*Double(outWidth)*4+1
+                if magnitude<=1e12 {
+                    let maximumStep=inverse+Double(Float(magnitude).ulp)
+                    let span=Double(outWidth)*maximumStep+4
+                    if span<Double(columns) {columns=Int(ceil(span))}
+                }
+                workPerPixel=96
+                rowWork=columns*96
+            }
+        }
+        guard workPerPixel<=budget.maximumWork/max(1,count) else {
+            throw SpatialImageEffectError.invalid("image sampling exceeds work budget")
+        }
+        try budget.reserve(outputPixels:count*2+scratchPixels,work:count*workPerPixel+outHeight*(32+rowWork)+preparationWork)
+        var output=Data(count:count*4),coverage=Data(count:count*4)
+        var cubicCache=CubicRowCache()
+        var qualityCache=QualityRowCache()
+        let sourceRows:Range<Int>?=interpolation == .recordedHigh && axisAligned
+            ? Int(floor(source.y-Double(originY)-preparedOriginY))..<Int(ceil(source.y+source.height-Double(originY)-preparedOriginY)):nil
         let nearestProfile=interpolation == .nearest
+        let recordedQualityProfile=profile != .bilinear && profile != .nearest
         // Independent recorded nearest controls establish nearest-rounded row
         // starts/additions and increments truncated toward zero. The measured
         // bilinear/effect profile retains downward rounding at those stages.
-        func roundPosition(_ value:Double)->Double {nearestProfile ? Double(Float(value)):down(value)}
-        func step(_ value:Double)->Double {nearestProfile && value<0 ? -down(-value):down(value)}
-        let stepU=axisAligned ? Double(Float(1/Float(a))):step(d/det)
+        func roundPosition(_ value:Double)->Double {
+            recordedQualityProfile ? value:(nearestProfile ? Double(Float(value)):down(value))
+        }
+        func step(_ value:Double)->Double {
+            recordedQualityProfile ? value:(nearestProfile && value<0 ? -down(-value):down(value))
+        }
+        let stepU=axisAligned ? (recordedQualityProfile ? 1/a:Double(Float(1/Float(a)))):step(d/det)
         let stepV=axisAligned ? 0:step(-b/det)
-        let verticalStep=axisAligned ? step(source.height*step(1/(d*source.height))):0
+        let verticalStep=axisAligned ? (recordedQualityProfile ? 1/d:step(source.height*step(1/(d*source.height)))):0
         let destinationOrigin=point(source.x,source.y)
         var invalidCoordinate=false
         pixels.withUnsafeBytes {(input:UnsafeRawBufferPointer) in
             output.withUnsafeMutableBytes {(target:UnsafeMutableRawBufferPointer) in
                 coverage.withUnsafeMutableBytes {(mask:UnsafeMutableRawBufferPointer) in
                     for y in top..<bottom {
+                        if profile == .bicubic {cubicCache.beginRow()}
                         let deviceY=Double(y)+phase
                         var minX=Double.infinity,maxX = -Double.infinity
                         for edge in 0..<4 {
@@ -148,19 +207,47 @@ enum SpatialImageSampling {
                         if end<=start {continue}
                         var u:Double,v:Double
                         if axisAligned {
-                            u=roundPosition(Double(Float(source.x))+roundPosition((Double(start)+phase-destinationOrigin.0)*stepU))
-                            v=roundPosition(Double(Float(source.y))+roundPosition((deviceY-destinationOrigin.1)*verticalStep))
+                            u=roundPosition((recordedQualityProfile ? source.x:Double(Float(source.x)))+roundPosition((Double(start)+phase-destinationOrigin.0)*stepU))
+                            v=roundPosition((recordedQualityProfile ? source.y:Double(Float(source.y)))+roundPosition((deviceY-destinationOrigin.1)*verticalStep))
                         } else {
                             u=roundPosition((d*(Double(start)+phase-tx)-c*(deviceY-ty))/det)
                             v=roundPosition((-b*(Double(start)+phase-tx)+a*(deviceY-ty))/det)
                         }
+                        if isQuality && axisAligned {
+                            // PixelOffset applies BEFORE the fixed destination
+                            // edge is split into integral and fractional parts.
+                            // This also prevents a reconstructed integral edge
+                            // (e.g. 3.99999976) acquiring almost one extra pixel.
+                            let edge=floor((destinationOrigin.0-phase)*256+0.5)/256
+                            let fraction=edge-floor(edge)
+                            u=source.x+(Double(start)-ceil(edge)+fraction)*stepU
+                        }
                         for x in start..<end {
+                            if profile == .bicubic {
+                                // Cubic's phase bin is formed from a freshly
+                                // rounded inverse at each pixel. Accumulating
+                                // bilinear's downward Float increments can turn
+                                // an exact source4 into3.99999976 and select the
+                                // preceding 1/64 kernel, visibly changing color.
+                                u=Double(Float((d*(Double(x)+phase-tx)-c*(deviceY-ty))/det))
+                                v=Double(Float((-b*(Double(x)+phase-tx)+a*(deviceY-ty))/det))
+                            }
                             guard u.isFinite,v.isFinite,abs(u)<=1e12,abs(v)<=1e12 else {invalidCoordinate=true;break}
                             let value:(UInt8,UInt8,UInt8,UInt8)
-                            switch interpolation {
+                            switch profile {
                             case .bilinear:
                                 value=filtered(input,width:width,height:height,u:u-Double(originX)-phase,v:v-Double(originY)-phase,premultiplied:false,
                                                originX:originX,originY:originY,logicalWidth:logicalWidth,logicalHeight:logicalHeight,wrap:wrap,clamp:clamp)
+                            case .bicubic:
+                                value=cubicSample(input,width:width,height:height,
+                                                  u:u-Double(originX)-phase-preparedOriginX,v:v-Double(originY)-phase-preparedOriginY,
+                                                  originX:originX,originY:originY,logicalWidth:logicalWidth,logicalHeight:logicalHeight,
+                                                  wrap:wrap,clamp:clamp,cache:&cubicCache)
+                            case .highQualityBilinear,.highQualityBicubic,.recordedHigh:
+                                value=qualitySample(input,width:width,height:height,
+                                                    u:u-Double(originX)-phase-preparedOriginX,v:v-Double(originY)-phase-preparedOriginY,kernel:kernel,
+                                                    originX:originX,originY:originY,logicalWidth:logicalWidth,logicalHeight:logicalHeight,
+                                                    wrap:wrap,clamp:clamp,sourceRows:sourceRows,useCache:axisAligned,cache:&qualityCache)
                             case .nearest:
                                 value=nearest(input,width:width,height:height,u:u-Double(originX),v:v-Double(originY),
                                               originX:originX,originY:originY,logicalWidth:logicalWidth,logicalHeight:logicalHeight,wrap:wrap,clamp:clamp,phase:phase)

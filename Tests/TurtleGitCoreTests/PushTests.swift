@@ -249,6 +249,24 @@ final class PushTests: XCTestCase {
         }
     }
 
+    func testGitHubRepositoryNotFoundDiagnosticIsScopedToHTTPSPush() {
+        func failure(_ url: String, command: String = "push", cancelled: Bool = false) -> PushExecutionFailure {
+            let diagnostic = "remote: Repository not found.\nfatal: repository '\(url)' not found\n"
+            return PushExecutionFailure(completed: [], failedRemote: "origin", details: "fixture",
+                commandFailure: GitFailure(arguments: ["-c", "core.precomposeunicode=false", command], code: 128,
+                                           message: "unrelated output", standardError: Data(diagnostic.utf8)),
+                cancelled: cancelled)
+        }
+        let github = "https://github.com/owner/repository/"
+        XCTAssertTrue(failure(github).githubRepositoryUnavailable)
+        XCTAssertFalse(failure(github, command: "fetch").githubRepositoryUnavailable)
+        XCTAssertFalse(failure(github, cancelled: true).githubRepositoryUnavailable)
+        XCTAssertFalse(failure("https://github.com.example.invalid/owner/repository").githubRepositoryUnavailable)
+        XCTAssertFalse(failure("https://github.com@other.invalid/owner/repository").githubRepositoryUnavailable)
+        XCTAssertFalse(failure("https://github.com:8443/owner/repository").githubRepositoryUnavailable)
+        XCTAssertFalse(failure("http://github.com/owner/repository").githubRepositoryUnavailable)
+        XCTAssertFalse(failure("/private/tmp/missing.git").githubRepositoryUnavailable)
+    }
 }
 
 private final class PushStreamCapture: @unchecked Sendable {
@@ -259,4 +277,6 @@ private final class PushStreamCapture: @unchecked Sendable {
         switch chunk.stream { case .stdout: stdout.append(chunk.data); case .stderr: stderr.append(chunk.data) }
     }
     var bytes: (Data, Data) { lock.lock(); defer { lock.unlock() }; return (stdout, stderr) }
+
+
 }

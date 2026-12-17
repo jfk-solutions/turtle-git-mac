@@ -1,0 +1,9 @@
+{
+  "command": "prlctl list -a -i 'Windows 11'",
+  "exit_code": 0,
+  "id": "{5fabb634-b388-41ae-961a-3da42a265736}",
+  "name": "Windows 11",
+  "state": "running",
+  "guest_tools": "installed, version 27.1.0-58756",
+  "changes": "Read-only state query. No VM startup, shutdown or configuration changes."
+}

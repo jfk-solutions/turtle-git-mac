@@ -1024,7 +1024,7 @@ diff --git a/src/turtleGitHatch.js b/src/turtleGitHatch.js
 diff --git a/src/turtleGitImages.js b/src/turtleGitImages.js
 --- /dev/null
 +++ b/src/turtleGitImages.js
-@@ -0,0 +1,262 @@
+@@ -0,0 +1,265 @@
 +// Original TurtleGit adaptation, MIT. MS-EMFPLUS 2.2.1.5, 2.2.2.21/22/37,
 +// 2.3.4.8/9. No document-derived resource or executable access.
 +module.exports = function installImages({EmfPlusDrawer,fail,u32,f32,escape,matrix,currentMatrix,state,embedded}) {
@@ -1035,7 +1035,7 @@ diff --git a/src/turtleGitImages.js b/src/turtleGitImages.js
 +  const effects=new WeakMap();
 +  const ordinaryFallback=Object.freeze({ordinaryFallback:true});
 +  const skipsDrawing=Symbol('native-spatial-no-paint');
-+  const preparedImages=new WeakSet(),fallbackImages=new WeakMap();
++  const preparedImages=new WeakSet(),pointwiseImages=new WeakSet(),fallbackImages=new WeakMap();
 +  function curveEffect(data,count) {
 +    if(count!==12)fail('invalid color curve effect length');
 +    const adjustment=u32(data,20),channel=u32(data,24),adjustValue=u32(data,28)|0;
@@ -1183,7 +1183,7 @@ diff --git a/src/turtleGitImages.js b/src/turtleGitImages.js
 +    if(effect===ordinaryFallback)return ordinaryImage(drawer,image,true);
 +    if(['blur','sharpen','redEyeCorrection'].includes(effect.kind))return spatialImage(drawer,image,effect,source);
 +    if(typeof globalThis.turtleGitApplyImageEffect!=='function')fail('native image effect adapter unavailable');
-+    return prepareBitmap(drawer,image,()=>globalThis.turtleGitApplyImageEffect(image.href,effect));
++    const result=prepareBitmap(drawer,image,()=>globalThis.turtleGitApplyImageEffect(image.href,effect));pointwiseImages.add(result);return result;
 +  }
 +  function short(data,offset) {if(offset<0||offset+2>data.length)fail('truncated image point');return(data[offset]|data[offset+1]<<8)<<16>>16;}
 +  function tail(data,used) {if(data.length<used||data.length-used>3)fail('invalid image record length');}
@@ -1246,7 +1246,7 @@ diff --git a/src/turtleGitImages.js b/src/turtleGitImages.js
 +    // A draw captures quality before preparing/looking up a mutable image slot.
 +    // Metafile children above retain vector playback and their own state.
 +    const mode=receipt.interpolationMode;
-+    if(![0,1,3,5].includes(mode))fail('unsupported bitmap interpolation mode '+mode);
++    if(![0,1,2,3,4,5,6,7].includes(mode))fail('invalid bitmap interpolation mode '+mode);
 +    const iw=img.logicalWidth||img.width,ih=img.logicalHeight||img.height,ox=img.originX||0,oy=img.originY||0;
 +    const sx=src?src.x:0,sy=src?src.y:0,sw=src?src.w:iw,sh=src?src.h:ih;
 +    if(sw<=0||sh<=0)fail('invalid bitmap source extent');
@@ -1257,11 +1257,14 @@ diff --git a/src/turtleGitImages.js b/src/turtleGitImages.js
 +      if(typeof globalThis.turtleGitSampleSpatialImage!=='function')fail('native spatial image sampling unavailable');
 +      const world=currentMatrix(this),combined=[world[0]*a+world[2]*b,world[1]*a+world[3]*b,world[0]*c+world[2]*d,world[1]*c+world[3]*d,world[0]*e+world[2]*f+world[4],world[1]*e+world[3]*f+world[5]];
 +      const sampling={matrix:combined,source:[sx,sy,sw,sh],originX:ox,originY:oy,logicalWidth:iw,logicalHeight:ih,canvasWidth:ctx.canvas.width,canvasHeight:ctx.canvas.height,wrap:attrs?attrs.wrap:4,clamp:attrs?attrs.color>>>0:0};
-+      // Windows11 raw-record captures group0/1/3 as bilinear, despite the
-+      // protocol enum's LowQuality alias description. Keep the raw receipt;
-+      // only5 chooses nearest at an effect's final placement, not effect pixels.
-+      if(!img._turtleSpatialImage||mode===5) {
++      // Existing0/1/3 spatial-effect playback retains its measured placement.
++      // Nearest and high-quality draws keep their own immutable mode/offset
++      // receipt at final placement, without changing the effect's source pixels.
++      if(!img._turtleSpatialImage||[2,4,5,6,7].includes(mode)) {
 +        sampling.interpolationMode=mode;sampling.pixelOffsetMode=receipt.pixelOffsetMode;
++      }
++      if(pointwiseImages.has(img)&&[2,4,6,7].includes(mode)&&[2,4].includes(receipt.pixelOffsetMode)) {
++        sampling.preparedOriginX=0.5;sampling.preparedOriginY=0.5;
 +      }
 +      const output=globalThis.turtleGitSampleSpatialImage(img.href,sampling);
 +      if(output&&output.skipsDrawing===true){if(Object.keys(output).length!==1)fail('invalid spatial sample no-paint');return {spatialCoverage:[]};}

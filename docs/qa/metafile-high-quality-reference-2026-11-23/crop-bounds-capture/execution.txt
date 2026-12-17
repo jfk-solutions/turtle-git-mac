@@ -1,0 +1,1 @@
+﻿Captured exactly36 additive crop-bound API/raw observations; original480 not rerendered

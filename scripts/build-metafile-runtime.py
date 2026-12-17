@@ -17,7 +17,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SWIFT_SOURCES = ['Sources/TurtleGitMetafile/main.swift',
                  'Sources/TurtleGitMetafile/SpatialImageEffects.swift',
                  'Sources/TurtleGitMetafile/RedEyeImageEffect.swift',
-                 'Sources/TurtleGitMetafile/SpatialImageSampling.swift']
+                 'Sources/TurtleGitMetafile/SpatialImageSampling.swift',
+                 'Sources/TurtleGitMetafile/CubicImageSampling.swift',
+                 'Sources/TurtleGitMetafile/HighQualityImageSampling.swift']
 FILES = ['LICENSE', 'Licenses/Wine-LGPL-2.1.txt', 'Licenses/BaseHmiTypes-MIT.txt', 'NOTICE', 'Configuration/MetafileRuntime.json', *SWIFT_SOURCES,
          'patches/metafile-renderer.patch', 'scripts/build-metafile-runtime.py',
          'scripts/validate-metafile-runtime.py', 'scripts/embed-metafile-runtime.py',

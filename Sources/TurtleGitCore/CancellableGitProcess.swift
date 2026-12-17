@@ -5,7 +5,8 @@ import Darwin
 /// Cancellation targets that group while its leader PID is still unreaped, so
 /// helper children stop too and the numeric ID cannot be reused by another job.
 enum CancellableGitProcess {
-    static func run(executable: URL, arguments: [String], argumentBytes: [Int: Data] = [:], environment: [String: String], output: Int32, error: Int32, input: Int32? = nil, cancellation: OperationCancellation? = nil, pollOutput: (() -> Void)? = nil, terminateDescendantsOnExit: Bool = false, workingDirectory: URL? = nil, didStart: (() -> Void)? = nil, cancellationReady: (() -> Bool)? = nil) throws -> Int32 {
+    static func run(executable: URL, arguments: [String], argumentBytes: [Int: Data] = [:], environment: [String: String], output: Int32, error: Int32, input: Int32? = nil, cancellation: OperationCancellation? = nil, pollOutput: (() -> Void)? = nil, terminateDescendantsOnExit: Bool = false, workingDirectory: URL? = nil, didStart: (() -> Void)? = nil, cancellationReady: (() -> Bool)? = nil, inheritProcessGroup: Bool = false) throws -> Int32 {
+        precondition(!inheritProcessGroup || cancellation == nil && !terminateDescendantsOnExit)
         try cancellation?.check()
         guard argumentBytes.keys.allSatisfy(arguments.indices.contains) else {
             throw NSError(domain: NSPOSIXErrorDomain, code: Int(EINVAL))
@@ -50,13 +51,14 @@ enum CancellableGitProcess {
         else { try check(posix_spawn_file_actions_addopen(&actions, STDIN_FILENO, "/dev/null", O_RDONLY, 0)) }
         try check(posix_spawn_file_actions_adddup2(&actions, outputCopy, STDOUT_FILENO))
         try check(posix_spawn_file_actions_adddup2(&actions, errorCopy, STDERR_FILENO))
-        try check(posix_spawnattr_setpgroup(&attributes, 0))
+        if !inheritProcessGroup { try check(posix_spawnattr_setpgroup(&attributes, 0)) }
         var mask = sigset_t(), defaults = sigset_t()
         sigemptyset(&mask); sigemptyset(&defaults)
         for signal in [SIGINT, SIGTERM, SIGQUIT, SIGHUP, SIGPIPE] { sigaddset(&defaults, signal) }
         try check(posix_spawnattr_setsigmask(&attributes, &mask))
         try check(posix_spawnattr_setsigdefault(&attributes, &defaults))
-        let flags = Int16(POSIX_SPAWN_SETPGROUP | POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF | POSIX_SPAWN_CLOEXEC_DEFAULT)
+        let groupFlag = inheritProcessGroup ? 0 : POSIX_SPAWN_SETPGROUP
+        let flags = Int16(groupFlag | POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF | POSIX_SPAWN_CLOEXEC_DEFAULT)
         try check(posix_spawnattr_setflags(&attributes, flags))
         var pid: pid_t = 0
         let argvBytes = [Data(executable.path.utf8)] + arguments.enumerated().map { argumentBytes[$0.offset] ?? Data($0.element.utf8) }

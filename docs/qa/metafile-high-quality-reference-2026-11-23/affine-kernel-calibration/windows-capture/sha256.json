@@ -1,0 +1,1206 @@
+﻿[
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\affine-calibration-observations.json",
+        "Hash":  "D5204F12B4689879FE5022F876C57C8D967E46A0B18D67A10A69D559CE43CDB1"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api6-direct.rgba",
+        "Hash":  "02EDEE0AFF998E1B57CEA651B4FEED0499373E6193E78E8C24A1188445F4FB5C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api6-natural.rgba",
+        "Hash":  "02EDEE0AFF998E1B57CEA651B4FEED0499373E6193E78E8C24A1188445F4FB5C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api6-picture.rgba",
+        "Hash":  "30F6D3E0FD482DA0BE5895EB8E3CA02C26413392E9893B08DF6A24686D3DB0F6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api6-records.json",
+        "Hash":  "9BD074F0E690354DA90AE0E8FF872D230F443B42D01F583FC17554CB83FE310D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api6.emf",
+        "Hash":  "05EFB0DB64037E57677D245E92A8F0FA3DADB16A436A65128A0BE670F69136C0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api7-direct.rgba",
+        "Hash":  "2BB787BDCEBAE5265EAC196B868F85F5D4E4636F2DBEDDEF9F1C77FC8D3E939A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api7-natural.rgba",
+        "Hash":  "2BB787BDCEBAE5265EAC196B868F85F5D4E4636F2DBEDDEF9F1C77FC8D3E939A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api7-picture.rgba",
+        "Hash":  "99775B4245EF2D7F1B496678B835B8A213D38821FB9BD7158434E683AECAB655"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api7-records.json",
+        "Hash":  "F46B4BFE66AAC990342D67CCC375548496011A3C00E28F18B0E9DE0FA14D0A2C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-api7.emf",
+        "Hash":  "86F7388650BBA8519005A8A902144EC4659F31256C6B0628DE76562C79449606"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-raw2-natural.rgba",
+        "Hash":  "979CED9B47EE3E7486C4A921C0755C3E7A303F84D522F21775AD4440347A3E67"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-raw2-picture.rgba",
+        "Hash":  "6240FB85FB4DEB683C742CD9EAFCDFA250C2F1B2F0CAA1A5BFFB0BB4F1F3D48C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-raw2-records.json",
+        "Hash":  "4376705412583237FEC6FBF3D11B039D232EBFA57549155A8F17468F3021DAF2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-raw2.emf",
+        "Hash":  "9F4FA367AE93DE32EE759E6FBD5360FEDC2188EAC63259CC27EB2569C332E3B9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-raw4-natural.rgba",
+        "Hash":  "979CED9B47EE3E7486C4A921C0755C3E7A303F84D522F21775AD4440347A3E67"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-raw4-picture.rgba",
+        "Hash":  "6240FB85FB4DEB683C742CD9EAFCDFA250C2F1B2F0CAA1A5BFFB0BB4F1F3D48C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-raw4-records.json",
+        "Hash":  "20737F0E222B4EDD4A37186B827CFA33C71E4745CF964766CBCF982AE832F641"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-affine-raw4.emf",
+        "Hash":  "C582B8E11C032FAA608228AF4AA5DE0A9272E32F63C713F024781AA79E616151"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api6-direct.rgba",
+        "Hash":  "F629BAFBFDAD28DA9F8FF080ACBA797D8658DED062F22CD918A2F23A2FE6163B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api6-natural.rgba",
+        "Hash":  "F629BAFBFDAD28DA9F8FF080ACBA797D8658DED062F22CD918A2F23A2FE6163B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api6-picture.rgba",
+        "Hash":  "43B0D0555FED021CD8D60B009CCA3E4CC407B408AE546C9D0E8043FB9E2BA6B7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api6-records.json",
+        "Hash":  "F29025DACD556B2E4478D849B4A3F7B19E114F797DAC3FC88547F97262EE46D8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api6.emf",
+        "Hash":  "AAD23AB61A410BFB5205645021D5F3B3E2384A0E2F8B01269B56DCFA9D114128"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api7-direct.rgba",
+        "Hash":  "3CF5522FC7ED45A65263C6BADA350CF2D436B783444C41AAEB13A45350FBAE8D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api7-natural.rgba",
+        "Hash":  "3CF5522FC7ED45A65263C6BADA350CF2D436B783444C41AAEB13A45350FBAE8D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api7-picture.rgba",
+        "Hash":  "497F9288F5F9F1819A4994E8EAEFD701CF684A27C99EB6CC1FC203C99B3C0310"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api7-records.json",
+        "Hash":  "84DA1C8BDA74C74A68E82A0215A32DF18543EDD40C8BA73F17D69F3C3499191C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-api7.emf",
+        "Hash":  "233EB3829EA614CEC93E349C317AADD57F9A8CD079B5B3F1E5246E613A459769"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-raw2-natural.rgba",
+        "Hash":  "3CF5522FC7ED45A65263C6BADA350CF2D436B783444C41AAEB13A45350FBAE8D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-raw2-picture.rgba",
+        "Hash":  "497F9288F5F9F1819A4994E8EAEFD701CF684A27C99EB6CC1FC203C99B3C0310"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-raw2-records.json",
+        "Hash":  "53FF9A54FEA37A67F33AB17E0D234452AA005287874A67A4C556E0A4C215A5F2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-raw2.emf",
+        "Hash":  "63880F345D93CAD302DF3B0ACB9C6B2280F7338F30195A3056D7AA32961A1A3F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-raw4-natural.rgba",
+        "Hash":  "F1BEA773F1D23E32C223C6DDE642E25667E64D08CC60ED3B4209C1D206BA11C3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-raw4-picture.rgba",
+        "Hash":  "F1BEA773F1D23E32C223C6DDE642E25667E64D08CC60ED3B4209C1D206BA11C3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-raw4-records.json",
+        "Hash":  "7CE74463AFB9BE362B2A619E945E1A870BFF0315B2A8822E125A0B3240AE1E6C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-axis-integer-raw4.emf",
+        "Hash":  "257869367F842F240F5DD1194981079DB18646EA96FCA812A6C5E7509D20DA76"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api6-direct.rgba",
+        "Hash":  "B48CDA8C2DA34A197DEEB8B04912058351A2C8FC1A4DBBBE2D05F7AFA37D4FF4"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api6-natural.rgba",
+        "Hash":  "B48CDA8C2DA34A197DEEB8B04912058351A2C8FC1A4DBBBE2D05F7AFA37D4FF4"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api6-picture.rgba",
+        "Hash":  "A7E2C013DA925E9E75603F10069AB6E40CAD02F71A008091EE57367E38107936"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api6-records.json",
+        "Hash":  "2EA1DE1D025153DCEA6A865EC5437B8B9BEE03E401119E3FCC6A76844BA8CEDF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api6.emf",
+        "Hash":  "7237AABC49BEBED12208553312DCF8AD90827D7F3EBC6160FEB680E3E0F5858D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api7-direct.rgba",
+        "Hash":  "8AFCC481BDBB44D1E1D7F80C19CCF016C82514DD2BF7A742FECDAA7AB7E00E00"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api7-natural.rgba",
+        "Hash":  "8AFCC481BDBB44D1E1D7F80C19CCF016C82514DD2BF7A742FECDAA7AB7E00E00"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api7-picture.rgba",
+        "Hash":  "DCC26B0CBEF8B0E7A683A0DA039C2DC1B3634F8C004C463137BBC65387330806"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api7-records.json",
+        "Hash":  "D39E711C562776D53CA8DD42F4F148D3140E58F95B2B3535EE930E42362B134E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-api7.emf",
+        "Hash":  "127B5167745ED8F591C2C9D3BB9D26DBBB76AFD4DCEE8ECD4ED50D3B0349025F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-raw2-natural.rgba",
+        "Hash":  "3018EAC863E67C14417349477D2393EFC03C22D53E9B4445D85B5954447428D3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-raw2-picture.rgba",
+        "Hash":  "A7BC5755CF8F9B43D861243AC5DDE9066EBF2BC1CE1DCEFB943629207D7CE16F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-raw2-records.json",
+        "Hash":  "E54C78F8D52B3C9E03646B5D7DF18B5BBDA4ED7087D22F3422D0C82A62884CC4"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-raw2.emf",
+        "Hash":  "2BC0B8B03B5543FCC9C6F2DC53F60EA72F3ED34E2E956BF24C8565BD2D9240CF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-raw4-natural.rgba",
+        "Hash":  "3018EAC863E67C14417349477D2393EFC03C22D53E9B4445D85B5954447428D3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-raw4-picture.rgba",
+        "Hash":  "A7BC5755CF8F9B43D861243AC5DDE9066EBF2BC1CE1DCEFB943629207D7CE16F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-raw4-records.json",
+        "Hash":  "1BC586A91D912022CF4434D401622A764EAA8366361F0077024C26AC3867AA80"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p0-minify-affine-raw4.emf",
+        "Hash":  "29C72CE67FCC1CBAF9BD44A763E278B780B6C4620B4E998078CD27A60F50FA57"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api6-direct.rgba",
+        "Hash":  "47458842D6D02550F667D51B9DDFED0B7FBBFC1D770E61013032B192072D00B5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api6-natural.rgba",
+        "Hash":  "AFB21347CFAA5EED2984C76F3A394BBDE24CEFAA24431C76BC5EA165ABB6C818"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api6-picture.rgba",
+        "Hash":  "1E12B0745897F820AE364F1078724F558378B4A1E3831EF9FDD47C2600F54E35"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api6-records.json",
+        "Hash":  "62F68EBC6DE31E67D1DE49CB52C2FE410D830C2D380DD6092529CB1AA9277ECD"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api6.emf",
+        "Hash":  "E42060A6CE6F71FE4F217CAD5C429DBF1BAE2AAC7EC16BAD8E460875CFB30268"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api7-direct.rgba",
+        "Hash":  "53A9AE9B2ED5BF0E006983EE73D8AA1B8A2DF0000E5B24F4DA02962BB92712DC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api7-natural.rgba",
+        "Hash":  "21345E30BC491FF12F5F913761EE78EC4A75A003349C46785913DF101562A62D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api7-picture.rgba",
+        "Hash":  "63AEE293923F6F19587C539BE06BDB3EAC73F7D8A2719D58B2D4AB6E3737E3E8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api7-records.json",
+        "Hash":  "3A4463BA13BE7244E73C7989CF867E511C1CBD441C43A8EFA714455888F08B9C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-api7.emf",
+        "Hash":  "00EFA2F2670C6287AD32585759A53E12F332A99BA9A6FE9B2B6D73EA209577A5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-raw2-natural.rgba",
+        "Hash":  "7172D2CC570FB75012D2DFAE58E4CE56C08AC29ECDD518AB1F59599BD25EEA1C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-raw2-picture.rgba",
+        "Hash":  "6274B5D6C4A36063181C954B62611EBAF10F1A7CFBF356F0BD95FA701F4C2193"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-raw2-records.json",
+        "Hash":  "A59C6F7BADBB2E61CFC209B983DEA6FFD454A4E1C4F7F144663BF3B9FB5849D7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-raw2.emf",
+        "Hash":  "05A61F81A9EFF5DC257FF0F0707C85258D8CEE53A00908A0592DA2D4FA529807"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-raw4-natural.rgba",
+        "Hash":  "7172D2CC570FB75012D2DFAE58E4CE56C08AC29ECDD518AB1F59599BD25EEA1C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-raw4-picture.rgba",
+        "Hash":  "6274B5D6C4A36063181C954B62611EBAF10F1A7CFBF356F0BD95FA701F4C2193"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-raw4-records.json",
+        "Hash":  "EF48DED8BCCD60FF7E9DD4F48DBFAE479CCF5D01403887EE98634A8437B86393"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-affine-raw4.emf",
+        "Hash":  "786DBEBD03E01B160764D7F3BC05BB3C0E7BA5A26D009F2A3EAB6D3A5FC7F8F6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api6-direct.rgba",
+        "Hash":  "B665D84A24D4757853E176B55E2DB4ED7381F104806149B47AD72522584FCCE2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api6-natural.rgba",
+        "Hash":  "A6FEE94AE071DEDA7DCADB7077F4263C310C8ADFCDC13145BA1F363FE5FC1243"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api6-picture.rgba",
+        "Hash":  "D21DF01A66DBAE3E671F6CFC2367B7157C7EEC99EDC0BEAEAC4F4EBD4854CCAD"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api6-records.json",
+        "Hash":  "BCA4809906EB45ABF235CFE3FAD95EF7C4D248EDC0CB97E707C47077F2FF53E0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api6.emf",
+        "Hash":  "799A91A5A44C4B8272BA5B89AE3006D42A2B4B5E80F0F57552F0B48A885D4AFC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api7-direct.rgba",
+        "Hash":  "E419F30CFC3C07899ED07DDC914E4C476893309A6662CC80A4E068B6640CB715"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api7-natural.rgba",
+        "Hash":  "1D4B8B075638D21410C519CD87EE6457654AFE75C7DC6C579D0AA592347DBC9F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api7-picture.rgba",
+        "Hash":  "03A76ECF12512175EF907152AEEF0314E9A1F8BA7CD342E093B1E3CA7AB258E5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api7-records.json",
+        "Hash":  "70287ACCB1BABB58EA801CF7CFF22A7FCFE8248EF5CCF5973348AA61D53BEDE6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-api7.emf",
+        "Hash":  "BCAF1A18716F3E7D8E21FDE3C3137F2F435CEF1435BFE722BDB326CB4E2DE576"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-raw2-natural.rgba",
+        "Hash":  "1D4B8B075638D21410C519CD87EE6457654AFE75C7DC6C579D0AA592347DBC9F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-raw2-picture.rgba",
+        "Hash":  "03A76ECF12512175EF907152AEEF0314E9A1F8BA7CD342E093B1E3CA7AB258E5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-raw2-records.json",
+        "Hash":  "3DE8EBFA6CDEDA7A12BE8A9267ED19122C0AB20AE0CF8067712089EC36B0FAE0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-raw2.emf",
+        "Hash":  "D9CD8903083CC0BA61F2149E6529B39F3DD01FDE2AA3CD1C3E0CCC47417FFECB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-raw4-natural.rgba",
+        "Hash":  "13448951E60094B032B3BD625323922AE09AB0B22D2CE3556C28181EFA68ECF0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-raw4-picture.rgba",
+        "Hash":  "AC2846155C728C67AE8F6EF6E09A179B71E7DE15504FFCB30AB48FFAF4FD1204"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-raw4-records.json",
+        "Hash":  "9263DCBF9B80B72F7FA1E6FEB876F1B9FD9FC3FB0E7C7E81F15ADC677975B657"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-axis-integer-raw4.emf",
+        "Hash":  "B91982CCDE267E177F9BDE55FA968230DF329FEE65875D4C5D56FC02EAA46A1C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api6-direct.rgba",
+        "Hash":  "F883380B53B3F6547DEF978E9B6A0D15789BDF6A9032C770E0DFA2D840B26706"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api6-natural.rgba",
+        "Hash":  "9C356135A86F7E0E712DEB18543D5ECE29ABE522B5CEB7F7801D8F14DAE72AB1"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api6-picture.rgba",
+        "Hash":  "E0051ACA6B51FAFAF202E596EC3D0B60FB0C0DD4B8F0B43C818539F21A1CB735"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api6-records.json",
+        "Hash":  "56F9CBA0727780CD670A5DFE051BEDDDA1B78BA3D8E6A76863941F00D2F37409"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api6.emf",
+        "Hash":  "7F087F6A098E12389D3FA2C7E977F5B5F95C41AF9BCE8493DB091EB576CB28C4"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api7-direct.rgba",
+        "Hash":  "32147E1B37CF4122FE06D3ADF7811C4A316FC3007882477081602AFDD7618D92"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api7-natural.rgba",
+        "Hash":  "B4C546889105D69A3716EA802011B6127688C85B90C27D550989E6BDF735A776"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api7-picture.rgba",
+        "Hash":  "758494D6AEABFDB6A52A3804DEC0FE8E3AF27131FF513463DFD39EC244FA56A6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api7-records.json",
+        "Hash":  "6A80B7503E011F2894A23BD0CF3E2F48DC15BA19F30C4811362FD01FF184E517"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-api7.emf",
+        "Hash":  "757B0DB89564B91BC4770934EDD7F4B09883169EB40CFEB8957717E4155734A2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-raw2-natural.rgba",
+        "Hash":  "4BA7014699E032E848E0104B0249A97FDB0DBB89564B35F58A92E401E6E89251"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-raw2-picture.rgba",
+        "Hash":  "FF6B3394B4821287118EA5737531489908056BA0E901E24209CEB2763194F2B2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-raw2-records.json",
+        "Hash":  "5A6228C4D16D16F2680A87143FE55AC65488EF7415AFCBE479B02C1C27476A72"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-raw2.emf",
+        "Hash":  "BD2F810CC6649F9EBD9D961B356FDC269A59F70D15E98CAE83F6F12E88E2CB5F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-raw4-natural.rgba",
+        "Hash":  "4BA7014699E032E848E0104B0249A97FDB0DBB89564B35F58A92E401E6E89251"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-raw4-picture.rgba",
+        "Hash":  "FF6B3394B4821287118EA5737531489908056BA0E901E24209CEB2763194F2B2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-raw4-records.json",
+        "Hash":  "C61F5979163AB4E82A09E191F2A3CFB551B4716C3066C2E0DD2EC11A6B91F69D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\constant-p4-minify-affine-raw4.emf",
+        "Hash":  "D118A9334E261D4216E3632CFC8B1BB28E4E2AC9F895DB7F11FCEEAC9CD16FCB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api6-direct.rgba",
+        "Hash":  "D22EA5DB6E51F61F1E537D5F33E8C6CC5168B53EFEB1931A03E978CB8F44D0FB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api6-natural.rgba",
+        "Hash":  "D22EA5DB6E51F61F1E537D5F33E8C6CC5168B53EFEB1931A03E978CB8F44D0FB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api6-picture.rgba",
+        "Hash":  "4C11CB4037757B903019BC8C1215596CCDCA1CFCEF7F8285741E96B93A8C879C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api6-records.json",
+        "Hash":  "FC0E1926908D4A81BF4EFB8775542DC9DF0FEF7C7ADB1A8E617611D07B76A5AA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api6.emf",
+        "Hash":  "573B97B3BE79FD5A6998BA44DBA7977E96F8680E2757B59A84A3CCC5EBB37B1D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api7-direct.rgba",
+        "Hash":  "1A9043F8F042A559B4E39283CBDD43D1722A000A05A2C548A722BD0A56CC139C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api7-natural.rgba",
+        "Hash":  "1A9043F8F042A559B4E39283CBDD43D1722A000A05A2C548A722BD0A56CC139C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api7-picture.rgba",
+        "Hash":  "2AA75C691811FBFE93779F396CF4C026FB52444977E64A286A297F935BF5ED4F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api7-records.json",
+        "Hash":  "9413AFB9BAB8AFEC93AA0ACB959218BE8FF5FD719C58F63506B1F3E7FBA916B2"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-api7.emf",
+        "Hash":  "45E33F6BD171BB8E5520560A06B1101AA77C41E1FA52A63F96604D1C63736458"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-raw2-natural.rgba",
+        "Hash":  "8B2BF508AD2150766D8CDA64AC619DCF7278B09D1E663970F60F649FD6C8E3E8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-raw2-picture.rgba",
+        "Hash":  "9FE6B4A66433FC22B1BB701BE4464BFB38735DB84D995C79A538AF31F76D317D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-raw2-records.json",
+        "Hash":  "00C755D6D33E324C4F625B52D3C5A1EFDA83CA7FFB6E004570EB1365595E921C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-raw2.emf",
+        "Hash":  "912D3272ADB876311FC9115A27B10B661E1744A3FD8DD8150229201F651C1C83"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-raw4-natural.rgba",
+        "Hash":  "8B2BF508AD2150766D8CDA64AC619DCF7278B09D1E663970F60F649FD6C8E3E8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-raw4-picture.rgba",
+        "Hash":  "9FE6B4A66433FC22B1BB701BE4464BFB38735DB84D995C79A538AF31F76D317D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-raw4-records.json",
+        "Hash":  "25A35F0C78B96EED31E1775CBEEE8443E82C0959D52E5596FC0D2E0E65B91A2E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-affine-raw4.emf",
+        "Hash":  "8AAD2AEAE03227CFD71DA2574582702CA46050AF8AE52E7C3C5A786A298FE220"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api6-direct.rgba",
+        "Hash":  "5DE308AEA4C3EDC8A7A558A9500BB8CD19CF464488C7616858CBD3245EDD6C62"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api6-natural.rgba",
+        "Hash":  "5DE308AEA4C3EDC8A7A558A9500BB8CD19CF464488C7616858CBD3245EDD6C62"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api6-picture.rgba",
+        "Hash":  "71F31F7B2E069339B3259034F15A86E896719925EEB881C10F1FF3F06CC2BE2E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api6-records.json",
+        "Hash":  "9DEA5BE2E035777BEF3B806BBE699AA3A98EC45EDE89ED342ACDB53FADEA1B9D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api6.emf",
+        "Hash":  "68919D6798D3FD653CCE6409A1ADB884E3582719E50F28B7845E8E6A484DECEA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api7-direct.rgba",
+        "Hash":  "18E8B110B4E56DB1C0820A9C6FAB4DBD81E99794CD61843723305DAFCF0A45F7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api7-natural.rgba",
+        "Hash":  "18E8B110B4E56DB1C0820A9C6FAB4DBD81E99794CD61843723305DAFCF0A45F7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api7-picture.rgba",
+        "Hash":  "C7282DCEBF2B76460792B722180C36ED64B5F4582EAF360C705216FDD3946037"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api7-records.json",
+        "Hash":  "D1321C12631C295C8F229053BAF8E7F773E43B31914A59E84EB262C547AC604B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-api7.emf",
+        "Hash":  "0A3EE2F4D5D951F83DEBBEAF81434C1B854B860B7B60C7DFD199A7A08241BE66"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-raw2-natural.rgba",
+        "Hash":  "18E8B110B4E56DB1C0820A9C6FAB4DBD81E99794CD61843723305DAFCF0A45F7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-raw2-picture.rgba",
+        "Hash":  "C7282DCEBF2B76460792B722180C36ED64B5F4582EAF360C705216FDD3946037"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-raw2-records.json",
+        "Hash":  "7DA62AA9D76D559C579D1B2F9C7C05C2D1C5E8673A408D08475F533A4194732E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-raw2.emf",
+        "Hash":  "9A46B33A44A1BAF7C8E672156DA59C42EB902B234ED7B8EA51F7C4B3AE41D826"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-raw4-natural.rgba",
+        "Hash":  "6A2ADE2732329E48CAA9E7C2AE257905DECE673183C5C52DB82D82B18A69166F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-raw4-picture.rgba",
+        "Hash":  "6A2ADE2732329E48CAA9E7C2AE257905DECE673183C5C52DB82D82B18A69166F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-raw4-records.json",
+        "Hash":  "C4C8419B09C2121D261D48F58EA82D4985D9BFD4FAD6D05BF97773663DBC5D82"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-axis-integer-raw4.emf",
+        "Hash":  "F9DC731CEC592C0FD81C8871B1597EC68D267D8A20FDAABE82A7A62150935DAA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api6-direct.rgba",
+        "Hash":  "E0C6526782516A54B3D9B5D8A826B12A1FA92F497F40A9E6B0601B7EA5EC7B24"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api6-natural.rgba",
+        "Hash":  "E0C6526782516A54B3D9B5D8A826B12A1FA92F497F40A9E6B0601B7EA5EC7B24"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api6-picture.rgba",
+        "Hash":  "2C4E78A003969DEB389509F1BD004822A968ECA4C83F0A6F9CF348E47DB99424"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api6-records.json",
+        "Hash":  "AF113C8F6E571A0D237F489D3637DBE4AA8D4B05B9218BE2FB9775B17E7A1949"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api6.emf",
+        "Hash":  "4C941ADE943C85BB3CE2C68B16FE0530D897170695F65867B90985627E4D1AE5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api7-direct.rgba",
+        "Hash":  "03FAE6BB6E057F9EA4E5255752CB68C8784F4AF4556A5B0FB275A8C453720394"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api7-natural.rgba",
+        "Hash":  "03FAE6BB6E057F9EA4E5255752CB68C8784F4AF4556A5B0FB275A8C453720394"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api7-picture.rgba",
+        "Hash":  "ADE65CBAB952796D1025499C0A602A8EE439B11319302F67D642CB8648D80023"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api7-records.json",
+        "Hash":  "40E0C9E52304DD7C2C1CC25575B88E2F2A0ADAF6B2950C0DB0EB4C43FF9B88E5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-api7.emf",
+        "Hash":  "7F1BA55DF27C94AD78560B3C4F8C333C98255EC4D1C3C52203A6F31B9BE5AA35"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-raw2-natural.rgba",
+        "Hash":  "2D994A6C1FABA7357369DEB02A25DD2BD09F49D2E02897980AA03896C5C8DE1F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-raw2-picture.rgba",
+        "Hash":  "2D994A6C1FABA7357369DEB02A25DD2BD09F49D2E02897980AA03896C5C8DE1F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-raw2-records.json",
+        "Hash":  "B94E10504E3652686A2AC574BF47AC17D68FE1948EDFA87C94C245F96226D94D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-raw2.emf",
+        "Hash":  "D4B5BA343BFF57EF135FE122B877B211EEF16555AD91BF57676490F1AE9B7B36"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-raw4-natural.rgba",
+        "Hash":  "2D994A6C1FABA7357369DEB02A25DD2BD09F49D2E02897980AA03896C5C8DE1F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-raw4-picture.rgba",
+        "Hash":  "2D994A6C1FABA7357369DEB02A25DD2BD09F49D2E02897980AA03896C5C8DE1F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-raw4-records.json",
+        "Hash":  "A09224AF6F3AF282152A2B6A9E5E4747B368DC271CF99E5FCF3618E1C7FAB159"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p0-minify-affine-raw4.emf",
+        "Hash":  "45FF2A97079EB45417FCCB1DFDE1DDB9C30EFD1C50AA12A0E4629DD87376E582"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api6-direct.rgba",
+        "Hash":  "F20FAE96A6B799F62BC62D89306C680EFF8DB48FD08B88577EA674225F1C87B8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api6-natural.rgba",
+        "Hash":  "F02EB784628E923872B5156116153951614698ACFA6C24FE84215477ED5AA73D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api6-picture.rgba",
+        "Hash":  "3BF5E9347886172E03437419CA5615383D688273DA57584B9335DA3940C86893"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api6-records.json",
+        "Hash":  "73770C39666AFA55BA5598CEBB7B93F3D18DBF45EED246A6120C8FDCBADF6F5E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api6.emf",
+        "Hash":  "31846E47AB7BFDD412565CDA9F7E4F16CAF311BF0F4A54D107CABFD8F7EA7306"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api7-direct.rgba",
+        "Hash":  "2CDE1F7FC4C0AB34BF81F91177652E7FB8492C39CB6BB03CDDABCD8883CBC799"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api7-natural.rgba",
+        "Hash":  "567B84C59DC6923D048E2AD090BA59667B6AA6F5C53B1BD7A3046CFF0D5AF2C8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api7-picture.rgba",
+        "Hash":  "F7D5B1DF6A210302AE9C2D0B5EFA13C69D06B0F2A8F2965E982EBD399B950B37"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api7-records.json",
+        "Hash":  "6910F4F42899EDFC90CE43E07F4A0A8BC91DE9F17FD27BBC45C9C1ED56B36CF1"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-api7.emf",
+        "Hash":  "8A847E4160B6099BC82C7EF773159EC0DF3078A3B1D15B99A22F88C7FAE31941"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-raw2-natural.rgba",
+        "Hash":  "2393342DE60DE234AE197A58E25742EBD174921D2F367A52801C04504220C938"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-raw2-picture.rgba",
+        "Hash":  "425B320BDA8F912B60108CA960C337337CD5402A355FBB61AF0C5D03A1FDDC34"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-raw2-records.json",
+        "Hash":  "162A65BCB9BB18E7D6035C0F9F4F7A83E7A9CE5B7E99E22BF2A17158468173A3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-raw2.emf",
+        "Hash":  "EBAF612916457FE7104247EBE3133925F086B96F181D5BB7F33B6D7A030D8108"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-raw4-natural.rgba",
+        "Hash":  "2393342DE60DE234AE197A58E25742EBD174921D2F367A52801C04504220C938"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-raw4-picture.rgba",
+        "Hash":  "425B320BDA8F912B60108CA960C337337CD5402A355FBB61AF0C5D03A1FDDC34"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-raw4-records.json",
+        "Hash":  "21209DB6CB4D3254C8D9F797F3E980EB9B162E100C4495A53FE7B04DA2BA37F6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-affine-raw4.emf",
+        "Hash":  "9B7CC3F0098D2C93940ED3A861B60E480E5B767AA95FC3B32EA7E637771EA46D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api6-direct.rgba",
+        "Hash":  "25F6910E418ADFEDACC27487AAA365AF79DD484CDC6C0A62C2ADE718C2776DF8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api6-natural.rgba",
+        "Hash":  "8701391A34FD3EBE4BFEBEBA127A27D1EBF810559D7BC6D3E327A19A2CCF6C08"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api6-picture.rgba",
+        "Hash":  "8701391A34FD3EBE4BFEBEBA127A27D1EBF810559D7BC6D3E327A19A2CCF6C08"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api6-records.json",
+        "Hash":  "274827CDF9FC1069E86D5D23DFD3A1856B6D255DD8AF97F36A0C0620CE4DB747"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api6.emf",
+        "Hash":  "E79BCEBE660D811BBB70CC91708AC1DC1B1D2B94D97F2830EE94536364B2DD5D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api7-direct.rgba",
+        "Hash":  "A51735C4EB56E049B6CB43DA1E87DD5AE736B91D51C42ADE0AEF696F2D8FBEE9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api7-natural.rgba",
+        "Hash":  "00B01652F0183C7ABA31782637BA1A51A04B78DF573ADF0669538A26DC3A978B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api7-picture.rgba",
+        "Hash":  "C871F5A6DDCD45D4DBCF385B01BEE8F098E8735C0EB747956E6146C05AE994E9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api7-records.json",
+        "Hash":  "81B1D6A0542F5FAEF9A231730B2A7F95AB90E02E96050C775A4E8428D27599F9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-api7.emf",
+        "Hash":  "CCAA3DFC3AEC638E927CAD7E1EB3FE17AFDFA9AEEA90A24A8E794EB320E5BCEE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-raw2-natural.rgba",
+        "Hash":  "00B01652F0183C7ABA31782637BA1A51A04B78DF573ADF0669538A26DC3A978B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-raw2-picture.rgba",
+        "Hash":  "C871F5A6DDCD45D4DBCF385B01BEE8F098E8735C0EB747956E6146C05AE994E9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-raw2-records.json",
+        "Hash":  "D38B82A18D6F2304906FF5C9C5446EECD074C344D49BE209C4971A3AB74B5980"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-raw2.emf",
+        "Hash":  "9DAA31A57BDB0223DAB16AF4587F905FFABE3467CA6BE9CCF288A34BEFC097F0"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-raw4-natural.rgba",
+        "Hash":  "59F2F68F2069A13C4CE7E95BE59E4A4564322FFD89C1EDA3BD0FE76190815F9E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-raw4-picture.rgba",
+        "Hash":  "59F2F68F2069A13C4CE7E95BE59E4A4564322FFD89C1EDA3BD0FE76190815F9E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-raw4-records.json",
+        "Hash":  "55A1B15DA2DFF167D09019F412B3CB415DF42F46F73A5115572F7272A765C1A5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-axis-integer-raw4.emf",
+        "Hash":  "28C28454429CAA9927F272AC14A245C62805AF97FD82B91218A6BA1BF933B80D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api6-direct.rgba",
+        "Hash":  "4331BC848D23CB26B9AB966F1B9B78A1AC5A16DA47AE476E64E999E34373C979"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api6-natural.rgba",
+        "Hash":  "2C1802C740B4874136AAC21E951CEEFF078D7A94C8CE7797AE243EE3C3A11AC8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api6-picture.rgba",
+        "Hash":  "983E1D5090ACA0C24D139BF2F3365700B3194EAE0287F1FF7B95663F65C83DC8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api6-records.json",
+        "Hash":  "DA4B80CD5A2EBEC7A210924A0264F39CDDE708B42301753B89FCF38909F8B8B6"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api6.emf",
+        "Hash":  "C2ECB624A532AA8F6B68E1DA890F4E65166AFF2ACADA5222886E025CDD3733C8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api7-direct.rgba",
+        "Hash":  "2C070642269266069B162BDD09D18C5D1568ED708744300070E2D41C7DAB0B5C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api7-natural.rgba",
+        "Hash":  "2753F58FCCB6346DCFA4B24FDB6CBF7BD74EC73A81C264BE7EC75CA816091A0D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api7-picture.rgba",
+        "Hash":  "EF36B67982D3A0028B1A3331135FC6F1A6D482C1DF00C633577F949DCB563D05"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api7-records.json",
+        "Hash":  "3F5B5E95059FB2BB3CA21B9FD1FD33AD611E2EE47A953C15B12152AA7E01BFEC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-api7.emf",
+        "Hash":  "9627A72EE7B020BE99CF700B1B5014EA0274B58A2888B3100FA4DF5CC5326C1D"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-raw2-natural.rgba",
+        "Hash":  "5C9D2A5644755C59DA2553F7B5B7D7973201C9141609905FE23D5E80A9EF6926"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-raw2-picture.rgba",
+        "Hash":  "5C9D2A5644755C59DA2553F7B5B7D7973201C9141609905FE23D5E80A9EF6926"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-raw2-records.json",
+        "Hash":  "AD8D8E922B62CE288A3B298C678D17FDC2B977A584B9A07D489635080DF34739"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-raw2.emf",
+        "Hash":  "05E151B0CED65DFFD46D28C878B06FFD40B8B31DF3B602792D135ABF645C781C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-raw4-natural.rgba",
+        "Hash":  "5C9D2A5644755C59DA2553F7B5B7D7973201C9141609905FE23D5E80A9EF6926"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-raw4-picture.rgba",
+        "Hash":  "5C9D2A5644755C59DA2553F7B5B7D7973201C9141609905FE23D5E80A9EF6926"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-raw4-records.json",
+        "Hash":  "758492FC247FE5EF2A113D6433A8F97B10E15FA9DCBB518729DC3D67D66B9B42"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\impulse-p4-minify-affine-raw4.emf",
+        "Hash":  "D6FC19D4EE66F56EB91451A2316CB7119A2E47DF2653C0CB5326D7481A8D043B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api6-direct.rgba",
+        "Hash":  "265E06D2FC3CEC39BAA9E680F58BA83D3BDB3EDEC2B784ECB3481ABF3C15FD68"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api6-natural.rgba",
+        "Hash":  "265E06D2FC3CEC39BAA9E680F58BA83D3BDB3EDEC2B784ECB3481ABF3C15FD68"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api6-picture.rgba",
+        "Hash":  "65981AE14CE2310F154107E7AC4AD785F0D80A0C92A6EF3C338586643E9F98EF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api6-records.json",
+        "Hash":  "1EA1529F8F86DCA412B00ADEF58F11E62999B77739CF0426971156CB5BF1DB6E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api6.emf",
+        "Hash":  "7AD0C0478D75B90964E0873860172DC92CC8745FB9ABB0C29CC202508E8DDBCC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api7-direct.rgba",
+        "Hash":  "4A6EA587330C29835F297D08D7112721C76C29A06EE4C63E6103E2FF0F9CD796"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api7-natural.rgba",
+        "Hash":  "4A6EA587330C29835F297D08D7112721C76C29A06EE4C63E6103E2FF0F9CD796"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api7-picture.rgba",
+        "Hash":  "668CA05A8377B237B128E5FF09FC6BAF578C8D13F251CCE00C18FC744EAB1AB5"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api7-records.json",
+        "Hash":  "73E887DE7E965A72CC80C708ACD02906206ECC5B6FDB21B2958C7FE7BCBD16BC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-api7.emf",
+        "Hash":  "CD3772B8EC89F7F661156D6DBAE94937BEB7194C2FC3E0E24F695371ECE1EE5F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-raw2-natural.rgba",
+        "Hash":  "B4B8E5F24011C3B33ABB61EF1B36661C4B4102EECD7506775343F1F011EAE4A8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-raw2-picture.rgba",
+        "Hash":  "71C021D45F428BBBA4AA02433EA89C8878EFB1BF29C05DDEC03140242D097F86"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-raw2-records.json",
+        "Hash":  "CA26A8DA8532A19327246A243DF729C83BDB51F51376CB2188AB7D1C4E767748"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-raw2.emf",
+        "Hash":  "6E1C5B2A7C168A4DD07BDAA9B74CEA10EC4A48FD7D6060E7920FD9F208CE583E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-raw4-natural.rgba",
+        "Hash":  "B4B8E5F24011C3B33ABB61EF1B36661C4B4102EECD7506775343F1F011EAE4A8"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-raw4-picture.rgba",
+        "Hash":  "71C021D45F428BBBA4AA02433EA89C8878EFB1BF29C05DDEC03140242D097F86"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-raw4-records.json",
+        "Hash":  "E87A325C6B3B91356108D71C5334C527BEAAC61FE8931D670BFE517B19BD7A85"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-affine-raw4.emf",
+        "Hash":  "146C59CCB4266C10757617FCA3509C2F5E18CCD94FD1E49030BB273617B016B9"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api6-direct.rgba",
+        "Hash":  "5E09A7DEF0FD66EABB6A3C1FB9232C649290F92024F72E30CB112C7AB5797D62"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api6-natural.rgba",
+        "Hash":  "5E09A7DEF0FD66EABB6A3C1FB9232C649290F92024F72E30CB112C7AB5797D62"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api6-picture.rgba",
+        "Hash":  "38AA53031F4C61CE5ECFA50C8024546BC8991E8D4FB1D8B226AC3BC8AC7114F4"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api6-records.json",
+        "Hash":  "9EC767A35CF4FD52CB95608027DFB7CF9F1E05F897A65CC6D5B58349B79D6851"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api6.emf",
+        "Hash":  "89D4CCF12F9B49A0D99A2D00555504371C6D03FE2A653480BF1B38F98027DA10"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api7-direct.rgba",
+        "Hash":  "6D8D66AF0C58D52DE5BD2856DB83915B9B30B77CDB412F39A29B8F69FAE6D83C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api7-natural.rgba",
+        "Hash":  "6D8D66AF0C58D52DE5BD2856DB83915B9B30B77CDB412F39A29B8F69FAE6D83C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api7-picture.rgba",
+        "Hash":  "4FCF22FD9AF48692C7856145BF33DE2CEF0814B06E05415E485B1B60EFB653DF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api7-records.json",
+        "Hash":  "CF2CABFFF39991DD7DE96E6BA206F2B675E8960EF91267EA84014362BD14AC93"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-api7.emf",
+        "Hash":  "B1B447F558F9D0996F3AB6B0D02FF9651F7EA2E211C6A5A6DAAF0B87B8AACFED"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-raw2-natural.rgba",
+        "Hash":  "29CD211CE542C8B10B5251DA5E613AF0793165C057248622A6A592D2FCD750BF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-raw2-picture.rgba",
+        "Hash":  "BBAC8FD74EBD8E1ADE9869F5A92E089C87AA2EE500FD7B5EF9426022418D2AE3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-raw2-records.json",
+        "Hash":  "06622CE48AC5AD07331790191242B0B6D7A38C71FD7D5BB08786163FAB12BD39"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-raw2.emf",
+        "Hash":  "981AA551233C65EA307F14FCC69E9B7277B874445882ED2E3C0B10D75BF60107"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-raw4-natural.rgba",
+        "Hash":  "29CD211CE542C8B10B5251DA5E613AF0793165C057248622A6A592D2FCD750BF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-raw4-picture.rgba",
+        "Hash":  "BBAC8FD74EBD8E1ADE9869F5A92E089C87AA2EE500FD7B5EF9426022418D2AE3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-raw4-records.json",
+        "Hash":  "AA0C299C337D09F6CCF6A1057EB01AC51589353DF3AB054180D9D229CCBD434B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p0-minify-affine-raw4.emf",
+        "Hash":  "7C85F932E1E70F149B963CF1E9AB105FC675CCD8525A607B1E46EF27741C0498"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api6-direct.rgba",
+        "Hash":  "3C610103AEFB3F00003FF8C671376C070C87DBA4F90CD379B03311DD2D22C55C"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api6-natural.rgba",
+        "Hash":  "3C0D49B5C85C06714FA98F8CA0D3A0E9D01757B15B34A77F148D9F92600521B7"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api6-picture.rgba",
+        "Hash":  "24E9A834262C24470DF9B0D4360C09643C8F95ED1C24B37879CD486298234D17"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api6-records.json",
+        "Hash":  "6D0D0E2A4E3566CD0F7CEFA68C6D8DAA017F7BCB92CBE336F2E55D67A9D38E94"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api6.emf",
+        "Hash":  "D0F15AFA92DB3B781CC20F64A912F076D8BE5A6AA972E8A95ED20646C34940DA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api7-direct.rgba",
+        "Hash":  "B30DF50E863E1F4265C8FE8DD3990798E76088FD44D6986D2E5C105F220D62AB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api7-natural.rgba",
+        "Hash":  "54029062006AE7D3A8EBDDCAB3A1A71165A3242C66D202AAC3E7D896CCD9AB4E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api7-picture.rgba",
+        "Hash":  "6CCA9F16E7C7F5862C96E009E7501AD00F3D48458AD32ECAA6E0DF0AA9B2E575"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api7-records.json",
+        "Hash":  "73F09ECA9D32CBA76DB922E2147EAD5CC31AC366D90826A93E4F451143AD4765"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-api7.emf",
+        "Hash":  "FA91668C72321ACD567AFC1BCC611D667FB1CE79A3231668FA01F7DC87A87578"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-raw2-natural.rgba",
+        "Hash":  "7045176DEC6102FE5954379F2252E67D2F571B9B85557DD80B5E194583EC59FF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-raw2-picture.rgba",
+        "Hash":  "416BCA149863C8481234D8EB1F2AEBC97FC9C918B5D9586939A934D410A034E1"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-raw2-records.json",
+        "Hash":  "F4D025DAF57454DC1BD8D9C04BDBDE35CED0D4B64A18BE317667346B48A60E7A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-raw2.emf",
+        "Hash":  "16F3F99C1D8F772E8868FFBED0110D03873D2C0E6A6FD5C8BD6D4661C20FE552"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-raw4-natural.rgba",
+        "Hash":  "7045176DEC6102FE5954379F2252E67D2F571B9B85557DD80B5E194583EC59FF"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-raw4-picture.rgba",
+        "Hash":  "416BCA149863C8481234D8EB1F2AEBC97FC9C918B5D9586939A934D410A034E1"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-raw4-records.json",
+        "Hash":  "0C81FDBAA8D56F21A63555F756339562F0A2F9743F36A56D187AACCE593B7A7F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-affine-raw4.emf",
+        "Hash":  "CD440D30307058777475A13D57646BC507C04C3E0B90A1747074D484A641EEAA"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api6-direct.rgba",
+        "Hash":  "8551715E7849353CC52B44C2DEC887273B890B5A69CEDCD6E77D0A3716842D06"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api6-natural.rgba",
+        "Hash":  "6BD4172B3AE013299856C7FF82AFD4FA8114FC4D3FD3BF0EB2A81D7E30722DF3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api6-picture.rgba",
+        "Hash":  "91EE008C39BA4680CCBB460C83CBC2B379C8ACFC4B2290C68676ED0B4D8E5C16"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api6-records.json",
+        "Hash":  "80DD91643D214AC56AD8CB65C88EE10F19A1D9EA6E4C822754312767A51FF349"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api6.emf",
+        "Hash":  "E4070C3C1B759738A2C275EEE64A421F9FD536327B2E256832D3D46215BA6994"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api7-direct.rgba",
+        "Hash":  "BA8A1C4A86DF99A592AD3513E2731A2074FE9199BFA530D7BF3AA4BCD8E593AB"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api7-natural.rgba",
+        "Hash":  "9ECBE9F0EB520347C42AF76CF66867D087D27A1DF1F3F3130ECF3925C1D31728"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api7-picture.rgba",
+        "Hash":  "9D2E272B89A827975409053220A03BF8E609EE03D5BF4C120130A980D6630EDE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api7-records.json",
+        "Hash":  "7D130CEC3D2247BE78F1E89E3E1C29AD83678E8695C6C117472567B6DD93E432"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-api7.emf",
+        "Hash":  "3B8001F2EE1DABC76039B5083D8DE16418E943EB0866D7778AA735B1F027A941"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-raw2-natural.rgba",
+        "Hash":  "9DC0F54B58ABB27A7CECF593629BF04AEFCC3081F08CD054C3C8691EC48A9407"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-raw2-picture.rgba",
+        "Hash":  "6B60529C1BD3A40FA727FB9F1F47C1E58569F669C1DEB6BE5383E53FA99FD473"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-raw2-records.json",
+        "Hash":  "31D240593762EC46C250B700B8A1A36C660D8C3402C28DCBE85CD43393903574"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-raw2.emf",
+        "Hash":  "8FBB24980AD13E0855A99B70DCE74394AD98E4E7824328B9D2D9C45A91ACBF1E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-raw4-natural.rgba",
+        "Hash":  "9DC0F54B58ABB27A7CECF593629BF04AEFCC3081F08CD054C3C8691EC48A9407"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-raw4-picture.rgba",
+        "Hash":  "6B60529C1BD3A40FA727FB9F1F47C1E58569F669C1DEB6BE5383E53FA99FD473"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-raw4-records.json",
+        "Hash":  "046AC0C49C21EDCD85CD2760778FAC23A0D02B0E96672A689AC1B05C0733BE4E"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\output\\step-p4-minify-affine-raw4.emf",
+        "Hash":  "5004ADE2A6E5005B19C709A82088E1DC361D76D8F3AB9E82422D58C8774E37EE"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\AffineKernelReference.cpp",
+        "Hash":  "6154CFE5FDC124E4D9D80881796998889CD66C9FB5E8A00AA3F04469FBA6A5CC"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\HighQualityReference.cpp",
+        "Hash":  "2C69122FE046ADE295CC69B960A0990882DD691B202F3F10F98E32B2138C9561"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\capture-affine-kernel.ps1",
+        "Hash":  "A7FE8DED5B75640FAFA5F594D885ADEA94024E76CE0B473FAE7FD6376CD0E565"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\AffineKernelReference.exe",
+        "Hash":  "5585A99A0CF090F8906FD2798355AD7534F91BBD68DA88C206F342E9B09BDD9B"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\AffineKernelReference.obj",
+        "Hash":  "7D6996591AF8C19DB5A393CCABD32B299FCB078C59A6766FC75E2FED49A28189"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\compiler.txt",
+        "Hash":  "1272E5A2E61AFD0D0B82C7F60DEF7D69DD3C1E1DA8833D0CA3A10E5BAA6AE10F"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\execution.txt",
+        "Hash":  "E84A4CDA29B02DC658EEFB676DA414D998A4E0166C182D5E08F97F2A41626B0A"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\environment.json",
+        "Hash":  "073C9946234EB7CE2FBA054A9CB151954B118DFDD3A7377D8EA199CC69C0E2E3"
+    },
+    {
+        "Path":  "C:\\Users\\jkuehner\\AppData\\Local\\Temp\\TurtleGitAffineKernel-99d0b418-fe47-4a5d-9dc7-1584ab784b69\\runtime-versions.json",
+        "Hash":  "E73F6F2256D7C8D1BEA1C29A56CEBD38444A681318AAD1D6E1E8744C8D5B13E2"
+    },
+    {
+        "Path":  "C:\\WINDOWS\\System32\\gdiplus.dll",
+        "Hash":  "EE3AC593C76F88204EDDDFDE23FA130CE1E2A4BE82590B88BAA0215B92A31A2F"
+    },
+    {
+        "Path":  "C:\\WINDOWS\\System32\\gdi32.dll",
+        "Hash":  "D030DB7B41326258E8837D10E85A4D9A55C594776E6497745D3788281540A42C"
+    },
+    {
+        "Path":  "C:\\WINDOWS\\System32\\win32u.dll",
+        "Hash":  "345D86E4357CCD1773929361863A6A8FE39CA7AC2995851C88495D0C42B3726E"
+    }
+]

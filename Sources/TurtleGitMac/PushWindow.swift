@@ -92,6 +92,7 @@ private final class PushCompletionReceipt:@unchecked Sendable {
         self.historyRegexExecutable = historyRegexExecutable
         model = PushWindowModel(repository: repository, access: access, preferences: preferences)
         let window = PushNativeWindow(contentRect: NSRect(x: 0, y: 0, width: 750, height: 590), styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
+        window.isMovableByWindowBackground = true
         RepositoryWindowTitles.set(window, repository: repository.root, dialog: "Push", preferences: preferences); window.contentMinSize = NSSize(width: 720, height: 620); window.isReleasedWhenClosed = false
         let host = NSHostingController(rootView: PushDialog(model: model).defaultAppStorage(preferences)); host.sizingOptions = []; window.contentViewController = host
         super.init(window: window); model.window=window; model.clientHooks.windowProvider = { [weak window] in window?.attachedSheet ?? window }; window.delegate = self; window.setContentSize(NSSize(width: 750, height: 620)); window.center()
@@ -947,7 +948,9 @@ enum PushPostAction: String, Hashable {
     @Published private(set) var success = false
     @Published private(set) var cancelled = false
     @Published private(set) var hasCompletionWarning=false
+    @Published private(set) var githubRepositoryUnavailable = false
     @Published private(set) var postActions: [PushPostAction] = []
+    var alternateActions: ArraySlice<PushPostAction> { postActions.dropFirst() }
     @Published private(set) var percentage: Int?
     @Published private(set) var currentWork = ""
     let outputLimit: Int
@@ -1001,6 +1004,7 @@ enum PushPostAction: String, Hashable {
             self.output=GitProgressFailureOutput.renderDetails(detail,existing:self.output,limit:outputLimit,status:summary,preferTail:true)
         }
         self.success = success; self.cancelled = cancelled
+        githubRepositoryUnavailable = !success && !cancelled && failure?.githubRepositoryUnavailable == true
         if success { postActions = [.requestPull, .push, .switchBranch]; if superproject != nil { postActions.append(.commitSuperproject) } }
         else {
             // Native transport uses --porcelain, where the ! flag and [rejected]
@@ -1035,6 +1039,7 @@ enum PushPostAction: String, Hashable {
     init(owner: PushWindowModel, result: PushProgressWindowModel) {
         self.pushModel = owner; self.result = result
         let window = NSWindow(contentRect: NSRect(x:0,y:0,width:760,height:430), styleMask:[.titled,.closable,.resizable], backing:.buffered, defer:false)
+        window.isMovableByWindowBackground = true
         RepositoryWindowTitles.set(window, repository: owner.repository.root, dialog: "Push", preferences: owner.presentationPreferences); window.minSize = NSSize(width:650,height:320); window.isReleasedWhenClosed = false
         window.contentViewController = NSHostingController(rootView:PushProgressDialog(owner:owner,result:result))
         super.init(window:window); window.delegate = self
@@ -1077,10 +1082,23 @@ struct PushProgressDialog: View {
             ProgressView(value:Double(result.busy ? result.percentage ?? 0:100),total:100).tint(result.busy ? .green:result.success ? .blue:.red)
             Text(result.currentWork.isEmpty ? " ":result.currentWork).font(.caption).lineLimit(1).help(result.currentWork)
             HStack { GitCommandActivity(animate: result.progressPresentation.animateActivity && result.busy).opacity(result.busy && result.percentage == nil ? 1:0); Text(result.busy ? owner.cancelling ? "Cancelling…" : owner.postHookRunning ? "Running post-push hook…":"Pushing…" : result.cancelled ? "Cancelled" : result.success ? "Finished" : "Push failed").foregroundStyle(result.busy ? Color.primary : result.success ? Color.green : Color.red); Spacer() }
+            if result.githubRepositoryUnavailable {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Check the GitHub remote URL and this account’s repository access. For a private organization repository, the organization may need to approve the browser sign-in app.")
+                    Link("GitHub OAuth app settings", destination: URL(string: "https://github.com/settings/applications")!)
+                }.font(.callout)
+            }
             HStack {
                 if let first = result.postActions.first {
                     Button { result.perform(first) } label: { CommandLabel(title:first.title,icon:first.icon) }
-                    Menu { ForEach(result.postActions,id:\.self) { action in Button { result.perform(action) } label: { CommandLabel(title:action.title,icon:action.icon) } } } label: { Image(systemName:"chevron.down").accessibilityLabel("Push post-actions") }.menuStyle(.borderlessButton).fixedSize()
+                    if !result.alternateActions.isEmpty {
+                        Menu {
+                            ForEach(result.alternateActions, id: \.self) { action in
+                                Button { result.perform(action) } label: { CommandLabel(title: action.title, icon: action.icon) }
+                            }
+                        } label: { Image(systemName: "chevron.down").accessibilityLabel("Push post-actions") }
+                            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+                    }
                 }
                 Spacer()
                 if result.busy { Button(owner.cancelling ? "Cancelling…" : "Cancel") { owner.cancel() }.keyboardShortcut(.cancelAction).disabled(!owner.canCancel) }
