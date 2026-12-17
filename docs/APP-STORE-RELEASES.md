@@ -35,6 +35,11 @@ files. The transport sends repository data only to the server selected by the
 user. The release packaging audits the manifest, framework signature and
 relocated runtime dependencies before export.
 
+App Store Connect accepted the replacement upload on 17 December 2026 as
+[build 78](https://github.com/jfk-solutions/turtle-git-mac/tree/app-store/v1.0-build.78).
+It uses the original version 1.0 code with the packaging correction described
+above. The tagged source is the exact build source.
+
 ### English (U.S.)
 
 Initial Mac App Store version of TurtleGit for Mac. Browse Git history with a
