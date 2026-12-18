@@ -57,7 +57,12 @@ def main():
         archives[name] = archive
     sdk = subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-path'], text=True).strip()
     # Separate source/build trees whenever pins, options, compiler or SDK change.
-    build_inputs = {'pin':pin, 'sdk':sdk,
+    # Use OpenSSH's argv[0] fallback (openbsd-compat/bsd-misc.c). Darwin
+    # exports __progname privately. Keep the fallback variable project-local
+    # so it cannot collide with that symbol or bind to it at link time.
+    ssh_options = {'ac_cv_libc_defines___progname': 'no',
+                   'CPPFLAGS': '-D__progname=turtlegit_ssh_progname'}
+    build_inputs = {'pin':pin, 'sdk':sdk, 'ssh_options':ssh_options,
                     'compiler':subprocess.check_output(['/usr/bin/clang','--version'],text=True)}
     build_key = hashlib.sha256(json.dumps(build_inputs,sort_keys=True).encode()).hexdigest()
     workspace = ROOT/'build/openssh-runtime/work'/build_key; workspace.mkdir(parents=True, exist_ok=True)
@@ -76,6 +81,7 @@ def main():
         prefix = directory/'crypto-prefix'; (prefix/'lib').mkdir(parents=True, exist_ok=True)
         shutil.copytree(crypto/'include', prefix/'include', dirs_exist_ok=True)
         shutil.copy2(crypto/'libcrypto.a', prefix/'lib/libcrypto.a')
+        env.update(ssh_options)
         env.update({'CC':'/usr/bin/clang -arch '+arch,
                     'CFLAGS':'-O2 -mmacosx-version-min='+pin['deployment_target'],
                     'LDFLAGS':'-mmacosx-version-min='+pin['deployment_target'],

@@ -40,7 +40,11 @@ for name in ['openssh','openssl']:
 assert json.loads((runtime/'Sources/Configuration/OpenSSHRuntime.json').read_text()) == pin
 for name in pin['binaries']:
     path = runtime/'bin'/name
-    assert os.access(path,os.X_OK) and hashlib.sha256(path.read_bytes()).hexdigest() == manifest['binary_sha256'][name]
+    contents = path.read_bytes()
+    assert os.access(path,os.X_OK) and hashlib.sha256(contents).hexdigest() == manifest['binary_sha256'][name]
+    # Check every slice, including dynamic binding strings in stripped builds.
+    if b'___progname' in contents:
+        raise SystemExit(f'{name} references private Darwin symbol ___progname')
     assert set(subprocess.check_output(['/usr/bin/lipo','-archs',path],text=True).split()) == set(pin['architectures'])
     versions = subprocess.check_output(['xcrun','vtool','-show-build',path],text=True)
     assert re.findall(r'\bminos\s+([0-9.]+)',versions) == [pin['deployment_target']]*len(pin['architectures']), name

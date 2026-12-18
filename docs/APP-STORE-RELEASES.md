@@ -40,6 +40,19 @@ App Store Connect accepted the replacement upload on 17 December 2026 as
 It uses the original version 1.0 code with the packaging correction described
 above. The tagged source is the exact build source.
 
+Apple flagged a private Darwin symbol in build 78 and requested details on
+incoming connections. [Build 79](https://github.com/jfk-solutions/turtle-git-mac/tree/app-store/v1.0-build.79)
+uses OpenSSH's portable program name fallback in all five SSH tools on Intel
+and Apple Silicon. The runtime validator rejects binaries containing
+`___progname`. The user-facing features and release notes are unchanged.
+
+The server entitlement supports the **Daemon** sidebar action. For review,
+open the supplied sample repository on a trusted network, choose **Daemon**
+and confirm the warning. Run `git ls-remote git://127.0.0.1/` on the same Mac,
+then choose **Cancel** and confirm. The server accepts connections on TCP
+port 9418 without authentication or encryption while active. Use only
+non-sensitive test data.
+
 ### English (U.S.)
 
 Initial Mac App Store version of TurtleGit for Mac. Browse Git history with a
