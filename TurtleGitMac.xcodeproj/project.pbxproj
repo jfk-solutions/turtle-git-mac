@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B9E041D59F8E4A899E47A801 /* SourceWorkingStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E041D59F8E4A899E47A802 /* SourceWorkingStatus.swift */; };
 		001B1EBF54B372A9FFDE31DB /* GitSingleCommitDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = B44383F950F24C4B2CFFBD82 /* GitSingleCommitDetails.swift */; };
 		003A4001BFAED871A45BC255 /* HistoryReferenceDeletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFDFF34043A119AA7ED83853 /* HistoryReferenceDeletion.swift */; };
 		00475B7C3E3653BF83DB3E74 /* GitConfigurationPermissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46261A3DA9CE7CED16FEC3AD /* GitConfigurationPermissions.swift */; };
@@ -49,6 +48,7 @@
 		0F5692E27DE7CC5C20F31062 /* MissingStagedFileRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5223DFD2A4DD4A2D03A544FA /* MissingStagedFileRecovery.swift */; };
 		0FBFEB0FC27D3E17BE0D1C35 /* ReferenceBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338C73A7EDBB0AF3F14DD64D /* ReferenceBrowser.swift */; };
 		0FC017356C2D15AF8E170EDD /* BisectCompletionControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04CFEE59F190397D16F4D414 /* BisectCompletionControl.swift */; };
+		0FE17DDB90473E82FD97C365 /* TurtleGitRustyFiles.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = 4A6C9168BFB76C532C277238 /* TurtleGitRustyFiles.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		10817BEE6C73733AEFE13A86 /* DeleteConflict.swift in Sources */ = {isa = PBXBuildFile; fileRef = 966FBB093AE190ED7ACA4024 /* DeleteConflict.swift */; };
 		10DEF02C4073108A457F85DC /* ReferenceBrowserWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F95A32F6B4ECD8AA7745857 /* ReferenceBrowserWindow.swift */; };
 		10EF906D8E37E89B852F673F /* MergeToolInvocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2414E7EA280472578E361D36 /* MergeToolInvocation.swift */; };
@@ -58,6 +58,7 @@
 		12945D97CBBE46999F74661D /* MessageEditorLineLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D700370D7F50A6ED8A1813E /* MessageEditorLineLayout.swift */; };
 		1299D6AC0AA6B3281C639DDE /* RebaseCompletionMailWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5B6E8CE8EDE5E4A756321DD /* RebaseCompletionMailWindow.swift */; };
 		1301BA2C5FE3CE34CB73318E /* BareRepositoryResultSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF8CAAEDB347125AFE8C0A9 /* BareRepositoryResultSetup.swift */; };
+		132CF6C3B4B86876078FC1F9 /* TurtleGitCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1BCB9C51D9D69E943E22F2C8 /* TurtleGitCore.framework */; };
 		135F13D3322EDDAFD3C718DA /* GitWorktrees.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50B9BC6078F637B8F0A3E3E2 /* GitWorktrees.swift */; };
 		140D138F7FCA43BF5C95B83B /* TurtleGitMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A07E7EBA5F258346A915EEF /* TurtleGitMacApp.swift */; };
 		153F98E7380923ABB8849622 /* MergePaneInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD4A5B48656E62C6797DF26 /* MergePaneInput.swift */; };
@@ -92,6 +93,7 @@
 		2006DACDA67B90A4E15DCE8A /* MergeMessageHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D6B27BE15EAF8BC2A39D565 /* MergeMessageHistory.swift */; };
 		20EF27A5F53CDA212F1CD35E /* StashRestoreWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DED1F87985F333C460E700 /* StashRestoreWindow.swift */; };
 		210F983F8CE785D0282CE58E /* WorkingTreeHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3452891FA131668D74905133 /* WorkingTreeHistory.swift */; };
+		213D9368033DF34294CEE65D /* SSHConfigurationAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 735F2EA659B768E1A920CD5B /* SSHConfigurationAccess.swift */; };
 		22C5582302E1A4FA1B7D7EEC /* PresentationRevisionReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4E8919739B405FCEC3DC18 /* PresentationRevisionReview.swift */; };
 		230460E9908BB05D1AD2BD7C /* ApplicationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A915E0D55658EE40F710D3B /* ApplicationDelegate.swift */; };
 		2315A73DC53BA20B462CE821 /* TurtleGitSMTP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1F81A7BFF0565C5791A405B0 /* TurtleGitSMTP.framework */; };
@@ -182,6 +184,7 @@
 		4D663CB2C67D169294815408 /* FinderRegisteredRoots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4516BC556B63DB711ECB3E10 /* FinderRegisteredRoots.swift */; };
 		4DADF6934B5B91754BD61031 /* RepositoryBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B39BEE643082FED0868FD9 /* RepositoryBrowser.swift */; };
 		4DF2969F6AE13B68357E46E5 /* GitPatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0657423D5C68D66703C2BB5C /* GitPatch.swift */; };
+		4DF84F16331F9053031CEC3D /* FinderSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E11987C6F9546E908AD60BA /* FinderSync.swift */; };
 		4E69E4757C052B8B130BCBB3 /* SubmoduleComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6308259E880D7D7EFFC7032A /* SubmoduleComparison.swift */; };
 		4EA29B3D4680129912E75C31 /* RemoteReferenceChoices.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA911F44B257D32227A53505 /* RemoteReferenceChoices.swift */; };
 		4EBF832662E01F9C93325133 /* SubmoduleAdd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E85FED91C2F9C44EB16228A /* SubmoduleAdd.swift */; };
@@ -251,6 +254,7 @@
 		6AEF7E4CDFDA1B02489A78EE /* RenameWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F6087799A5783306A27CEE /* RenameWindow.swift */; };
 		6B9238091F271707632595BC /* SubmoduleUpdateWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B975BF437A681B29D6A21240 /* SubmoduleUpdateWindow.swift */; };
 		6D2D981E5D64302DE8DDB0F8 /* UnifiedDiffInputSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0EDB03211D3A2B2D3F259B /* UnifiedDiffInputSession.swift */; };
+		6D8855B89BC30C6DE7726E7E /* FileActionProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2CD23B0C51D477CE51E0AA2 /* FileActionProtocol.swift */; };
 		6E4178611EBC805903665D83 /* NativeReportRowGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A83CE04CFC068728D536C48 /* NativeReportRowGeometry.swift */; };
 		6E9C211F63BF121EEBABF693 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 388C1314131AD02CE01C4045 /* Security.framework */; };
 		70EA762F97100350401F85ED /* FileComparisonWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A142607F55CD34E13938FD40 /* FileComparisonWindow.swift */; };
@@ -341,12 +345,14 @@
 		9B2EC959297C2E28D596ACCE /* RequestPull.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A118CF3A03416CA1144F4DE /* RequestPull.swift */; };
 		9C677E724C130451616AEA86 /* FinderVolumeRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093BC7DBA1523309E45377D9 /* FinderVolumeRecovery.swift */; };
 		9C7EA96722550AE145D9D198 /* MessageEditorMenuCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3DF679C54B8FB0DA5EE2457 /* MessageEditorMenuCommands.swift */; };
+		9DFCDED8508136265986BD96 /* SSHConfigurationTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9AB4D75E3D13BEB74D4881 /* SSHConfigurationTransport.swift */; };
 		9E622C7C59E4097D00A01885 /* HookSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B6C7223527745421AF60617 /* HookSettings.swift */; };
 		9E86F9AB226AFE398D3E1F6E /* LFSLocksTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49FCBFED2C9CC4E19476062C /* LFSLocksTable.swift */; };
 		9EAA76B0018911240EAC2639 /* RemoteSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3343365A5D1715F6611CABA /* RemoteSettings.swift */; };
 		9EBCEFEFCDF456AD469B5545 /* UnifiedDiffInvocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D60C3ADD6C9700F29412601 /* UnifiedDiffInvocation.swift */; };
 		9FCCF3C7B9757CF88874DA66 /* MessageSpelling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98FB2A1DFAD46AEBD2A7826D /* MessageSpelling.swift */; };
 		A0416F3B295FEB5114DF93C1 /* Clone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08425BF4A91945D52E0F6D99 /* Clone.swift */; };
+		A0FBA301ED84DBBA016FAD95 /* SSHConfigurationAccessWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD2C3FA6F2C2A8B8448D420 /* SSHConfigurationAccessWindow.swift */; };
 		A15800C5D07FE7D8B87B6D79 /* GitAskpassPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0D58AA19D852666927E54D /* GitAskpassPrompt.swift */; };
 		A21C930FBA350B87BA3B16BB /* RequestPullWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3036BB1B040A593A364B721E /* RequestPullWindow.swift */; };
 		A30A1486DF98FEF313571969 /* RepositoryFileEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F92C83C2562E61AC44E27CB5 /* RepositoryFileEvents.swift */; };
@@ -384,6 +390,7 @@
 		AFF504D2BB85DA3BA57EFD31 /* AboutWaterEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455505E4DD9B9E7D6BBC31ED /* AboutWaterEffect.swift */; };
 		B003826FB260C8B647FB3912 /* PresentationComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61106D4659BC416002517538 /* PresentationComparison.swift */; };
 		B0800F27EB6F7C31065C7970 /* BinaryComparisonWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95BD991FB21CB7C18C0CA1DE /* BinaryComparisonWindow.swift */; };
+		B119F29E590F5E268ED27478 /* TurtleGitProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E82DE2BF96FC3039D3408FD /* TurtleGitProvider.swift */; };
 		B11AF840672A71A01A6F3A42 /* Stash.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83395323FFA0860A52795F9F /* Stash.swift */; };
 		B144262A42A7437C5B7EE78F /* StatusListClipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29605EFD52B28BA58CD44AA0 /* StatusListClipboard.swift */; };
 		B172FF1DD6076D00FCEB58D7 /* CommitAmend.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D91605384F213DBC8C3C9F /* CommitAmend.swift */; };
@@ -461,6 +468,7 @@
 		D76DB849D460336912888607 /* PresentationComparisonWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10D514C9648793391D7BE59 /* PresentationComparisonWindow.swift */; };
 		D79AA5AC341AC1D837C2E155 /* MessageFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876D19E7421E1EB603F7DAD0 /* MessageFormatting.swift */; };
 		D7E9B06DF606B6A8A0488AF9 /* UnifiedDiffViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE81F1D25A56C6A243F01F23 /* UnifiedDiffViewer.swift */; };
+		D898CCFC78D48662801399AE /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F2A61583D3D0DA7A7D2D9195 /* Localizable.xcstrings */; };
 		D9322B0364F93F87A7132897 /* NetworkSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586A85599BCC6EF0DE6B1042 /* NetworkSettings.swift */; };
 		DA6E9DE53700E8DB77468D31 /* SubmoduleAddProgressWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A97F9362AFC142FEFE5A1A /* SubmoduleAddProgressWindow.swift */; };
 		DB59BAE5F3CCA439B5A6C388 /* CreateRepositoryWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 022B0A05DF90D278FC860589 /* CreateRepositoryWindow.swift */; };
@@ -534,6 +542,7 @@
 		F9D2AEBC7F168FE81C462065 /* PresentationRevision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FB7B20C3A6B906931A7659 /* PresentationRevision.swift */; };
 		FAB82E3107DA7034BF3479F6 /* PatchTargetMatching.swift in Sources */ = {isa = PBXBuildFile; fileRef = D621E333B5222878393878C2 /* PatchTargetMatching.swift */; };
 		FB06077C7097755667D83917 /* CommitHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6352B22FB03878FC59F470 /* CommitHistory.swift */; };
+		FB1757605D482F6E70EC526A /* SourceWorkingStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF20A2513E3627A07BE43D1 /* SourceWorkingStatus.swift */; };
 		FC04F91FF88B34E11F61B278 /* RepositoryBrowserContentsTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A312EB42ADC12DA365F2006 /* RepositoryBrowserContentsTable.swift */; };
 		FC70E4ECEA3F0C2EFA442E19 /* SSHAgentSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1955B87A0E1325E2162C4C37 /* SSHAgentSession.swift */; };
 		FCFA5A3F5338AE17BB60CE16 /* MissingStagedFileRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D177F1DEEE2930BFFDABEE0 /* MissingStagedFileRecovery.swift */; };
@@ -545,12 +554,16 @@
 		FEF9E5AD87BB37D384A323E6 /* PatchCursorCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FE0B03E791676D94ADF1D0 /* PatchCursorCommands.swift */; };
 		FF0E5C4AB3547674CE31C89B /* PatchPageSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A93F4AB3BFC676A7095AACC /* PatchPageSetup.swift */; };
 		FFFC13889BFC170DAB41B92C /* GitLibGit2.swift in Sources */ = {isa = PBXBuildFile; fileRef = F551EF3478A65B697AC427F7 /* GitLibGit2.swift */; };
-		1473390B98D0B7EDA38C4776 /* SSHConfigurationAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236334FBD9A02EE47CA4FF02 /* SSHConfigurationAccess.swift */; };
-		77E4D0E1369ACF4252197CE7 /* SSHConfigurationTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902A75655FE09CE1214E9246 /* SSHConfigurationTransport.swift */; };
-		672E6697807910C501DB5348 /* SSHConfigurationAccessWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29AE207B4FABFAC69009058E /* SSHConfigurationAccessWindow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		076C6136F4D4EC32B61D3D9E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8499389742F1D4CC6667681D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 611D1F05CCEE573C536A3781;
+			remoteInfo = TurtleGitCore;
+		};
 		128EB913D340C55D7AEDB3EB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 8499389742F1D4CC6667681D /* Project object */;
@@ -571,6 +584,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 019236A09BE109B58A7141E9;
 			remoteInfo = TurtleGitCache;
+		};
+		6392C6DEE5E5B0BF50A4B3F2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8499389742F1D4CC6667681D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5FF9093B33140507B4E20694;
+			remoteInfo = TurtleGitRustyFiles;
 		};
 		6B0AD6DA4B066765D27F10AD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -643,6 +663,17 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C324A6A57DC78D82354DF5B6 /* Embed ExtensionKit Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				0FE17DDB90473E82FD97C365 /* TurtleGitRustyFiles.appex in Embed ExtensionKit Extensions */,
+			);
+			name = "Embed ExtensionKit Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		ED03DD8CA52381A434D18935 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -657,7 +688,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		B9E041D59F8E4A899E47A802 /* SourceWorkingStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceWorkingStatus.swift; sourceTree = "<group>"; };
 		001BF3B476FF7414E244B9A6 /* IssueProviderWindows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IssueProviderWindows.swift; sourceTree = "<group>"; };
 		0116DCC8551A2AEF10D0BFB8 /* LogStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogStatistics.swift; sourceTree = "<group>"; };
 		018E0B6FCDC123277FE2DB0C /* LFSLocks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LFSLocks.swift; sourceTree = "<group>"; };
@@ -687,6 +717,7 @@
 		0B5CA377E560923FE6C0F849 /* ClientHookRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientHookRuntime.swift; sourceTree = "<group>"; };
 		0B6BAF15EDEFC16EE8B836F4 /* GitResetNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitResetNotifications.swift; sourceTree = "<group>"; };
 		0D36E66F24DAED7F61A00764 /* MergeFolding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MergeFolding.swift; sourceTree = "<group>"; };
+		0EF20A2513E3627A07BE43D1 /* SourceWorkingStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceWorkingStatus.swift; sourceTree = "<group>"; };
 		0F69C2DA6F28704E07568D4D /* UnifiedDiffZoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnifiedDiffZoom.swift; sourceTree = "<group>"; };
 		0FD3BA5200E9573B839D215E /* GitRemoteAuthenticationPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitRemoteAuthenticationPrompt.swift; sourceTree = "<group>"; };
 		1018E4684A7F74369EE313B3 /* SSHAuthenticationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHAuthenticationStore.swift; sourceTree = "<group>"; };
@@ -753,6 +784,7 @@
 		2F72591A0815973F2BD6B984 /* MergeLineEndings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MergeLineEndings.swift; sourceTree = "<group>"; };
 		2FC37D449B700916B289DDB7 /* TemporaryFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemporaryFiles.swift; sourceTree = "<group>"; };
 		2FD299C13A57D2632BB2467B /* Pull.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pull.swift; sourceTree = "<group>"; };
+		2FD2C3FA6F2C2A8B8448D420 /* SSHConfigurationAccessWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConfigurationAccessWindow.swift; sourceTree = "<group>"; };
 		3036BB1B040A593A364B721E /* RequestPullWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestPullWindow.swift; sourceTree = "<group>"; };
 		3115A4E7BBB83B62DA4BFA62 /* TurtleGitWCRev */ = {isa = PBXFileReference; includeInIndex = 0; path = TurtleGitWCRev; sourceTree = BUILT_PRODUCTS_DIR; };
 		3169F8F4F55DC037603B8A0D /* OperationCancellation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationCancellation.swift; sourceTree = "<group>"; };
@@ -787,6 +819,7 @@
 		3B2C20E57D290CF64F63761F /* TurtleGitCache.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TurtleGitCache.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3BE14912ACD87B35508C186F /* GitBlamePresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitBlamePresentation.swift; sourceTree = "<group>"; };
 		3E765993F3CC56D2839B1DC2 /* BlameToolbarViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlameToolbarViews.swift; sourceTree = "<group>"; };
+		3E82DE2BF96FC3039D3408FD /* TurtleGitProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurtleGitProvider.swift; sourceTree = "<group>"; };
 		3FC03184E38E2D4ACB2908F5 /* MenuIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuIcons.swift; sourceTree = "<group>"; };
 		42F8407D25DCE9BFAD2E1297 /* PatchMailSMTP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatchMailSMTP.swift; sourceTree = "<group>"; };
 		4348A93E6D537C34F8313F34 /* PatchCharacterNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatchCharacterNavigation.swift; sourceTree = "<group>"; };
@@ -800,6 +833,7 @@
 		491C8A8D4AED4DBE5ADC649E /* HistoryMetadataBatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryMetadataBatch.swift; sourceTree = "<group>"; };
 		49FCBFED2C9CC4E19476062C /* LFSLocksTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LFSLocksTable.swift; sourceTree = "<group>"; };
 		4A40F17F43A03D5EC6A0AA92 /* MergeEditorToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MergeEditorToolbar.swift; sourceTree = "<group>"; };
+		4A6C9168BFB76C532C277238 /* TurtleGitRustyFiles.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = TurtleGitRustyFiles.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B4940FBDB475FC25EC9B3EC /* CommitMessageEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitMessageEditor.swift; sourceTree = "<group>"; };
 		4B9BF1860CDA9AD27A0DCE2E /* GitBlame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitBlame.swift; sourceTree = "<group>"; };
 		4B9D315EB0CEBA9F35268A81 /* RevisionGraphVectorScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevisionGraphVectorScene.swift; sourceTree = "<group>"; };
@@ -880,6 +914,7 @@
 		71E4D9CD12160681F11F6E2E /* ReleaseUpdateWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseUpdateWindow.swift; sourceTree = "<group>"; };
 		72211FE8450E694C1BC89AB3 /* FormatPatchWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatPatchWindow.swift; sourceTree = "<group>"; };
 		72865D9AC73996DD71D1991A /* SSHKeyImportWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHKeyImportWindow.swift; sourceTree = "<group>"; };
+		735F2EA659B768E1A920CD5B /* SSHConfigurationAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConfigurationAccess.swift; sourceTree = "<group>"; };
 		738666ABF57FC060C82F5C25 /* MergeFoldingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MergeFoldingController.swift; sourceTree = "<group>"; };
 		73B2D722BCF6A197E0E25D2C /* GitPropertyIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitPropertyIndex.swift; sourceTree = "<group>"; };
 		73FBA2748CF498A05D89BA95 /* NativeFileTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeFileTransfer.swift; sourceTree = "<group>"; };
@@ -1010,6 +1045,7 @@
 		AAA32EDF0EAC64DA0CE93518 /* GraphVectorRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphVectorRenderer.swift; sourceTree = "<group>"; };
 		AB86EFEBCB6909C206458540 /* LogWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogWindow.swift; sourceTree = "<group>"; };
 		AB93559771ED0B23D12480BE /* ImageFileComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFileComparison.swift; sourceTree = "<group>"; };
+		AB9AB4D75E3D13BEB74D4881 /* SSHConfigurationTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConfigurationTransport.swift; sourceTree = "<group>"; };
 		AC01522DAA88EDA69EC39985 /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
 		AC47297BEF6EC885B5BAF7A5 /* AddRemoteWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRemoteWindow.swift; sourceTree = "<group>"; };
 		ACCD52A86C10025F3F1705C8 /* HistoryReferenceLabels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryReferenceLabels.swift; sourceTree = "<group>"; };
@@ -1064,6 +1100,7 @@
 		C1BD7214B9E0F801E600443A /* BlameHistoryPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlameHistoryPresentation.swift; sourceTree = "<group>"; };
 		C27AB4988402DE898554EF19 /* MessageCodeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageCodeText.swift; sourceTree = "<group>"; };
 		C28CD85DDEAAD71040E87D32 /* ExportCompletionControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportCompletionControl.swift; sourceTree = "<group>"; };
+		C2CD23B0C51D477CE51E0AA2 /* FileActionProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileActionProtocol.swift; sourceTree = "<group>"; };
 		C3343365A5D1715F6611CABA /* RemoteSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteSettings.swift; sourceTree = "<group>"; };
 		C3EACE61A664AC152D093BC5 /* ApplicationAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = ApplicationAssets.xcassets; sourceTree = "<group>"; };
 		C600C63A341B132B35FD9A69 /* SettingsSourceControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSourceControls.swift; sourceTree = "<group>"; };
@@ -1189,9 +1226,6 @@
 		FF512B23E2DBAC7E83B73747 /* CommitPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitPreferences.swift; sourceTree = "<group>"; };
 		FF916A1DC9051A8C70F0370C /* FileMove.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileMove.swift; sourceTree = "<group>"; };
 		FFA8ABAE7D9E9C611A3AA3BF /* SSHIdentityAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHIdentityAccess.swift; sourceTree = "<group>"; };
-		236334FBD9A02EE47CA4FF02 /* SSHConfigurationAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConfigurationAccess.swift; sourceTree = "<group>"; };
-		902A75655FE09CE1214E9246 /* SSHConfigurationTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConfigurationTransport.swift; sourceTree = "<group>"; };
-		29AE207B4FABFAC69009058E /* SSHConfigurationAccessWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConfigurationAccessWindow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1224,6 +1258,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				407EFF50D7678E3D7BB3F032 /* TurtleGitCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		700952E52FDDD05616BB6E88 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				132CF6C3B4B86876078FC1F9 /* TurtleGitCore.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1464,9 +1506,9 @@
 				AD915C3966A70BBEC96420EC /* SMTPCertificateReviewWindow.swift */,
 				BAC8E604A6E8BFCD8E8E76D8 /* SourceMessageLinks.swift */,
 				1018E4684A7F74369EE313B3 /* SSHAuthenticationStore.swift */,
+				2FD2C3FA6F2C2A8B8448D420 /* SSHConfigurationAccessWindow.swift */,
 				7D861E87DCA7F3D938BFDF07 /* SSHKeyGenerationWindow.swift */,
 				72865D9AC73996DD71D1991A /* SSHKeyImportWindow.swift */,
-				29AE207B4FABFAC69009058E /* SSHConfigurationAccessWindow.swift */,
 				AE84FD354494653334022AA8 /* SSHKeyPassphraseWindow.swift */,
 				EF2BD443F2E22C1D673BB60C /* SSHTransportCoordinator.swift */,
 				A3DED1F87985F333C460E700 /* StashRestoreWindow.swift */,
@@ -1529,6 +1571,7 @@
 				79C5573349C11EE01ECA2C1E /* TurtleGitFinder.appex */,
 				F4775C31E6075FC3D1A669AC /* TurtleGitGitAskpass */,
 				6A72CBF70DA62980294AB41A /* TurtleGitMac.app */,
+				4A6C9168BFB76C532C277238 /* TurtleGitRustyFiles.appex */,
 				1F81A7BFF0565C5791A405B0 /* TurtleGitSMTP.framework */,
 				9144F6030805FB115877C438 /* TurtleGitSSHAskpass */,
 				3115A4E7BBB83B62DA4BFA62 /* TurtleGitWCRev */,
@@ -1569,6 +1612,7 @@
 				94C1F64FCC0EAAF58BC807DF /* FinderSync */,
 				F5CEC64833260D63DCD64574 /* Resources */,
 				F9545661EC9710E65281A59D /* Resources */,
+				B2B341D098826FD7582B3A09 /* RustyFiles */,
 				CBCFB3D57D1C905185765007 /* TurtleGitCache */,
 				9216CD741C27CC93A27DDCBF /* TurtleGitCore */,
 				0684B3373892735E2C402185 /* TurtleGitGitAskpass */,
@@ -1674,7 +1718,6 @@
 				F551EF3478A65B697AC427F7 /* GitLibGit2.swift */,
 				CB2FFCE3F96744E4076184C2 /* GitLocalReferenceEngine.swift */,
 				D5BC4298E9DBF0AB06FA8087 /* GitModels.swift */,
-				B9E041D59F8E4A899E47A802 /* SourceWorkingStatus.swift */,
 				B0C75FDD6B777265B7661FA6 /* GitNotesEngine.swift */,
 				0657423D5C68D66703C2BB5C /* GitPatch.swift */,
 				46967B22CDDBD6B32FA46BCF /* GitProperties.swift */,
@@ -1808,10 +1851,11 @@
 				C67F27BFB40588DC92B4F276 /* SMTPCertificateTransport.swift */,
 				F6954BFE3E52E4CBBF90D46C /* SourceTextPatch.swift */,
 				DC74AF01ABF5C5CFD1D6B6B7 /* SourceTextPatchApplication.swift */,
+				0EF20A2513E3627A07BE43D1 /* SourceWorkingStatus.swift */,
 				1955B87A0E1325E2162C4C37 /* SSHAgentSession.swift */,
+				735F2EA659B768E1A920CD5B /* SSHConfigurationAccess.swift */,
+				AB9AB4D75E3D13BEB74D4881 /* SSHConfigurationTransport.swift */,
 				FFA8ABAE7D9E9C611A3AA3BF /* SSHIdentityAccess.swift */,
-				902A75655FE09CE1214E9246 /* SSHConfigurationTransport.swift */,
-				236334FBD9A02EE47CA4FF02 /* SSHConfigurationAccess.swift */,
 				A6CAABC1071730FA9E23CCD4 /* SSHKeyConversion.swift */,
 				A903049DFE6395BCA1EB8078 /* SSHKeyGeneration.swift */,
 				79BBB2F306958D4D34AFF839 /* SSHTransportPreparation.swift */,
@@ -1871,6 +1915,15 @@
 				4D63D5938D6276B5A071748C /* TurtleGitSMTP.h */,
 			);
 			path = include;
+			sourceTree = "<group>";
+		};
+		B2B341D098826FD7582B3A09 /* RustyFiles */ = {
+			isa = PBXGroup;
+			children = (
+				C2CD23B0C51D477CE51E0AA2 /* FileActionProtocol.swift */,
+				3E82DE2BF96FC3039D3408FD /* TurtleGitProvider.swift */,
+			);
+			path = RustyFiles;
 			sourceTree = "<group>";
 		};
 		CBCFB3D57D1C905185765007 /* TurtleGitCache */ = {
@@ -1982,6 +2035,26 @@
 			productReference = 1F81A7BFF0565C5791A405B0 /* TurtleGitSMTP.framework */;
 			productType = "com.apple.product-type.framework";
 		};
+		5FF9093B33140507B4E20694 /* TurtleGitRustyFiles */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9E1AAEB56962753C8E6FF571 /* Build configuration list for PBXNativeTarget "TurtleGitRustyFiles" */;
+			buildPhases = (
+				19166BE9409279682A87B6F2 /* Sources */,
+				B43F3803735BA8A2E9C9BF99 /* Resources */,
+				700952E52FDDD05616BB6E88 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7CA088DBA9B3EF09D09CB9FB /* PBXTargetDependency */,
+			);
+			name = TurtleGitRustyFiles;
+			packageProductDependencies = (
+			);
+			productName = TurtleGitRustyFiles;
+			productReference = 4A6C9168BFB76C532C277238 /* TurtleGitRustyFiles.appex */;
+			productType = "com.apple.product-type.extensionkit-extension";
+		};
 		611D1F05CCEE573C536A3781 /* TurtleGitCore */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4DA540064945957B577FCABB /* Build configuration list for PBXNativeTarget "TurtleGitCore" */;
@@ -2046,6 +2119,7 @@
 				FE2C66CC13EC56DA74AF9382 /* Resources */,
 				F6F8AC92E0CCCF7FF9CECD59 /* Frameworks */,
 				ED03DD8CA52381A434D18935 /* Embed Foundation Extensions */,
+				C324A6A57DC78D82354DF5B6 /* Embed ExtensionKit Extensions */,
 				C0FA93121C7653B8CED80394 /* Embed Frameworks */,
 				3373110332029CA62EDF301B /* Index bundled Mac help */,
 				68A72F01D32594C7CE89B214 /* Embed working copy revision utility */,
@@ -2058,6 +2132,7 @@
 				2F1A6434A8999A42F189BA78 /* PBXTargetDependency */,
 				CE6AE9B0962E983B94AA7AC9 /* PBXTargetDependency */,
 				9D75796456298CAF2FB23654 /* PBXTargetDependency */,
+				9488A5BAC98E08AAF4B24B23 /* PBXTargetDependency */,
 				571C4F943393C11C23396667 /* PBXTargetDependency */,
 				0BC1526A14154D79662C59A4 /* PBXTargetDependency */,
 				C59F8AFAE9473BCC51FA9844 /* PBXTargetDependency */,
@@ -2108,6 +2183,9 @@
 					31D5888CE59D98A76B5D9965 = {
 						ProvisioningStyle = Automatic;
 					};
+					5FF9093B33140507B4E20694 = {
+						ProvisioningStyle = Automatic;
+					};
 					611D1F05CCEE573C536A3781 = {
 						ProvisioningStyle = Automatic;
 					};
@@ -2144,6 +2222,7 @@
 				FCB8B885505C2D762F814FD1 /* TurtleGitFinder */,
 				2BA3D74DE6530D6D9136FE35 /* TurtleGitGitAskpass */,
 				D85D48769A26BDEB1B7D6021 /* TurtleGitMac */,
+				5FF9093B33140507B4E20694 /* TurtleGitRustyFiles */,
 				31D5888CE59D98A76B5D9965 /* TurtleGitSMTP */,
 				625F34574E04CB0465D145BF /* TurtleGitSSHAskpass */,
 				A7F830D0760A83361D64B371 /* TurtleGitWCRev */,
@@ -2159,6 +2238,14 @@
 				D34F49E3F0D522AB9029D03A /* Completion in Resources */,
 				3E19A6945479711E0CDE3542 /* Icons in Resources */,
 				ACCDFEEF4EE8EEDA81340E1B /* RegexFilter.ini in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B43F3803735BA8A2E9C9BF99 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D898CCFC78D48662801399AE /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2355,7 +2442,6 @@
 				FFFC13889BFC170DAB41B92C /* GitLibGit2.swift in Sources */,
 				987D88DABF888F7C9D4E2EF2 /* GitLocalReferenceEngine.swift in Sources */,
 				A9FF0A885E44AF8F4261B5DA /* GitModels.swift in Sources */,
-				B9E041D59F8E4A899E47A801 /* SourceWorkingStatus.swift in Sources */,
 				CD9432DE46B5461E1ED8E78E /* GitNotesEngine.swift in Sources */,
 				4DF2969F6AE13B68357E46E5 /* GitPatch.swift in Sources */,
 				18258028C97AA8D019E54469 /* GitProperties.swift in Sources */,
@@ -2485,9 +2571,9 @@
 				B8A7AF9FEA0FB08862822AE4 /* RevisionGraphLayout.swift in Sources */,
 				A7C474571496517A0BA42FB2 /* SMTPCertificateTransport.swift in Sources */,
 				FC70E4ECEA3F0C2EFA442E19 /* SSHAgentSession.swift in Sources */,
+				213D9368033DF34294CEE65D /* SSHConfigurationAccess.swift in Sources */,
+				9DFCDED8508136265986BD96 /* SSHConfigurationTransport.swift in Sources */,
 				1D5A237BEB1F04360AA51C3B /* SSHIdentityAccess.swift in Sources */,
-				77E4D0E1369ACF4252197CE7 /* SSHConfigurationTransport.swift in Sources */,
-				1473390B98D0B7EDA38C4776 /* SSHConfigurationAccess.swift in Sources */,
 				C066D30D4EBBE139C4B0195F /* SSHKeyConversion.swift in Sources */,
 				084320672DDAA80261764600 /* SSHKeyGeneration.swift in Sources */,
 				F4564607AA83749B93DC5894 /* SSHTransportPreparation.swift in Sources */,
@@ -2496,6 +2582,7 @@
 				C90C42AC6C78C7122C11B302 /* SerialPatch.swift in Sources */,
 				449D448E1690B8B8B98392D0 /* SourceTextPatch.swift in Sources */,
 				BB63679EF61D3B7559A2E378 /* SourceTextPatchApplication.swift in Sources */,
+				FB1757605D482F6E70EC526A /* SourceWorkingStatus.swift in Sources */,
 				B11AF840672A71A01A6F3A42 /* Stash.swift in Sources */,
 				B144262A42A7437C5B7EE78F /* StatusListClipboard.swift in Sources */,
 				92F05B4D5521D2D60D90F9E9 /* StatusListGroups.swift in Sources */,
@@ -2533,6 +2620,16 @@
 				E046B347B367E63019422195 /* WorkingTree.swift in Sources */,
 				210F983F8CE785D0282CE58E /* WorkingTreeHistory.swift in Sources */,
 				1D203E61EF3465637B8F0FD9 /* ZIPInventory.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		19166BE9409279682A87B6F2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D8855B89BC30C6DE7726E7E /* FileActionProtocol.swift in Sources */,
+				4DF84F16331F9053031CEC3D /* FinderSync.swift in Sources */,
+				B119F29E590F5E268ED27478 /* TurtleGitProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2738,9 +2835,9 @@
 				DB7AFE73DFDDD57C00B36DA3 /* RevisionGraphWindow.swift in Sources */,
 				F338A5A635E1EA0F64ADF694 /* SMTPCertificateReviewWindow.swift in Sources */,
 				03FB132957093BAC375BD5BB /* SSHAuthenticationStore.swift in Sources */,
+				A0FBA301ED84DBBA016FAD95 /* SSHConfigurationAccessWindow.swift in Sources */,
 				03EB74C07B887765C564C04D /* SSHKeyGenerationWindow.swift in Sources */,
 				1BA28775A9F962B4A6F1D19B /* SSHKeyImportWindow.swift in Sources */,
-				672E6697807910C501DB5348 /* SSHConfigurationAccessWindow.swift in Sources */,
 				DF0CD2448F2B8812C9593D7E /* SSHKeyPassphraseWindow.swift in Sources */,
 				25FA6351F250E4932AC95E73 /* SSHTransportCoordinator.swift in Sources */,
 				09618E8B4C40787E3C4DB1F1 /* SVNWindow.swift in Sources */,
@@ -2863,10 +2960,20 @@
 			target = 611D1F05CCEE573C536A3781 /* TurtleGitCore */;
 			targetProxy = 31D131173DBF6BECCF15A117 /* PBXContainerItemProxy */;
 		};
+		7CA088DBA9B3EF09D09CB9FB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 611D1F05CCEE573C536A3781 /* TurtleGitCore */;
+			targetProxy = 076C6136F4D4EC32B61D3D9E /* PBXContainerItemProxy */;
+		};
 		88F3B075A1C58FF85F998BF0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 31D5888CE59D98A76B5D9965 /* TurtleGitSMTP */;
 			targetProxy = F559DAF14D8113191DFF4D0A /* PBXContainerItemProxy */;
+		};
+		9488A5BAC98E08AAF4B24B23 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5FF9093B33140507B4E20694 /* TurtleGitRustyFiles */;
+			targetProxy = 6392C6DEE5E5B0BF50A4B3F2 /* PBXContainerItemProxy */;
 		};
 		9D75796456298CAF2FB23654 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -3135,6 +3242,21 @@
 			};
 			name = AppStore;
 		};
+		4A24DB018526CE377A7E27A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Finder.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Configuration/RustyFiles-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.turtlegit.macos.rustyfiles;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
 		4EA863A2CD9B0266992ACF3E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3145,6 +3267,21 @@
 				INFOPLIST_FILE = "Configuration/Cache-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../../../../../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = org.turtlegit.macos.cache;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		4F96098680CC33B6FB3FAF97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Finder.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Configuration/RustyFiles-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.turtlegit.macos.rustyfiles;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -3454,6 +3591,21 @@
 			};
 			name = Debug;
 		};
+		F05C1524AC8031EB5266B3FD /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Finder.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Configuration/RustyFiles-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.turtlegit.macos.rustyfiles;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = AppStore;
+		};
 		FD7C17C29C90DAACADE77B49 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3542,6 +3694,16 @@
 				FFBF124354E902C1F9D7BB44 /* AppStore */,
 				260103D60F6EEEAB4C1D286D /* Debug */,
 				4EA863A2CD9B0266992ACF3E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = AppStore;
+		};
+		9E1AAEB56962753C8E6FF571 /* Build configuration list for PBXNativeTarget "TurtleGitRustyFiles" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F05C1524AC8031EB5266B3FD /* AppStore */,
+				4A24DB018526CE377A7E27A8 /* Debug */,
+				4F96098680CC33B6FB3FAF97 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = AppStore;

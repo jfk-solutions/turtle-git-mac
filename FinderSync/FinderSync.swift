@@ -29,7 +29,7 @@ import os
         }
     }
     deinit { refreshCancellation?.cancel();statusQueries.retire();DistributedNotificationCenter.default().removeObserver(self); NSWorkspace.shared.notificationCenter.removeObserver(self) }
-    private final class Publication: @unchecked Sendable {
+    final class Publication: @unchecked Sendable {
         let snapshot: FinderSnapshot?
         let settings: FinderOverlaySettings
         let policy: FinderStatusPolicy?
@@ -698,7 +698,7 @@ enum FinderMenuBuilder {
 
 /// Bounded asynchronous hints only. The daemon authenticates this extension and
 /// intersects requested paths with its private restored grants before reading.
-private final class FinderObservedStatusQueries: @unchecked Sendable {
+final class FinderObservedStatusQueries: @unchecked Sendable {
     private let queue=DispatchQueue(label:"org.turtlegit.macos.finder.observed-status")
     private var pending=GitPathSet(),recent:GitPathMap<Date>=[:]
     private var scheduled=false,retired=false
